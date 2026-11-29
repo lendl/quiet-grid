@@ -69,12 +69,13 @@ internal class ArrowEscapePuzzleAdapter(
     private val files: BundledFiles,
     private val historyStore: PlayHistoryStore,
     private val settingsRepository: SettingsRepository,
+    private val puzzles: ArrowEscapePuzzles = ArrowEscapePuzzleBank,
 ) : PuzzleAdapter<ArrowEscapeSession, ArrowEscapeResult> {
     override val gameId: GameId = GameId.ARROWESCAPE
 
     override suspend fun freshSession(difficulty: Difficulty): ArrowEscapeSession? {
         halloweenPuzzle(difficulty)?.let { return createArrowEscapeSession(it).copy(seasonal = SEASON_HALLOWEEN) }
-        val puzzle = ArrowEscapePuzzleBank.randomPuzzle(files, difficulty, historyStore.recentlyPlayedPuzzleIds(gameId, difficulty))
+        val puzzle = puzzles.randomPuzzle(files, difficulty, historyStore.recentlyPlayedPuzzleIds(gameId, difficulty))
             ?: return null
         return createArrowEscapeSession(puzzle)
     }
@@ -82,14 +83,14 @@ internal class ArrowEscapePuzzleAdapter(
     private suspend fun halloweenPuzzle(difficulty: Difficulty): ArrowEscapePuzzleEntry? {
         val date = today()
         if (!settingsRepository.isHalloweenActive(date)) return null
-        return ArrowEscapePuzzleBank.halloweenPuzzle(files, difficulty, historyStore.puzzleIdsPlayedOn(gameId, date))
+        return puzzles.halloweenPuzzle(files, difficulty, historyStore.puzzleIdsPlayedOn(gameId, date))
     }
 
     override suspend fun journeySession(difficulty: Difficulty, puzzleId: String, transform: Int): ArrowEscapeSession? =
         bankPuzzle(difficulty, puzzleId, transform)?.let { createArrowEscapeSession(it, transform) }
 
     private suspend fun bankPuzzle(difficulty: Difficulty, puzzleId: String, transform: Int): ArrowEscapePuzzleEntry? =
-        ArrowEscapePuzzleBank.puzzleById(files, difficulty, puzzleId)?.transformed(gridTransformById(transform))
+        puzzles.puzzleById(files, difficulty, puzzleId)?.transformed(gridTransformById(transform))
 
     override fun journeySignals(session: ArrowEscapeSession): JourneySignals =
         JourneySignals(session.hintsUsed, ARROW_ESCAPE_STARTING_LIVES - session.lives)
@@ -126,7 +127,7 @@ internal class ArrowEscapePuzzleAdapter(
 
     private suspend fun inlinePuzzleTransform(puzzle: ArrowEscapePuzzleEntry): Int {
         val difficulty = Difficulty.entries.firstOrNull { it.key == puzzle.difficulty } ?: return 0
-        val original = ArrowEscapePuzzleBank.puzzleById(files, difficulty, puzzle.id) ?: return 0
+        val original = puzzles.puzzleById(files, difficulty, puzzle.id) ?: return 0
         return GridTransform.entries.firstOrNull { original.transformed(it) == puzzle }?.id ?: 0
     }
 
@@ -184,6 +185,7 @@ class ArrowEscapePlayViewModel(
     requestedDifficulty: Difficulty,
     resume: Boolean,
     journey: JourneyRequest?,
+    puzzles: ArrowEscapePuzzles = ArrowEscapePuzzleBank,
 ) : ViewModel() {
 
     private val controller = PuzzleSessionController(
@@ -191,7 +193,7 @@ class ArrowEscapePlayViewModel(
         sessionStore = sessionRepository,
         statsStore = statsRepository,
         historyStore = historyRepository,
-        adapter = ArrowEscapePuzzleAdapter(files, historyRepository, settingsRepository),
+        adapter = ArrowEscapePuzzleAdapter(files, historyRepository, settingsRepository, puzzles),
         isAppForeground = appForeground::isForeground,
         animationsEnabled = motion::animationsEnabled,
         journeyStore = journeyStore,

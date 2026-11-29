@@ -29,6 +29,7 @@ class WordGuessChallengerViewModel(
     statsStore: StatsStore,
     historyStore: PlayHistoryStore,
     appForeground: AppForeground,
+    private val puzzles: WordGuessPuzzles = WordGuessPuzzleBank,
 ) : ViewModel() {
 
     private val controller = ChallengerRunController<WordGuessChallengerSession>(
@@ -57,8 +58,8 @@ class WordGuessChallengerViewModel(
     init {
         viewModelScope.launch {
             locale = currentWordGuessLocale(settingsRepository.settings.first().puzzleLanguage)
-            dictionary = WordGuessPuzzleBank.loadDictionary(files, locale)
-            val firstPuzzle = WordGuessPuzzleBank.randomPuzzle(files, locale, Difficulty.EASY)
+            dictionary = puzzles.loadDictionary(files, locale)
+            val firstPuzzle = puzzles.randomPuzzle(files, locale, Difficulty.EASY)
             if (firstPuzzle != null) {
                 controller.start(createInitialWordGuessChallengerSession(firstPuzzle))
             }
@@ -87,7 +88,7 @@ class WordGuessChallengerViewModel(
         val (nextTier, nextSolvesInTier) = challengerTierAfterSolve(WORDGUESS_CHALLENGER_CONFIG, withGuess.tier, withGuess.solvesInTier)
         viewModelScope.launch {
             delay(CHALLENGER_SOLVE_ADVANCE_DELAY_MS)
-            val nextPuzzle = WordGuessPuzzleBank.randomPuzzle(files, locale, nextTier, withGuess.servedPuzzleIds)
+            val nextPuzzle = puzzles.randomPuzzle(files, locale, nextTier, withGuess.servedPuzzleIds)
             if (nextPuzzle == null) {
                 val credited = withGuess.creditSolve(wordGuessChallengerPuzzleScore(withGuess))
                 controller.finalizeRun(credited, "bank_exhausted")
@@ -108,7 +109,7 @@ class WordGuessChallengerViewModel(
         }
         viewModelScope.launch {
             delay(CHALLENGER_LOSS_REVEAL_DELAY_MS)
-            val nextPuzzle = WordGuessPuzzleBank.randomPuzzle(files, locale, afterLoss.tier, afterLoss.servedPuzzleIds)
+            val nextPuzzle = puzzles.randomPuzzle(files, locale, afterLoss.tier, afterLoss.servedPuzzleIds)
             if (nextPuzzle == null) {
                 controller.finalizeRun(afterLoss, "bank_exhausted")
             } else {

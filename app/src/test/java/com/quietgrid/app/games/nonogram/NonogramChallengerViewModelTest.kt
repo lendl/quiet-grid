@@ -1,7 +1,6 @@
 package com.quietgrid.app.games.nonogram
 
 import com.quietgrid.app.platform.BundledFiles
-import android.content.Context
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
@@ -10,18 +9,13 @@ import com.quietgrid.app.session.ChallengerResult
 import com.quietgrid.app.testutil.FakeHistoryStore
 import com.quietgrid.app.testutil.FakeStatsStore
 import com.quietgrid.engine.nonogram.NonogramPuzzleEntry
-import io.mockk.coEvery
 import io.mockk.mockk
-import io.mockk.mockkObject
-import io.mockk.unmockkObject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
@@ -38,23 +32,14 @@ class NonogramChallengerViewModelTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    @Before
-    fun setUp() {
-        mockkObject(NonogramPuzzleBank)
-        coEvery { NonogramPuzzleBank.randomPuzzle(any(), any(), any()) } returns testPuzzle
-    }
-
-    @After
-    fun tearDown() {
-        unmockkObject(NonogramPuzzleBank)
-    }
+    private val puzzles = FakeNonogramPuzzles(random = listOf(testPuzzle))
 
     private fun newViewModel(
         statsStore: FakeStatsStore = FakeStatsStore(),
         historyStore: FakeHistoryStore = FakeHistoryStore(),
         appForeground: AppForeground = AppForeground { true },
     ) =
-        NonogramChallengerViewModel(mockk<BundledFiles>(relaxed = true), statsStore, historyStore, appForeground)
+        NonogramChallengerViewModel(mockk<BundledFiles>(relaxed = true), statsStore, historyStore, appForeground, puzzles = puzzles)
 
     @Test
     fun `starting fresh loads a puzzle on the Easy tier with starting seconds`() {

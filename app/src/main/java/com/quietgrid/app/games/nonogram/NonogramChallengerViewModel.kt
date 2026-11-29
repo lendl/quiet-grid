@@ -22,6 +22,7 @@ class NonogramChallengerViewModel(
     statsStore: StatsStore,
     historyStore: PlayHistoryStore,
     appForeground: AppForeground,
+    private val puzzles: NonogramPuzzles = NonogramPuzzleBank,
 ) : ViewModel() {
 
     private val controller = ChallengerRunController<NonogramChallengerSession>(
@@ -40,7 +41,7 @@ class NonogramChallengerViewModel(
 
     init {
         viewModelScope.launch {
-            val firstPuzzle = NonogramPuzzleBank.randomPuzzle(files, Difficulty.EASY)
+            val firstPuzzle = puzzles.randomPuzzle(files, Difficulty.EASY)
             if (firstPuzzle != null) {
                 controller.start(createInitialNonogramChallengerSession(firstPuzzle))
             }
@@ -74,7 +75,7 @@ class NonogramChallengerViewModel(
         val (nextTier, nextSolvesInTier) = challengerTierAfterSolve(NONOGRAM_CHALLENGER_CONFIG, withTap.tier, withTap.solvesInTier)
         advancing = true
         viewModelScope.launch {
-            val nextPuzzle = NonogramPuzzleBank.randomPuzzle(files, nextTier, withTap.servedPuzzleIds)
+            val nextPuzzle = puzzles.randomPuzzle(files, nextTier, withTap.servedPuzzleIds)
             if (nextPuzzle == null) {
                 val credited = withTap.creditSolve(nonogramChallengerPuzzleScore(withTap))
                 controller.finalizeRun(credited, "bank_exhausted")

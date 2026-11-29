@@ -1,4 +1,3 @@
-// cli/src/test/kotlin/com/quietgrid/cli/animaldoku/AnimalDokuHardeningTest.kt
 package com.quietgrid.cli.animaldoku
 
 import com.quietgrid.engine.animaldoku.AnimalDokuSolveResult
@@ -11,27 +10,18 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.random.Random
 
-private fun repairedPuzzleForTest(size: Int, maxSeedAttempts: Int = 20): Pair<IntArray, AnimalDokuRepairedPuzzle> {
-    repeat(maxSeedAttempts) {
-        val solution = generateSolutionPermutation(size) ?: return@repeat
-        val initialRegions = growRegions(size, solution) ?: return@repeat
-        val repaired = repairRegionsTowardUniqueSolution(size, solution, initialRegions, 400) ?: return@repeat
-        return solution to repaired
-    }
-    throw AssertionError("Could not repair a size-$size layout to uniqueness in $maxSeedAttempts seed attempts")
-}
+private class SeededRepair(val size: Int, val solution: IntArray, val repaired: AnimalDokuRepairedPuzzle, val random: Random)
 
-private fun repairedPuzzleBelowDifficultyForTest(
-    size: Int,
-    exclusiveCeiling: Difficulty,
-    maxSeedAttempts: Int = 20,
-): Pair<IntArray, AnimalDokuRepairedPuzzle> {
-    repeat(maxSeedAttempts) {
-        val (solution, repaired) = repairedPuzzleForTest(size)
-        if (classifyAnimalDokuDifficulty(size, repaired.solveResult) != exclusiveCeiling) return solution to repaired
+private fun seededRepair(size: Int, seed: Int): SeededRepair {
+    val random = Random(seed)
+    val solution = requireNotNull(generateSolutionPermutation(size, random = random)) { "seed $seed made no solution" }
+    val initialRegions = requireNotNull(growRegions(size, solution, random = random)) { "seed $seed grew no regions" }
+    val repaired = requireNotNull(repairRegionsTowardUniqueSolution(size, solution, initialRegions, 400, random = random)) {
+        "seed $seed did not repair to one solution"
     }
-    throw AssertionError("Every size-$size repair attempt already classified as $exclusiveCeiling in $maxSeedAttempts seed attempts")
+    return SeededRepair(size, solution, repaired, random)
 }
 
 private fun chainResult(chains: Int, depth: Int, stepsBeforeFirstPlacement: Int): AnimalDokuSolveResult {
@@ -137,33 +127,42 @@ class AnimalDokuHardeningTest {
 
     @Test
     fun `hardenTowardDifficulty never returns a puzzle easier than the one it started with`() {
-        val (solution, repaired) = repairedPuzzleForTest(6)
+        val start = seededRepair(6, seed = 2)
+        val initialKey = hardnessKeyOf(start.repaired.solveResult)
 
-        val initialKey = hardnessKeyOf(repaired.solveResult)
-        val hardened = hardenTowardDifficulty(6, solution, repaired.regions, repaired.solveResult, Difficulty.HARD, maxStallMutations = 500)
+        val hardened = hardenTowardDifficulty(
+            6, start.solution, start.repaired.regions, start.repaired.solveResult, Difficulty.HARD,
+            maxStallMutations = 500, random = start.random,
+        )
+
         val hardenedKey = hardnessKeyOf(hardened.solveResult)
-
-        assertTrue(hardenedKey >= initialKey)
-        assertTrue(hardened.solveResult.solved)
+        assertTrue("hardened $hardenedKey is easier than the start $initialKey", hardenedKey >= initialKey)
+        assertTrue("hardened layout does not solve", hardened.solveResult.solved)
     }
 
     @Test
     fun `hardenTowardDifficulty for hard never lets the result classify as expert`() {
-        val (solution, repaired) = repairedPuzzleBelowDifficultyForTest(9, Difficulty.EXPERT)
+        val start = seededRepair(9, seed = 2)
+        assertNotEquals(Difficulty.EXPERT, classifyAnimalDokuDifficulty(9, start.repaired.solveResult))
 
-        val hardened = hardenTowardDifficulty(9, solution, repaired.regions, repaired.solveResult, Difficulty.HARD, maxStallMutations = 300)
+        val hardened = hardenTowardDifficulty(
+            9, start.solution, start.repaired.regions, start.repaired.solveResult, Difficulty.HARD,
+            maxStallMutations = 300, random = start.random,
+        )
 
         assertNotEquals(Difficulty.EXPERT, classifyAnimalDokuDifficulty(9, hardened.solveResult))
     }
 
     @Test
-    fun `hardenTowardDifficulty stops early once the target tier is actually reached`() {
-        val (solution, repaired) = repairedPuzzleForTest(6)
-        val alreadyClassified = classifyAnimalDokuDifficulty(6, repaired.solveResult)
+    fun `hardenTowardDifficulty leaves a puzzle that already reaches the target tier alone`() {
+        val start = seededRepair(6, seed = 2)
+        assertEquals(Difficulty.MEDIUM, classifyAnimalDokuDifficulty(6, start.repaired.solveResult))
 
-        if (alreadyClassified != null) {
-            val hardened = hardenTowardDifficulty(6, solution, repaired.regions, repaired.solveResult, alreadyClassified, maxStallMutations = 500)
-            assertEquals(repaired.regions, hardened.regions)
-        }
+        val hardened = hardenTowardDifficulty(
+            6, start.solution, start.repaired.regions, start.repaired.solveResult, Difficulty.MEDIUM,
+            maxStallMutations = 500, random = start.random,
+        )
+
+        assertEquals(start.repaired.regions, hardened.regions)
     }
 }

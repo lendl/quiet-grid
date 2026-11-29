@@ -53,6 +53,7 @@ private class ThemeClearPuzzleAdapter(
     private val settingsRepository: SettingsRepository,
     private val themePreferencesRepository: ThemePreferencesRepository,
     private val historyStore: PlayHistoryStore,
+    private val puzzles: ThemeClearPuzzles = ThemeClearPuzzleBank,
 ) : PuzzleAdapter<ThemeClearSession, ThemeClearResult> {
     override val gameId: GameId = GameId.THEMECLEAR
 
@@ -60,7 +61,7 @@ private class ThemeClearPuzzleAdapter(
         val locale = currentThemeClearLocale(settingsRepository.settings.first().puzzleLanguage)
         val recentIds = historyStore.recentlyPlayedPuzzleIds(gameId, difficulty)
         val excludedThemes = themePreferencesRepository.excludedThemes(gameId, locale).first()
-        val entry = ThemeClearPuzzleBank.randomPuzzle(files, locale, difficulty, recentIds, excludedThemes) ?: return null
+        val entry = puzzles.randomPuzzle(files, locale, difficulty, recentIds, excludedThemes) ?: return null
         return themeClearNewSession(entry)
     }
 
@@ -122,6 +123,7 @@ class ThemeClearPlayViewModel(
     motion: MotionSettings,
     requestedDifficulty: Difficulty,
     resume: Boolean,
+    private val puzzles: ThemeClearPuzzles = ThemeClearPuzzleBank,
 ) : ViewModel() {
 
     private val controller = PuzzleSessionController(
@@ -129,7 +131,7 @@ class ThemeClearPlayViewModel(
         sessionStore = sessionRepository,
         statsStore = statsRepository,
         historyStore = historyRepository,
-        adapter = ThemeClearPuzzleAdapter(files, settingsRepository, themePreferencesRepository, historyRepository),
+        adapter = ThemeClearPuzzleAdapter(files, settingsRepository, themePreferencesRepository, historyRepository, puzzles),
         isAppForeground = appForeground::isForeground,
         animationsEnabled = motion::animationsEnabled,
         badgeStore = badgeStore,
@@ -165,7 +167,7 @@ class ThemeClearPlayViewModel(
 
     private suspend fun solverFor(current: ThemeClearSession): ThemeClearSolver? {
         solver?.let { return it }
-        val dictionary = ThemeClearPuzzleBank.dictionary(files, current.puzzle.locale, current.puzzle.themeId) ?: return null
+        val dictionary = puzzles.dictionary(files, current.puzzle.locale, current.puzzle.themeId) ?: return null
         return ThemeClearSolver(dictionary).also { solver = it }
     }
 

@@ -18,6 +18,7 @@ import com.quietgrid.app.data.SettingsRepository
 import com.quietgrid.app.data.StatsStore
 import com.quietgrid.app.data.recentlyPlayedPuzzleIds
 import com.quietgrid.app.games.wordguess.WordGuessPuzzleBank
+import com.quietgrid.app.games.wordguess.WordGuessPuzzles
 import com.quietgrid.app.games.wordguess.currentWordGuessLocale
 import com.quietgrid.app.session.LossReason
 import com.quietgrid.app.session.PuzzleAdapter
@@ -46,13 +47,14 @@ private class GuessByNumbersPuzzleAdapter(
     private val files: BundledFiles,
     private val settingsRepository: SettingsRepository,
     private val historyStore: PlayHistoryStore,
+    private val puzzles: WordGuessPuzzles = WordGuessPuzzleBank,
 ) : PuzzleAdapter<GuessByNumbersSession, GuessByNumbersResult> {
     override val gameId: GameId = GameId.GUESSBYNUMBERS
 
     override suspend fun freshSession(difficulty: Difficulty): GuessByNumbersSession? {
         val locale = currentWordGuessLocale(settingsRepository.settings.first().puzzleLanguage)
         val recentIds = historyStore.recentlyPlayedPuzzleIds(gameId, difficulty)
-        val entry = WordGuessPuzzleBank.randomPuzzle(files, locale, difficulty, recentIds) ?: return null
+        val entry = puzzles.randomPuzzle(files, locale, difficulty, recentIds) ?: return null
         return GuessByNumbersSession(
             puzzleId = entry.id,
             locale = locale,
@@ -124,6 +126,7 @@ class GuessByNumbersPlayViewModel(
     motion: MotionSettings,
     requestedDifficulty: Difficulty,
     resume: Boolean,
+    private val puzzles: WordGuessPuzzles = WordGuessPuzzleBank,
 ) : ViewModel() {
 
     private val controller = PuzzleSessionController(
@@ -131,7 +134,7 @@ class GuessByNumbersPlayViewModel(
         sessionStore = sessionRepository,
         statsStore = statsRepository,
         historyStore = historyRepository,
-        adapter = GuessByNumbersPuzzleAdapter(files, settingsRepository, historyRepository),
+        adapter = GuessByNumbersPuzzleAdapter(files, settingsRepository, historyRepository, puzzles),
         isAppForeground = appForeground::isForeground,
         animationsEnabled = motion::animationsEnabled,
         badgeStore = badgeStore,
@@ -155,7 +158,7 @@ class GuessByNumbersPlayViewModel(
         val current = session ?: return
         viewModelScope.launch {
             if (dictionary.isEmpty()) {
-                dictionary = WordGuessPuzzleBank.loadDictionary(files, current.locale)
+                dictionary = puzzles.loadDictionary(files, current.locale)
             }
             when (val outcome = submitGuessByNumbersGuess(current, dictionary, rawGuess)) {
                 GuessByNumbersSubmitResult.InvalidWord -> onInvalid()

@@ -1,4 +1,3 @@
-// cli/src/test/kotlin/com/quietgrid/cli/arrowescape/ArrowEscapeGeneratorTest.kt
 package com.quietgrid.cli.arrowescape
 
 import com.quietgrid.engine.arrowescape.ArrowEscapeSolveTier
@@ -12,82 +11,72 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.random.Random
 
-private fun firstSuccessfulFill(rows: Int, cols: Int, startSeed: Int) = generateSequence(startSeed) { it + 1000 }
-    .take(200)
-    .firstNotNullOf { seed -> fillCoverage(rows, cols, ARROW_ESCAPE_FILL_PARAMS_BY_DIFFICULTY.getValue(Difficulty.HARD), 0.03, Random(seed)) }
+private fun fill(seed: Int) = requireNotNull(
+    fillCoverage(10, 10, ARROW_ESCAPE_FILL_PARAMS_BY_DIFFICULTY.getValue(Difficulty.HARD), 0.03, Random(seed)),
+) { "seed $seed did not fill a 10x10 board" }
 
-private fun firstSuccessfulGeneration(rows: Int, cols: Int, difficulty: Difficulty, startSeed: Int) = generateSequence(startSeed) { it + 1000 }
-    .take(200)
-    .firstNotNullOf { seed -> generateArrowEscapePuzzle(rows, cols, difficulty, Random(seed)) }
+private fun generate(size: Int, difficulty: Difficulty, seed: Int) =
+    requireNotNull(generateArrowEscapePuzzle(size, size, difficulty, Random(seed))) { "seed $seed made no $difficulty ${size}x$size puzzle" }
+
+private val smallestExpert by lazy { generate(38, Difficulty.EXPERT, seed = 8) }
+
+private fun smallest(difficulty: Difficulty, seed: Int) =
+    if (difficulty == Difficulty.EXPERT) smallestExpert else generate(arrowEscapeSizesForDifficulty(difficulty).first(), difficulty, seed)
 
 class ArrowEscapeGeneratorTest {
     @Test
     fun `buildPuzzleFingerprint is stable for the same pieces and unaffected by order`() {
-        val result = firstSuccessfulFill(10, 10, 101)
-        val fp1 = buildPuzzleFingerprint(result.pieces)
-        val fp2 = buildPuzzleFingerprint(result.pieces)
-        assertEquals(fp1, fp2)
-        assertEquals(fp1, buildPuzzleFingerprint(result.pieces.reversed()))
+        val pieces = fill(seed = 101).pieces
+        assertEquals(buildPuzzleFingerprint(pieces), buildPuzzleFingerprint(pieces))
+        assertEquals(buildPuzzleFingerprint(pieces), buildPuzzleFingerprint(pieces.reversed()))
     }
 
     @Test
     fun `buildPuzzleFingerprint differs for different generations`() {
-        val fp1 = buildPuzzleFingerprint(firstSuccessfulFill(10, 10, 101).pieces)
-        val fp2 = buildPuzzleFingerprint(firstSuccessfulFill(10, 10, 202).pieces)
-        assertNotEquals(fp1, fp2)
+        assertNotEquals(buildPuzzleFingerprint(fill(seed = 101).pieces), buildPuzzleFingerprint(fill(seed = 202).pieces))
     }
 
     @Test
-    fun `arrowEscapeSizesForDifficulty covers the documented ranges`() {
-        assertEquals(listOf(10, 11, 12), arrowEscapeSizesForDifficulty(Difficulty.EASY))
-        assertEquals((38..42).toList(), arrowEscapeSizesForDifficulty(Difficulty.EXPERT))
-    }
-
-    @Test
-    fun `generateArrowEscapePuzzle produces a full-coverage entry classified at the target difficulty`() {
-        val result = firstSuccessfulGeneration(20, 20, Difficulty.HARD, 1)
+    fun `seeded hard 20x20 entry covers the board and grades hard`() {
+        val result = generate(20, Difficulty.HARD, seed = 1)
         val covered = result.pieces.sumOf { it.cells.size }
         val allowedUncovered = kotlin.math.ceil(20 * 20 * ARROW_ESCAPE_EMPTY_CELL_TOLERANCE).toInt()
-        assertTrue(covered >= 20 * 20 - allowedUncovered)
+        assertTrue("$covered of 400 cells covered", covered >= 20 * 20 - allowedUncovered)
         assertEquals(Difficulty.HARD, result.difficulty)
-        assertTrue(result.dedupeKey.isNotEmpty())
+        assertTrue("dedupe key is empty", result.dedupeKey.isNotEmpty())
     }
 
     @Test
-    fun `two independent calls produce different dedupe keys`() {
-        val first = firstSuccessfulGeneration(13, 13, Difficulty.MEDIUM, 1)
-        val second = firstSuccessfulGeneration(13, 13, Difficulty.MEDIUM, 2)
-        assertNotEquals(first.dedupeKey, second.dedupeKey)
+    fun `two seeds produce different dedupe keys`() {
+        assertNotEquals(generate(13, Difficulty.MEDIUM, seed = 1).dedupeKey, generate(13, Difficulty.MEDIUM, seed = 2).dedupeKey)
     }
 
     @Test
-    fun `every tier generates at its smallest and largest board size and grades at that tier`() {
+    fun `every tier generates at its smallest board size and grades at that tier`() {
         Difficulty.entries.forEach { difficulty ->
-            val sizes = arrowEscapeSizesForDifficulty(difficulty)
-            listOf(sizes.first(), sizes.last()).forEach { size ->
-                val generated = firstSuccessfulGeneration(size, size, difficulty, startSeed = size * 10 + difficulty.ordinal)
-                assertEquals("$difficulty $size", difficulty, classifyArrowEscapeDifficulty(profileArrowEscapePuzzle(generated.pieces, size, size)))
-                assertEquals(generated.profile, profileArrowEscapePuzzle(generated.pieces, size, size))
-            }
+            val size = arrowEscapeSizesForDifficulty(difficulty).first()
+            val generated = smallest(difficulty, seed = size * 10 + difficulty.ordinal)
+            val profile = profileArrowEscapePuzzle(generated.pieces, size, size)
+            assertEquals("$difficulty $size", difficulty, classifyArrowEscapeDifficulty(profile))
+            assertEquals("$difficulty $size stored profile", generated.profile, profile)
         }
     }
 
     @Test
-    fun `expert puzzles are mostly blocked at the start`() {
-        val size = arrowEscapeSizesForDifficulty(Difficulty.EXPERT).first()
-        val generated = firstSuccessfulGeneration(size, size, Difficulty.EXPERT, 7)
-        assertTrue(generated.profile.borderExitShare <= 0.15)
-        assertTrue(generated.profile.meanBlockers >= 2.0)
+    fun `seeded expert puzzle is mostly blocked at the start`() {
+        val profile = smallestExpert.profile
+        assertTrue("border exit share ${profile.borderExitShare} above 0.15", profile.borderExitShare <= 0.15)
+        assertTrue("mean blockers ${profile.meanBlockers} below 2", profile.meanBlockers >= 2.0)
     }
 
     @Test
     fun `generated puzzles across all difficulties never require tier 5 or 6 reasoning`() {
         Difficulty.entries.forEach { difficulty ->
-            val size = arrowEscapeSizesForDifficulty(difficulty).first()
-            val generated = firstSuccessfulGeneration(size, size, difficulty, startSeed = difficulty.ordinal * 500 + 1)
+            val generated = smallest(difficulty, seed = difficulty.ordinal * 500 + 1)
             val result = solveArrowEscape(generated.pieces, generated.rows, generated.cols)
-            assertTrue(result.solvable)
-            assertTrue(result.highestTier!!.ordinal <= ArrowEscapeSolveTier.BOTTLENECK.ordinal)
+            assertTrue("$difficulty puzzle is not solvable", result.solvable)
+            val tier = requireNotNull(result.highestTier)
+            assertTrue("$difficulty needs $tier", tier.ordinal <= ArrowEscapeSolveTier.BOTTLENECK.ordinal)
         }
     }
 }

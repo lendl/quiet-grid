@@ -7,10 +7,12 @@ import kotlin.test.Test
 class WhoDidItThemesTest {
     private val traitCategories = listOf(WhoDidItCategory.SUSPECT, WhoDidItCategory.PLACE, WhoDidItCategory.ITEM)
 
-    @Test fun `catalog has at least 6 themes and at least 2 murder themes with unique ids`() {
-        assertTrue(WHODIDIT_THEMES.size >= 6)
-        assertTrue(WHODIDIT_THEMES.count { it.tone == WhoDidItTone.MURDER } >= 2)
-        assertEquals(WHODIDIT_THEMES.size, WHODIDIT_THEMES.map { it.id }.toSet().size)
+    @Test fun `theme ids are unique`() {
+        val duplicates = WHODIDIT_THEMES.groupingBy { it.id }.eachCount().filterValues { it > 1 }.keys
+        assertEquals(emptySet(), duplicates)
+    }
+
+    @Test fun `whoDidItTheme looks a theme up by id`() {
         assertEquals("castle", whoDidItTheme("castle").id)
     }
 

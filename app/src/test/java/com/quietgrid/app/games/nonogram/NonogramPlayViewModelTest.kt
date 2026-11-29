@@ -3,7 +3,6 @@ package com.quietgrid.app.games.nonogram
 import com.quietgrid.app.platform.BundledFiles
 import com.quietgrid.app.platform.MotionSettings
 import com.quietgrid.app.session.AppForeground
-import android.content.Context
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.session.LossReason
@@ -13,20 +12,15 @@ import com.quietgrid.app.testutil.FakeJourneyStore
 import com.quietgrid.app.testutil.FakeSessionStore
 import com.quietgrid.app.testutil.FakeStatsStore
 import com.quietgrid.engine.nonogram.NonogramPuzzleEntry
-import io.mockk.coEvery
 import io.mockk.mockk
-import io.mockk.mockkObject
-import io.mockk.unmockkObject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
@@ -43,19 +37,10 @@ class NonogramPlayViewModelTest {
         solution = listOf(listOf(true)),
     )
 
-    @Before
-    fun setUp() {
-        mockkObject(NonogramPuzzleBank)
-        coEvery { NonogramPuzzleBank.randomPuzzle(any(), any(), any()) } returns puzzleEntry
-    }
-
-    @After
-    fun tearDown() {
-        unmockkObject(NonogramPuzzleBank)
-    }
+    private val puzzles = FakeNonogramPuzzles(random = listOf(puzzleEntry))
 
     private fun newViewModel(sessionStore: FakeSessionStore = FakeSessionStore(), statsStore: FakeStatsStore = FakeStatsStore()) =
-        NonogramPlayViewModel(mockk<BundledFiles>(relaxed = true), sessionStore, statsStore, FakeHistoryStore(), FakeJourneyStore(), FakeBadgeStore(), AppForeground { false }, MotionSettings { false }, Difficulty.EASY, resume = false, journey = null)
+        NonogramPlayViewModel(mockk<BundledFiles>(relaxed = true), sessionStore, statsStore, FakeHistoryStore(), FakeJourneyStore(), FakeBadgeStore(), AppForeground { false }, MotionSettings { false }, Difficulty.EASY, resume = false, journey = null, puzzles = puzzles)
 
     @Test
     fun `starting fresh loads the mocked puzzle with an empty board`() {

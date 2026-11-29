@@ -25,6 +25,7 @@ class SudokuChallengerViewModel(
     statsStore: StatsStore,
     historyStore: PlayHistoryStore,
     appForeground: AppForeground,
+    private val puzzles: SudokuPuzzles = SudokuPuzzleBank,
 ) : ViewModel() {
 
     private val controller = ChallengerRunController<SudokuChallengerSession>(
@@ -53,7 +54,7 @@ class SudokuChallengerViewModel(
 
     init {
         viewModelScope.launch {
-            val firstPuzzle = SudokuPuzzleBank.randomPuzzle(files, Difficulty.EASY)
+            val firstPuzzle = puzzles.randomPuzzle(files, Difficulty.EASY)
             if (firstPuzzle != null) {
                 controller.start(createInitialSudokuChallengerSession(firstPuzzle))
             }
@@ -163,7 +164,7 @@ class SudokuChallengerViewModel(
         val (nextTier, nextSolvesInTier) = challengerTierAfterSolve(SUDOKU_CHALLENGER_CONFIG, withValidation.tier, withValidation.solvesInTier)
         advancing = true
         viewModelScope.launch {
-            val nextPuzzle = SudokuPuzzleBank.randomPuzzle(files, nextTier, withValidation.servedPuzzleIds)
+            val nextPuzzle = puzzles.randomPuzzle(files, nextTier, withValidation.servedPuzzleIds)
             if (nextPuzzle == null) {
                 val credited = withValidation.creditSolve(sudokuChallengerPuzzleScore(withValidation))
                 controller.finalizeRun(credited, "bank_exhausted")

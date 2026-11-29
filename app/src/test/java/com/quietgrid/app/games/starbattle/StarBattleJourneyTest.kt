@@ -1,9 +1,8 @@
 package com.quietgrid.app.games.starbattle
 
-import com.quietgrid.app.platform.AndroidBundledFiles
+import com.quietgrid.app.platform.BundledFiles
 import com.quietgrid.app.platform.MotionSettings
 import com.quietgrid.app.session.AppForeground
-import android.content.Context
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.journey.JourneyRequest
@@ -16,13 +15,8 @@ import com.quietgrid.app.testutil.FakeStatsStore
 import com.quietgrid.engine.journey.GridTransform
 import com.quietgrid.engine.starbattle.StarBattlePuzzleEntry
 import com.quietgrid.engine.starbattle.transformed
-import io.mockk.coEvery
 import io.mockk.mockk
-import io.mockk.mockkObject
-import io.mockk.unmockkObject
-import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
@@ -40,24 +34,13 @@ class StarBattleJourneyTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    private val context = mockk<Context>(relaxed = true)
-
-    @Before
-    fun setUp() {
-        mockkObject(StarBattlePuzzleBank)
-        coEvery { StarBattlePuzzleBank.randomPuzzle(any(), any(), any()) } returns JOURNEY_PUZZLE.copy(id = "random")
-        coEvery { StarBattlePuzzleBank.puzzleById(any(), Difficulty.MEDIUM, "journey-test") } returns JOURNEY_PUZZLE
-    }
-
-    @After
-    fun tearDown() {
-        unmockkObject(StarBattlePuzzleBank)
-    }
+    private val puzzles = FakeStarBattlePuzzles(random = listOf(JOURNEY_PUZZLE.copy(id = "random")), byId = mapOf((Difficulty.MEDIUM to "journey-test") to JOURNEY_PUZZLE))
 
     private fun newViewModel(journey: JourneyRequest? = null): StarBattlePlayViewModel = StarBattlePlayViewModel(
-        AndroidBundledFiles(context), FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), FakeJourneyStore(),
+        mockk<BundledFiles>(relaxed = true), FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), FakeJourneyStore(),
         FakeBadgeStore(),
         AppForeground { false }, MotionSettings { false }, Difficulty.MEDIUM, resume = false, journey = journey,
+        puzzles = puzzles,
     )
 
     @Test
@@ -76,7 +59,7 @@ class StarBattleJourneyTest {
 
     @Test
     fun `star battle signals count lost lives as mistakes`() {
-        val adapter = StarBattlePuzzleAdapter(AndroidBundledFiles(context), FakeHistoryStore())
+        val adapter = StarBattlePuzzleAdapter(mockk<BundledFiles>(relaxed = true), FakeHistoryStore(), puzzles = puzzles)
         val session = createStarBattleSession(JOURNEY_PUZZLE).copy(lives = STARBATTLE_STARTING_LIVES - 1)
         assertEquals(JourneySignals(hintsUsed = 0, mistakes = 1), adapter.journeySignals(session))
     }

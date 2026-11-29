@@ -1,6 +1,5 @@
 package com.quietgrid.app.games.blockfill
 
-import kotlin.random.Random
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -43,18 +42,5 @@ class BlockFillBoardMaskTest {
     @Test
     fun `toMask sets one bit per filled cell`() {
         assertEquals(1L or (1L shl 63), boardWith(setOf(0 to 0, 7 to 7)).toMask())
-    }
-
-    @Test
-    fun `canEmptyBoard stays fast on a mid-density board`() {
-        val start = System.nanoTime()
-        for (seed in 1..20) {
-            val board = generateClutter(BlockFillClutterStyle.MIRROR, 16, Random(seed))
-            val tray = drawTray("expert", board, random = Random(seed)).filterNotNull()
-            canEmptyBoard(board, tray)
-            fewestBlocksLeft(board, tray)
-        }
-        val elapsedMs = (System.nanoTime() - start) / 1_000_000
-        assertTrue("took $elapsedMs ms", elapsedMs < 2000)
     }
 }

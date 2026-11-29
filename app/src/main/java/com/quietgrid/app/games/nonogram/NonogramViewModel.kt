@@ -51,17 +51,18 @@ data class NonogramResult(
 internal class NonogramPuzzleAdapter(
     private val files: BundledFiles,
     private val historyStore: PlayHistoryStore,
+    private val puzzles: NonogramPuzzles = NonogramPuzzleBank,
 ) : PuzzleAdapter<NonogramSession, NonogramResult> {
     override val gameId: GameId = GameId.NONOGRAM
 
     override suspend fun freshSession(difficulty: Difficulty): NonogramSession? {
         val recentIds = historyStore.recentlyPlayedPuzzleIds(gameId, difficulty)
-        val entry = NonogramPuzzleBank.randomPuzzle(files, difficulty, recentIds) ?: return null
+        val entry = puzzles.randomPuzzle(files, difficulty, recentIds) ?: return null
         return createNonogramSession(entry)
     }
 
     override suspend fun journeySession(difficulty: Difficulty, puzzleId: String, transform: Int): NonogramSession? =
-        NonogramPuzzleBank.puzzleById(files, difficulty, puzzleId)?.transformed(gridTransformById(transform))?.let(::createNonogramSession)
+        puzzles.puzzleById(files, difficulty, puzzleId)?.transformed(gridTransformById(transform))?.let(::createNonogramSession)
 
     override fun journeySignals(session: NonogramSession): JourneySignals = JourneySignals(session.hintsUsed, 0)
 
@@ -122,6 +123,7 @@ class NonogramPlayViewModel(
     requestedDifficulty: Difficulty,
     resume: Boolean,
     journey: JourneyRequest?,
+    puzzles: NonogramPuzzles = NonogramPuzzleBank,
 ) : ViewModel() {
 
     private val controller = PuzzleSessionController(
@@ -129,7 +131,7 @@ class NonogramPlayViewModel(
         sessionStore = sessionRepository,
         statsStore = statsRepository,
         historyStore = historyRepository,
-        adapter = NonogramPuzzleAdapter(files, historyRepository),
+        adapter = NonogramPuzzleAdapter(files, historyRepository, puzzles),
         isAppForeground = appForeground::isForeground,
         animationsEnabled = motion::animationsEnabled,
         journeyStore = journeyStore,

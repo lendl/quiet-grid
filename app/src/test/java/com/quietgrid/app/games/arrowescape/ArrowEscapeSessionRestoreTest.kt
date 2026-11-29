@@ -1,27 +1,21 @@
 package com.quietgrid.app.games.arrowescape
 
-import com.quietgrid.app.platform.AndroidBundledFiles
-import android.content.Context
+import com.quietgrid.app.platform.BundledFiles
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.data.AppSettings
 import com.quietgrid.app.data.SettingsRepository
 import com.quietgrid.app.testutil.FakeHistoryStore
 import com.quietgrid.engine.arrowescape.ArrowEscapePieceData
 import com.quietgrid.engine.arrowescape.ArrowEscapePuzzleEntry
-import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
-import io.mockk.mockkObject
-import io.mockk.unmockkObject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
-import org.junit.Before
 import org.junit.Test
 
 private val STOP = ArrowEscapePuzzleEntry(
@@ -53,24 +47,15 @@ private val MIRRORED_CELLS = listOf(listOf(0, 2), listOf(0, 1))
 class ArrowEscapeSessionRestoreTest {
 
     private val json = Json { ignoreUnknownKeys = true }
-    private val context = mockk<Context>(relaxed = true)
     private val settingsRepository = mockk<SettingsRepository>(relaxed = true).also {
         every { it.settings } returns MutableStateFlow(AppSettings())
     }
-    private val adapter = ArrowEscapePuzzleAdapter(AndroidBundledFiles(context), FakeHistoryStore(), settingsRepository)
-
-    @Before
-    fun setUp() {
-        mockkObject(ArrowEscapePuzzleBank)
-        coEvery { ArrowEscapePuzzleBank.puzzleById(any(), any(), any()) } returns null
-        coEvery { ArrowEscapePuzzleBank.puzzleById(any(), Difficulty.HARD, "ae-stop") } returns STOP
-        coEvery { ArrowEscapePuzzleBank.puzzleById(any(), Difficulty.HARD, "ae-mirror") } returns ASYMMETRIC
-    }
-
-    @After
-    fun tearDown() {
-        unmockkObject(ArrowEscapePuzzleBank)
-    }
+    private val adapter = ArrowEscapePuzzleAdapter(
+        mockk<BundledFiles>(relaxed = true),
+        FakeHistoryStore(),
+        settingsRepository,
+        FakeArrowEscapePuzzles(byId = mapOf((Difficulty.HARD to "ae-stop") to STOP, (Difficulty.HARD to "ae-mirror") to ASYMMETRIC)),
+    )
 
     @Test
     fun `a session saved with the whole puzzle still resumes`() = runBlocking {

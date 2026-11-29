@@ -15,6 +15,61 @@
   is only an alias for `:engine:jvmTest` and rejects `--tests`.
 - Compile check only (fast): `./gradlew compileDebugKotlin`
 
+## Writing tests
+
+Every new or changed test follows these rules. Code review checks them; nothing enforces them automatically. Some older tests predate them. Bring a test into line when you touch it, rather than copying its pattern.
+
+### What a unit test must be
+
+- **Fast.** Milliseconds, not seconds. Nothing in `cli/src/test`, `engine/src/commonTest` or `app/src/test` needs `@Test(timeout = ...)`. A generator test that needs a big attempt budget or minutes of search belongs in `cli/src/bankTest`.
+- **Isolated.** No network, real clock or global randomness. Disk only through a `TemporaryFolder` or `Files.createTempDirectory`.
+- **Deterministic.** Same result on every run, in any order. No statistical asserts ("at least 5 of 20 attempts succeed"). No wall-clock asserts ("finishes in under 2 seconds"). If speed matters, assert a step or node count, or measure it in a bench.
+- **Independent.** No test relies on another test running first, or on global state left behind.
+
+### What makes it a good test
+
+- **Test behaviour, not implementation.** Assert what comes out (the board, the session, the hint), not which functions were called. Don't use `verify`/`coVerify` to prove a behaviour; check its result instead.
+- **One scenario per test, and the name says which.** If a name needs "and", or the body checks three unrelated rules, split it. The name must not promise more than the asserts check. A test named "is unique" asserts the solution count is 1, not just `solved`.
+- **Arrange, Act, Assert.** Short setup, one action, then the checks. Move big fixtures into a `*TestFixtures.kt` file next to the test.
+- **Cover edges.** Empty input, the smallest and largest supported sizes, board corners and edges, invalid moves, and every `Difficulty`, not just one.
+- **Fail clearly.** Every `assertTrue`/`assertFalse` gets a message saying what was expected (`assertTrue("region $r is disconnected", ...)` in JUnit, `assertTrue(cond, "...")` in `kotlin.test`). `assertNotNull(x)` alone is not a check of `x`; assert its value.
+- **Plain code.** No search loops in tests. `(1..50).firstNotNullOf { ... }` and `for` loops with a `succeeded` flag hide which input failed, and pass even when most inputs are broken. Pick one known input and assert on it. Iterating over `Difficulty.entries` or a small table of cases is fine.
+- **No comments.** The no-comments rule for Kotlin applies to tests too. A test that needs explaining needs a better name or smaller fixture.
+
+### What not to write
+
+- Tests of constants, tuning values or config tables (`defaultMaxAttemptsFor(HARD) == 50`). They break on every tuning change and protect nothing.
+- Tests of the framework: decoding a hand-written JSON string, checking that a Compose node with a fixed size has `width > 0`.
+- Golden checks on exact drawing coordinates as the only test of a visual. Use a screenshot test if the look matters.
+- Tests written to raise coverage. Spend the effort on generators, solvers, grading and session state.
+
+### Randomness
+
+- Every generator, and every helper it calls, takes `random: Random` (production can default it to `Random.Default`). Never call `Random.nextInt`, `.random()` or `.shuffled()` without an argument in generator code, and never seed from `System.nanoTime()`.
+- Tests always pass `Random(<fixed seed>)`. If a seed stops producing a puzzle after a generator change, pick a new one; don't add retries.
+- Work split across threads gets one `Random(random.nextLong())` per task, created on the submitting thread.
+
+### Generators
+
+Each generator (`cli/` or `engine/`) has seeded tests, one per `Difficulty` it supports. Each test shows:
+
+1. **Solvable.** The game's own solver, or the technique solver the grader uses, finishes the puzzle.
+2. **Unique,** for games that need it. The solution count (`countSolutions`, `countStarBattleSolutions`, ...) is exactly 1.
+3. **In the right band.** The grader (`classify*Difficulty`) returns the requested difficulty. Checking the entry's `difficulty` string is not enough.
+
+A new game's generator doesn't merge without these tests.
+
+### Committed data
+
+Anything that reads the committed banks, Journey files or word lists in `shared/src/commonMain/composeResources/files/` or `cli/src/main/resources/` belongs in `cli/src/bankTest` (`./gradlew :cli:bankTest`), not in the fast suites. Every bank gets a `*BankVerificationTest` there that checks unique ids, a solution count of 1 where the game requires it, and the stored difficulty against the grader. Fast tests use small hand-written fixtures instead.
+
+### Dependencies: fakes, not global mocks
+
+- Pass collaborators in through the constructor, with a production default where that keeps `appViewModel { ... }` call sites unchanged, and use a fake in tests. Shared fakes live in `app/src/test/java/com/quietgrid/app/testutil/`; a game's own fake (`FakeCircuitPuzzles`, ...) sits next to its tests in `app/src/test/java/com/quietgrid/app/games/<id>/`, usually built on `testutil/FakePuzzleSource`.
+- Don't add `mockkObject(...)` calls on singletons such as `*PuzzleBank`. Each game's ViewModel takes a small per-game interface that the bank object implements (for example `interface CircuitPuzzles { suspend fun randomPuzzle(...) }` with `object CircuitPuzzleBank : CircuitPuzzles`), and tests pass a fake of it.
+- Don't fake `BundledFiles` with bank JSON to feed a real `*PuzzleBank`: the bank objects cache what they read, so one test's fixture leaks into the next.
+- `mockk<BundledFiles>(relaxed = true)` is fine where `BundledFiles` is passed through but never read.
+
 ## Current coverage
 
 - `:engine` — canonical puzzle rules, solving techniques, and difficulty scoring for sudoku, takuzu,
@@ -124,8 +179,9 @@
 - **Store screenshots** — `TabletStoreArtCaptureTest`
   (`app/src/test/java/com/quietgrid/app/storeart/TabletStoreArtCaptureTest.kt`) is a Roborazzi capture
   class that seeds demo data and Robolectric-renders the real app at 7" and 10" tablet sizes into
-  `tools/store-art/captures/<device>/*.png` for framing into store listing images. It's skipped in
-  normal `./gradlew test` runs; run it explicitly with
+  `tools/store-art/captures/<device>/*.png` for framing into store listing images. `app/build.gradle.kts`
+  leaves the `storeart` package out of `testDebugUnitTest` unless a `recordRoborazzi*` task or
+  `-Proborazzi.test.record=true` is on the command line, so normal runs don't start it at all. Run it with
   `./gradlew :app:recordRoborazziDebug --tests "com.quietgrid.app.storeart.TabletStoreArtCaptureTest"`.
   See [`tools/store-art/README.md`](../tools/store-art/README.md) for the full capture-to-store-art
   pipeline.
@@ -149,10 +205,11 @@ API 36 support.
 - **Fakes over mocks by default.** `app/src/test/java/com/quietgrid/app/testutil/FakeStores.kt` holds
   shared `FakeSessionStore`/`FakeStatsStore` fakes of the `SessionStore`/`StatsStore` interfaces,
   reused across `PuzzleSessionControllerTest` and every game's ViewModel test.
-- **MockK is used only where a fake isn't possible.** Five of the eight games' ViewModels take a real
-  `android.content.Context` (to read a bundled puzzle asset via `*PuzzleBank.randomPuzzle(...)`), which
-  can't be hand-faked. The pattern: `mockkObject(XxxPuzzleBank)` + `coEvery { XxxPuzzleBank.randomPuzzle(...) } returns <fixture>`,
-  with `Context` itself passed as `mockk<Context>(relaxed = true)` since it's never actually invoked.
+- **MockK is used only where a fake isn't possible.** Game ViewModels read bundled puzzles through a
+  per-game interface (`CircuitPuzzles`, `SudokuPuzzles`, ...) that the `*PuzzleBank` object implements
+  and that the ViewModel takes as a constructor parameter defaulting to the bank. Tests pass a fake
+  (see "Dependencies: fakes, not global mocks" above) instead of `mockkObject(XxxPuzzleBank)`.
+  `BundledFiles` itself can stay `mockk<BundledFiles>(relaxed = true)` since the fake never reads it.
 - **Never wrap a `*PlayViewModel` test in `runTest { }` / use `backgroundScope`.** Every game ViewModel
   wires `PuzzleSessionController` into `viewModelScope`, and `PuzzleSessionController.runTicker()` is a
   deliberate `while(true) { delay(1000); ... }` loop that runs for as long as a puzzle is open — that's

@@ -13,7 +13,17 @@ import kotlinx.coroutines.sync.withLock
 
 private val json = Json { ignoreUnknownKeys = true }
 
-object WordSwapPuzzleBank {
+interface WordSwapPuzzles {
+    suspend fun puzzleById(files: BundledFiles, difficulty: Difficulty, id: String): WordSwapPuzzleEntry?
+    suspend fun randomPuzzle(
+        files: BundledFiles,
+        locale: String,
+        difficulty: Difficulty,
+        recentlyPlayedIds: Set<String> = emptySet(),
+    ): WordSwapPuzzleEntry?
+}
+
+object WordSwapPuzzleBank : WordSwapPuzzles {
     private val cache = HashMap<String, Map<String, List<WordSwapPuzzleEntry>>>()
     private val cacheLock = Mutex()
 
@@ -25,17 +35,17 @@ object WordSwapPuzzleBank {
         }
     }
 
-    suspend fun puzzleById(files: BundledFiles, difficulty: Difficulty, id: String): WordSwapPuzzleEntry? =
+    override suspend fun puzzleById(files: BundledFiles, difficulty: Difficulty, id: String): WordSwapPuzzleEntry? =
         load(files, wordSwapLocaleOfId(id))[difficulty.key].orEmpty().firstOrNull { it.id == id }
 
     suspend fun ratedPool(files: BundledFiles, locale: String, difficulty: Difficulty): List<Pair<String, Int>> =
         load(files, locale)[difficulty.key].orEmpty().mapNotNull { entry -> entry.rating?.let { entry.id to it } }
 
-    suspend fun randomPuzzle(
+    override suspend fun randomPuzzle(
         files: BundledFiles,
         locale: String,
         difficulty: Difficulty,
-        recentlyPlayedIds: Set<String> = emptySet(),
+        recentlyPlayedIds: Set<String>,
     ): WordSwapPuzzleEntry? {
         val pool = load(files, locale)[difficulty.key] ?: return null
         if (pool.isEmpty()) return null

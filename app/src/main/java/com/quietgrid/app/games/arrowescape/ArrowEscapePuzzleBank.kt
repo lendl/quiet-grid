@@ -30,7 +30,13 @@ internal fun decodeArrowEscapePool(source: Source, difficulty: Difficulty): List
             .toList()
     }
 
-object ArrowEscapePuzzleBank {
+interface ArrowEscapePuzzles {
+    suspend fun randomPuzzle(files: BundledFiles, difficulty: Difficulty, recentlyPlayedIds: Set<String> = emptySet()): ArrowEscapePuzzleEntry?
+    suspend fun puzzleById(files: BundledFiles, difficulty: Difficulty, id: String): ArrowEscapePuzzleEntry?
+    suspend fun halloweenPuzzle(files: BundledFiles, difficulty: Difficulty, playedIds: Set<String>): ArrowEscapePuzzleEntry?
+}
+
+object ArrowEscapePuzzleBank : ArrowEscapePuzzles {
     private val cache = HashMap<String, List<ArrowEscapePuzzleEntry>>()
     private val cacheLock = Mutex()
 
@@ -42,20 +48,20 @@ object ArrowEscapePuzzleBank {
         }
     }
 
-    suspend fun randomPuzzle(files: BundledFiles, difficulty: Difficulty, recentlyPlayedIds: Set<String> = emptySet()): ArrowEscapePuzzleEntry? {
+    override suspend fun randomPuzzle(files: BundledFiles, difficulty: Difficulty, recentlyPlayedIds: Set<String>): ArrowEscapePuzzleEntry? {
         val pool = pool(files, tierBankAsset(difficulty), difficulty)
         if (pool.isEmpty()) return null
         val candidates = pool.filter { it.id !in recentlyPlayedIds }
         return candidates.ifEmpty { pool }.random()
     }
 
-    suspend fun puzzleById(files: BundledFiles, difficulty: Difficulty, id: String): ArrowEscapePuzzleEntry? =
+    override suspend fun puzzleById(files: BundledFiles, difficulty: Difficulty, id: String): ArrowEscapePuzzleEntry? =
         pool(files, tierBankAsset(difficulty), difficulty).firstOrNull { it.id == id }
             ?: pool(files, HALLOWEEN_BANK_ASSET, difficulty).firstOrNull { it.id == id }
 
     suspend fun ratedPool(files: BundledFiles, difficulty: Difficulty): List<Pair<String, Int>> =
         pool(files, tierBankAsset(difficulty), difficulty).mapNotNull { entry -> entry.rating?.let { entry.id to it } }
 
-    suspend fun halloweenPuzzle(files: BundledFiles, difficulty: Difficulty, playedIds: Set<String>): ArrowEscapePuzzleEntry? =
+    override suspend fun halloweenPuzzle(files: BundledFiles, difficulty: Difficulty, playedIds: Set<String>): ArrowEscapePuzzleEntry? =
         pool(files, HALLOWEEN_BANK_ASSET, difficulty).firstOrNull { it.id !in playedIds }
 }

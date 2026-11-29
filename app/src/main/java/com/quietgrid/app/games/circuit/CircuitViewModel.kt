@@ -49,17 +49,18 @@ data class CircuitResult(
 internal class CircuitPuzzleAdapter(
     private val files: BundledFiles,
     private val historyStore: PlayHistoryStore,
+    private val puzzles: CircuitPuzzles,
 ) : PuzzleAdapter<CircuitSession, CircuitResult> {
     override val gameId: GameId = GameId.CIRCUIT
 
     override suspend fun freshSession(difficulty: Difficulty): CircuitSession? {
         val recentIds = historyStore.recentlyPlayedPuzzleIds(gameId, difficulty)
-        val puzzle = CircuitPuzzleBank.randomPuzzle(files, difficulty, recentIds) ?: return null
+        val puzzle = puzzles.randomPuzzle(files, difficulty, recentIds) ?: return null
         return createCircuitSession(puzzle)
     }
 
     override suspend fun journeySession(difficulty: Difficulty, puzzleId: String, transform: Int): CircuitSession? =
-        CircuitPuzzleBank.puzzleById(files, difficulty, puzzleId)?.let(::createCircuitSession)
+        puzzles.puzzleById(files, difficulty, puzzleId)?.let(::createCircuitSession)
 
     override fun journeySignals(session: CircuitSession): JourneySignals = JourneySignals(session.hintsUsed, 0)
 
@@ -123,6 +124,7 @@ class CircuitPlayViewModel(
     requestedDifficulty: Difficulty,
     resume: Boolean,
     journey: JourneyRequest?,
+    puzzles: CircuitPuzzles = CircuitPuzzleBank,
 ) : ViewModel() {
 
     private val controller = PuzzleSessionController(
@@ -130,7 +132,7 @@ class CircuitPlayViewModel(
         sessionStore = sessionRepository,
         statsStore = statsRepository,
         historyStore = historyRepository,
-        adapter = CircuitPuzzleAdapter(files, historyRepository),
+        adapter = CircuitPuzzleAdapter(files, historyRepository, puzzles),
         isAppForeground = appForeground::isForeground,
         animationsEnabled = motion::animationsEnabled,
         journeyStore = journeyStore,

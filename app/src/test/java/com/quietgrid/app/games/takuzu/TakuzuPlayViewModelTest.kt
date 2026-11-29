@@ -3,7 +3,6 @@ package com.quietgrid.app.games.takuzu
 import com.quietgrid.app.platform.BundledFiles
 import com.quietgrid.app.platform.MotionSettings
 import com.quietgrid.app.session.AppForeground
-import android.content.Context
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.session.LossReason
@@ -15,23 +14,18 @@ import com.quietgrid.app.testutil.FakeStatsStore
 import com.quietgrid.engine.takuzu.TakuzuPuzzleEntry
 import com.quietgrid.engine.takuzu.gridToHex
 import com.quietgrid.engine.takuzu.maskToHex
-import io.mockk.coEvery
 import io.mockk.mockk
-import io.mockk.mockkObject
-import io.mockk.unmockkObject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.json.Json
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
@@ -60,19 +54,10 @@ class TakuzuPlayViewModelTest {
         mask = maskToHex(maskGrid),
     )
 
-    @Before
-    fun setUp() {
-        mockkObject(TakuzuPuzzleBank)
-        coEvery { TakuzuPuzzleBank.randomPuzzle(any(), any(), any()) } returns puzzleEntry
-    }
-
-    @After
-    fun tearDown() {
-        unmockkObject(TakuzuPuzzleBank)
-    }
+    private val puzzles = FakeTakuzuPuzzles(random = listOf(puzzleEntry))
 
     private fun newViewModel(sessionStore: FakeSessionStore = FakeSessionStore(), statsStore: FakeStatsStore = FakeStatsStore()) =
-        TakuzuPlayViewModel(mockk<BundledFiles>(relaxed = true), sessionStore, statsStore, FakeHistoryStore(), FakeJourneyStore(), FakeBadgeStore(), AppForeground { false }, MotionSettings { false }, Difficulty.EASY, resume = false, dailyDate = null, journey = null)
+        TakuzuPlayViewModel(mockk<BundledFiles>(relaxed = true), sessionStore, statsStore, FakeHistoryStore(), FakeJourneyStore(), FakeBadgeStore(), AppForeground { false }, MotionSettings { false }, Difficulty.EASY, resume = false, dailyDate = null, journey = null, puzzles = puzzles)
 
     @Test
     fun `starting fresh loads the mocked puzzle with only the ungiven cell blank`() {

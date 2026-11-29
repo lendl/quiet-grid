@@ -3,7 +3,6 @@ package com.quietgrid.app.games.whodidit
 import com.quietgrid.app.platform.BundledFiles
 import com.quietgrid.app.platform.MotionSettings
 import com.quietgrid.app.session.AppForeground
-import android.content.Context
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
@@ -15,18 +14,13 @@ import com.quietgrid.engine.whodidit.WhoDidItPuzzleEntry
 import com.quietgrid.engine.whodidit.WhoDidItRef
 import com.quietgrid.engine.whodidit.paired
 import com.quietgrid.engine.whodidit.whoDidItCategoryPairs
-import io.mockk.coEvery
 import io.mockk.mockk
-import io.mockk.mockkObject
-import io.mockk.unmockkObject
 import kotlinx.serialization.json.Json
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
@@ -37,16 +31,7 @@ class WhoDidItPlayViewModelTest {
 
     private val easyPuzzle = loadWhoDidItBankForTest().first { it.difficulty == "easy" }
 
-    @Before
-    fun setUp() {
-        mockkObject(WhoDidItPuzzleBank)
-        coEvery { WhoDidItPuzzleBank.randomPuzzle(any(), any(), any()) } returns easyPuzzle
-    }
-
-    @After
-    fun tearDown() {
-        unmockkObject(WhoDidItPuzzleBank)
-    }
+    private val puzzles = FakeWhoDidItPuzzles(random = listOf(easyPuzzle))
 
     private fun newViewModel(
         difficulty: Difficulty = Difficulty.EASY,
@@ -60,6 +45,7 @@ class WhoDidItPlayViewModelTest {
         AppForeground { false }, MotionSettings { false }, difficulty,
         resume,
         null,
+        puzzles = puzzles,
     ).also { it.hintDispatcher = mainDispatcherRule.dispatcher }
 
     private fun WhoDidItPlayViewModel.showHint() {

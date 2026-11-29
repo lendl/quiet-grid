@@ -1,5 +1,6 @@
 package com.quietgrid.engine.wordsearch
 
+import kotlin.random.Random
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -14,12 +15,10 @@ class WordSearchHiddenWordTest {
 
     @Test
     fun `reserveHiddenWordCells returns cells sorted into reading order`() {
-        val reserved = reserveHiddenWordCells("CAT", rows = 4, cols = 4)
+        val reserved = reserveHiddenWordCells("CAT", rows = 4, cols = 4, random = Random(1))
         assertEquals(3, reserved.positions.size)
-        for (i in 0 until reserved.positions.size - 1) {
-            val a = reserved.positions[i]
-            val b = reserved.positions[i + 1]
-            assertTrue(a.row < b.row || (a.row == b.row && a.col < b.col))
+        reserved.positions.zipWithNext { a, b ->
+            assertTrue(a.row < b.row || (a.row == b.row && a.col < b.col), "$a comes before $b")
         }
     }
 

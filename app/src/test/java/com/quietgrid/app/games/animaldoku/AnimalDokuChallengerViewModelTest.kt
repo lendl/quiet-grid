@@ -1,7 +1,6 @@
 package com.quietgrid.app.games.animaldoku
 
 import com.quietgrid.app.platform.BundledFiles
-import android.content.Context
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.ChallengerPuzzleSolve
 import com.quietgrid.app.core.Difficulty
@@ -11,18 +10,13 @@ import com.quietgrid.app.session.ChallengerResult
 import com.quietgrid.app.testutil.FakeHistoryStore
 import com.quietgrid.app.testutil.FakeStatsStore
 import com.quietgrid.engine.animaldoku.AnimalDokuPuzzleEntry
-import io.mockk.coEvery
 import io.mockk.mockk
-import io.mockk.mockkObject
-import io.mockk.unmockkObject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
@@ -39,23 +33,14 @@ class AnimalDokuChallengerViewModelTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    @Before
-    fun setUp() {
-        mockkObject(AnimalDokuPuzzleBank)
-        coEvery { AnimalDokuPuzzleBank.randomPuzzle(any(), any(), any()) } returns testPuzzle
-    }
-
-    @After
-    fun tearDown() {
-        unmockkObject(AnimalDokuPuzzleBank)
-    }
-
     private fun newViewModel(
         statsStore: FakeStatsStore = FakeStatsStore(),
         historyStore: FakeHistoryStore = FakeHistoryStore(),
         appForeground: AppForeground = AppForeground { true },
-    ) =
-        AnimalDokuChallengerViewModel(mockk<BundledFiles>(relaxed = true), statsStore, historyStore, appForeground)
+    ) = AnimalDokuChallengerViewModel(
+        mockk<BundledFiles>(relaxed = true), statsStore, historyStore, appForeground,
+        FakeAnimalDokuPuzzles(listOf(testPuzzle)),
+    )
 
     private fun solveCurrentPuzzle(viewModel: AnimalDokuChallengerViewModel) {
         for (row in testPuzzle.solution.indices) {

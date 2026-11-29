@@ -24,6 +24,7 @@ class TakuzuChallengerViewModel(
     statsStore: StatsStore,
     historyStore: PlayHistoryStore,
     appForeground: AppForeground,
+    private val puzzles: TakuzuPuzzles = TakuzuPuzzleBank,
 ) : ViewModel() {
 
     private val controller = ChallengerRunController<TakuzuChallengerSession>(
@@ -48,7 +49,7 @@ class TakuzuChallengerViewModel(
 
     init {
         viewModelScope.launch {
-            val firstPuzzle = TakuzuPuzzleBank.randomPuzzle(files, Difficulty.EASY)
+            val firstPuzzle = puzzles.randomPuzzle(files, Difficulty.EASY)
             if (firstPuzzle != null) {
                 controller.start(createInitialTakuzuChallengerSession(firstPuzzle))
             }
@@ -93,7 +94,7 @@ class TakuzuChallengerViewModel(
     private fun onSolved(withValidation: TakuzuChallengerSession) {
         val (nextTier, nextSolvesInTier) = challengerTierAfterSolve(TAKUZU_CHALLENGER_CONFIG, withValidation.tier, withValidation.solvesInTier)
         viewModelScope.launch {
-            val nextPuzzle = TakuzuPuzzleBank.randomPuzzle(files, nextTier, withValidation.servedPuzzleIds)
+            val nextPuzzle = puzzles.randomPuzzle(files, nextTier, withValidation.servedPuzzleIds)
             if (nextPuzzle == null) {
                 val credited = withValidation.creditSolve(takuzuChallengerPuzzleScore(withValidation))
                 controller.finalizeRun(credited, "bank_exhausted")

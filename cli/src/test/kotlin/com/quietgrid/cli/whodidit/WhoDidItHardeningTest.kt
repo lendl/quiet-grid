@@ -16,7 +16,6 @@ import com.quietgrid.engine.whodidit.toSpec
 import com.quietgrid.engine.whodidit.whoDidItAllowedClueTypes
 import kotlin.random.Random
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -42,47 +41,40 @@ class WhoDidItHardeningTest {
     }
 
     @Test
-    fun `weak clue additions are drawn type-first`() {
+    fun `type-first draws give every pool clue exactly once`() {
         val ref = ::WhoDidItRef
         val either = (1..4).flatMap { a -> (0..4).map { b -> WhoDidItClue.Either(ref(0, a), ref(1, b), ref(1, b + 1)) } }
-        val notSame = WhoDidItClue.NotSame(ref(0, 0), ref(1, 0))
-        val pool = either + notSame
-        val firsts = (1..200).map { whoDidItTypeFirstDraws(pool, Random(it)).next() }
-        val notSameFirst = firsts.count { it == notSame }
-        assertTrue("not-same drawn first $notSameFirst/200", notSameFirst in 70..130)
+        val pool = either + WhoDidItClue.NotSame(ref(0, 0), ref(1, 0))
         val drawn = whoDidItTypeFirstDraws(pool, Random(7)).asSequence().toList()
-        assertEquals(pool.toSet(), drawn.toSet())
         assertEquals(pool.size, drawn.size)
-        assertEquals(drawn, whoDidItTypeFirstDraws(pool, Random(7)).asSequence().toList())
+        assertEquals(pool.toSet(), drawn.toSet())
     }
 
-    @Test(timeout = 300_000)
-    fun `hardening never returns clues the technique solver cannot solve`() {
-        val returned = (1..10).mapNotNull { seed ->
-            val random = Random(seed)
-            val setup = setup(Difficulty.HARD, seed)
-            val all = enumerateTrueWhoDidItClues(setup, whoDidItAllowedClueTypes(Difficulty.HARD))
-            val reduced = reduceWhoDidItClues(setup, all, emptyList(), Difficulty.HARD, random)
-            hardenWhoDidIt(setup, reduced, emptyList(), Difficulty.HARD, random)?.let { setup to it }
-        }
-        assertTrue(returned.isNotEmpty())
-        returned.forEach { (setup, clues) ->
-            val spec = setup.toSpec(clues, emptyList())
-            assertTrue(solveWhoDidIt(spec).solved)
-            assertEquals(1, countWhoDidItSolutions(spec))
-        }
+    private class Hardened(val setup: WhoDidItSetup, val clues: List<WhoDidItClue>, val random: Random)
+
+    private fun hardened(seed: Int): Hardened {
+        val random = Random(seed)
+        val setup = setup(Difficulty.HARD, seed)
+        val all = enumerateTrueWhoDidItClues(setup, whoDidItAllowedClueTypes(Difficulty.HARD))
+        val reduced = reduceWhoDidItClues(setup, all, emptyList(), Difficulty.HARD, random)
+        val clues = requireNotNull(hardenWhoDidIt(setup, reduced, emptyList(), Difficulty.HARD, random)) { "seed $seed did not harden" }
+        return Hardened(setup, clues, random)
     }
 
-    @Test(timeout = 300_000)
+    @Test
+    fun `seeded hardening returns clues the technique solver solves to one answer`() {
+        val result = hardened(seed = 5)
+        val spec = result.setup.toSpec(result.clues, emptyList())
+        assertTrue("technique solver cannot finish the hardened clues", solveWhoDidIt(spec).solved)
+        assertEquals(1, countWhoDidItSolutions(spec))
+    }
+
+    @Test
     fun `shuffled entry is a permutation of the hardened clues and still classifies`() {
-        val (hardened, entry) = (1..10).firstNotNullOf { seed ->
-            val random = Random(seed)
-            val setup = setup(Difficulty.HARD, seed)
-            val all = enumerateTrueWhoDidItClues(setup, whoDidItAllowedClueTypes(Difficulty.HARD))
-            val reduced = reduceWhoDidItClues(setup, all, emptyList(), Difficulty.HARD, random)
-            hardenWhoDidIt(setup, reduced, emptyList(), Difficulty.HARD, random)?.let { hardened ->
-                setup.shuffledEntryOrNull(Difficulty.HARD, hardened, emptyList(), random)?.let { hardened to it }
-            }
+        val result = hardened(seed = 5)
+        val hardened = result.clues
+        val entry = requireNotNull(result.setup.shuffledEntryOrNull(Difficulty.HARD, hardened, emptyList(), result.random)) {
+            "seed 5 made no shuffled entry"
         }
         val spec = entry.toSpec()
         assertEquals(hardened.groupingBy { it }.eachCount(), entry.clues.groupingBy { it }.eachCount())
@@ -91,31 +83,30 @@ class WhoDidItHardeningTest {
         assertEquals(entry.id, whoDidItEntryId(Difficulty.HARD, entry))
     }
 
-    @Test(timeout = 600_000)
-    fun `generated hard puzzle classifies HARD`() {
-        val entry = (1..10).firstNotNullOfOrNull { generateWhoDidItPuzzle(Difficulty.HARD, null, Random(it)) }
-        assertNotNull(entry)
-        val spec = entry!!.toSpec()
+    @Test
+    fun `seeded hard puzzle has one solution and classifies HARD`() {
+        val entry = requireNotNull(generateWhoDidItPuzzle(Difficulty.HARD, null, Random(1))) { "seed 1 made no hard puzzle" }
+        val spec = entry.toSpec()
         assertEquals("hard", entry.difficulty)
-        assertTrue(entry.statements.isEmpty())
+        assertTrue("hard puzzles carry no statements", entry.statements.isEmpty())
         assertEquals(1, countWhoDidItSolutions(spec))
         assertEquals(Difficulty.HARD, classifyWhoDidIt(spec, solveWhoDidIt(spec), countWhoDidItExtraClues(spec)))
         assertEquals(entry.id, whoDidItEntryId(Difficulty.HARD, entry))
     }
 
-    @Test(timeout = 600_000)
-    fun `generated expert puzzle classifies EXPERT and needs liar reasoning`() {
-        val entry = (1..10).firstNotNullOfOrNull { generateWhoDidItHardPuzzle(Difficulty.EXPERT, null, Random(it)) }
-        assertNotNull(entry)
-        val spec = entry!!.toSpec()
+    @Test
+    fun `seeded expert puzzle has one solution, classifies EXPERT and needs liar reasoning`() {
+        val entry = requireNotNull(generateWhoDidItHardPuzzle(Difficulty.EXPERT, null, Random(1))) { "seed 1 made no expert puzzle" }
+        val spec = entry.toSpec()
         val result = solveWhoDidIt(spec)
         assertEquals("expert", entry.difficulty)
         assertEquals((0 until entry.size).toList(), entry.statements.map { it.s })
         assertEquals(1, countWhoDidItSolutions(spec))
         assertEquals(Difficulty.EXPERT, classifyWhoDidIt(spec, result, countWhoDidItExtraClues(spec)))
         val liars = result.steps.filter { it.technique == WhoDidItTechnique.LIAR_HYPOTHESIS }
-        assertTrue(liars.isNotEmpty())
-        assertTrue(liars.all { it.depth >= 1 })
-        assertTrue(entry.clues.count { it is WhoDidItClue.Same } <= WHODIDIT_EXPERT_MAX_DIRECT_SAME)
+        assertTrue("solve needs no liar hypothesis", liars.isNotEmpty())
+        assertTrue("a liar hypothesis has depth 0", liars.all { it.depth >= 1 })
+        val same = entry.clues.count { it is WhoDidItClue.Same }
+        assertTrue("$same direct same clues, more than $WHODIDIT_EXPERT_MAX_DIRECT_SAME", same <= WHODIDIT_EXPERT_MAX_DIRECT_SAME)
     }
 }

@@ -12,7 +12,18 @@ import kotlinx.serialization.json.Json
 
 private val json = Json { ignoreUnknownKeys = true }
 
-object WordGuessPuzzleBank {
+interface WordGuessPuzzles {
+    suspend fun loadDictionary(files: BundledFiles, locale: String): Set<String>
+    suspend fun dailyPool(files: BundledFiles, locale: String, difficulty: Difficulty): List<WordGuessPuzzleEntry>
+    suspend fun randomPuzzle(
+        files: BundledFiles,
+        locale: String,
+        difficulty: Difficulty,
+        recentlyPlayedIds: Set<String> = emptySet(),
+    ): WordGuessPuzzleEntry?
+}
+
+object WordGuessPuzzleBank : WordGuessPuzzles {
     private var answerCache: Map<String, List<WordGuessPuzzleEntry>>? = null
     private var dictionaryCache: Pair<String, Set<String>>? = null
 
@@ -27,7 +38,7 @@ object WordGuessPuzzleBank {
         }
     }
 
-    suspend fun loadDictionary(files: BundledFiles, locale: String): Set<String> {
+    override suspend fun loadDictionary(files: BundledFiles, locale: String): Set<String> {
         dictionaryCache?.takeIf { it.first == locale }?.let { return it.second }
         return withContext(Dispatchers.IO) {
             val text = files.readText("wordguess_dictionary.json")
@@ -36,14 +47,14 @@ object WordGuessPuzzleBank {
         }
     }
 
-    suspend fun dailyPool(files: BundledFiles, locale: String, difficulty: Difficulty): List<WordGuessPuzzleEntry> =
+    override suspend fun dailyPool(files: BundledFiles, locale: String, difficulty: Difficulty): List<WordGuessPuzzleEntry> =
         loadAnswers(files)["$locale:${difficulty.key}"].orEmpty()
 
-    suspend fun randomPuzzle(
+    override suspend fun randomPuzzle(
         files: BundledFiles,
         locale: String,
         difficulty: Difficulty,
-        recentlyPlayedIds: Set<String> = emptySet(),
+        recentlyPlayedIds: Set<String>,
     ): WordGuessPuzzleEntry? {
         val pool = dailyPool(files, locale, difficulty)
         if (pool.isEmpty()) return null

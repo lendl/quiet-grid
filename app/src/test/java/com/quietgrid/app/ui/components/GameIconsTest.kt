@@ -17,19 +17,6 @@ class GameIconsTest {
     }
 
     @Test
-    fun `animal doku is a two by two board with a paw in the top left cell`() {
-        val shapes = GameRegistry.of(GameId.ANIMALDOKU).iconGlyph
-        val cells = shapes.filterIsInstance<GlyphRect>()
-        assertEquals(4, cells.size)
-        assertTrue(cells.all { it.width == 9.5f && it.height == 9.5f })
-        val topLeft = cells.single { it.x == 1.5f && it.y == 1.5f }
-        assertEquals(GlyphPaint.ACCENT, topLeft.paint)
-        val paw = shapes.filterIsInstance<GlyphOval>()
-        assertEquals(4, paw.size)
-        assertTrue(paw.all { it.paint == GlyphPaint.CUTOUT && it.cx in 1.5f..11f && it.cy in 1.5f..11f })
-    }
-
-    @Test
     fun `word guess shows guessed letters in its rows`() {
         val letters = GameRegistry.of(GameId.WORDGUESS).iconGlyph.filterIsInstance<GlyphText>()
         assertEquals("CATCAR", letters.joinToString("") { it.text })

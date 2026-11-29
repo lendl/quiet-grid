@@ -8,6 +8,7 @@ import com.quietgrid.engine.animaldoku.classifyAnimalDokuPuzzle
 import com.quietgrid.engine.animaldoku.minAnimalDokuRegionSize
 import com.quietgrid.engine.animaldoku.solveAnimalDoku
 import com.quietgrid.engine.core.Difficulty
+import kotlin.random.Random
 
 data class HardnessKey(
     val hardestTechniqueOrdinal: Int,
@@ -45,6 +46,7 @@ fun hardenTowardDifficulty(
     initialSolveResult: AnimalDokuSolveResult,
     targetDifficulty: Difficulty,
     maxStallMutations: Int = 2000,
+    random: Random = Random.Default,
 ): AnimalDokuRepairedPuzzle {
     var bestRegions = initialRegions
     var bestResult = initialSolveResult
@@ -53,7 +55,7 @@ fun hardenTowardDifficulty(
 
     val minRegionSize = minAnimalDokuRegionSize(targetDifficulty)
     while (stall < maxStallMutations && classifyAnimalDokuPuzzle(size, bestRegions, bestResult) != targetDifficulty) {
-        val mutated = mutateOneBoundaryCell(size, solution, bestRegions, minRegionSize = minRegionSize)
+        val mutated = mutateOneBoundaryCell(size, solution, bestRegions, minRegionSize = minRegionSize, random = random)
         if (mutated == null) {
             stall++
             continue

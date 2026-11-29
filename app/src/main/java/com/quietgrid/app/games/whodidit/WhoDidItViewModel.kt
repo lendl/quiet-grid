@@ -48,17 +48,18 @@ data class WhoDidItWrongPickEvent(val id: Int, val block: Int, val row: Int, val
 private class WhoDidItPuzzleAdapter(
     private val files: BundledFiles,
     private val historyStore: PlayHistoryStore,
+    private val puzzles: WhoDidItPuzzles = WhoDidItPuzzleBank,
 ) : PuzzleAdapter<WhoDidItSession, WhoDidItResult> {
     override val gameId: GameId = GameId.WHODIDIT
 
     override suspend fun freshSession(difficulty: Difficulty): WhoDidItSession? {
         val recentIds = historyStore.recentlyPlayedPuzzleIds(gameId, difficulty)
-        val puzzle = WhoDidItPuzzleBank.randomPuzzle(files, difficulty, recentIds) ?: return null
+        val puzzle = puzzles.randomPuzzle(files, difficulty, recentIds) ?: return null
         return createWhoDidItSession(puzzle)
     }
 
     override suspend fun dailySession(difficulty: Difficulty, date: LocalDate): WhoDidItSession? {
-        val puzzle = selectDaily(WhoDidItPuzzleBank.dailyPool(files, difficulty), { it.id }, gameId.key, difficulty.key, date) ?: return null
+        val puzzle = selectDaily(puzzles.dailyPool(files, difficulty), { it.id }, gameId.key, difficulty.key, date) ?: return null
         return createWhoDidItSession(puzzle)
     }
 
@@ -113,6 +114,7 @@ class WhoDidItPlayViewModel(
     requestedDifficulty: Difficulty,
     resume: Boolean,
     dailyDate: LocalDate?,
+    puzzles: WhoDidItPuzzles = WhoDidItPuzzleBank,
 ) : ViewModel() {
 
     private val controller = PuzzleSessionController(
@@ -120,7 +122,7 @@ class WhoDidItPlayViewModel(
         sessionStore = sessionRepository,
         statsStore = statsRepository,
         historyStore = historyRepository,
-        adapter = WhoDidItPuzzleAdapter(files, historyRepository),
+        adapter = WhoDidItPuzzleAdapter(files, historyRepository, puzzles),
         isAppForeground = appForeground::isForeground,
         animationsEnabled = motion::animationsEnabled,
     )

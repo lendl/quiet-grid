@@ -1,9 +1,10 @@
 package com.quietgrid.engine.wordsearch
 
+import kotlin.random.Random
+import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
-import kotlin.test.assertTrue
-import kotlin.test.Test
 
 class WordSearchPlacementTest {
     private val allDirections = WordSearchDirection.entries.toList()
@@ -24,14 +25,17 @@ class WordSearchPlacementTest {
         "BUTTERFLY", "CATERPILLAR", "RHINOCEROS", "HIPPOPOTAMUS", "CHIMPANZEE", "SALAMANDER",
     )
 
-    private fun buildHardGrids(count: Int): List<PlacementResult> = (1..count).mapNotNull {
-        buildFullCoverageGrid(
+    private fun buildHardGrid(seed: Int): PlacementResult {
+        val result = buildFullCoverageGrid(
             rows = 12, cols = 12,
             wordPool = largePool,
             reservedCells = setOf(toGridKey(WSCellRef(2, 3)), toGridKey(WSCellRef(7, 9)), toGridKey(WSCellRef(10, 1))),
             allowedDirections = allDirections,
             overlapFrequency = 0.40,
+            random = Random(seed),
         )
+        assertNotNull(result, "seed $seed did not tile the 12x12 grid")
+        return result
     }
 
     @Test
@@ -48,23 +52,23 @@ class WordSearchPlacementTest {
             reservedCells = emptySet(),
             allowedDirections = listOf(WordSearchDirection.RIGHT, WordSearchDirection.DOWN),
             overlapFrequency = 0.2,
+            random = Random(1),
         )
-        assertNotNull(result)
-        val allCovered = result!!.grid.all { row -> row.all { it.isNotEmpty() && it != "#" } }
-        assertTrue(allCovered)
+        assertNotNull(result, "seed 1 did not tile the 6x6 grid")
+        val gaps = result.grid.flatten().count { it.isEmpty() || it == "#" }
+        assertEquals(0, gaps, "empty or reserved cells left in the grid")
     }
 
     @Test
     fun `buildFullCoverageGrid gives every placed word at least one cell of its own`() {
-        val results = buildHardGrids(12)
-        assertTrue(results.isNotEmpty(), "expected some grids to tile")
-        results.forEach { result -> assertFalse(hasCoverageViolation(result.placements)) }
+        val result = buildHardGrid(seed = 1)
+        assertFalse(hasCoverageViolation(result.placements), "a placed word has no cell of its own")
     }
 
     @Test
     fun `buildFullCoverageGrid never lets a placed word appear a second time`() {
-        val results = buildHardGrids(12)
-        assertTrue(results.isNotEmpty(), "expected some grids to tile")
-        results.forEach { result -> assertFalse(hasDuplicateOccurrence(result.grid, result.placements.map { it.word to it.positions })) }
+        val result = buildHardGrid(seed = 1)
+        val placed = result.placements.map { it.word to it.positions }
+        assertFalse(hasDuplicateOccurrence(result.grid, placed), "a placed word reads a second time somewhere in the grid")
     }
 }

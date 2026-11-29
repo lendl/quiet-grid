@@ -71,22 +71,23 @@ internal fun decodeAnimalDokuCells(flat: List<Int>, size: Int): List<List<Animal
 internal class AnimalDokuPuzzleAdapter(
     private val files: BundledFiles,
     private val historyStore: PlayHistoryStore,
+    private val puzzles: AnimalDokuPuzzles = AnimalDokuPuzzleBank,
 ) : PuzzleAdapter<AnimalDokuSession, AnimalDokuResult> {
     override val gameId: GameId = GameId.ANIMALDOKU
 
     override suspend fun freshSession(difficulty: Difficulty): AnimalDokuSession? {
         val recentIds = historyStore.recentlyPlayedPuzzleIds(gameId, difficulty)
-        val puzzle = AnimalDokuPuzzleBank.randomPuzzle(files, difficulty, recentIds) ?: return null
+        val puzzle = puzzles.randomPuzzle(files, difficulty, recentIds) ?: return null
         return createAnimalDokuSession(puzzle)
     }
 
     override suspend fun dailySession(difficulty: Difficulty, date: LocalDate): AnimalDokuSession? {
-        val puzzle = selectDaily(AnimalDokuPuzzleBank.dailyPool(files, difficulty), { it.id }, gameId.key, difficulty.key, date) ?: return null
+        val puzzle = selectDaily(puzzles.dailyPool(files, difficulty), { it.id }, gameId.key, difficulty.key, date) ?: return null
         return createAnimalDokuSession(puzzle)
     }
 
     override suspend fun journeySession(difficulty: Difficulty, puzzleId: String, transform: Int): AnimalDokuSession? =
-        AnimalDokuPuzzleBank.puzzleById(files, difficulty, puzzleId)?.transformed(gridTransformById(transform))?.let(::createAnimalDokuSession)
+        puzzles.puzzleById(files, difficulty, puzzleId)?.transformed(gridTransformById(transform))?.let(::createAnimalDokuSession)
 
     override fun journeySignals(session: AnimalDokuSession): JourneySignals =
         JourneySignals(session.hintsUsed, ANIMALDOKU_STARTING_LIVES - session.lives)
@@ -149,6 +150,7 @@ class AnimalDokuPlayViewModel(
     resume: Boolean,
     dailyDate: LocalDate?,
     journey: JourneyRequest?,
+    puzzles: AnimalDokuPuzzles = AnimalDokuPuzzleBank,
 ) : ViewModel() {
 
     private val controller = PuzzleSessionController(
@@ -156,7 +158,7 @@ class AnimalDokuPlayViewModel(
         sessionStore = sessionRepository,
         statsStore = statsRepository,
         historyStore = historyRepository,
-        adapter = AnimalDokuPuzzleAdapter(files, historyRepository),
+        adapter = AnimalDokuPuzzleAdapter(files, historyRepository, puzzles),
         isAppForeground = appForeground::isForeground,
         animationsEnabled = motion::animationsEnabled,
         journeyStore = journeyStore,

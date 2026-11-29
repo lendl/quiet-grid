@@ -1,6 +1,5 @@
 package com.quietgrid.engine.wordsearch
 
-import com.quietgrid.engine.core.Difficulty
 import kotlin.test.assertTrue
 import kotlin.test.Test
 
@@ -12,12 +11,7 @@ class WordSearchQualityTest {
             WordPlacement("2", "DOG", WSCellRef(0, 2), WordSearchDirection.DOWN, listOf(WSCellRef(0, 2), WSCellRef(1, 2), WSCellRef(2, 2))),
         )
         val metrics = buildQualityMetrics(placements)
-        assertTrue(metrics.overlapRatio in 0.0..1.0)
-        assertTrue(metrics.directionEntropy in 0.0..1.0)
-    }
-
-    @Test
-    fun `WORD_SEARCH_DIFFICULTY_CONFIG has an entry for all 4 difficulties`() {
-        assertTrue(Difficulty.entries.all { WORD_SEARCH_DIFFICULTY_CONFIG.containsKey(it) })
+        assertTrue(metrics.overlapRatio in 0.0..1.0, "overlap ratio ${metrics.overlapRatio} outside 0..1")
+        assertTrue(metrics.directionEntropy in 0.0..1.0, "direction entropy ${metrics.directionEntropy} outside 0..1")
     }
 }

@@ -1,9 +1,8 @@
 package com.quietgrid.app.games.animaldoku
 
-import com.quietgrid.app.platform.AndroidBundledFiles
+import com.quietgrid.app.platform.BundledFiles
 import com.quietgrid.app.platform.MotionSettings
 import com.quietgrid.app.session.AppForeground
-import android.content.Context
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.journey.JourneyRequest
@@ -14,16 +13,12 @@ import com.quietgrid.app.testutil.FakeJourneyStore
 import com.quietgrid.app.testutil.FakeSessionStore
 import com.quietgrid.app.testutil.FakeStatsStore
 import com.quietgrid.engine.animaldoku.AnimalDokuPuzzleEntry
+import com.quietgrid.engine.animaldoku.findAnimalDokuHint
 import com.quietgrid.engine.animaldoku.transformed
 import com.quietgrid.engine.journey.GridTransform
-import io.mockk.coEvery
 import io.mockk.mockk
-import io.mockk.mockkObject
-import io.mockk.unmockkObject
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
@@ -46,24 +41,20 @@ class AnimalDokuJourneyTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    private val context = mockk<Context>(relaxed = true)
+    private val files = mockk<BundledFiles>(relaxed = true)
 
-    @Before
-    fun setUp() {
-        mockkObject(AnimalDokuPuzzleBank)
-        coEvery { AnimalDokuPuzzleBank.randomPuzzle(any(), any(), any()) } returns JOURNEY_PUZZLE.copy(id = "random")
-        coEvery { AnimalDokuPuzzleBank.puzzleById(any(), Difficulty.MEDIUM, "journey-test") } returns JOURNEY_PUZZLE
-    }
+    private val puzzles = FakeAnimalDokuPuzzles(
+        random = listOf(JOURNEY_PUZZLE.copy(id = "random")),
+        byId = mapOf((Difficulty.MEDIUM to "journey-test") to JOURNEY_PUZZLE),
+    )
 
-    @After
-    fun tearDown() {
-        unmockkObject(AnimalDokuPuzzleBank)
-    }
+    private val adapter = AnimalDokuPuzzleAdapter(files, FakeHistoryStore(), puzzles)
 
     private fun newViewModel(journey: JourneyRequest? = null): AnimalDokuPlayViewModel = AnimalDokuPlayViewModel(
-        AndroidBundledFiles(context), FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), FakeJourneyStore(),
+        files, FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), FakeJourneyStore(),
         FakeBadgeStore(),
         AppForeground { false }, MotionSettings { false }, Difficulty.MEDIUM, resume = false, dailyDate = null, journey = journey,
+        puzzles = puzzles,
     ).also { it.hintDispatcher = mainDispatcherRule.dispatcher }
 
     @Test
@@ -85,14 +76,12 @@ class AnimalDokuJourneyTest {
         viewModel.toggleHint()
         assertEquals(2, viewModel.session?.hintsUsed)
 
-        val adapter = AnimalDokuPuzzleAdapter(AndroidBundledFiles(context), FakeHistoryStore())
-        val session = viewModel.session!!
+        val session = requireNotNull(viewModel.session)
         assertEquals(2, kotlinx.coroutines.runBlocking { adapter.restoreSession(adapter.encode(session), 0.0) }?.hintsUsed)
     }
 
     @Test
     fun `saved sessions from before hint counting restore with zero hints`() {
-        val adapter = AnimalDokuPuzzleAdapter(AndroidBundledFiles(context), FakeHistoryStore())
         val encoded = adapter.encode(createAnimalDokuSession(JOURNEY_PUZZLE)).replace(",\"hintsUsed\":0", "")
         assertEquals(0, kotlinx.coroutines.runBlocking { adapter.restoreSession(encoded, 0.0) }?.hintsUsed)
     }
@@ -107,15 +96,15 @@ class AnimalDokuJourneyTest {
     }
 
     @Test
-    fun `hint works on a transformed session`() {
+    fun `hint on a transformed session is the hint for the transformed board`() {
         val viewModel = newViewModel(JourneyRequest("journey-test", "journey-test", GridTransform.MIRROR_V.id))
         viewModel.toggleHint()
-        assertNotNull(viewModel.hint)
+        val mirrored = JOURNEY_PUZZLE.transformed(GridTransform.MIRROR_V)
+        assertEquals(findAnimalDokuHint(mirrored, emptySet(), emptySet()), viewModel.hint)
     }
 
     @Test
     fun `animaldoku signals count hints and lost lives`() {
-        val adapter = AnimalDokuPuzzleAdapter(AndroidBundledFiles(context), FakeHistoryStore())
         val session = createAnimalDokuSession(JOURNEY_PUZZLE).copy(hintsUsed = 1, lives = ANIMALDOKU_STARTING_LIVES - 2)
         assertEquals(JourneySignals(hintsUsed = 1, mistakes = 2), adapter.journeySignals(session))
     }

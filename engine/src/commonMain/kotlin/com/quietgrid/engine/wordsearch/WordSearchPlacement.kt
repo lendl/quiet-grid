@@ -17,6 +17,7 @@ private class CoverageBuilder(
     reservedCells: Set<Int>,
     private val allowedDirections: List<WordSearchDirection>,
     private val overlapFrequency: Double,
+    private val random: Random,
 ) {
     val grid: List<MutableList<String>> = List(rows) { MutableList(cols) { "" } }
     val placements = mutableListOf<WordPlacement>()
@@ -141,7 +142,7 @@ private class CoverageBuilder(
             }
         }
         if (freshCells == 0 || takesLastOwnCell(positions)) return null
-        val score = freshCells * 100.0 + overlapCells * overlapFrequency * 10.0 + Random.nextDouble()
+        val score = freshCells * 100.0 + overlapCells * overlapFrequency * 10.0 + random.nextDouble()
         return CandidatePlacement(word, WSCellRef(startRow, startCol), direction, positions, score)
     }
 
@@ -200,7 +201,8 @@ private class CoverageBuilder(
 fun buildFullCoverageGrid(
     rows: Int, cols: Int, wordPool: List<String>, reservedCells: Set<Int>,
     allowedDirections: List<WordSearchDirection>, overlapFrequency: Double,
+    random: Random = Random.Default,
 ): PlacementResult? {
-    val builder = CoverageBuilder(rows, cols, reservedCells, allowedDirections, overlapFrequency)
+    val builder = CoverageBuilder(rows, cols, reservedCells, allowedDirections, overlapFrequency, random)
     return if (builder.build(wordPool)) PlacementResult(builder.grid, builder.placements) else null
 }

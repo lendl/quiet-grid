@@ -7,6 +7,7 @@ import com.quietgrid.engine.wordsearch.WordSearchPuzzleEntry
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.random.Random
 
 class WordSearchBatchTest {
     private fun entry(id: String, locale: String, themeId: String) = WordSearchPuzzleEntry(
@@ -35,15 +36,19 @@ class WordSearchBatchTest {
 
     @Test
     fun `generateWordSearchForQuotas fills every theme quota exactly`() {
-        val entries = generateWordSearchForQuotas(Difficulty.EASY, "en", mapOf("animals" to 2, "food" to 1), threads = 4, maxAttempts = 300)
+        val entries = generateWordSearchForQuotas(
+            Difficulty.EASY, "en", mapOf("animals" to 2, "food" to 1), threads = 1, maxAttempts = 300, themes = TEST_THEMES, random = Random(1),
+        )
         assertEquals(mapOf("animals" to 2, "food" to 1), entries.groupingBy { it.themeId }.eachCount())
-        assertTrue(entries.all { it.locale == "en" && it.difficulty == Difficulty.EASY.key })
+        assertTrue("entries outside en easy", entries.all { it.locale == "en" && it.difficulty == Difficulty.EASY.key })
     }
 
     @Test
     fun `generateWordSearchForQuotas skips entries rejected by the caller`() {
         val rejected = mutableSetOf<String>()
-        val entries = generateWordSearchForQuotas(Difficulty.EASY, "en", mapOf("animals" to 2), threads = 2, maxAttempts = 300) { candidate ->
+        val entries = generateWordSearchForQuotas(
+            Difficulty.EASY, "en", mapOf("animals" to 2), threads = 1, maxAttempts = 300, themes = TEST_THEMES, random = Random(1),
+        ) { candidate ->
             if (rejected.isEmpty()) {
                 rejected += candidate.id
                 false
@@ -52,6 +57,6 @@ class WordSearchBatchTest {
             }
         }
         assertEquals(2, entries.size)
-        assertTrue(entries.none { it.id in rejected })
+        assertTrue("a rejected entry was kept", entries.none { it.id in rejected })
     }
 }

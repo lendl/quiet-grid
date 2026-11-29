@@ -42,16 +42,22 @@ private fun evaluateCandidate(grid: TakuzuGrid, revealed: Set<Int>, targetDiffic
     return difficulty to score
 }
 
-private fun generateSparseMask(grid: TakuzuGrid, minReveal: Int, maxReveal: Int, targetDifficulty: Difficulty): List<List<Boolean>>? {
+private fun generateSparseMask(
+    grid: TakuzuGrid,
+    minReveal: Int,
+    maxReveal: Int,
+    targetDifficulty: Difficulty,
+    random: Random,
+): List<List<Boolean>>? {
     val size = grid.size
     val total = size * size
-    val targetReveal = Random.nextInt(minReveal, maxReveal + 1)
+    val targetReveal = random.nextInt(minReveal, maxReveal + 1)
     val revealed = (0 until total).toMutableSet()
     var progress = true
 
     while (progress && revealed.size > minReveal) {
         progress = false
-        val indices = revealed.toList().shuffled()
+        val indices = revealed.toList().shuffled(random)
 
         for (idx in indices) {
             if (revealed.size <= minReveal) break
@@ -76,7 +82,13 @@ private fun generateSparseMask(grid: TakuzuGrid, minReveal: Int, maxReveal: Int,
     return buildMaskFromRevealed(size, revealed)
 }
 
-fun generateTakuzuPuzzle(size: Int, targetDifficulty: Difficulty, idPrefix: String, maxAttempts: Int = 40): TakuzuPuzzleEntry? {
+fun generateTakuzuPuzzle(
+    size: Int,
+    targetDifficulty: Difficulty,
+    idPrefix: String,
+    maxAttempts: Int = 40,
+    random: Random = Random.Default,
+): TakuzuPuzzleEntry? {
     require(size in TAKUZU_SUPPORTED_SIZES) {
         "Unsupported takuzu puzzle size: $size. Supported sizes: $TAKUZU_SUPPORTED_SIZES"
     }
@@ -84,8 +96,8 @@ fun generateTakuzuPuzzle(size: Int, targetDifficulty: Difficulty, idPrefix: Stri
     val (minReveal, maxReveal) = getTakuzuTargetRevealBounds(size, targetDifficulty)
 
     repeat(maxAttempts) {
-        val grid = generateSolvedGrid(size) ?: return@repeat
-        val mask = generateSparseMask(grid, minReveal, maxReveal, targetDifficulty) ?: return@repeat
+        val grid = generateSolvedGrid(size, random) ?: return@repeat
+        val mask = generateSparseMask(grid, minReveal, maxReveal, targetDifficulty, random) ?: return@repeat
         return TakuzuPuzzleEntry(
             id = "$idPrefix-${gridToHex(grid).take(12)}",
             size = size,

@@ -3,7 +3,6 @@ package com.quietgrid.app.games.circuit
 import com.quietgrid.app.platform.BundledFiles
 import com.quietgrid.app.platform.MotionSettings
 import com.quietgrid.app.session.AppForeground
-import android.content.Context
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
@@ -19,20 +18,15 @@ import com.quietgrid.engine.circuit.CIRCUIT_RIGHT
 import com.quietgrid.engine.circuit.CIRCUIT_UP
 import com.quietgrid.engine.circuit.CircuitPuzzleEntry
 import com.quietgrid.engine.circuit.rotateCircuitMask
-import io.mockk.coEvery
 import io.mockk.mockk
-import io.mockk.mockkObject
-import io.mockk.unmockkObject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.serialization.json.Json
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
@@ -63,18 +57,11 @@ class CircuitPlayViewModelTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    @Before
-    fun setUp() {
-        mockkObject(CircuitPuzzleBank)
-        coEvery { CircuitPuzzleBank.randomPuzzle(any(), any(), any()) } returns scrambled
-    }
-
-    @After
-    fun tearDown() {
-        unmockkObject(CircuitPuzzleBank)
-    }
-
-    private fun newViewModel(sessionStore: FakeSessionStore = FakeSessionStore(), resume: Boolean = false): CircuitPlayViewModel {
+    private fun newViewModel(
+        sessionStore: FakeSessionStore = FakeSessionStore(),
+        resume: Boolean = false,
+        puzzle: CircuitPuzzleEntry = scrambled,
+    ): CircuitPlayViewModel {
         val viewModel = CircuitPlayViewModel(
             mockk<BundledFiles>(relaxed = true),
             sessionStore,
@@ -85,6 +72,7 @@ class CircuitPlayViewModelTest {
             AppForeground { false }, MotionSettings { false }, Difficulty.EASY,
             resume = resume,
             journey = null,
+            puzzles = FakeCircuitPuzzles(listOf(puzzle)),
         )
         viewModel.hintDispatcher = StandardTestDispatcher(mainDispatcherRule.dispatcher.scheduler)
         return viewModel
@@ -180,8 +168,7 @@ class CircuitPlayViewModelTest {
 
     @Test
     fun `a hint that fixes the last tile wins the puzzle`() {
-        coEvery { CircuitPuzzleBank.randomPuzzle(any(), any(), any()) } returns oneOff
-        val vm = newViewModel()
+        val vm = newViewModel(puzzle = oneOff)
         vm.toggleHint()
         runHint()
         assertEquals(6, vm.hint!!.cell)

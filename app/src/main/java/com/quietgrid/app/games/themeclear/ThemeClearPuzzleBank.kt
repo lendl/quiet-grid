@@ -21,7 +21,18 @@ import kotlinx.coroutines.sync.withLock
 
 private val json = Json { ignoreUnknownKeys = true }
 
-object ThemeClearPuzzleBank {
+interface ThemeClearPuzzles {
+    suspend fun randomPuzzle(
+        files: BundledFiles,
+        locale: String,
+        difficulty: Difficulty,
+        recentlyPlayedIds: Set<String> = emptySet(),
+        excludedThemes: Set<String> = emptySet(),
+    ): ThemeClearPuzzleEntry?
+    suspend fun dictionary(files: BundledFiles, locale: String, themeId: String): ThemeClearDictionary?
+}
+
+object ThemeClearPuzzleBank : ThemeClearPuzzles {
     private var puzzles: Pair<String, List<ThemeClearPuzzleEntry>>? = null
     private val dictionaries = HashMap<String, ThemeClearDictionary>()
     private val dictionariesLock = Mutex()
@@ -42,12 +53,12 @@ object ThemeClearPuzzleBank {
     suspend fun dailyPool(files: BundledFiles, locale: String, difficulty: Difficulty): List<ThemeClearPuzzleEntry> =
         loadPuzzles(files, locale).filter { it.difficulty == difficulty.key }
 
-    suspend fun randomPuzzle(
+    override suspend fun randomPuzzle(
         files: BundledFiles,
         locale: String,
         difficulty: Difficulty,
-        recentlyPlayedIds: Set<String> = emptySet(),
-        excludedThemes: Set<String> = emptySet(),
+        recentlyPlayedIds: Set<String>,
+        excludedThemes: Set<String>,
     ): ThemeClearPuzzleEntry? {
         val pool = filterPoolByThemes(dailyPool(files, locale, difficulty), excludedThemes) { it.themeId }
         if (pool.isEmpty()) return null
@@ -57,7 +68,7 @@ object ThemeClearPuzzleBank {
     suspend fun themeCounts(files: BundledFiles, locale: String): List<ThemeCount> =
         themeCountsForLocale(ThemeCountIndex.forGame(files, "themeclear"), locale, fallbackToAllLocales = false)
 
-    suspend fun dictionary(files: BundledFiles, locale: String, themeId: String): ThemeClearDictionary? {
+    override suspend fun dictionary(files: BundledFiles, locale: String, themeId: String): ThemeClearDictionary? {
         val key = "$locale:$themeId"
         dictionariesLock.withLock { dictionaries[key] }?.let { return it }
         val words = ThemeWordIndex.all(files)[locale]?.get(themeId) ?: return null

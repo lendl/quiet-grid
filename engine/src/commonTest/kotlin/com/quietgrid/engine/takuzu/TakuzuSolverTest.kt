@@ -1,5 +1,6 @@
 package com.quietgrid.engine.takuzu
 
+import kotlin.random.Random
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
@@ -36,9 +37,10 @@ class TakuzuSolverTest {
 
     @Test
     fun `generateSolvedGrid produces a valid fully-filled uniquely-lined 6x6 grid`() {
-        val grid = generateSolvedGrid(6)
-        assertNotNull(grid)
-        assertTrue(grid!!.all { row -> row.all { it != null } })
-        assertTrue(hasUniqueLines(grid.map { row -> row.map { it!! } }))
+        val grid = generateSolvedGrid(6, Random(1))
+        assertNotNull(grid, "seed 1 made no grid")
+        val filled = grid.map { row -> row.filterNotNull() }
+        assertTrue(filled.all { it.size == 6 }, "grid has empty cells")
+        assertTrue(hasUniqueLines(filled), "grid repeats a row or column")
     }
 }

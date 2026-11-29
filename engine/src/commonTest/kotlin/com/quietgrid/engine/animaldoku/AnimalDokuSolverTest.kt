@@ -1,9 +1,9 @@
-// engine/src/commonTest/kotlin/com/quietgrid/engine/animaldoku/AnimalDokuSolverTest.kt
 package com.quietgrid.engine.animaldoku
 
+import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import kotlin.test.Test
 
 private val IRREGULAR_REGIONS = listOf(
     listOf(4, 4, 4, 2, 2),
@@ -17,7 +17,7 @@ class AnimalDokuSolverTest {
     @Test
     fun `solveAnimalDoku solves a 5x5 irregular-region puzzle down to completion`() {
         val result = solveAnimalDoku(5, IRREGULAR_REGIONS)
-        assertTrue(result.solved)
+        assertTrue(result.solved, "solver did not finish the irregular board")
     }
 
     @Test
@@ -29,12 +29,16 @@ class AnimalDokuSolverTest {
             listOf(3, 3, 3, 3),
         )
         val result = solveAnimalDoku(4, impossibleRegions)
-        assertFalse(result.solved)
+        assertFalse(result.solved, "solver claims to finish a board with no solution")
     }
 
     @Test
-    fun `solveAnimalDoku records a step per technique application in order`() {
-        val result = solveAnimalDoku(5, IRREGULAR_REGIONS)
-        assertTrue(result.steps.isNotEmpty())
+    fun `solveAnimalDoku records each technique it applies on the irregular board in order`() {
+        val confinements = listOf(
+            AnimalDokuSolveStep(AnimalDokuTechnique.STRUCTURAL_CONFINEMENT, 0),
+            AnimalDokuSolveStep(AnimalDokuTechnique.CONFINEMENT, 0),
+        )
+        val placements = List(5) { AnimalDokuSolveStep(AnimalDokuTechnique.SINGLETON, 0) }
+        assertEquals(confinements + placements, solveAnimalDoku(5, IRREGULAR_REGIONS).steps)
     }
 }

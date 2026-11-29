@@ -1,5 +1,7 @@
 package com.quietgrid.engine.takuzu
 
+import kotlin.random.Random
+
 fun countSolutions(puzzle: TakuzuGrid, maxCount: Int = 2): Int {
     val size = puzzle.size
     val grid: MutableList<MutableList<TakuzuCellValue>> = puzzle.map { it.toMutableList() }.toMutableList()
@@ -33,7 +35,7 @@ fun countSolutions(puzzle: TakuzuGrid, maxCount: Int = 2): Int {
 
 private const val MAX_BACKTRACKS = 10_000
 
-fun generateSolvedGrid(size: Int): TakuzuGrid? {
+fun generateSolvedGrid(size: Int, random: Random = Random.Default): TakuzuGrid? {
     val grid: MutableList<MutableList<TakuzuCellValue>> = MutableList(size) { MutableList(size) { null } }
     var backtracks = 0
 
@@ -44,7 +46,7 @@ fun generateSolvedGrid(size: Int): TakuzuGrid? {
 
         val row = pos / size
         val col = pos % size
-        val candidates = listOf(0, 1).shuffled()
+        val candidates = listOf(0, 1).shuffled(random)
 
         for (value in candidates) {
             grid[row][col] = value

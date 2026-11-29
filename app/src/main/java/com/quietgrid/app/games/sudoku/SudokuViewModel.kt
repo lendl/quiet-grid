@@ -59,23 +59,24 @@ data class SudokuResult(
 internal class SudokuPuzzleAdapter(
     private val files: BundledFiles,
     private val historyStore: PlayHistoryStore,
-    private val variant: SudokuVariant,
+    variant: SudokuVariant,
+    private val puzzles: SudokuPuzzles = variant.bank,
 ) : PuzzleAdapter<SudokuSession, SudokuResult> {
     override val gameId: GameId = variant.gameId
 
     override suspend fun freshSession(difficulty: Difficulty): SudokuSession? {
         val recentIds = historyStore.recentlyPlayedPuzzleIds(gameId, difficulty)
-        val entry = variant.bank.randomPuzzle(files, difficulty, recentIds) ?: return null
+        val entry = puzzles.randomPuzzle(files, difficulty, recentIds) ?: return null
         return createSudokuSession(entry)
     }
 
     override suspend fun dailySession(difficulty: Difficulty, date: LocalDate): SudokuSession? {
-        val entry = selectDaily(variant.bank.dailyPool(files, difficulty), { it.id }, gameId.key, difficulty.key, date) ?: return null
+        val entry = selectDaily(puzzles.dailyPool(files, difficulty), { it.id }, gameId.key, difficulty.key, date) ?: return null
         return createSudokuSession(entry)
     }
 
     override suspend fun journeySession(difficulty: Difficulty, puzzleId: String, transform: Int): SudokuSession? =
-        variant.bank.puzzleById(files, difficulty, puzzleId)?.transformed(gridTransformById(transform))?.let(::createSudokuSession)
+        puzzles.puzzleById(files, difficulty, puzzleId)?.transformed(gridTransformById(transform))?.let(::createSudokuSession)
 
     override fun journeySignals(session: SudokuSession): JourneySignals = JourneySignals(session.hintsUsed, session.accuracyDrops)
 
@@ -146,6 +147,7 @@ class SudokuPlayViewModel(
     dailyDate: LocalDate?,
     variant: SudokuVariant,
     journey: JourneyRequest?,
+    puzzles: SudokuPuzzles = variant.bank,
 ) : ViewModel() {
 
     private val controller = PuzzleSessionController(
@@ -153,7 +155,7 @@ class SudokuPlayViewModel(
         sessionStore = sessionRepository,
         statsStore = statsRepository,
         historyStore = historyRepository,
-        adapter = SudokuPuzzleAdapter(files, historyRepository, variant),
+        adapter = SudokuPuzzleAdapter(files, historyRepository, variant, puzzles),
         isAppForeground = appForeground::isForeground,
         animationsEnabled = motion::animationsEnabled,
         journeyStore = journeyStore,

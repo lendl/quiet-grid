@@ -1,22 +1,16 @@
 package com.quietgrid.app.games.wordswap
 
 import com.quietgrid.app.platform.BundledFiles
-import android.content.Context
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.journey.JourneySignals
 import com.quietgrid.app.testutil.FakeHistoryStore
 import com.quietgrid.engine.wordswap.WordSwapPuzzleEntry
 import com.quietgrid.engine.wordswap.wordSwapLineSlots
 import com.quietgrid.engine.wordswap.wordSwapMinSwaps
-import io.mockk.coEvery
 import io.mockk.mockk
-import io.mockk.mockkObject
-import io.mockk.unmockkObject
 import kotlinx.coroutines.runBlocking
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
-import org.junit.Before
 import org.junit.Test
 
 private const val SOLUTION = "bat" + "a.o" + "dog"
@@ -35,21 +29,12 @@ private val PUZZLE = WordSwapPuzzleEntry(
 
 class WordSwapJourneyTest {
 
-    private val adapter = WordSwapPuzzleAdapter(mockk<BundledFiles>(relaxed = true), FakeHistoryStore()) { "nl" }
+    private val puzzles = FakeWordSwapPuzzles(
+        randomByLocale = mapOf(("nl" to Difficulty.MEDIUM) to PUZZLE),
+        byId = mapOf((Difficulty.MEDIUM to "stop") to PUZZLE),
+    )
 
-    @Before
-    fun setUp() {
-        mockkObject(WordSwapPuzzleBank)
-        coEvery { WordSwapPuzzleBank.puzzleById(any(), any(), any()) } returns null
-        coEvery { WordSwapPuzzleBank.puzzleById(any(), Difficulty.MEDIUM, "stop") } returns PUZZLE
-        coEvery { WordSwapPuzzleBank.randomPuzzle(any(), any(), any(), any()) } returns null
-        coEvery { WordSwapPuzzleBank.randomPuzzle(any(), "nl", Difficulty.MEDIUM, any()) } returns PUZZLE
-    }
-
-    @After
-    fun tearDown() {
-        unmockkObject(WordSwapPuzzleBank)
-    }
+    private val adapter = WordSwapPuzzleAdapter(mockk<BundledFiles>(relaxed = true), FakeHistoryStore(), puzzles) { "nl" }
 
     @Test
     fun `journey start loads the stop puzzle by id`() {

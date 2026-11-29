@@ -58,22 +58,23 @@ data class TakuzuResult(
 internal class TakuzuPuzzleAdapter(
     private val files: BundledFiles,
     private val historyStore: PlayHistoryStore,
+    private val puzzles: TakuzuPuzzles = TakuzuPuzzleBank,
 ) : PuzzleAdapter<TakuzuSession, TakuzuResult> {
     override val gameId: GameId = GameId.TAKUZU
 
     override suspend fun freshSession(difficulty: Difficulty): TakuzuSession? {
         val recentIds = historyStore.recentlyPlayedPuzzleIds(gameId, difficulty)
-        val puzzle = TakuzuPuzzleBank.randomPuzzle(files, difficulty, recentIds) ?: return null
+        val puzzle = puzzles.randomPuzzle(files, difficulty, recentIds) ?: return null
         return createTakuzuSession(puzzle)
     }
 
     override suspend fun dailySession(difficulty: Difficulty, date: LocalDate): TakuzuSession? {
-        val puzzle = selectDaily(TakuzuPuzzleBank.dailyPool(files, difficulty), { it.id }, gameId.key, difficulty.key, date) ?: return null
+        val puzzle = selectDaily(puzzles.dailyPool(files, difficulty), { it.id }, gameId.key, difficulty.key, date) ?: return null
         return createTakuzuSession(puzzle)
     }
 
     override suspend fun journeySession(difficulty: Difficulty, puzzleId: String, transform: Int): TakuzuSession? =
-        TakuzuPuzzleBank.puzzleById(files, difficulty, puzzleId)?.transformed(gridTransformById(transform))?.let(::createTakuzuSession)
+        puzzles.puzzleById(files, difficulty, puzzleId)?.transformed(gridTransformById(transform))?.let(::createTakuzuSession)
 
     override fun journeySignals(session: TakuzuSession): JourneySignals = JourneySignals(session.hintsUsed, session.accuracyDrops)
 
@@ -144,6 +145,7 @@ class TakuzuPlayViewModel(
     resume: Boolean,
     dailyDate: LocalDate?,
     journey: JourneyRequest?,
+    puzzles: TakuzuPuzzles = TakuzuPuzzleBank,
 ) : ViewModel() {
 
     private val controller = PuzzleSessionController(
@@ -151,7 +153,7 @@ class TakuzuPlayViewModel(
         sessionStore = sessionRepository,
         statsStore = statsRepository,
         historyStore = historyRepository,
-        adapter = TakuzuPuzzleAdapter(files, historyRepository),
+        adapter = TakuzuPuzzleAdapter(files, historyRepository, puzzles),
         isAppForeground = appForeground::isForeground,
         animationsEnabled = motion::animationsEnabled,
         journeyStore = journeyStore,

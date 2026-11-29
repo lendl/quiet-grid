@@ -18,7 +18,12 @@ internal fun isPlayable(entry: WhoDidItPuzzleEntry): Boolean {
     return entry.case >= 0 && entry.case < themeRes.cases.size
 }
 
-object WhoDidItPuzzleBank {
+interface WhoDidItPuzzles {
+    suspend fun dailyPool(files: BundledFiles, difficulty: Difficulty): List<WhoDidItPuzzleEntry>
+    suspend fun randomPuzzle(files: BundledFiles, difficulty: Difficulty, recentlyPlayedIds: Set<String> = emptySet()): WhoDidItPuzzleEntry?
+}
+
+object WhoDidItPuzzleBank : WhoDidItPuzzles {
     private var cache: Map<String, List<WhoDidItPuzzleEntry>>? = null
 
     private suspend fun load(files: BundledFiles): Map<String, List<WhoDidItPuzzleEntry>> {
@@ -32,10 +37,10 @@ object WhoDidItPuzzleBank {
         }
     }
 
-    suspend fun dailyPool(files: BundledFiles, difficulty: Difficulty): List<WhoDidItPuzzleEntry> =
+    override suspend fun dailyPool(files: BundledFiles, difficulty: Difficulty): List<WhoDidItPuzzleEntry> =
         load(files)[difficulty.key].orEmpty()
 
-    suspend fun randomPuzzle(files: BundledFiles, difficulty: Difficulty, recentlyPlayedIds: Set<String> = emptySet()): WhoDidItPuzzleEntry? {
+    override suspend fun randomPuzzle(files: BundledFiles, difficulty: Difficulty, recentlyPlayedIds: Set<String>): WhoDidItPuzzleEntry? {
         val pool = dailyPool(files, difficulty)
         if (pool.isEmpty()) return null
         val candidates = pool.filter { it.id !in recentlyPlayedIds }

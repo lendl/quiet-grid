@@ -27,6 +27,18 @@ Quiet Grid is a native Android app (Kotlin, Jetpack Compose). The repo root is t
   something static analysis can detect. (What *is* mechanically enforced: `:engine` has zero
   Android dependencies, checked by `EngineArchitectureTest` in `:engine`'s `jvmTest` source set; JVM-only APIs in shared engine code fail the iOS compile.)
 
+## Writing tests
+
+Follow "Writing tests" in `docs/testing.md` for every new or changed test. The rules that matter most:
+
+- Generators take `random: Random` all the way down. Tests pass `Random(<fixed seed>)`. No unseeded `.random()`/`.shuffled()`/`Random.nextInt`, no `System.nanoTime()` seeds.
+- Every generator has seeded tests, one per difficulty, showing the puzzle is solvable, unique where the game needs it (solution count is exactly 1), and graded into the requested difficulty by `classify*Difficulty`. Checking the `difficulty` string isn't enough.
+- No wall-clock asserts, statistical asserts ("at least 5 of 20 succeed"), `@Test(timeout = ...)` or search loops (`(1..50).firstNotNullOf { }`) in the fast suites. Pick one known input.
+- Anything that reads committed banks, Journey files or word lists goes in `cli/src/bankTest`, never `cli/src/test` or `app/src/test`.
+- Pass dependencies in through constructors and use fakes from `app/src/test/.../testutil/`. No new `mockkObject` on singletons such as `*PuzzleBank`, and no `coVerify` as the only check.
+- One scenario per test, and the name must not promise more than the asserts check. Every `assertTrue`/`assertFalse` gets a message, and `assertNotNull` alone isn't a check.
+- Don't test constants, config tables or the serialization framework.
+
 ## After making changes
 
 Always run `./gradlew compileDebugKotlin` after editing Kotlin files and fix any errors before finishing. Follow with `./gradlew assembleDebug` to confirm the full build (resources, manifest, packaging) still succeeds.

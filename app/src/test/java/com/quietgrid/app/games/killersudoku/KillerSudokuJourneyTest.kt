@@ -1,9 +1,8 @@
 package com.quietgrid.app.games.killersudoku
 
-import com.quietgrid.app.platform.AndroidBundledFiles
+import com.quietgrid.app.platform.BundledFiles
 import com.quietgrid.app.platform.MotionSettings
 import com.quietgrid.app.session.AppForeground
-import android.content.Context
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.journey.JourneyRequest
@@ -17,14 +16,9 @@ import com.quietgrid.engine.journey.GridTransform
 import com.quietgrid.engine.killersudoku.KillerSudokuCage
 import com.quietgrid.engine.killersudoku.KillerSudokuPuzzleEntry
 import com.quietgrid.engine.killersudoku.transformed
-import io.mockk.coEvery
 import io.mockk.mockk
-import io.mockk.mockkObject
-import io.mockk.unmockkObject
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
@@ -75,24 +69,13 @@ class KillerSudokuJourneyTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    private val context = mockk<Context>(relaxed = true)
-
-    @Before
-    fun setUp() {
-        mockkObject(KillerSudokuPuzzleBank)
-        coEvery { KillerSudokuPuzzleBank.randomPuzzle(any(), any(), any()) } returns JOURNEY_PUZZLE.copy(id = "random")
-        coEvery { KillerSudokuPuzzleBank.puzzleById(any(), Difficulty.EASY, "journey-test") } returns JOURNEY_PUZZLE
-    }
-
-    @After
-    fun tearDown() {
-        unmockkObject(KillerSudokuPuzzleBank)
-    }
+    private val puzzles = FakeKillerSudokuPuzzles(random = listOf(JOURNEY_PUZZLE.copy(id = "random")), byId = mapOf((Difficulty.EASY to "journey-test") to JOURNEY_PUZZLE))
 
     private fun newViewModel(journey: JourneyRequest? = null): KillerSudokuPlayViewModel = KillerSudokuPlayViewModel(
-        AndroidBundledFiles(context), FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), FakeJourneyStore(),
+        mockk<BundledFiles>(relaxed = true), FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), FakeJourneyStore(),
         FakeBadgeStore(),
         AppForeground { false }, MotionSettings { false }, Difficulty.EASY, resume = false, journey = journey,
+        puzzles = puzzles,
     ).also { it.hintDispatcher = mainDispatcherRule.dispatcher }
 
     @Test
@@ -115,13 +98,13 @@ class KillerSudokuJourneyTest {
         viewModel.toggleHint()
         assertEquals(2, viewModel.session?.grid?.hintsUsed)
 
-        val adapter = KillerSudokuPuzzleAdapter(AndroidBundledFiles(context), FakeHistoryStore())
+        val adapter = KillerSudokuPuzzleAdapter(mockk<BundledFiles>(relaxed = true), FakeHistoryStore(), puzzles = puzzles)
         assertEquals(2, kotlinx.coroutines.runBlocking { adapter.restoreSession(adapter.encode(viewModel.session!!), 0.0) }?.grid?.hintsUsed)
     }
 
     @Test
     fun `killer signals count hints and accuracy drops`() {
-        val adapter = KillerSudokuPuzzleAdapter(AndroidBundledFiles(context), FakeHistoryStore())
+        val adapter = KillerSudokuPuzzleAdapter(mockk<BundledFiles>(relaxed = true), FakeHistoryStore(), puzzles = puzzles)
         val base = createKillerSudokuSession(JOURNEY_PUZZLE)
         val session = base.copy(grid = base.grid.copy(hintsUsed = 1, accuracyDrops = 2))
         assertEquals(JourneySignals(hintsUsed = 1, mistakes = 2), adapter.journeySignals(session))

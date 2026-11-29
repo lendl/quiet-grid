@@ -61,17 +61,18 @@ private fun decodeCells(flat: List<Int>, size: Int): List<List<StarBattleCellSta
 internal class StarBattlePuzzleAdapter(
     private val files: BundledFiles,
     private val historyStore: PlayHistoryStore,
+    private val puzzles: StarBattlePuzzles = StarBattlePuzzleBank,
 ) : PuzzleAdapter<StarBattleSession, StarBattleResult> {
     override val gameId: GameId = GameId.STARBATTLE
 
     override suspend fun freshSession(difficulty: Difficulty): StarBattleSession? {
         val recentIds = historyStore.recentlyPlayedPuzzleIds(gameId, difficulty)
-        val puzzle = StarBattlePuzzleBank.randomPuzzle(files, difficulty, recentIds) ?: return null
+        val puzzle = puzzles.randomPuzzle(files, difficulty, recentIds) ?: return null
         return createStarBattleSession(puzzle)
     }
 
     override suspend fun journeySession(difficulty: Difficulty, puzzleId: String, transform: Int): StarBattleSession? =
-        StarBattlePuzzleBank.puzzleById(files, difficulty, puzzleId)?.transformed(gridTransformById(transform))?.let(::createStarBattleSession)
+        puzzles.puzzleById(files, difficulty, puzzleId)?.transformed(gridTransformById(transform))?.let(::createStarBattleSession)
 
     override fun journeySignals(session: StarBattleSession): JourneySignals =
         JourneySignals(0, STARBATTLE_STARTING_LIVES - session.lives)
@@ -130,6 +131,7 @@ class StarBattlePlayViewModel(
     requestedDifficulty: Difficulty,
     resume: Boolean,
     journey: JourneyRequest?,
+    puzzles: StarBattlePuzzles = StarBattlePuzzleBank,
 ) : ViewModel() {
 
     private val controller = PuzzleSessionController(
@@ -137,7 +139,7 @@ class StarBattlePlayViewModel(
         sessionStore = sessionRepository,
         statsStore = statsRepository,
         historyStore = historyRepository,
-        adapter = StarBattlePuzzleAdapter(files, historyRepository),
+        adapter = StarBattlePuzzleAdapter(files, historyRepository, puzzles),
         isAppForeground = appForeground::isForeground,
         animationsEnabled = motion::animationsEnabled,
         journeyStore = journeyStore,

@@ -11,7 +11,13 @@ import kotlinx.serialization.json.Json
 
 private val json = Json { ignoreUnknownKeys = true }
 
-open class SudokuEntryBank(private val assetName: String) {
+interface SudokuPuzzles {
+    suspend fun dailyPool(files: BundledFiles, difficulty: Difficulty): List<SudokuPuzzleEntry>
+    suspend fun puzzleById(files: BundledFiles, difficulty: Difficulty, id: String): SudokuPuzzleEntry?
+    suspend fun randomPuzzle(files: BundledFiles, difficulty: Difficulty, recentlyPlayedIds: Set<String> = emptySet()): SudokuPuzzleEntry?
+}
+
+open class SudokuEntryBank(private val assetName: String) : SudokuPuzzles {
     private var cache: Map<String, List<SudokuPuzzleEntry>>? = null
 
     private suspend fun load(files: BundledFiles): Map<String, List<SudokuPuzzleEntry>> {
@@ -25,16 +31,16 @@ open class SudokuEntryBank(private val assetName: String) {
         }
     }
 
-    suspend fun dailyPool(files: BundledFiles, difficulty: Difficulty): List<SudokuPuzzleEntry> =
+    override suspend fun dailyPool(files: BundledFiles, difficulty: Difficulty): List<SudokuPuzzleEntry> =
         load(files)[difficulty.key].orEmpty()
 
-    suspend fun puzzleById(files: BundledFiles, difficulty: Difficulty, id: String): SudokuPuzzleEntry? =
+    override suspend fun puzzleById(files: BundledFiles, difficulty: Difficulty, id: String): SudokuPuzzleEntry? =
         dailyPool(files, difficulty).firstOrNull { it.id == id }
 
     suspend fun ratedPool(files: BundledFiles, difficulty: Difficulty): List<Pair<String, Int>> =
         dailyPool(files, difficulty).mapNotNull { entry -> entry.rating?.let { entry.id to it } }
 
-    suspend fun randomPuzzle(files: BundledFiles, difficulty: Difficulty, recentlyPlayedIds: Set<String> = emptySet()): SudokuPuzzleEntry? {
+    override suspend fun randomPuzzle(files: BundledFiles, difficulty: Difficulty, recentlyPlayedIds: Set<String>): SudokuPuzzleEntry? {
         val pool = dailyPool(files, difficulty)
         if (pool.isEmpty()) return null
         val candidates = pool.filter { it.id !in recentlyPlayedIds }

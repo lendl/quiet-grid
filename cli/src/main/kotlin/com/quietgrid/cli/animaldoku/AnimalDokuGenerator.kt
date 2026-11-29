@@ -8,10 +8,11 @@ import com.quietgrid.engine.animaldoku.minAnimalDokuRegionSize
 import com.quietgrid.engine.animaldoku.solveAnimalDoku
 import com.quietgrid.engine.core.Difficulty
 import kotlin.math.abs
+import kotlin.random.Random
 
-fun generateSolutionPermutation(size: Int, maxAttempts: Int = 500): IntArray? {
+fun generateSolutionPermutation(size: Int, maxAttempts: Int = 500, random: Random = Random.Default): IntArray? {
     repeat(maxAttempts) {
-        val perm = (0 until size).shuffled().toIntArray()
+        val perm = (0 until size).shuffled(random).toIntArray()
         var valid = true
         for (row in 0 until size - 1) {
             if (abs(perm[row] - perm[row + 1]) <= 1) {
@@ -26,7 +27,13 @@ fun generateSolutionPermutation(size: Int, maxAttempts: Int = 500): IntArray? {
 
 private val ORTHOGONAL_DELTAS = listOf(-1 to 0, 1 to 0, 0 to -1, 0 to 1)
 
-fun growRegions(size: Int, solution: IntArray, dominantRegion: Int? = null, dominantTurnsPerRound: Int = 1): List<List<Int>>? {
+fun growRegions(
+    size: Int,
+    solution: IntArray,
+    dominantRegion: Int? = null,
+    dominantTurnsPerRound: Int = 1,
+    random: Random = Random.Default,
+): List<List<Int>>? {
     val regionOf = Array(size) { IntArray(size) { -1 } }
     val claimed = List(size) { mutableListOf<Pair<Int, Int>>() }
     for (row in 0 until size) {
@@ -37,7 +44,7 @@ fun growRegions(size: Int, solution: IntArray, dominantRegion: Int? = null, domi
     var unclaimed = size * size - size
 
     while (unclaimed > 0) {
-        val order = (0 until size).shuffled()
+        val order = (0 until size).shuffled(random)
         var progressed = false
         for (regionId in order) {
             val turns = if (regionId == dominantRegion) dominantTurnsPerRound else 1
@@ -52,7 +59,7 @@ fun growRegions(size: Int, solution: IntArray, dominantRegion: Int? = null, domi
                     }
                 }
                 if (candidates.isEmpty()) return@repeat
-                val (cr, cc) = candidates.random()
+                val (cr, cc) = candidates.random(random)
                 regionOf[cr][cc] = regionId
                 claimed[regionId].add(cr to cc)
                 unclaimed--
@@ -72,12 +79,13 @@ fun repairRegionsTowardUniqueSolution(
     initialRegions: List<List<Int>>,
     maxRepairAttempts: Int = 50,
     minRegionSize: Int = 1,
+    random: Random = Random.Default,
 ): AnimalDokuRepairedPuzzle? {
     var regions = initialRegions
     var result = solveAnimalDoku(size, regions)
     repeat(maxRepairAttempts) {
         if (result.solved) return AnimalDokuRepairedPuzzle(regions, result)
-        val mutated = mutateOneBoundaryCell(size, solution, regions, minRegionSize = minRegionSize) ?: return@repeat
+        val mutated = mutateOneBoundaryCell(size, solution, regions, minRegionSize = minRegionSize, random = random) ?: return@repeat
         val mutatedResult = solveAnimalDoku(size, mutated)
         if (mutatedResult.solved || mutatedResult.remainingCandidates <= result.remainingCandidates) {
             regions = mutated
@@ -155,10 +163,11 @@ internal fun mutateOneBoundaryCell(
     regionOf: List<List<Int>>,
     minDonorRegionSizeToPrefer: Int = MIN_DONOR_REGION_SIZE_TO_PREFER,
     minRegionSize: Int = 1,
+    random: Random = Random.Default,
 ): List<List<Int>>? {
     val pool = boundaryMutationCandidates(size, solution, regionOf, minDonorRegionSizeToPrefer, minRegionSize)
     if (pool.isEmpty()) return null
-    val (row, col, newRegion) = pool.random()
+    val (row, col, newRegion) = pool.random(random)
     return regionOf.mapIndexed { r, line -> if (r != row) line else line.mapIndexed { c, v -> if (c != col) v else newRegion } }
 }
 
@@ -191,7 +200,12 @@ internal fun donationCandidatesFrom(
     return candidates
 }
 
-fun forceOneSingleCellRegion(size: Int, solution: IntArray, regions: List<List<Int>>): List<List<Int>>? {
+fun forceOneSingleCellRegion(
+    size: Int,
+    solution: IntArray,
+    regions: List<List<Int>>,
+    random: Random = Random.Default,
+): List<List<Int>>? {
     val initialSizes = IntArray(size)
     for (row in 0 until size) for (col in 0 until size) initialSizes[regions[row][col]]++
     val targetRegion = (0 until size).minByOrNull { initialSizes[it] } ?: return null
@@ -201,7 +215,7 @@ fun forceOneSingleCellRegion(size: Int, solution: IntArray, regions: List<List<I
     while (remaining > 1) {
         val candidates = donationCandidatesFrom(size, solution, current, targetRegion)
         if (candidates.isEmpty()) return null
-        val (row, col, newRegion) = candidates.random()
+        val (row, col, newRegion) = candidates.random(random)
         current = current.mapIndexed { r, line -> if (r != row) line else line.mapIndexed { c, v -> if (c != col) v else newRegion } }
         remaining--
     }
@@ -223,28 +237,42 @@ fun generateAnimalDokuPuzzleForSolution(
     targetDifficulty: Difficulty,
     idPrefix: String,
     maxRegionAttempts: Int = defaultMaxAttemptsFor(targetDifficulty),
+    random: Random = Random.Default,
 ): AnimalDokuPuzzleEntry? {
     val minRegionSize = minAnimalDokuRegionSize(targetDifficulty)
     repeat(maxRegionAttempts) {
         val initialRegions = if (targetDifficulty == Difficulty.EXPERT) {
-            growRegions(size, solution, dominantRegion = (0 until size).random(), dominantTurnsPerRound = EXPERT_DOMINANT_TURNS_PER_ROUND)
+            growRegions(
+                size,
+                solution,
+                dominantRegion = (0 until size).random(random),
+                dominantTurnsPerRound = EXPERT_DOMINANT_TURNS_PER_ROUND,
+                random = random,
+            )
         } else {
-            growRegions(size, solution)
+            growRegions(size, solution, random = random)
         } ?: return@repeat
         if (animalDokuRegionSizes(size, initialRegions).min() < minRegionSize) return@repeat
-        val repaired = repairRegionsTowardUniqueSolution(size, solution, initialRegions, REPAIR_ATTEMPTS_FOR_GENERATION, minRegionSize) ?: return@repeat
+        val repaired = repairRegionsTowardUniqueSolution(
+            size,
+            solution,
+            initialRegions,
+            REPAIR_ATTEMPTS_FOR_GENERATION,
+            minRegionSize,
+            random,
+        ) ?: return@repeat
 
         var finalRegions = repaired.regions
         var finalSolveResult = repaired.solveResult
 
         if (targetDifficulty == Difficulty.HARD || targetDifficulty == Difficulty.EXPERT) {
-            val hardened = hardenTowardDifficulty(size, solution, finalRegions, finalSolveResult, targetDifficulty)
+            val hardened = hardenTowardDifficulty(size, solution, finalRegions, finalSolveResult, targetDifficulty, random = random)
             finalRegions = hardened.regions
             finalSolveResult = hardened.solveResult
         }
 
         if (targetDifficulty == Difficulty.EASY) {
-            val shrunk = forceOneSingleCellRegion(size, solution, repaired.regions) ?: return@repeat
+            val shrunk = forceOneSingleCellRegion(size, solution, repaired.regions, random) ?: return@repeat
             val shrunkResult = solveAnimalDoku(size, shrunk)
             if (!shrunkResult.solved) return@repeat
             finalRegions = shrunk
@@ -269,10 +297,12 @@ fun generateAnimalDokuPuzzle(
     targetDifficulty: Difficulty,
     idPrefix: String,
     maxAttempts: Int = defaultMaxAttemptsFor(targetDifficulty),
+    random: Random = Random.Default,
 ): AnimalDokuPuzzleEntry? {
     repeat(maxAttempts) {
-        val solution = generateSolutionPermutation(size) ?: return@repeat
-        return generateAnimalDokuPuzzleForSolution(size, solution, targetDifficulty, idPrefix, maxRegionAttempts = maxAttempts) ?: return@repeat
+        val solution = generateSolutionPermutation(size, random = random) ?: return@repeat
+        return generateAnimalDokuPuzzleForSolution(size, solution, targetDifficulty, idPrefix, maxRegionAttempts = maxAttempts, random = random)
+            ?: return@repeat
     }
     return null
 }

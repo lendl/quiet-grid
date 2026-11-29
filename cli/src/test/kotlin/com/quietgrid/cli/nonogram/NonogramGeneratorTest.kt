@@ -1,37 +1,52 @@
-// cli/src/test/kotlin/com/quietgrid/cli/nonogram/NonogramGeneratorTest.kt
 package com.quietgrid.cli.nonogram
 
 import com.quietgrid.cli.GenerationState
 import com.quietgrid.engine.core.Difficulty
+import com.quietgrid.engine.nonogram.analyzeNonogramEntry
+import com.quietgrid.engine.nonogram.classifyNonogramDifficulty
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
-import java.nio.file.Files
+import org.junit.rules.TemporaryFolder
+import kotlin.random.Random
 
 class NonogramGeneratorTest {
-    @Test
-    fun `generateRandomNonogramPuzzle produces a solution of the requested dimensions`() {
-        val stateFile = Files.createTempDirectory("nonogram-test").resolve("state.json").toString()
-        val state = GenerationState(stateFile)
-        // Medium at 10x5 (5x5 is no longer used by any difficulty - too small to require real
-        // logic, confirmed by direct inspection), with a generous attempt budget: the
-        // post-redesign gates (shallow chain depth, few distinct techniques, low freebie-fill,
-        // minimum multi-segment-line count) make every target region fairly narrow for pure
-        // random generation, so the production default of attempts is too tight for a single
-        // deterministic call. The real generator's multi-attempt outer retry loop absorbs this
-        // fine in production; this smoke test just needs enough budget in one call to be reliable.
-        val entry = generateRandomNonogramPuzzle(10, 5, Difficulty.MEDIUM, idPrefix = "n10x5", state = state, maxAttempts = 20000)
-        assertNotNull(entry)
-        assertEquals(10, entry!!.rows)
-        assertEquals(5, entry.cols)
-        assertEquals("medium", entry.difficulty)
+    @get:Rule
+    val folder = TemporaryFolder()
+
+    private fun assertSeededPuzzle(difficulty: Difficulty, rows: Int, cols: Int, seed: Int) {
+        assertTrue("${rows}x$cols is not a $difficulty size", (rows to cols) in nonogramSizesForDifficulty(difficulty))
+        val state = GenerationState(folder.root.resolve("state.json").path)
+        val entry = requireNotNull(
+            generateRandomNonogramPuzzle(rows, cols, difficulty, "n", state, maxAttempts = 2000, random = Random(seed)),
+        ) { "seed $seed made no $difficulty ${rows}x$cols puzzle" }
+        assertEquals(rows, entry.rows)
+        assertEquals(cols, entry.cols)
+        val metrics = requireNotNull(analyzeNonogramEntry(entry)) {
+            "line logic cannot reach the stored solution, so the clues allow another answer"
+        }
+        assertEquals(difficulty, classifyNonogramDifficulty(rows, cols, metrics))
+        assertEquals(difficulty.key, entry.difficulty)
     }
 
     @Test
-    fun `nonogramSizesForDifficulty returns non-empty sizes for every difficulty`() {
-        Difficulty.entries.forEach { difficulty ->
-            assertTrue(nonogramSizesForDifficulty(difficulty).isNotEmpty())
-        }
+    fun `seeded easy 10x5 puzzle has one answer by line logic and grades easy`() {
+        assertSeededPuzzle(Difficulty.EASY, 10, 5, seed = 28)
+    }
+
+    @Test
+    fun `seeded medium 10x5 puzzle has one answer by line logic and grades medium`() {
+        assertSeededPuzzle(Difficulty.MEDIUM, 10, 5, seed = 1)
+    }
+
+    @Test
+    fun `seeded hard 10x10 puzzle has one answer by line logic and grades hard`() {
+        assertSeededPuzzle(Difficulty.HARD, 10, 10, seed = 1)
+    }
+
+    @Test
+    fun `seeded expert 10x10 puzzle has one answer by line logic and grades expert`() {
+        assertSeededPuzzle(Difficulty.EXPERT, 10, 10, seed = 1)
     }
 }

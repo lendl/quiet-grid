@@ -11,7 +11,13 @@ import kotlinx.serialization.json.Json
 
 private val json = Json { ignoreUnknownKeys = true }
 
-object AnimalDokuPuzzleBank {
+interface AnimalDokuPuzzles {
+    suspend fun dailyPool(files: BundledFiles, difficulty: Difficulty): List<AnimalDokuPuzzleEntry>
+    suspend fun puzzleById(files: BundledFiles, difficulty: Difficulty, id: String): AnimalDokuPuzzleEntry?
+    suspend fun randomPuzzle(files: BundledFiles, difficulty: Difficulty, recentlyPlayedIds: Set<String> = emptySet()): AnimalDokuPuzzleEntry?
+}
+
+object AnimalDokuPuzzleBank : AnimalDokuPuzzles {
     private var cache: Map<String, List<AnimalDokuPuzzleEntry>>? = null
 
     private suspend fun load(files: BundledFiles): Map<String, List<AnimalDokuPuzzleEntry>> {
@@ -25,16 +31,16 @@ object AnimalDokuPuzzleBank {
         }
     }
 
-    suspend fun dailyPool(files: BundledFiles, difficulty: Difficulty): List<AnimalDokuPuzzleEntry> =
+    override suspend fun dailyPool(files: BundledFiles, difficulty: Difficulty): List<AnimalDokuPuzzleEntry> =
         load(files)[difficulty.key].orEmpty()
 
-    suspend fun puzzleById(files: BundledFiles, difficulty: Difficulty, id: String): AnimalDokuPuzzleEntry? =
+    override suspend fun puzzleById(files: BundledFiles, difficulty: Difficulty, id: String): AnimalDokuPuzzleEntry? =
         dailyPool(files, difficulty).firstOrNull { it.id == id }
 
     suspend fun ratedPool(files: BundledFiles, difficulty: Difficulty): List<Pair<String, Int>> =
         dailyPool(files, difficulty).mapNotNull { entry -> entry.rating?.let { entry.id to it } }
 
-    suspend fun randomPuzzle(files: BundledFiles, difficulty: Difficulty, recentlyPlayedIds: Set<String> = emptySet()): AnimalDokuPuzzleEntry? {
+    override suspend fun randomPuzzle(files: BundledFiles, difficulty: Difficulty, recentlyPlayedIds: Set<String>): AnimalDokuPuzzleEntry? {
         val pool = dailyPool(files, difficulty)
         if (pool.isEmpty()) return null
         val candidates = pool.filter { it.id !in recentlyPlayedIds }

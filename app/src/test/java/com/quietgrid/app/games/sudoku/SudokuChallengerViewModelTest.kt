@@ -1,7 +1,6 @@
 package com.quietgrid.app.games.sudoku
 
 import com.quietgrid.app.platform.BundledFiles
-import android.content.Context
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
@@ -10,20 +9,15 @@ import com.quietgrid.app.session.ChallengerResult
 import com.quietgrid.app.testutil.FakeHistoryStore
 import com.quietgrid.app.testutil.FakeStatsStore
 import com.quietgrid.engine.sudoku.SudokuPuzzleEntry
-import io.mockk.coEvery
 import io.mockk.mockk
-import io.mockk.mockkObject
-import io.mockk.unmockkObject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
@@ -65,23 +59,15 @@ class SudokuChallengerViewModelTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    @Before
-    fun setUp() {
-        mockkObject(SudokuPuzzleBank)
-        coEvery { SudokuPuzzleBank.randomPuzzle(any(), any(), any()) } returns testPuzzle
-    }
-
-    @After
-    fun tearDown() {
-        unmockkObject(SudokuPuzzleBank)
-    }
-
     private fun newViewModel(
         statsStore: FakeStatsStore = FakeStatsStore(),
         historyStore: FakeHistoryStore = FakeHistoryStore(),
         appForeground: AppForeground = AppForeground { true },
-    ) =
-        SudokuChallengerViewModel(mockk<BundledFiles>(relaxed = true), statsStore, historyStore, appForeground)
+        puzzle: SudokuPuzzleEntry = testPuzzle,
+    ) = SudokuChallengerViewModel(
+        mockk<BundledFiles>(relaxed = true), statsStore, historyStore, appForeground,
+        puzzles = FakeSudokuPuzzles(listOf(puzzle)),
+    )
 
     private fun advancePastValidation() {
         mainDispatcherRule.dispatcher.scheduler.advanceTimeBy(SUDOKU_VALIDATION_DELAY_MS)
@@ -123,8 +109,7 @@ class SudokuChallengerViewModelTest {
 
     @Test
     fun `note mode adds a note without placing a digit or costing a life`() {
-        coEvery { SudokuPuzzleBank.randomPuzzle(any(), any(), any()) } returns twoEmptyPuzzle
-        val viewModel = newViewModel()
+        val viewModel = newViewModel(puzzle = twoEmptyPuzzle)
 
         viewModel.onCellPress(0, 0)
         viewModel.onToggleNoteMode()
@@ -138,8 +123,7 @@ class SudokuChallengerViewModelTest {
 
     @Test
     fun `pressing the digit a cell already holds clears it`() {
-        coEvery { SudokuPuzzleBank.randomPuzzle(any(), any(), any()) } returns fourEmptyPuzzle
-        val viewModel = newViewModel()
+        val viewModel = newViewModel(puzzle = fourEmptyPuzzle)
 
         viewModel.onCellPress(0, 0)
         viewModel.onPressDigit(5)
@@ -150,8 +134,7 @@ class SudokuChallengerViewModelTest {
 
     @Test
     fun `undo restores the previous board but keeps lives already lost`() {
-        coEvery { SudokuPuzzleBank.randomPuzzle(any(), any(), any()) } returns twoEmptyPuzzle
-        val viewModel = newViewModel()
+        val viewModel = newViewModel(puzzle = twoEmptyPuzzle)
 
         viewModel.onCellPress(0, 0)
         viewModel.onPressDigit(3)
@@ -171,8 +154,7 @@ class SudokuChallengerViewModelTest {
 
     @Test
     fun `auto candidates fill notes and stay on for the next puzzle`() {
-        coEvery { SudokuPuzzleBank.randomPuzzle(any(), any(), any()) } returns twoEmptyPuzzle
-        val viewModel = newViewModel()
+        val viewModel = newViewModel(puzzle = twoEmptyPuzzle)
 
         viewModel.onToggleAutoCandidateMode()
         assertEquals(setOf(5), checkNotNull(viewModel.session).puzzleSession.notes[0][0])
@@ -202,8 +184,7 @@ class SudokuChallengerViewModelTest {
 
     @Test
     fun `a wrong digit is not checked until the validation delay passes`() {
-        coEvery { SudokuPuzzleBank.randomPuzzle(any(), any(), any()) } returns twoEmptyPuzzle
-        val viewModel = newViewModel()
+        val viewModel = newViewModel(puzzle = twoEmptyPuzzle)
 
         viewModel.onCellPress(0, 0)
         viewModel.onPressDigit(3)
@@ -219,8 +200,7 @@ class SudokuChallengerViewModelTest {
 
     @Test
     fun `changing a wrong digit before the delay costs no life`() {
-        coEvery { SudokuPuzzleBank.randomPuzzle(any(), any(), any()) } returns twoEmptyPuzzle
-        val viewModel = newViewModel()
+        val viewModel = newViewModel(puzzle = twoEmptyPuzzle)
 
         viewModel.onCellPress(0, 0)
         viewModel.onPressDigit(3)
@@ -236,8 +216,7 @@ class SudokuChallengerViewModelTest {
 
     @Test
     fun `undoing a wrong digit before the delay costs no life`() {
-        coEvery { SudokuPuzzleBank.randomPuzzle(any(), any(), any()) } returns twoEmptyPuzzle
-        val viewModel = newViewModel()
+        val viewModel = newViewModel(puzzle = twoEmptyPuzzle)
 
         viewModel.onCellPress(0, 0)
         viewModel.onPressDigit(3)

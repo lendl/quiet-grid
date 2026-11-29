@@ -64,6 +64,7 @@ private class WordSearchPuzzleAdapter(
     private val settingsRepository: SettingsRepository,
     private val themePreferencesRepository: ThemePreferencesRepository,
     private val historyStore: PlayHistoryStore,
+    private val puzzles: WordSearchPuzzles = WordSearchPuzzleBank,
 ) : PuzzleAdapter<WordSearchSession, WordSearchResult> {
     override val gameId: GameId = GameId.WORDSEARCH
 
@@ -73,7 +74,7 @@ private class WordSearchPuzzleAdapter(
         val entry = halloween ?: run {
             val recentIds = historyStore.recentlyPlayedPuzzleIds(gameId, difficulty)
             val excludedThemes = themePreferencesRepository.excludedThemes(gameId, locale).first()
-            WordSearchPuzzleBank.randomPuzzle(files, locale, difficulty, recentIds, excludedThemes)
+            puzzles.randomPuzzle(files, locale, difficulty, recentIds, excludedThemes)
         } ?: return null
         return WordSearchSession(
             puzzle = entry,
@@ -90,12 +91,12 @@ private class WordSearchPuzzleAdapter(
     private suspend fun halloweenPuzzle(locale: String, difficulty: Difficulty): WordSearchPuzzleEntry? {
         val date = today()
         if (!settingsRepository.isHalloweenActive(date)) return null
-        return WordSearchPuzzleBank.halloweenPuzzle(files, locale, difficulty, historyStore.puzzleIdsPlayedOn(gameId, date))
+        return puzzles.halloweenPuzzle(files, locale, difficulty, historyStore.puzzleIdsPlayedOn(gameId, date))
     }
 
     override suspend fun dailySession(difficulty: Difficulty, date: LocalDate): WordSearchSession? {
         val locale = currentWordSearchLocale(settingsRepository.settings.first().puzzleLanguage)
-        val entry = selectDaily(WordSearchPuzzleBank.dailyPool(files, locale, difficulty), { it.id }, gameId.key, difficulty.key, date) ?: return null
+        val entry = selectDaily(puzzles.dailyPool(files, locale, difficulty), { it.id }, gameId.key, difficulty.key, date) ?: return null
         return WordSearchSession(
             puzzle = entry,
             foundWordIds = emptyList(),
@@ -175,6 +176,7 @@ class WordSearchPlayViewModel(
     requestedDifficulty: Difficulty,
     resume: Boolean,
     dailyDate: LocalDate?,
+    private val puzzles: WordSearchPuzzles = WordSearchPuzzleBank,
 ) : ViewModel() {
 
     private val controller = PuzzleSessionController(
@@ -182,7 +184,7 @@ class WordSearchPlayViewModel(
         sessionStore = sessionRepository,
         statsStore = statsRepository,
         historyStore = historyRepository,
-        adapter = WordSearchPuzzleAdapter(files, settingsRepository, themePreferencesRepository, historyRepository),
+        adapter = WordSearchPuzzleAdapter(files, settingsRepository, themePreferencesRepository, historyRepository, puzzles),
         isAppForeground = appForeground::isForeground,
         animationsEnabled = motion::animationsEnabled,
         badgeStore = badgeStore,

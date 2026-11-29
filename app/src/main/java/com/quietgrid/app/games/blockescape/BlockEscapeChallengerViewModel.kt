@@ -22,6 +22,7 @@ class BlockEscapeChallengerViewModel(
     statsStore: StatsStore,
     historyStore: PlayHistoryStore,
     appForeground: AppForeground,
+    private val puzzles: BlockEscapePuzzles = BlockEscapePuzzleBank,
 ) : ViewModel() {
 
     private val controller = ChallengerRunController<BlockEscapeChallengerSession>(
@@ -38,7 +39,7 @@ class BlockEscapeChallengerViewModel(
 
     init {
         viewModelScope.launch {
-            val firstPuzzle = BlockEscapePuzzleBank.randomPuzzle(files, Difficulty.EASY)
+            val firstPuzzle = puzzles.randomPuzzle(files, Difficulty.EASY)
             if (firstPuzzle != null) {
                 controller.start(createInitialBlockEscapeChallengerSession(firstPuzzle))
             }
@@ -75,7 +76,7 @@ class BlockEscapeChallengerViewModel(
         canUndo = false
         val (nextTier, nextSolvesInTier) = challengerTierAfterSolve(BLOCKESCAPE_CHALLENGER_CONFIG, solved.tier, solved.solvesInTier)
         viewModelScope.launch {
-            val nextPuzzle = BlockEscapePuzzleBank.randomPuzzle(files, nextTier, solved.servedPuzzleIds)
+            val nextPuzzle = puzzles.randomPuzzle(files, nextTier, solved.servedPuzzleIds)
             if (nextPuzzle == null || nextPuzzle.id in solved.servedPuzzleIds) {
                 controller.finalizeRun(creditBlockEscapeChallengerSolve(solved), "bank_exhausted")
             } else {

@@ -47,13 +47,14 @@ private class WordGuessPuzzleAdapter(
     private val files: BundledFiles,
     private val settingsRepository: SettingsRepository,
     private val historyStore: PlayHistoryStore,
+    private val puzzles: WordGuessPuzzles = WordGuessPuzzleBank,
 ) : PuzzleAdapter<WordGuessSession, WordGuessResult> {
     override val gameId: GameId = GameId.WORDGUESS
 
     override suspend fun freshSession(difficulty: Difficulty): WordGuessSession? {
         val locale = currentWordGuessLocale(settingsRepository.settings.first().puzzleLanguage)
         val recentIds = historyStore.recentlyPlayedPuzzleIds(gameId, difficulty)
-        val entry = WordGuessPuzzleBank.randomPuzzle(files, locale, difficulty, recentIds) ?: return null
+        val entry = puzzles.randomPuzzle(files, locale, difficulty, recentIds) ?: return null
         return WordGuessSession(
             puzzleId = entry.id,
             locale = locale,
@@ -67,7 +68,7 @@ private class WordGuessPuzzleAdapter(
 
     override suspend fun dailySession(difficulty: Difficulty, date: LocalDate): WordGuessSession? {
         val locale = currentWordGuessLocale(settingsRepository.settings.first().puzzleLanguage)
-        val entry = selectDaily(WordGuessPuzzleBank.dailyPool(files, locale, difficulty), { it.id }, gameId.key, "$locale:${difficulty.key}", date) ?: return null
+        val entry = selectDaily(puzzles.dailyPool(files, locale, difficulty), { it.id }, gameId.key, "$locale:${difficulty.key}", date) ?: return null
         return WordGuessSession(
             puzzleId = entry.id,
             locale = locale,
@@ -143,6 +144,7 @@ class WordGuessPlayViewModel(
     requestedDifficulty: Difficulty,
     resume: Boolean,
     dailyDate: LocalDate?,
+    private val puzzles: WordGuessPuzzles = WordGuessPuzzleBank,
 ) : ViewModel() {
 
     private val controller = PuzzleSessionController(
@@ -150,7 +152,7 @@ class WordGuessPlayViewModel(
         sessionStore = sessionRepository,
         statsStore = statsRepository,
         historyStore = historyRepository,
-        adapter = WordGuessPuzzleAdapter(files, settingsRepository, historyRepository),
+        adapter = WordGuessPuzzleAdapter(files, settingsRepository, historyRepository, puzzles),
         isAppForeground = appForeground::isForeground,
         animationsEnabled = motion::animationsEnabled,
         badgeStore = badgeStore,
@@ -174,7 +176,7 @@ class WordGuessPlayViewModel(
         val current = session ?: return
         viewModelScope.launch {
             if (dictionary.isEmpty()) {
-                dictionary = WordGuessPuzzleBank.loadDictionary(files, current.locale)
+                dictionary = puzzles.loadDictionary(files, current.locale)
             }
             when (val outcome = submitWordGuess(current, dictionary, rawGuess)) {
                 WordGuessSubmitResult.InvalidWord -> onInvalid()

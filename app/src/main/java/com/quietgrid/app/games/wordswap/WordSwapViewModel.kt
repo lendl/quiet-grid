@@ -54,6 +54,7 @@ data class WordSwapResult(
 internal class WordSwapPuzzleAdapter(
     private val files: BundledFiles,
     private val historyStore: PlayHistoryStore,
+    private val puzzles: WordSwapPuzzles = WordSwapPuzzleBank,
     private val puzzleLanguage: suspend () -> String,
 ) : PuzzleAdapter<WordSwapSession, WordSwapResult> {
     override val gameId: GameId = GameId.WORDSWAP
@@ -61,12 +62,12 @@ internal class WordSwapPuzzleAdapter(
     override suspend fun freshSession(difficulty: Difficulty): WordSwapSession? {
         val recentIds = historyStore.recentlyPlayedPuzzleIds(gameId, difficulty)
         val locale = currentWordSwapLocale(puzzleLanguage())
-        val puzzle = WordSwapPuzzleBank.randomPuzzle(files, locale, difficulty, recentIds) ?: return null
+        val puzzle = puzzles.randomPuzzle(files, locale, difficulty, recentIds) ?: return null
         return createWordSwapSession(puzzle)
     }
 
     override suspend fun journeySession(difficulty: Difficulty, puzzleId: String, transform: Int): WordSwapSession? =
-        WordSwapPuzzleBank.puzzleById(files, difficulty, puzzleId)?.let(::createWordSwapSession)
+        puzzles.puzzleById(files, difficulty, puzzleId)?.let(::createWordSwapSession)
 
     override fun journeySignals(session: WordSwapSession): JourneySignals = JourneySignals(session.hintsUsed, 0)
 
@@ -127,6 +128,7 @@ class WordSwapPlayViewModel(
     requestedDifficulty: Difficulty,
     resume: Boolean,
     journey: JourneyRequest?,
+    puzzles: WordSwapPuzzles = WordSwapPuzzleBank,
 ) : ViewModel() {
 
     private val controller = PuzzleSessionController(
@@ -134,7 +136,7 @@ class WordSwapPlayViewModel(
         sessionStore = sessionRepository,
         statsStore = statsRepository,
         historyStore = historyRepository,
-        adapter = WordSwapPuzzleAdapter(files, historyRepository) { settingsRepository.settings.first().puzzleLanguage },
+        adapter = WordSwapPuzzleAdapter(files, historyRepository, puzzles) { settingsRepository.settings.first().puzzleLanguage },
         isAppForeground = appForeground::isForeground,
         animationsEnabled = motion::animationsEnabled,
         journeyStore = journeyStore,

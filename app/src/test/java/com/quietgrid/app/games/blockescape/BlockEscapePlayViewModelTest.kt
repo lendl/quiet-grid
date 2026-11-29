@@ -3,7 +3,6 @@ package com.quietgrid.app.games.blockescape
 import com.quietgrid.app.platform.BundledFiles
 import com.quietgrid.app.platform.MotionSettings
 import com.quietgrid.app.session.AppForeground
-import android.content.Context
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.testutil.FakeBadgeStore
@@ -15,18 +14,13 @@ import com.quietgrid.engine.blockescape.BlockEscapeBlock
 import com.quietgrid.engine.blockescape.BlockEscapeMove
 import com.quietgrid.engine.blockescape.BlockEscapePuzzleEntry
 import com.quietgrid.engine.blockescape.findBlockEscapeHint
-import io.mockk.coEvery
 import io.mockk.mockk
-import io.mockk.mockkObject
-import io.mockk.unmockkObject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
@@ -48,16 +42,7 @@ class BlockEscapePlayViewModelTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    @Before
-    fun setUp() {
-        mockkObject(BlockEscapePuzzleBank)
-        coEvery { BlockEscapePuzzleBank.randomPuzzle(any(), any(), any()) } returns samplePuzzle
-    }
-
-    @After
-    fun tearDown() {
-        unmockkObject(BlockEscapePuzzleBank)
-    }
+    private val puzzles = FakeBlockEscapePuzzles(random = listOf(samplePuzzle))
 
     private fun newViewModel(): BlockEscapePlayViewModel {
         val viewModel = BlockEscapePlayViewModel(
@@ -70,6 +55,7 @@ class BlockEscapePlayViewModelTest {
             AppForeground { false }, MotionSettings { false }, Difficulty.EASY,
             resume = false,
             journey = null,
+            puzzles = puzzles,
         )
         viewModel.hintDispatcher = StandardTestDispatcher(mainDispatcherRule.dispatcher.scheduler)
         return viewModel

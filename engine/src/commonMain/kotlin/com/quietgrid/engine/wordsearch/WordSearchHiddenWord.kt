@@ -1,5 +1,7 @@
 package com.quietgrid.engine.wordsearch
 
+import kotlin.random.Random
+
 private fun normalizeWordToken(value: String): String = value.trim().uppercase().replace(Regex("[^A-Z]"), "")
 
 fun buildHiddenWordPool(themeWords: List<String>): List<String> {
@@ -12,19 +14,19 @@ fun buildHiddenWordPool(themeWords: List<String>): List<String> {
     return pool
 }
 
-fun pickHiddenWord(pool: List<String>, rows: Int, cols: Int): String? {
+fun pickHiddenWord(pool: List<String>, rows: Int, cols: Int, random: Random = Random.Default): String? {
     val maxLength = rows * cols
     val candidates = pool.filter { it.length <= maxLength }
     if (candidates.isEmpty()) return null
-    return candidates.random()
+    return candidates.random(random)
 }
 
 data class ReservedHiddenWord(val word: String, val positions: List<WSCellRef>)
 
-fun reserveHiddenWordCells(word: String, rows: Int, cols: Int): ReservedHiddenWord {
+fun reserveHiddenWordCells(word: String, rows: Int, cols: Int, random: Random = Random.Default): ReservedHiddenWord {
     val allCells = mutableListOf<WSCellRef>()
     for (row in 0 until rows) for (col in 0 until cols) allCells.add(WSCellRef(row, col))
-    allCells.shuffle()
+    allCells.shuffle(random)
     val positions = allCells.take(word.length).sortedWith(compareBy({ it.row }, { it.col }))
     return ReservedHiddenWord(word, positions)
 }

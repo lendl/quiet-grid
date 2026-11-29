@@ -69,17 +69,18 @@ data class KillerSudokuResult(
 internal class KillerSudokuPuzzleAdapter(
     private val files: BundledFiles,
     private val historyStore: PlayHistoryStore,
+    private val puzzles: KillerSudokuPuzzles = KillerSudokuPuzzleBank,
 ) : PuzzleAdapter<KillerSudokuSession, KillerSudokuResult> {
     override val gameId: GameId = GameId.KILLERSUDOKU
 
     override suspend fun freshSession(difficulty: Difficulty): KillerSudokuSession? {
         val recentIds = historyStore.recentlyPlayedPuzzleIds(gameId, difficulty)
-        val entry = KillerSudokuPuzzleBank.randomPuzzle(files, difficulty, recentIds) ?: return null
+        val entry = puzzles.randomPuzzle(files, difficulty, recentIds) ?: return null
         return createKillerSudokuSession(entry)
     }
 
     override suspend fun journeySession(difficulty: Difficulty, puzzleId: String, transform: Int): KillerSudokuSession? =
-        KillerSudokuPuzzleBank.puzzleById(files, difficulty, puzzleId)?.transformed(gridTransformById(transform))?.let(::createKillerSudokuSession)
+        puzzles.puzzleById(files, difficulty, puzzleId)?.transformed(gridTransformById(transform))?.let(::createKillerSudokuSession)
 
     override fun journeySignals(session: KillerSudokuSession): JourneySignals =
         JourneySignals(session.grid.hintsUsed, session.grid.accuracyDrops)
@@ -150,6 +151,7 @@ class KillerSudokuPlayViewModel(
     requestedDifficulty: Difficulty,
     resume: Boolean,
     journey: JourneyRequest?,
+    puzzles: KillerSudokuPuzzles = KillerSudokuPuzzleBank,
 ) : ViewModel() {
 
     private val controller = PuzzleSessionController(
@@ -157,7 +159,7 @@ class KillerSudokuPlayViewModel(
         sessionStore = sessionRepository,
         statsStore = statsRepository,
         historyStore = historyRepository,
-        adapter = KillerSudokuPuzzleAdapter(files, historyRepository),
+        adapter = KillerSudokuPuzzleAdapter(files, historyRepository, puzzles),
         isAppForeground = appForeground::isForeground,
         animationsEnabled = motion::animationsEnabled,
         journeyStore = journeyStore,

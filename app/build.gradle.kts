@@ -68,6 +68,11 @@ android {
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
+            val recordingStoreArt = gradle.startParameter.taskNames.any { "recordRoborazzi" in it } ||
+                providers.gradleProperty("roborazzi.test.record").orNull == "true"
+            all { test ->
+                if (!recordingStoreArt) test.exclude("com/quietgrid/app/storeart/**")
+            }
         }
     }
 

@@ -1,9 +1,8 @@
 package com.quietgrid.app.games.takuzu
 
-import com.quietgrid.app.platform.AndroidBundledFiles
+import com.quietgrid.app.platform.BundledFiles
 import com.quietgrid.app.platform.MotionSettings
 import com.quietgrid.app.session.AppForeground
-import android.content.Context
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.journey.JourneyRequest
@@ -16,14 +15,9 @@ import com.quietgrid.app.testutil.FakeStatsStore
 import com.quietgrid.engine.journey.GridTransform
 import com.quietgrid.engine.takuzu.TakuzuPuzzleEntry
 import com.quietgrid.engine.takuzu.transformed
-import io.mockk.coEvery
 import io.mockk.mockk
-import io.mockk.mockkObject
-import io.mockk.unmockkObject
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
@@ -34,24 +28,13 @@ class TakuzuJourneyTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    private val context = mockk<Context>(relaxed = true)
-
-    @Before
-    fun setUp() {
-        mockkObject(TakuzuPuzzleBank)
-        coEvery { TakuzuPuzzleBank.randomPuzzle(any(), any(), any()) } returns JOURNEY_PUZZLE.copy(id = "random")
-        coEvery { TakuzuPuzzleBank.puzzleById(any(), Difficulty.MEDIUM, "journey-test") } returns JOURNEY_PUZZLE
-    }
-
-    @After
-    fun tearDown() {
-        unmockkObject(TakuzuPuzzleBank)
-    }
+    private val puzzles = FakeTakuzuPuzzles(random = listOf(JOURNEY_PUZZLE.copy(id = "random")), byId = mapOf((Difficulty.MEDIUM to "journey-test") to JOURNEY_PUZZLE))
 
     private fun newViewModel(journey: JourneyRequest? = null): TakuzuPlayViewModel = TakuzuPlayViewModel(
-        AndroidBundledFiles(context), FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), FakeJourneyStore(),
+        mockk<BundledFiles>(relaxed = true), FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), FakeJourneyStore(),
         FakeBadgeStore(),
         AppForeground { false }, MotionSettings { false }, Difficulty.MEDIUM, resume = false, dailyDate = null, journey = journey,
+        puzzles = puzzles,
     ).also { it.hintDispatcher = mainDispatcherRule.dispatcher }
 
     @Test
@@ -74,13 +57,13 @@ class TakuzuJourneyTest {
         viewModel.toggleNextMoveHint()
         assertEquals(2, viewModel.session?.hintsUsed)
 
-        val adapter = TakuzuPuzzleAdapter(AndroidBundledFiles(context), FakeHistoryStore())
+        val adapter = TakuzuPuzzleAdapter(mockk<BundledFiles>(relaxed = true), FakeHistoryStore(), puzzles = puzzles)
         assertEquals(2, kotlinx.coroutines.runBlocking { adapter.restoreSession(adapter.encode(viewModel.session!!), 0.0) }?.hintsUsed)
     }
 
     @Test
     fun `takuzu signals count hints and accuracy drops`() {
-        val adapter = TakuzuPuzzleAdapter(AndroidBundledFiles(context), FakeHistoryStore())
+        val adapter = TakuzuPuzzleAdapter(mockk<BundledFiles>(relaxed = true), FakeHistoryStore(), puzzles = puzzles)
         val session = createTakuzuSession(JOURNEY_PUZZLE).copy(hintsUsed = 3, accuracyDrops = 1)
         assertEquals(JourneySignals(hintsUsed = 3, mistakes = 1), adapter.journeySignals(session))
     }

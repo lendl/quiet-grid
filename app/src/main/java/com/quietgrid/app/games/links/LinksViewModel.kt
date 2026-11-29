@@ -51,17 +51,18 @@ data class LinksResult(
 internal class LinksPuzzleAdapter(
     private val files: BundledFiles,
     private val historyStore: PlayHistoryStore,
+    private val puzzles: LinksPuzzles = LinksPuzzleBank,
 ) : PuzzleAdapter<LinksSession, LinksResult> {
     override val gameId: GameId = GameId.LINKS
 
     override suspend fun freshSession(difficulty: Difficulty): LinksSession? {
         val recentIds = historyStore.recentlyPlayedPuzzleIds(gameId, difficulty)
-        val puzzle = LinksPuzzleBank.randomPuzzle(files, difficulty, recentIds) ?: return null
+        val puzzle = puzzles.randomPuzzle(files, difficulty, recentIds) ?: return null
         return createLinksSession(puzzle)
     }
 
     override suspend fun journeySession(difficulty: Difficulty, puzzleId: String, transform: Int): LinksSession? =
-        LinksPuzzleBank.puzzleById(files, difficulty, puzzleId)?.let(::createLinksSession)
+        puzzles.puzzleById(files, difficulty, puzzleId)?.let(::createLinksSession)
 
     override fun journeySignals(session: LinksSession): JourneySignals = JourneySignals(session.hintsUsed, 0)
 
@@ -123,6 +124,7 @@ class LinksPlayViewModel(
     requestedDifficulty: Difficulty,
     resume: Boolean,
     journey: JourneyRequest?,
+    puzzles: LinksPuzzles = LinksPuzzleBank,
 ) : ViewModel() {
 
     private val controller = PuzzleSessionController(
@@ -130,7 +132,7 @@ class LinksPlayViewModel(
         sessionStore = sessionRepository,
         statsStore = statsRepository,
         historyStore = historyRepository,
-        adapter = LinksPuzzleAdapter(files, historyRepository),
+        adapter = LinksPuzzleAdapter(files, historyRepository, puzzles),
         isAppForeground = appForeground::isForeground,
         animationsEnabled = motion::animationsEnabled,
         journeyStore = journeyStore,

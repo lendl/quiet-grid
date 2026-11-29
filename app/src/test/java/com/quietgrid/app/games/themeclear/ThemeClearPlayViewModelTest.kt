@@ -3,7 +3,6 @@ package com.quietgrid.app.games.themeclear
 import com.quietgrid.app.platform.BundledFiles
 import com.quietgrid.app.platform.MotionSettings
 import com.quietgrid.app.session.AppForeground
-import android.content.Context
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.data.AppSettings
@@ -16,22 +15,16 @@ import com.quietgrid.app.testutil.FakeStatsStore
 import com.quietgrid.engine.themeclear.ThemeClearDictionary
 import com.quietgrid.engine.themeclear.ThemeClearPuzzleEntry
 import com.quietgrid.engine.themeclear.ThemeClearSelectionState
-import io.mockk.coEvery
-import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
-import io.mockk.mockkObject
-import io.mockk.unmockkObject
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import kotlin.random.Random
@@ -54,17 +47,7 @@ class ThemeClearPlayViewModelTest {
 
     private var dictionary = ThemeClearDictionary(listOf("CAT", "DOG", "COD", "CODA"))
 
-    @Before
-    fun setUp() {
-        mockkObject(ThemeClearPuzzleBank)
-        coEvery { ThemeClearPuzzleBank.randomPuzzle(any(), any(), any(), any(), any()) } returns puzzle
-        coEvery { ThemeClearPuzzleBank.dictionary(any(), any(), any()) } answers { dictionary }
-    }
-
-    @After
-    fun tearDown() {
-        unmockkObject(ThemeClearPuzzleBank)
-    }
+    private val puzzles = FakeThemeClearPuzzles(listOf(puzzle)) { dictionary }
 
     private fun newViewModel(excludedThemes: Set<String> = emptySet()): ThemeClearPlayViewModel {
         val settingsRepository = mockk<SettingsRepository>(relaxed = true)
@@ -73,6 +56,7 @@ class ThemeClearPlayViewModelTest {
         every { themePreferencesRepository.excludedThemes(any(), any()) } returns flowOf(excludedThemes)
         return ThemeClearPlayViewModel(
             mockk<BundledFiles>(relaxed = true), FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), settingsRepository, themePreferencesRepository, FakeBadgeStore(), AppForeground { false }, MotionSettings { false }, Difficulty.EASY, resume = false,
+            puzzles = puzzles,
         ).also {
             it.solverDispatcher = Dispatchers.Unconfined
             it.random = Random(1)
@@ -147,7 +131,7 @@ class ThemeClearPlayViewModelTest {
     fun `a tile tap while a hint is loading discards the stale hint`() {
         val gate = CompletableDeferred<Unit>()
         val viewModel = newViewModel()
-        coEvery { ThemeClearPuzzleBank.dictionary(any(), any(), any()) } coAnswers { gate.await(); dictionary }
+        puzzles.dictionary = { gate.await(); dictionary }
         viewModel.onHint()
         viewModel.tap(2)
         gate.complete(Unit)
@@ -160,7 +144,7 @@ class ThemeClearPlayViewModelTest {
     fun `orphaned pending evaluations do not accept a stale selection`() {
         val gate = CompletableDeferred<Unit>()
         val viewModel = newViewModel()
-        coEvery { ThemeClearPuzzleBank.dictionary(any(), any(), any()) } coAnswers { gate.await(); dictionary }
+        puzzles.dictionary = { gate.await(); dictionary }
         viewModel.pendingAcceptDelayMs = 10L
         viewModel.tap(0, 4, 3)
         gate.complete(Unit)
@@ -201,7 +185,7 @@ class ThemeClearPlayViewModelTest {
             grid = listOf("CAT", "DOG", "EEL"),
             words = listOf("CAT", "DOG", "EEL"),
         )
-        coEvery { ThemeClearPuzzleBank.randomPuzzle(any(), any(), any(), any(), any()) } returns puzzle3x3
+        puzzles.entries = listOf(puzzle3x3)
         val viewModel = newViewModel()
         val toeTiles = tcTilesForWord(viewModel.session!!, "TOE")
         viewModel.tap(*toeTiles.toIntArray())
@@ -224,8 +208,10 @@ class ThemeClearPlayViewModelTest {
 
     @Test
     fun `fresh puzzle is drawn without the excluded themes`() {
-        newViewModel(excludedThemes = setOf("food", "space"))
+        puzzles.entries = listOf(puzzle, puzzle.copy(id = "tc-food", themeId = "food"))
 
-        coVerify { ThemeClearPuzzleBank.randomPuzzle(any(), any(), Difficulty.EASY, any(), setOf("food", "space")) }
+        val viewModel = newViewModel(excludedThemes = setOf("animals"))
+
+        assertEquals("food", viewModel.session?.puzzle?.themeId)
     }
 }

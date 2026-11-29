@@ -1,7 +1,6 @@
 package com.quietgrid.app.games.blockescape
 
 import com.quietgrid.app.platform.BundledFiles
-import android.content.Context
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.session.AppForeground
 import com.quietgrid.app.testutil.FakeHistoryStore
@@ -9,11 +8,7 @@ import com.quietgrid.app.testutil.FakeStatsStore
 import com.quietgrid.engine.blockescape.BlockEscapeBlock
 import com.quietgrid.engine.blockescape.BlockEscapeMove
 import com.quietgrid.engine.blockescape.BlockEscapePuzzleEntry
-import io.mockk.coEvery
 import io.mockk.mockk
-import io.mockk.mockkObject
-import io.mockk.unmockkObject
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -47,16 +42,10 @@ class BlockEscapeChallengerViewModelTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    @After
-    fun tearDown() {
-        unmockkObject(BlockEscapePuzzleBank)
-    }
-
-    private fun newViewModel(): BlockEscapeChallengerViewModel {
-        mockkObject(BlockEscapePuzzleBank)
-        coEvery { BlockEscapePuzzleBank.randomPuzzle(any(), any(), any()) } returnsMany listOf(oneMove, fiveMove, fiveMove)
-        return BlockEscapeChallengerViewModel(mockk<BundledFiles>(relaxed = true), FakeStatsStore(), FakeHistoryStore(), AppForeground { true })
-    }
+    private fun newViewModel(): BlockEscapeChallengerViewModel = BlockEscapeChallengerViewModel(
+        mockk<BundledFiles>(relaxed = true), FakeStatsStore(), FakeHistoryStore(), AppForeground { true },
+        puzzles = FakeBlockEscapePuzzles(listOf(oneMove, fiveMove, fiveMove)),
+    )
 
     @Test
     fun `undo starts disabled and does nothing with an empty history`() {

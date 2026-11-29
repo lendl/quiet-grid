@@ -1,26 +1,35 @@
 package com.quietgrid.cli.starbattle
 
-import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.math.abs
+import kotlin.random.Random
 
 class StarBattleK2SolutionGeneratorTest {
+    private val solution = requireNotNull(generateStarBattleSolution(8, 2, random = Random(1))) { "seed 1 made no 8x8 k=2 solution" }
+
     @Test
-    fun `produces a valid k=2 solution for an 8x8 board`() {
-        val solution = generateStarBattleSolution(8, 2)
-        assertNotNull(solution)
-        assertTrue(solution!!.all { it.size == 2 })
-        val colCounts = IntArray(8)
-        for (row in solution.indices) {
-            val cols = solution[row].sorted()
-            assertTrue(cols[1] - cols[0] >= 2)
-            cols.forEach { colCounts[it]++ }
-            if (row > 0) {
-                for (prevCol in solution[row - 1]) for (col in cols) {
-                    assertTrue(kotlin.math.abs(prevCol - col) >= 2)
-                }
+    fun `seeded k=2 solution has two stars per row that do not touch`() {
+        solution.forEachIndexed { row, cols ->
+            assertEquals("stars in row $row", 2, cols.size)
+            val (left, right) = cols.sorted()
+            assertTrue("row $row stars at $left and $right touch", right - left >= 2)
+        }
+    }
+
+    @Test
+    fun `seeded k=2 solution has no stars touching across rows`() {
+        solution.zipWithNext().forEachIndexed { row, (above, below) ->
+            for (a in above) for (b in below) {
+                assertTrue("star at ($row,$a) touches star at (${row + 1},$b)", abs(a - b) >= 2)
             }
         }
-        assertTrue(colCounts.all { it == 2 })
+    }
+
+    @Test
+    fun `seeded k=2 solution has two stars per column`() {
+        val perColumn = (0 until 8).map { col -> solution.count { col in it } }
+        assertEquals(List(8) { 2 }, perColumn)
     }
 }

@@ -22,6 +22,7 @@ fun generateWordSearchForQuotas(
     threads: Int,
     maxAttempts: Int,
     themes: Map<String, List<ThemeClearTheme>> = loadSharedThemes(),
+    random: Random = Random.Default,
     isNew: (WordSearchPuzzleEntry) -> Boolean = { true },
 ): List<WordSearchPuzzleEntry> {
     val knownThemeIds = themes.getValue(locale).map { it.themeId }.toSet()
@@ -37,9 +38,10 @@ fun generateWordSearchForQuotas(
     var pending = 0
 
     fun submitNext() {
-        val themeId = pickWeightedTheme(remaining)
-        val (rows, cols) = sizes.random()
-        completion.submit(Callable { generateWordSearchPuzzle(rows, cols, difficulty, listOf(locale), themeId, themes) })
+        val themeId = pickWeightedTheme(remaining, random)
+        val (rows, cols) = sizes.random(random)
+        val taskRandom = Random(random.nextLong())
+        completion.submit(Callable { generateWordSearchPuzzle(rows, cols, difficulty, listOf(locale), themeId, themes, taskRandom) })
         submitted += 1
         pending += 1
     }
@@ -64,8 +66,8 @@ fun generateWordSearchForQuotas(
     return accepted
 }
 
-private fun pickWeightedTheme(remaining: Map<String, Int>): String {
-    var ticket = Random.nextInt(remaining.values.sum())
+private fun pickWeightedTheme(remaining: Map<String, Int>, random: Random): String {
+    var ticket = random.nextInt(remaining.values.sum())
     for ((themeId, count) in remaining) {
         if (ticket < count) return themeId
         ticket -= count

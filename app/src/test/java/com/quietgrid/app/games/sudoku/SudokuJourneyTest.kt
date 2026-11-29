@@ -1,14 +1,12 @@
 package com.quietgrid.app.games.sudoku
 
-import com.quietgrid.app.platform.AndroidBundledFiles
+import com.quietgrid.app.platform.BundledFiles
 import com.quietgrid.app.platform.MotionSettings
 import com.quietgrid.app.session.AppForeground
-import android.content.Context
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.journey.JourneyRequest
 import com.quietgrid.app.core.journey.JourneySignals
-import com.quietgrid.app.games.minisudoku.MiniSudokuPuzzleBank
 import com.quietgrid.app.testutil.FakeBadgeStore
 import com.quietgrid.app.testutil.FakeHistoryStore
 import com.quietgrid.app.testutil.FakeJourneyStore
@@ -17,14 +15,9 @@ import com.quietgrid.app.testutil.FakeStatsStore
 import com.quietgrid.engine.journey.GridTransform
 import com.quietgrid.engine.sudoku.SudokuPuzzleEntry
 import com.quietgrid.engine.sudoku.transformed
-import io.mockk.coEvery
 import io.mockk.mockk
-import io.mockk.mockkObject
-import io.mockk.unmockkObject
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
@@ -60,27 +53,24 @@ class SudokuJourneyTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    private val context = mockk<Context>(relaxed = true)
+    private val files = mockk<BundledFiles>(relaxed = true)
 
-    @Before
-    fun setUp() {
-        mockkObject(SudokuPuzzleBank)
-        mockkObject(MiniSudokuPuzzleBank)
-        coEvery { SudokuPuzzleBank.randomPuzzle(any(), any(), any()) } returns JOURNEY_PUZZLE.copy(id = "random")
-        coEvery { SudokuPuzzleBank.puzzleById(any(), Difficulty.MEDIUM, "journey-test") } returns JOURNEY_PUZZLE
-        coEvery { MiniSudokuPuzzleBank.puzzleById(any(), Difficulty.MEDIUM, "mini-journey-test") } returns MINI_PUZZLE
-    }
+    private val classic = FakeSudokuPuzzles(
+        random = listOf(JOURNEY_PUZZLE.copy(id = "random")),
+        byId = mapOf((Difficulty.MEDIUM to "journey-test") to JOURNEY_PUZZLE),
+    )
 
-    @After
-    fun tearDown() {
-        unmockkObject(SudokuPuzzleBank)
-        unmockkObject(MiniSudokuPuzzleBank)
-    }
+    private val adapter = SudokuPuzzleAdapter(files, FakeHistoryStore(), SudokuVariant.CLASSIC, classic)
 
-    private fun newViewModel(journey: JourneyRequest? = null, variant: SudokuVariant = SudokuVariant.CLASSIC): SudokuPlayViewModel = SudokuPlayViewModel(
-        AndroidBundledFiles(context), FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), FakeJourneyStore(),
+    private fun newViewModel(
+        journey: JourneyRequest? = null,
+        variant: SudokuVariant = SudokuVariant.CLASSIC,
+        puzzles: SudokuPuzzles = classic,
+    ): SudokuPlayViewModel = SudokuPlayViewModel(
+        files, FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), FakeJourneyStore(),
         FakeBadgeStore(),
         AppForeground { false }, MotionSettings { false }, Difficulty.MEDIUM, resume = false, dailyDate = null, variant = variant, journey = journey,
+        puzzles = puzzles,
     ).also { it.hintDispatcher = mainDispatcherRule.dispatcher }
 
     @Test
@@ -93,8 +83,13 @@ class SudokuJourneyTest {
     }
 
     @Test
-    fun `mini journey start reads the mini bank`() {
-        val viewModel = newViewModel(JourneyRequest("mini-journey-test", "mini-journey-test", GridTransform.MIRROR_H.id), SudokuVariant.MINI)
+    fun `mini journey start loads the 6x6 stop puzzle with its transform`() {
+        val mini = FakeSudokuPuzzles(byId = mapOf((Difficulty.MEDIUM to "mini-journey-test") to MINI_PUZZLE))
+        val viewModel = newViewModel(
+            JourneyRequest("mini-journey-test", "mini-journey-test", GridTransform.MIRROR_H.id),
+            SudokuVariant.MINI,
+            mini,
+        )
         assertEquals(MINI_PUZZLE.transformed(GridTransform.MIRROR_H).givens, viewModel.session?.puzzle?.givens)
     }
 
@@ -111,20 +106,18 @@ class SudokuJourneyTest {
         viewModel.toggleNextMoveHint()
         assertEquals(2, viewModel.session?.hintsUsed)
 
-        val adapter = SudokuPuzzleAdapter(AndroidBundledFiles(context), FakeHistoryStore(), SudokuVariant.CLASSIC)
-        assertEquals(2, kotlinx.coroutines.runBlocking { adapter.restoreSession(adapter.encode(viewModel.session!!), 0.0) }?.hintsUsed)
+        val session = requireNotNull(viewModel.session)
+        assertEquals(2, kotlinx.coroutines.runBlocking { adapter.restoreSession(adapter.encode(session), 0.0) }?.hintsUsed)
     }
 
     @Test
     fun `saved sessions from before hint counting restore with zero hints`() {
-        val adapter = SudokuPuzzleAdapter(AndroidBundledFiles(context), FakeHistoryStore(), SudokuVariant.CLASSIC)
         val encoded = adapter.encode(createSudokuSession(JOURNEY_PUZZLE)).replace(",\"hintsUsed\":0", "")
         assertEquals(0, kotlinx.coroutines.runBlocking { adapter.restoreSession(encoded, 0.0) }?.hintsUsed)
     }
 
     @Test
     fun `sudoku signals count hints and accuracy drops`() {
-        val adapter = SudokuPuzzleAdapter(AndroidBundledFiles(context), FakeHistoryStore(), SudokuVariant.CLASSIC)
         val session = createSudokuSession(JOURNEY_PUZZLE).copy(hintsUsed = 2, accuracyDrops = 3)
         assertEquals(JourneySignals(hintsUsed = 2, mistakes = 3), adapter.journeySignals(session))
     }

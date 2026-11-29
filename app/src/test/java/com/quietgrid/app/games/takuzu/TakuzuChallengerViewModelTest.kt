@@ -1,7 +1,6 @@
 package com.quietgrid.app.games.takuzu
 
 import com.quietgrid.app.platform.BundledFiles
-import android.content.Context
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
@@ -12,15 +11,11 @@ import com.quietgrid.app.testutil.FakeStatsStore
 import com.quietgrid.engine.takuzu.TakuzuPuzzleEntry
 import com.quietgrid.engine.takuzu.gridToHex
 import com.quietgrid.engine.takuzu.maskToHex
-import io.mockk.coEvery
 import io.mockk.mockk
-import io.mockk.mockkObject
-import io.mockk.unmockkObject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -67,21 +62,15 @@ class TakuzuChallengerViewModelTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    @After
-    fun tearDown() {
-        unmockkObject(TakuzuPuzzleBank)
-    }
-
     private fun newViewModel(
         puzzle: TakuzuPuzzleEntry,
         statsStore: FakeStatsStore = FakeStatsStore(),
         historyStore: FakeHistoryStore = FakeHistoryStore(),
         appForeground: AppForeground = AppForeground { true },
-    ): TakuzuChallengerViewModel {
-        mockkObject(TakuzuPuzzleBank)
-        coEvery { TakuzuPuzzleBank.randomPuzzle(any(), any(), any()) } returns puzzle
-        return TakuzuChallengerViewModel(mockk<BundledFiles>(relaxed = true), statsStore, historyStore, appForeground)
-    }
+    ): TakuzuChallengerViewModel = TakuzuChallengerViewModel(
+        mockk<BundledFiles>(relaxed = true), statsStore, historyStore, appForeground,
+        puzzles = FakeTakuzuPuzzles(listOf(puzzle)),
+    )
 
     @Test
     fun `starting fresh loads a puzzle on the Easy tier with starting seconds`() {

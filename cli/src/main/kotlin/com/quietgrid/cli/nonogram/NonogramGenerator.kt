@@ -58,8 +58,8 @@ fun generateRandomNonogramPuzzle(
     idPrefix: String,
     state: GenerationState,
     maxAttempts: Int = 1000,
+    random: Random = Random.Default,
 ): NonogramPuzzleEntry? {
-    val random = Random(System.nanoTime() xor (rows * 31L + cols))
     var fillRatioRejects = 0
     var unsolvableRejects = 0
     var wrongDifficultyRejects = 0

@@ -51,17 +51,18 @@ data class BlockEscapeResult(
 internal class BlockEscapePuzzleAdapter(
     private val files: BundledFiles,
     private val historyStore: PlayHistoryStore,
+    private val puzzles: BlockEscapePuzzles = BlockEscapePuzzleBank,
 ) : PuzzleAdapter<BlockEscapeSession, BlockEscapeResult> {
     override val gameId: GameId = GameId.BLOCKESCAPE
 
     override suspend fun freshSession(difficulty: Difficulty): BlockEscapeSession? {
         val recentIds = historyStore.recentlyPlayedPuzzleIds(gameId, difficulty)
-        val puzzle = BlockEscapePuzzleBank.randomPuzzle(files, difficulty, recentIds) ?: return null
+        val puzzle = puzzles.randomPuzzle(files, difficulty, recentIds) ?: return null
         return createBlockEscapeSession(puzzle)
     }
 
     override suspend fun journeySession(difficulty: Difficulty, puzzleId: String, transform: Int): BlockEscapeSession? =
-        BlockEscapePuzzleBank.puzzleById(files, difficulty, puzzleId)?.let(::createBlockEscapeSession)
+        puzzles.puzzleById(files, difficulty, puzzleId)?.let(::createBlockEscapeSession)
 
     override fun journeySignals(session: BlockEscapeSession): JourneySignals = JourneySignals(session.hintsUsed, 0)
 
@@ -121,6 +122,7 @@ class BlockEscapePlayViewModel(
     requestedDifficulty: Difficulty,
     resume: Boolean,
     journey: JourneyRequest?,
+    puzzles: BlockEscapePuzzles = BlockEscapePuzzleBank,
 ) : ViewModel() {
 
     private val controller = PuzzleSessionController(
@@ -128,7 +130,7 @@ class BlockEscapePlayViewModel(
         sessionStore = sessionRepository,
         statsStore = statsRepository,
         historyStore = historyRepository,
-        adapter = BlockEscapePuzzleAdapter(files, historyRepository),
+        adapter = BlockEscapePuzzleAdapter(files, historyRepository, puzzles),
         isAppForeground = appForeground::isForeground,
         animationsEnabled = motion::animationsEnabled,
         journeyStore = journeyStore,

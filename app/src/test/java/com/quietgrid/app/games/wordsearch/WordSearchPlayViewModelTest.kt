@@ -3,7 +3,6 @@ package com.quietgrid.app.games.wordsearch
 import com.quietgrid.app.platform.BundledFiles
 import com.quietgrid.app.platform.MotionSettings
 import com.quietgrid.app.session.AppForeground
-import android.content.Context
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.data.AppSettings
@@ -18,24 +17,18 @@ import com.quietgrid.engine.wordsearch.WSCellRef
 import com.quietgrid.engine.wordsearch.WSHiddenWord
 import com.quietgrid.engine.wordsearch.WSWordEntry
 import com.quietgrid.engine.wordsearch.WordSearchPuzzleEntry
-import io.mockk.coEvery
-import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
-import io.mockk.mockkObject
-import io.mockk.unmockkObject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
@@ -55,17 +48,7 @@ class WordSearchPlayViewModelTest {
         hiddenWord = WSHiddenWord(word = "cat", clue = "a pet", positions = listOf(WSCellRef(0, 0), WSCellRef(0, 1), WSCellRef(0, 2))),
     )
 
-    @Before
-    fun setUp() {
-        mockkObject(WordSearchPuzzleBank)
-        coEvery { WordSearchPuzzleBank.randomPuzzle(any(), any(), any(), any(), any()) } returns puzzleEntry
-        coEvery { WordSearchPuzzleBank.halloweenPuzzle(any(), any(), any(), any()) } returns null
-    }
-
-    @After
-    fun tearDown() {
-        unmockkObject(WordSearchPuzzleBank)
-    }
+    private val puzzles = FakeWordSearchPuzzles(listOf(puzzleEntry))
 
     private fun newViewModel(
         sessionStore: FakeSessionStore = FakeSessionStore(),
@@ -78,6 +61,7 @@ class WordSearchPlayViewModelTest {
         every { themePreferencesRepository.excludedThemes(any(), any()) } returns flowOf(excludedThemes)
         return WordSearchPlayViewModel(
             mockk<BundledFiles>(relaxed = true), sessionStore, statsStore, FakeHistoryStore(), settingsRepository, themePreferencesRepository, FakeBadgeStore(), AppForeground { false }, MotionSettings { false }, Difficulty.EASY, resume = false, dailyDate = null,
+            puzzles = puzzles,
         )
     }
 
@@ -168,8 +152,10 @@ class WordSearchPlayViewModelTest {
 
     @Test
     fun `fresh puzzle is drawn without the excluded themes`() {
-        newViewModel(excludedThemes = setOf("animals"))
+        puzzles.entries = listOf(puzzleEntry, puzzleEntry.copy(id = "test-food", themeId = "food"))
 
-        coVerify { WordSearchPuzzleBank.randomPuzzle(any(), any(), Difficulty.EASY, any(), setOf("animals")) }
+        val viewModel = newViewModel(excludedThemes = setOf("animals"))
+
+        assertEquals("food", viewModel.session?.puzzle?.themeId)
     }
 }

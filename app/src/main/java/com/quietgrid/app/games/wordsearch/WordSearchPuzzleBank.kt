@@ -47,11 +47,23 @@ internal fun decodeWordSearchPool(open: () -> Source, locale: String, difficulty
         .map { it.toPuzzleEntry(difficulty) }
 }
 
-object WordSearchPuzzleBank {
+interface WordSearchPuzzles {
+    suspend fun dailyPool(files: BundledFiles, locale: String, difficulty: Difficulty): List<WordSearchPuzzleEntry>
+    suspend fun randomPuzzle(
+        files: BundledFiles,
+        locale: String,
+        difficulty: Difficulty,
+        recentlyPlayedIds: Set<String> = emptySet(),
+        excludedThemes: Set<String> = emptySet(),
+    ): WordSearchPuzzleEntry?
+    suspend fun halloweenPuzzle(files: BundledFiles, locale: String, difficulty: Difficulty, playedIds: Set<String>): WordSearchPuzzleEntry?
+}
+
+object WordSearchPuzzleBank : WordSearchPuzzles {
     private val cache = HashMap<String, List<WordSearchPuzzleEntry>>()
     private val cacheLock = Mutex()
 
-    suspend fun dailyPool(files: BundledFiles, locale: String, difficulty: Difficulty): List<WordSearchPuzzleEntry> {
+    override suspend fun dailyPool(files: BundledFiles, locale: String, difficulty: Difficulty): List<WordSearchPuzzleEntry> {
         val key = "${difficulty.key}:$locale"
         cacheLock.withLock { cache[key] }?.let { return it }
         return withContext(Dispatchers.IO) {
@@ -63,12 +75,12 @@ object WordSearchPuzzleBank {
     suspend fun dailyPoolSize(files: BundledFiles, locale: String, difficulty: Difficulty): Int =
         themeCounts(files, locale).sumOf { it.perTier[difficulty] ?: 0 }
 
-    suspend fun randomPuzzle(
+    override suspend fun randomPuzzle(
         files: BundledFiles,
         locale: String,
         difficulty: Difficulty,
-        recentlyPlayedIds: Set<String> = emptySet(),
-        excludedThemes: Set<String> = emptySet(),
+        recentlyPlayedIds: Set<String>,
+        excludedThemes: Set<String>,
     ): WordSearchPuzzleEntry? {
         val pool = filterPoolByThemes(dailyPool(files, locale, difficulty), excludedThemes) { it.themeId }
         if (pool.isEmpty()) return null
@@ -79,7 +91,7 @@ object WordSearchPuzzleBank {
     suspend fun themeCounts(files: BundledFiles, locale: String): List<ThemeCount> =
         themeCountsForLocale(ThemeCountIndex.forGame(files, "wordsearch"), locale, fallbackToAllLocales = true)
 
-    suspend fun halloweenPuzzle(files: BundledFiles, locale: String, difficulty: Difficulty, playedIds: Set<String>): WordSearchPuzzleEntry? {
+    override suspend fun halloweenPuzzle(files: BundledFiles, locale: String, difficulty: Difficulty, playedIds: Set<String>): WordSearchPuzzleEntry? {
         val key = "halloween:${difficulty.key}:$locale"
         val pool = cacheLock.withLock { cache[key] } ?: withContext(Dispatchers.IO) {
             decodeWordSearchPool({ files.open("wordsearch_halloween_puzzles_${difficulty.key}.json") }, locale, difficulty.key)

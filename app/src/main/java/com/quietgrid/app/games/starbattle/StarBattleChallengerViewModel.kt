@@ -22,6 +22,7 @@ class StarBattleChallengerViewModel(
     statsStore: StatsStore,
     historyStore: PlayHistoryStore,
     appForeground: AppForeground,
+    private val puzzles: StarBattlePuzzles = StarBattlePuzzleBank,
 ) : ViewModel() {
 
     private val controller = ChallengerRunController<StarBattleChallengerSession>(
@@ -41,7 +42,7 @@ class StarBattleChallengerViewModel(
 
     init {
         viewModelScope.launch {
-            val firstPuzzle = StarBattlePuzzleBank.randomPuzzle(files, Difficulty.EASY)
+            val firstPuzzle = puzzles.randomPuzzle(files, Difficulty.EASY)
             if (firstPuzzle != null) {
                 controller.start(createInitialStarBattleChallengerSession(firstPuzzle))
             }
@@ -74,7 +75,7 @@ class StarBattleChallengerViewModel(
                 controller.session = withOpen
                 val (nextTier, nextSolvesInTier) = challengerTierAfterSolve(STARBATTLE_CHALLENGER_CONFIG, current.tier, current.solvesInTier)
                 viewModelScope.launch {
-                    val nextPuzzle = StarBattlePuzzleBank.randomPuzzle(files, nextTier, withOpen.servedPuzzleIds)
+                    val nextPuzzle = puzzles.randomPuzzle(files, nextTier, withOpen.servedPuzzleIds)
                     if (nextPuzzle == null) {
                         val credited = withOpen.creditSolve(starBattleChallengerPuzzleScore(withOpen))
                         controller.finalizeRun(credited, "bank_exhausted")

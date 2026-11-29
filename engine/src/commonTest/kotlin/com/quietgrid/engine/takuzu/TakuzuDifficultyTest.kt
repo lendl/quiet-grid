@@ -2,7 +2,7 @@ package com.quietgrid.engine.takuzu
 
 import com.quietgrid.engine.core.Difficulty
 import kotlin.test.assertEquals
-import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
 import kotlin.test.Test
 
 class TakuzuDifficultyTest {
@@ -26,14 +26,14 @@ class TakuzuDifficultyTest {
     }
 
     @Test
-    fun `computeTakuzuDifficultyScore and classifyTakuzuDifficulty produce a bucket for an easy puzzle`() {
+    fun `a board missing only its corner pair needs line completion and grades medium`() {
         val givens: TakuzuGrid = solution.mapIndexed { r, row ->
             row.mapIndexed { c, v -> if (r == 5 && c >= 4) null else v }
         }
         val metrics = analyzeTakuzuDifficulty(givens, solution)
         val score = computeTakuzuDifficultyScore(6, metrics)
-        val difficulty = classifyTakuzuDifficulty(6, metrics, score)
-        assertNotNull(difficulty)
+        assertTrue(metrics.tipUsageCounts.completeLines > 0, "corner pair solved without completing a line")
+        assertEquals(Difficulty.MEDIUM, classifyTakuzuDifficulty(6, metrics, score))
     }
 
     @Test
