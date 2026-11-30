@@ -11,6 +11,7 @@ out=$2
 ios18_mode=${IOS18:-optional}
 bundle_id=com.quietgrid.app
 mkdir -p "$out"
+out=$(cd "$out" && pwd)
 
 json=$(xcrun simctl list devices available --json)
 runtimes=$(echo "$json" | jq -r '.devices | keys[] | select(contains(".iOS-"))' | sort -V)
@@ -19,6 +20,29 @@ ios18=$(echo "$runtimes" | grep '\.iOS-18-' | tail -1 || true)
 
 pick() {
   echo "$json" | jq -r --arg rt "$1" --arg prefix "$2" '[.devices[$rt][]? | select(.name | startswith($prefix)) | .udid] | first // empty'
+}
+
+collect_crash_evidence() {
+  local label=$1 udid=$2
+  local container prefs
+  container=$(xcrun simctl get_app_container "$udid" "$bundle_id" data 2>/dev/null || true)
+  prefs="$container/Library/Preferences/$bundle_id.plist"
+  if [ -n "$container" ] && [ -f "$prefs" ]; then
+    plutil -p "$prefs" > "$out/$label-user-defaults.txt" 2>&1 || true
+  fi
+  xcrun simctl spawn "$udid" log show --last 3m --style compact \
+    --predicate 'process == "QuietGrid" OR eventMessage CONTAINS "com.quietgrid.app"' \
+    > "$out/$label-system.log" 2>&1 || true
+  find "$HOME/Library/Logs/DiagnosticReports" -name 'QuietGrid*' -mmin -10 -exec cp {} "$out/" \; 2>/dev/null || true
+  echo "::group::$label app stderr (last 80 lines)"
+  tail -n 80 "$out/$label-stderr.log" 2>/dev/null || echo "no stderr captured"
+  echo "::endgroup::"
+  echo "::group::$label recorded crash report"
+  grep -A 60 'crash_report_text' "$out/$label-user-defaults.txt" 2>/dev/null || echo "no crash report in user defaults"
+  echo "::endgroup::"
+  echo "::group::$label crash report files"
+  ls -la "$out"/QuietGrid* 2>/dev/null || echo "no .ips crash report found"
+  echo "::endgroup::"
 }
 
 shoot() {
@@ -42,13 +66,14 @@ shoot() {
   xcrun simctl bootstatus "$udid" -b
   xcrun simctl install "$udid" "$app"
   local launched pid
-  launched=$(xcrun simctl launch "$udid" "$bundle_id" ${@+"$@"})
+  launched=$(xcrun simctl launch --stdout="$out/$label-stdout.log" --stderr="$out/$label-stderr.log" "$udid" "$bundle_id" ${@+"$@"})
   pid=${launched##* }
   echo "$label: launched as pid $pid"
   sleep 15
   if ! kill -0 "$pid" 2>/dev/null; then
     echo "::error::$label: app is not running (pid $pid is gone)"
     xcrun simctl io "$udid" screenshot "$out/$label-not-running.png" || true
+    collect_crash_evidence "$label" "$udid"
     exit 1
   fi
   xcrun simctl io "$udid" screenshot "$out/$label.png"
