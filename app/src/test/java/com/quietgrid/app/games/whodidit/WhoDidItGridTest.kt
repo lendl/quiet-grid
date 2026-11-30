@@ -22,11 +22,11 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.test.core.app.ApplicationProvider
 import com.quietgrid.engine.whodidit.WhoDidItPuzzleEntry
 import com.quietgrid.engine.whodidit.WhoDidItRef
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
+import org.jetbrains.compose.resources.getSystemResourceEnvironment
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -45,7 +45,7 @@ class WhoDidItGridTest {
     val composeRule = createAndroidComposeRule<ComponentActivity>()
 
     private fun textFor(puzzle: WhoDidItPuzzleEntry) =
-        WhoDidItText(ApplicationProvider.getApplicationContext<android.content.Context>().resources, puzzle)
+        WhoDidItText(getSystemResourceEnvironment(), puzzle)
 
     private fun samplePuzzles(): List<WhoDidItPuzzleEntry> {
         val raw = javaClass.classLoader!!.getResource("whodidit_sample_puzzles.json")!!.readText()

@@ -24,7 +24,10 @@ private val bankJson = Json { ignoreUnknownKeys = true }
 class ArrowEscapeBankLookupTest {
 
     private val assets = mockk<AssetManager>().also {
-        every { it.open(any<String>()) } answers { File("../shared/src/commonMain/composeResources/files/${firstArg<String>()}").inputStream() }
+        every { it.open(any<String>()) } answers {
+            val name = firstArg<String>().removePrefix("composeResources/com.quietgrid.shared.resources/files/")
+            File("../shared/src/commonMain/composeResources/files/$name").inputStream()
+        }
     }
     private val context = mockk<Context>(relaxed = true).also {
         every { it.assets } returns assets

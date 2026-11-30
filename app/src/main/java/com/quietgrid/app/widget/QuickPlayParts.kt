@@ -44,12 +44,14 @@ import com.quietgrid.app.core.difficultyColor
 import com.quietgrid.app.data.ThemeMode
 import com.quietgrid.app.games.gameDifficultyLabelRes
 import com.quietgrid.app.platform.AppLocale
+import com.quietgrid.app.platform.getString
 import com.quietgrid.app.toIntent
 import com.quietgrid.app.ui.components.chunkyEdgeColor
 import com.quietgrid.app.ui.theme.ResolvedTheme
 import com.quietgrid.app.ui.theme.colorSchemeFor
 import com.quietgrid.app.ui.theme.fixedResolvedTheme
 import androidx.glance.color.ColorProvider as DayNightColorProvider
+import org.jetbrains.compose.resources.StringResource
 
 private const val MAX_ICON_PX = 384
 internal val BUTTON_EDGE = 5.dp
@@ -92,6 +94,8 @@ internal class QuickPlayUi(private val context: Context, themeMode: ThemeMode) {
     val text = QuickPlayTextRenderer(context)
 
     fun string(res: Int): String = localized.getString(res)
+
+    fun string(res: StringResource): String = localized.getString(res)
 
     fun title(gameId: GameId): String = string(GameCatalog.get(gameId).titleRes)
 

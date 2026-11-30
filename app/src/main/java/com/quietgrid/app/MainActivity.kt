@@ -2,6 +2,7 @@ package com.quietgrid.app
 
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.content.res.Resources
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
@@ -13,30 +14,27 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color as ComposeColor
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.quietgrid.app.data.ThemeMode
-import com.quietgrid.app.nav.AppNavHost
 import com.quietgrid.app.platform.AppLocale
-import com.quietgrid.app.ui.components.LocalHapticsEnabled
 import com.quietgrid.app.ui.components.LocalMotionSettings
-import com.quietgrid.app.ui.theme.QuietGridTheme
 import com.quietgrid.app.ui.theme.ResolvedTheme
-import com.quietgrid.app.ui.theme.fixedResolvedTheme
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 
 class MainActivity : ComponentActivity() {
     private val launchRequest = mutableStateOf<LaunchRequest?>(null)
@@ -50,6 +48,11 @@ class MainActivity : ComponentActivity() {
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(AppLocale.wrap(newBase))
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        AppLocale.reapplyDefault(this)
     }
 
     private fun launchThemeFor(mode: ThemeMode): Int = when (mode) {
@@ -75,50 +78,40 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             CompositionLocalProvider(LocalAppGraph provides appGraph, LocalMotionSettings provides appGraph.motionSettings) {
-                AppContent()
+                SplashThemeEffect()
+                Box(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
+                    QuietGridApp(
+                        launchRequest = launchRequest.value,
+                        onLaunchRequestHandled = { launchRequest.value = null },
+                        onThemeApplied = ::applyWindowTheme,
+                    )
+                }
             }
         }
     }
 
     @Composable
-    private fun AppContent() {
-        val loadedSettings by appGraph.settingsRepository.settings.collectAsStateWithLifecycle(initialValue = null)
-        val settings = loadedSettings ?: return
-        val systemDark = isSystemInDarkTheme()
-        val resolvedTheme = settings.themeMode.fixedResolvedTheme()
-            ?: if (systemDark) ResolvedTheme.DARK else ResolvedTheme.LIGHT
-
-        LaunchedEffect(settings.themeMode) {
+    private fun SplashThemeEffect() {
+        val themeModes = remember { appGraph.settingsRepository.settings.map { it.themeMode }.distinctUntilChanged() }
+        val themeMode by themeModes.collectAsStateWithLifecycle(initialValue = null)
+        val mode = themeMode ?: return
+        LaunchedEffect(mode) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                splashScreen.setSplashScreenTheme(launchThemeFor(settings.themeMode))
+                splashScreen.setSplashScreenTheme(launchThemeFor(mode))
             }
         }
+    }
 
-        LaunchedEffect(resolvedTheme) {
-            val useDarkIcons = resolvedTheme != ResolvedTheme.DARK &&
-                resolvedTheme != ResolvedTheme.COFFEE &&
-                resolvedTheme != ResolvedTheme.DRACULA
-            WindowCompat.getInsetsController(window, window.decorView).apply {
-                isAppearanceLightStatusBars = useDarkIcons
-                isAppearanceLightNavigationBars = useDarkIcons
-            }
+    private fun applyWindowTheme(resolvedTheme: ResolvedTheme, background: ComposeColor) {
+        val useDarkIcons = resolvedTheme != ResolvedTheme.DARK &&
+            resolvedTheme != ResolvedTheme.COFFEE &&
+            resolvedTheme != ResolvedTheme.DRACULA
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = useDarkIcons
+            isAppearanceLightNavigationBars = useDarkIcons
         }
-
-        QuietGridTheme(resolvedTheme = resolvedTheme) {
-            val windowBackground = MaterialTheme.colorScheme.background.toArgb()
-            SideEffect {
-                window.setBackgroundDrawable(ColorDrawable(windowBackground))
-                firstFrameReady = true
-            }
-            CompositionLocalProvider(LocalHapticsEnabled provides settings.hapticsEnabled) {
-                Box(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
-                    AppNavHost(
-                        launchRequest = launchRequest.value,
-                        onLaunchRequestHandled = { launchRequest.value = null },
-                    )
-                }
-            }
-        }
+        window.setBackgroundDrawable(ColorDrawable(background.toArgb()))
+        firstFrameReady = true
     }
 
     private fun holdFirstDrawUntilReady() {

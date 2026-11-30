@@ -709,7 +709,7 @@
     <string name="wordsearch_tip_1_body">Encontre iniciais incomuns na grade primeiro e depois expanda em todas as direções permitidas.</string>
     <string name="wordsearch_tip_2_title">Confirme uma linha por vez</string>
     <string name="wordsearch_tip_2_body">Comece uma seleção, arraste até o ponto final e confirme. Iniciar uma nova seleção substitui a temporária.</string>
-    <string name="wordsearch_how_to_play_scoring">Começa em 15.000 e cai enquanto o cronômetro corre. Cada palavra não encontrada quando você resolve a palavra escondida soma um bônus de 300 pontos. Cada toque errado na palavra escondida custa 500 pontos e 10%% de precisão.</string>
+    <string name="wordsearch_how_to_play_scoring">Começa em 15.000 e cai enquanto o cronômetro corre. Cada palavra não encontrada quando você resolve a palavra escondida soma um bônus de 300 pontos. Cada toque errado na palavra escondida custa 500 pontos e 10% de precisão.</string>
     <string name="wordsearch_loss_abandoned_title">Sessão de Caça-Palavras encerrada</string>
     <string name="wordsearch_loss_abandoned_body">Você encerrou esta sessão de Caça-Palavras antes de encontrar todas as palavras listadas e a palavra escondida.</string>
 
@@ -1009,7 +1009,7 @@
     <string name="mix_entry_remove_content_description">Remover</string>
     <string name="mix_entry_increase_content_description">Aumentar chance</string>
     <string name="mix_entry_decrease_content_description">Diminuir chance</string>
-    <string name="mix_share_percent">%1$d%%</string>
+    <string name="mix_share_percent">%1$d%</string>
     <string name="mix_entry_challenger_chip">Desafiante</string>
     <string name="mix_delete_button">Excluir Combinado</string>
     <string name="mix_delete_confirm_title">Excluir este combinado?</string>
@@ -1335,14 +1335,14 @@
     <string name="journey_goal_met">Cumprido</string>
     <string name="journey_goal_missed">Não cumprido</string>
     <plurals name="journey_hints">
-        <item quantity="one">%d dica</item>
-        <item quantity="many">%d dicas</item>
-        <item quantity="other">%d dicas</item>
+        <item quantity="one">%1$d dica</item>
+        <item quantity="many">%1$d dicas</item>
+        <item quantity="other">%1$d dicas</item>
     </plurals>
     <plurals name="journey_mistakes">
-        <item quantity="one">%d erro</item>
-        <item quantity="many">%d erros</item>
-        <item quantity="other">%d erros</item>
+        <item quantity="one">%1$d erro</item>
+        <item quantity="many">%1$d erros</item>
+        <item quantity="other">%1$d erros</item>
     </plurals>
     <plurals name="journey_chapter_stop_count">
         <item quantity="one">%1$d parada</item>
@@ -1393,7 +1393,7 @@
     <string name="links_rule_3_body">No final, todas as casas precisam fazer parte de um cano.</string>
     <string name="links_pairs_done">Pares %1$d / %2$d</string>
     <string name="links_moves">Movimentos %1$d</string>
-    <string name="links_filled">%1$d%% preenchido</string>
+    <string name="links_filled">%1$d% preenchido</string>
     <string name="links_hint_content_description">Desenhar um par</string>
     <string name="blockescape_title">Escape dos Blocos</string>
     <string name="blockescape_tagline">Afaste os blocos e liberte o bloco coral</string>

@@ -1,6 +1,7 @@
 package com.quietgrid.app.widget
 
 import android.content.Context
+import android.content.res.AssetManager
 import android.graphics.Bitmap
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Canvas
@@ -12,6 +13,8 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.font.createFontFamilyResolver
 import androidx.compose.ui.text.style.LineHeightStyle
@@ -23,17 +26,25 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
-import com.quietgrid.app.ui.theme.PlusJakartaSans
 
 data class QuickPlayLabel(val bitmap: Bitmap, val width: Dp, val height: Dp)
 
 private const val MIN_FIT_SP = 10f
 private const val FIT_STEP_SP = 1f
 private const val LINE_HEIGHT_RATIO = 1.22f
+private const val SHARED_FONTS = "composeResources/com.quietgrid.shared.resources/font/"
+
+internal fun plusJakartaSans(assets: AssetManager): FontFamily = FontFamily(
+    Font("${SHARED_FONTS}plus_jakarta_sans_regular.ttf", assets, FontWeight.Normal),
+    Font("${SHARED_FONTS}plus_jakarta_sans_medium.ttf", assets, FontWeight.Medium),
+    Font("${SHARED_FONTS}plus_jakarta_sans_bold.ttf", assets, FontWeight.Bold),
+    Font("${SHARED_FONTS}plus_jakarta_sans_extrabold.ttf", assets, FontWeight.ExtraBold),
+)
 
 class QuickPlayTextRenderer(context: Context) {
     private val density = Density(context)
     private val measurer = TextMeasurer(createFontFamilyResolver(context), density, LayoutDirection.Ltr)
+    private val fontFamily = plusJakartaSans(context.assets)
 
     fun render(
         text: String,
@@ -78,7 +89,7 @@ class QuickPlayTextRenderer(context: Context) {
         }
 
     private fun textStyle(sizeSp: Float, weight: FontWeight, align: TextAlign) = TextStyle(
-        fontFamily = PlusJakartaSans,
+        fontFamily = fontFamily,
         fontWeight = weight,
         fontSize = sizeSp.sp,
         lineHeight = (sizeSp * LINE_HEIGHT_RATIO).sp,

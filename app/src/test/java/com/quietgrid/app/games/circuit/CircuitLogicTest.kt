@@ -4,11 +4,19 @@ import com.quietgrid.engine.circuit.CIRCUIT_DOWN
 import com.quietgrid.engine.circuit.CIRCUIT_LEFT
 import com.quietgrid.engine.circuit.CIRCUIT_RIGHT
 import com.quietgrid.engine.circuit.CIRCUIT_UP
-import com.quietgrid.app.R
 import com.quietgrid.engine.circuit.CircuitHint
 import com.quietgrid.engine.circuit.CircuitPuzzleEntry
 import com.quietgrid.engine.circuit.CircuitTechnique
 import com.quietgrid.engine.circuit.rotateCircuitMask
+import com.quietgrid.shared.resources.Res
+import com.quietgrid.shared.resources.circuit_hint_body_dead_end
+import com.quietgrid.shared.resources.circuit_hint_body_edge_match
+import com.quietgrid.shared.resources.circuit_hint_body_fallback
+import com.quietgrid.shared.resources.circuit_hint_body_mistake
+import com.quietgrid.shared.resources.circuit_hint_body_no_loop
+import com.quietgrid.shared.resources.circuit_hint_body_what_if
+import com.quietgrid.shared.resources.circuit_hint_title_mistake
+import com.quietgrid.shared.resources.circuit_hint_title_turn
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -82,14 +90,14 @@ class CircuitLogicTest {
 
     @Test
     fun `hint copy picks one body per technique and the mistake and fallback cases`() {
-        assertEquals(R.string.circuit_hint_body_edge_match, circuitHintBodyRes(CircuitHint(0, 0, CircuitTechnique.EDGE_MATCH, false)))
-        assertEquals(R.string.circuit_hint_body_no_loop, circuitHintBodyRes(CircuitHint(0, 0, CircuitTechnique.NO_LOOP, false)))
-        assertEquals(R.string.circuit_hint_body_dead_end, circuitHintBodyRes(CircuitHint(0, 0, CircuitTechnique.DEAD_END, false)))
-        assertEquals(R.string.circuit_hint_body_what_if, circuitHintBodyRes(CircuitHint(0, 0, CircuitTechnique.CONTRADICTION, false)))
-        assertEquals(R.string.circuit_hint_body_mistake, circuitHintBodyRes(CircuitHint(0, 0, null, true)))
-        assertEquals(R.string.circuit_hint_body_fallback, circuitHintBodyRes(CircuitHint(0, 0, null, false)))
-        assertEquals(R.string.circuit_hint_title_mistake, circuitHintTitleRes(CircuitHint(0, 0, null, true)))
-        assertEquals(R.string.circuit_hint_title_turn, circuitHintTitleRes(CircuitHint(0, 0, CircuitTechnique.EDGE_MATCH, false)))
+        assertEquals(Res.string.circuit_hint_body_edge_match, circuitHintBodyRes(CircuitHint(0, 0, CircuitTechnique.EDGE_MATCH, false)))
+        assertEquals(Res.string.circuit_hint_body_no_loop, circuitHintBodyRes(CircuitHint(0, 0, CircuitTechnique.NO_LOOP, false)))
+        assertEquals(Res.string.circuit_hint_body_dead_end, circuitHintBodyRes(CircuitHint(0, 0, CircuitTechnique.DEAD_END, false)))
+        assertEquals(Res.string.circuit_hint_body_what_if, circuitHintBodyRes(CircuitHint(0, 0, CircuitTechnique.CONTRADICTION, false)))
+        assertEquals(Res.string.circuit_hint_body_mistake, circuitHintBodyRes(CircuitHint(0, 0, null, true)))
+        assertEquals(Res.string.circuit_hint_body_fallback, circuitHintBodyRes(CircuitHint(0, 0, null, false)))
+        assertEquals(Res.string.circuit_hint_title_mistake, circuitHintTitleRes(CircuitHint(0, 0, null, true)))
+        assertEquals(Res.string.circuit_hint_title_turn, circuitHintTitleRes(CircuitHint(0, 0, CircuitTechnique.EDGE_MATCH, false)))
     }
 
     @Test

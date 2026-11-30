@@ -32,6 +32,10 @@ import com.quietgrid.app.core.GameId
 import com.quietgrid.app.data.GamePlayPreferences
 import com.quietgrid.app.data.ScreenRotation
 import com.quietgrid.app.ui.components.QuickStartContent
+import com.quietgrid.shared.resources.Res
+import com.quietgrid.shared.resources.minesweeper_quickstart_bullet_1
+import com.quietgrid.shared.resources.minesweeper_quickstart_goal
+import com.quietgrid.shared.resources.minesweeper_quickstart_hook
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -220,9 +224,9 @@ class GamePlayScaffoldTest {
                     onBack = {},
                     onEndPuzzle = {},
                     rulesContent = QuickStartContent(
-                        goalRes = R.string.minesweeper_quickstart_goal,
-                        bulletRes = listOf(R.string.minesweeper_quickstart_bullet_1),
-                        hookRes = R.string.minesweeper_quickstart_hook,
+                        goalRes = Res.string.minesweeper_quickstart_goal,
+                        bulletRes = listOf(Res.string.minesweeper_quickstart_bullet_1),
+                        hookRes = Res.string.minesweeper_quickstart_hook,
                     ),
                     board = { Box(Modifier.fillMaxSize()) },
                 )

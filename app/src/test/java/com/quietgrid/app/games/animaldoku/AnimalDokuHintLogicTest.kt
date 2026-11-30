@@ -1,12 +1,33 @@
 package com.quietgrid.app.games.animaldoku
 
-import com.quietgrid.app.R
 import com.quietgrid.engine.animaldoku.AnimalDokuHint
 import com.quietgrid.engine.animaldoku.AnimalDokuPuzzleEntry
 import com.quietgrid.engine.animaldoku.AnimalDokuStep
 import com.quietgrid.engine.animaldoku.AnimalDokuTechnique
 import com.quietgrid.engine.animaldoku.AnimalDokuUnit
 import com.quietgrid.engine.animaldoku.AnimalDokuUnitKind
+import com.quietgrid.shared.resources.Res
+import com.quietgrid.shared.resources.animaldoku_chain_conclusion_body
+import com.quietgrid.shared.resources.animaldoku_chain_conclusion_title
+import com.quietgrid.shared.resources.animaldoku_chain_forced_again_title
+import com.quietgrid.shared.resources.animaldoku_chain_forced_body
+import com.quietgrid.shared.resources.animaldoku_chain_forced_title
+import com.quietgrid.shared.resources.animaldoku_chain_stuck_body
+import com.quietgrid.shared.resources.animaldoku_chain_stuck_title
+import com.quietgrid.shared.resources.animaldoku_chain_suppose_body
+import com.quietgrid.shared.resources.animaldoku_chain_suppose_title
+import com.quietgrid.shared.resources.animaldoku_hint_chain_body
+import com.quietgrid.shared.resources.animaldoku_hint_chain_long_body
+import com.quietgrid.shared.resources.animaldoku_hint_confined_to_line_body
+import com.quietgrid.shared.resources.animaldoku_hint_last_spot_body
+import com.quietgrid.shared.resources.animaldoku_hint_line_confined_to_region_body
+import com.quietgrid.shared.resources.animaldoku_hint_lines_fill_regions_body
+import com.quietgrid.shared.resources.animaldoku_hint_regions_fill_lines_body
+import com.quietgrid.shared.resources.animaldoku_technique_chain
+import com.quietgrid.shared.resources.animaldoku_technique_group
+import com.quietgrid.shared.resources.animaldoku_technique_last_spot
+import com.quietgrid.shared.resources.animaldoku_technique_pairing
+import com.quietgrid.shared.resources.animaldoku_technique_triple
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -64,19 +85,19 @@ class AnimalDokuHintLogicTest {
     @Test
     fun `chain frame copy names the unit each frame is about`() {
         assertEquals(
-            AnimalDokuHintCopy(R.string.animaldoku_chain_suppose_title, R.string.animaldoku_chain_suppose_body),
+            AnimalDokuHintCopy(Res.string.animaldoku_chain_suppose_title, Res.string.animaldoku_chain_suppose_body),
             animalDokuChainFrameCopy(CHAIN_HINT, 0),
         )
         assertEquals(
-            AnimalDokuHintCopy(R.string.animaldoku_chain_forced_title, R.string.animaldoku_chain_forced_body, listOf(listOf(row(2)))),
+            AnimalDokuHintCopy(Res.string.animaldoku_chain_forced_title, Res.string.animaldoku_chain_forced_body, listOf(listOf(row(2)))),
             animalDokuChainFrameCopy(CHAIN_HINT, 1),
         )
         assertEquals(
-            AnimalDokuHintCopy(R.string.animaldoku_chain_stuck_title, R.string.animaldoku_chain_stuck_body, listOf(listOf(region(3)))),
+            AnimalDokuHintCopy(Res.string.animaldoku_chain_stuck_title, Res.string.animaldoku_chain_stuck_body, listOf(listOf(region(3)))),
             animalDokuChainFrameCopy(CHAIN_HINT, 2),
         )
         assertEquals(
-            AnimalDokuHintCopy(R.string.animaldoku_chain_conclusion_title, R.string.animaldoku_chain_conclusion_body),
+            AnimalDokuHintCopy(Res.string.animaldoku_chain_conclusion_title, Res.string.animaldoku_chain_conclusion_body),
             animalDokuChainFrameCopy(CHAIN_HINT, 3),
         )
     }
@@ -88,8 +109,8 @@ class AnimalDokuHintLogicTest {
                 it.copy(forced = it.forced + AnimalDokuStep.Placement(4, 4, AnimalDokuTechnique.SINGLETON, column(4)), chainDepth = 3)
             },
         )
-        assertEquals(R.string.animaldoku_chain_forced_title, animalDokuChainFrameCopy(longer, 1).titleRes)
-        assertEquals(R.string.animaldoku_chain_forced_again_title, animalDokuChainFrameCopy(longer, 2).titleRes)
+        assertEquals(Res.string.animaldoku_chain_forced_title, animalDokuChainFrameCopy(longer, 1).titleRes)
+        assertEquals(Res.string.animaldoku_chain_forced_again_title, animalDokuChainFrameCopy(longer, 2).titleRes)
     }
 
     @Test
@@ -200,34 +221,34 @@ class AnimalDokuHintLogicTest {
     fun `placement copy names its unit`() {
         val hint = AnimalDokuHint.Deduction(AnimalDokuStep.Placement(2, 4, AnimalDokuTechnique.SINGLETON, column(4)), setOf(2 to 4))
         assertEquals(
-            AnimalDokuHintCopy(R.string.animaldoku_technique_last_spot, R.string.animaldoku_hint_last_spot_body, listOf(listOf(column(4)))),
+            AnimalDokuHintCopy(Res.string.animaldoku_technique_last_spot, Res.string.animaldoku_hint_last_spot_body, listOf(listOf(column(4)))),
             animalDokuHintCopy(hint),
         )
     }
 
     @Test
     fun `elimination copy picks the sentence for the source and target shape`() {
-        assertEquals(R.string.animaldoku_hint_confined_to_line_body, animalDokuHintCopy(elimination(listOf(region(0)), listOf(row(3)))).bodyRes)
-        assertEquals(R.string.animaldoku_hint_regions_fill_lines_body, animalDokuHintCopy(elimination(listOf(region(0), region(3)), listOf(row(2), row(3)))).bodyRes)
-        assertEquals(R.string.animaldoku_hint_line_confined_to_region_body, animalDokuHintCopy(elimination(listOf(row(3)), listOf(region(3)))).bodyRes)
-        assertEquals(R.string.animaldoku_hint_lines_fill_regions_body, animalDokuHintCopy(elimination(listOf(column(0), column(1)), listOf(region(1), region(4)))).bodyRes)
+        assertEquals(Res.string.animaldoku_hint_confined_to_line_body, animalDokuHintCopy(elimination(listOf(region(0)), listOf(row(3)))).bodyRes)
+        assertEquals(Res.string.animaldoku_hint_regions_fill_lines_body, animalDokuHintCopy(elimination(listOf(region(0), region(3)), listOf(row(2), row(3)))).bodyRes)
+        assertEquals(Res.string.animaldoku_hint_line_confined_to_region_body, animalDokuHintCopy(elimination(listOf(row(3)), listOf(region(3)))).bodyRes)
+        assertEquals(Res.string.animaldoku_hint_lines_fill_regions_body, animalDokuHintCopy(elimination(listOf(column(0), column(1)), listOf(region(1), region(4)))).bodyRes)
         assertEquals(listOf(listOf(row(3)), listOf(region(3))), animalDokuHintCopy(elimination(listOf(row(3)), listOf(region(3)))).unitArgs)
     }
 
     @Test
     fun `chain copy names the unit left without room and mentions forced animals only for longer chains`() {
         val short = animalDokuHintCopy(elimination(listOf(row(4)), emptyList(), AnimalDokuTechnique.CHAIN, chainDepth = 1))
-        assertEquals(R.string.animaldoku_technique_chain, short.titleRes)
-        assertEquals(R.string.animaldoku_hint_chain_body, short.bodyRes)
+        assertEquals(Res.string.animaldoku_technique_chain, short.titleRes)
+        assertEquals(Res.string.animaldoku_hint_chain_body, short.bodyRes)
         assertEquals(listOf(listOf(row(4))), short.unitArgs)
         val long = animalDokuHintCopy(elimination(listOf(region(2)), emptyList(), AnimalDokuTechnique.CHAIN, chainDepth = 3))
-        assertEquals(R.string.animaldoku_hint_chain_long_body, long.bodyRes)
+        assertEquals(Res.string.animaldoku_hint_chain_long_body, long.bodyRes)
     }
 
     @Test
     fun `pairing sizes get their own titles`() {
-        assertEquals(R.string.animaldoku_technique_pairing, animalDokuHintCopy(elimination(listOf(region(0), region(3)), listOf(row(2), row(3)), AnimalDokuTechnique.PAIRING_2)).titleRes)
-        assertEquals(R.string.animaldoku_technique_triple, animalDokuHintCopy(elimination(listOf(region(0), region(3)), listOf(row(2), row(3)), AnimalDokuTechnique.PAIRING_3)).titleRes)
-        assertEquals(R.string.animaldoku_technique_group, animalDokuHintCopy(elimination(listOf(region(0), region(3)), listOf(row(2), row(3)), AnimalDokuTechnique.PAIRING_4_PLUS)).titleRes)
+        assertEquals(Res.string.animaldoku_technique_pairing, animalDokuHintCopy(elimination(listOf(region(0), region(3)), listOf(row(2), row(3)), AnimalDokuTechnique.PAIRING_2)).titleRes)
+        assertEquals(Res.string.animaldoku_technique_triple, animalDokuHintCopy(elimination(listOf(region(0), region(3)), listOf(row(2), row(3)), AnimalDokuTechnique.PAIRING_3)).titleRes)
+        assertEquals(Res.string.animaldoku_technique_group, animalDokuHintCopy(elimination(listOf(region(0), region(3)), listOf(row(2), row(3)), AnimalDokuTechnique.PAIRING_4_PLUS)).titleRes)
     }
 }

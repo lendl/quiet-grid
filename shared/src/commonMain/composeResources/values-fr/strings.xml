@@ -666,7 +666,7 @@
     <string name="wordsearch_tip_1_body">Trouve d'abord les initiales rares dans la grille, puis étends dans toutes les directions autorisées.</string>
     <string name="wordsearch_tip_2_title">Termine une ligne à la fois</string>
     <string name="wordsearch_tip_2_body">Commence une sélection, fais glisser jusqu'au point final, puis valide. Démarrer une nouvelle sélection remplace la temporaire.</string>
-    <string name="wordsearch_how_to_play_scoring">Commence à 15 000 et diminue pendant que le temps s'écoule. Chaque mot non trouvé au moment de résoudre le mot caché ajoute un bonus de 300 points. Chaque mauvaise case du mot caché coûte 500 points et 10 %% de précision.</string>
+    <string name="wordsearch_how_to_play_scoring">Commence à 15 000 et diminue pendant que le temps s'écoule. Chaque mot non trouvé au moment de résoudre le mot caché ajoute un bonus de 300 points. Chaque mauvaise case du mot caché coûte 500 points et 10 % de précision.</string>
     <string name="wordsearch_loss_abandoned_title">Partie de mots mêlés terminée</string>
     <string name="wordsearch_loss_abandoned_body">Vous avez quitté cette partie de mots mêlés avant d'avoir résolu tous les mots et le mot caché.</string>
 
@@ -997,7 +997,7 @@
     <string name="mix_entry_remove_content_description">Retirer</string>
     <string name="mix_entry_increase_content_description">Augmenter la probabilité</string>
     <string name="mix_entry_decrease_content_description">Réduire la probabilité</string>
-    <string name="mix_share_percent">%1$d %%</string>
+    <string name="mix_share_percent">%1$d %</string>
     <string name="mix_entry_challenger_chip">Challenger</string>
     <string name="mix_delete_button">Supprimer le Mix</string>
     <string name="mix_delete_confirm_title">Supprimer ce mix ?</string>
@@ -1294,14 +1294,14 @@
     <string name="journey_goal_met">Atteint</string>
     <string name="journey_goal_missed">Non atteint</string>
     <plurals name="journey_hints">
-        <item quantity="one">%d indice</item>
-        <item quantity="many">%d indices</item>
-        <item quantity="other">%d indices</item>
+        <item quantity="one">%1$d indice</item>
+        <item quantity="many">%1$d indices</item>
+        <item quantity="other">%1$d indices</item>
     </plurals>
     <plurals name="journey_mistakes">
-        <item quantity="one">%d erreur</item>
-        <item quantity="many">%d erreurs</item>
-        <item quantity="other">%d erreurs</item>
+        <item quantity="one">%1$d erreur</item>
+        <item quantity="many">%1$d erreurs</item>
+        <item quantity="other">%1$d erreurs</item>
     </plurals>
     <plurals name="journey_chapter_stop_count">
         <item quantity="one">%1$d étape</item>
@@ -1352,7 +1352,7 @@
     <string name="links_rule_3_body">À la fin, chaque case doit faire partie d'un tuyau.</string>
     <string name="links_pairs_done">Paires %1$d / %2$d</string>
     <string name="links_moves">Coups %1$d</string>
-    <string name="links_filled">%1$d%% rempli</string>
+    <string name="links_filled">%1$d% rempli</string>
     <string name="links_hint_content_description">Tracer une paire</string>
     <string name="blockescape_title">Évasion des Blocs</string>
     <string name="blockescape_tagline">Écarte les blocs et libère le bloc corail</string>

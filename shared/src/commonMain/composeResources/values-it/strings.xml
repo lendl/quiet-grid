@@ -755,7 +755,7 @@
     <string name="wordsearch_tip_1_body">Cerca prima nella griglia le iniziali poco comuni, poi espandi in tutte le direzioni consentite.</string>
     <string name="wordsearch_tip_2_title">Una linea alla volta</string>
     <string name="wordsearch_tip_2_body">Inizia una selezione, trascina fino alla fine e conferma. Iniziare una nuova selezione sostituisce quella temporanea.</string>
-    <string name="wordsearch_how_to_play_scoring">Parte da 15.000 e scende mentre il timer scorre. Ogni parola non ancora trovata quando risolvi la parola nascosta aggiunge un bonus di 300 punti. Ogni tocco sbagliato sulla parola nascosta costa 500 punti e il 10%% di precisione.</string>
+    <string name="wordsearch_how_to_play_scoring">Parte da 15.000 e scende mentre il timer scorre. Ogni parola non ancora trovata quando risolvi la parola nascosta aggiunge un bonus di 300 punti. Ogni tocco sbagliato sulla parola nascosta costa 500 punti e il 10% di precisione.</string>
     <string name="wordsearch_loss_abandoned_title">Sessione di Cerca parole terminata</string>
     <string name="wordsearch_loss_abandoned_body">Hai terminato questa sessione di Cerca parole prima di trovare tutte le parole dell'elenco e la parola nascosta.</string>
 
@@ -1055,7 +1055,7 @@
     <string name="mix_entry_remove_content_description">Rimuovi</string>
     <string name="mix_entry_increase_content_description">Aumenta probabilità</string>
     <string name="mix_entry_decrease_content_description">Riduci probabilità</string>
-    <string name="mix_share_percent">%1$d%%</string>
+    <string name="mix_share_percent">%1$d%</string>
     <string name="mix_entry_challenger_chip">Challenger</string>
     <string name="mix_delete_button">Elimina mix</string>
     <string name="mix_delete_confirm_title">Eliminare questo mix?</string>
@@ -1336,14 +1336,14 @@
     <string name="journey_goal_met">Raggiunto</string>
     <string name="journey_goal_missed">Non raggiunto</string>
     <plurals name="journey_hints">
-        <item quantity="one">%d suggerimento</item>
-        <item quantity="many">%d suggerimenti</item>
-        <item quantity="other">%d suggerimenti</item>
+        <item quantity="one">%1$d suggerimento</item>
+        <item quantity="many">%1$d suggerimenti</item>
+        <item quantity="other">%1$d suggerimenti</item>
     </plurals>
     <plurals name="journey_mistakes">
-        <item quantity="one">%d errore</item>
-        <item quantity="many">%d errori</item>
-        <item quantity="other">%d errori</item>
+        <item quantity="one">%1$d errore</item>
+        <item quantity="many">%1$d errori</item>
+        <item quantity="other">%1$d errori</item>
     </plurals>
     <plurals name="journey_chapter_stop_count">
         <item quantity="one">%1$d tappa</item>
@@ -1394,7 +1394,7 @@
     <string name="links_rule_3_body">Alla fine ogni casella deve far parte di un tubo.</string>
     <string name="links_pairs_done">Coppie %1$d / %2$d</string>
     <string name="links_moves">Mosse %1$d</string>
-    <string name="links_filled">%1$d%% pieno</string>
+    <string name="links_filled">%1$d% pieno</string>
     <string name="links_hint_content_description">Traccia una coppia</string>
     <string name="blockescape_title">Fuga dei blocchi</string>
     <string name="blockescape_tagline">Sposta i blocchi e libera il blocco corallo</string>

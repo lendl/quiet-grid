@@ -1,7 +1,6 @@
 package com.quietgrid.app.games.whodidit
 
-import android.content.Context
-import androidx.test.core.app.ApplicationProvider
+import org.jetbrains.compose.resources.getSystemResourceEnvironment
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -12,11 +11,11 @@ import org.robolectric.RobolectricTestRunner
 class WhoDidItBankRenderTest {
     @Test
     fun `every entry in the real bank renders every text without placeholders`() {
-        val res = ApplicationProvider.getApplicationContext<Context>().resources
+        val environment = getSystemResourceEnvironment()
         val entries = loadWhoDidItBankForTest()
         assertTrue(entries.isNotEmpty())
         entries.forEach { puzzle ->
-            val text = WhoDidItText(res, puzzle)
+            val text = WhoDidItText(environment, puzzle)
             val rendered = buildList {
                 add(text.caseTitle())
                 add(text.caseQuestion())

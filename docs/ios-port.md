@@ -56,9 +56,15 @@ refactor. Each step leaves the Android app building and passing its tests.
   - **No Context.** ViewModels and repositories take no `Context`.
   - **Dates.** Dates use kotlinx-datetime.
   - **Portability guard.** A Konsist rule keeps the code that moves in step 7 free of Android and JVM APIs.
-- [ ] 7. **Screens move.** Games, navigation and the shell move into `:shared`, in slices.
+- [x] 7. **Screens move.** Games, navigation and the shell moved into `:shared`'s commonMain in one move, under the same `com.quietgrid.app.*` packages. `:app` is now the Android shell: `MainActivity` (splash, window background, status bar), `AndroidAppGraph`, widgets, workers, notifications and the Android platform services. `QuietGridApp` in `:shared` is the app content both hosts call, and `IosAppGraph` plus `MainViewController` (iosMain) are the iOS host. The iOS app now shows the real app instead of the skeleton screen; `MainViewController` shares one `IosAppGraph` per process, so a second iPad window does not open the DataStore twice. Tests stay in `:app`, except `SudokuEntryBankTest` in `:shared` `commonTest` (it also runs on the iOS simulator) and the string-file checks in `:shared` `androidHostTest`. `AppForeground` on iOS is `{ true }` until step 8.
 - [ ] 8. **iOS polish and QA.** Safe areas, swipe-back, hidden beta games, simulator smoke tests,
-  screenshot gallery for iPhone and iPad.
+  screenshot gallery for iPhone and iPad. Kept for this step from step 7:
+  - **In-app language.** Provide `LocalComposeEnvironment` from the language setting.
+  - **Back gesture.** The iOS swipe-back gesture.
+  - **Orientation lock.** The rotation setting.
+  - **Notifications.** Local notifications.
+  - **Foreground.** `AppForeground` from the iOS app lifecycle, replacing `{ true }`.
+  - **Safe areas and screenshots.** Safe areas, and the screenshot gallery.
   - **Daily reminders on iOS.** These are local notifications. On Android the reminder text is worked out when the reminder fires: it checks whether today's daily is already played. iOS has no such hook, so the notification content is worked out when it is scheduled, and it is rescheduled after each daily.
 - [ ] 9. **Store.** Signing, TestFlight upload, App Store listing in 8 languages (reusing
   `fastlane/metadata`), privacy label, review submission. (`PrivacyInfo.xcprivacy` already ships
@@ -80,25 +86,28 @@ iOS targets are only declared when the Gradle property `quietgrid.ios=true` is p
   running the iOS tests need macOS, so CI does that.
 - CI: the `ios-engine` job in `.github/workflows/ci.yml` (macOS runner) compiles the engine for
   iPhone and runs the engine tests on the simulator on every push and pull request to `main`.
-- `:shared` is the Compose Multiplatform module the app code moves into. Its Android side always
-  builds; its iOS side (framework `Shared`) only with the flag. Test its Android side with
-  `./gradlew :shared:testAndroidHostTest` (`compileDebugKotlin` does not cover it). Compile its iOS
+- `:shared` is the Compose Multiplatform module that holds the app code. Its Android side always
+  builds; its iOS side (framework `Shared`) only with the flag. `compileDebugKotlin` compiles it for
+  Android only. Run its own tests with `./gradlew :shared:testAndroidHostTest`, and compile its iOS
   side on Windows with `./gradlew '-Pquietgrid.ios=true' :shared:compileKotlinIosSimulatorArm64`.
 - `iosApp/project.yml` is the XcodeGen spec of the iOS app (bundle ID `com.quietgrid.app`, iOS
   18.0, iPhone and iPad), with the SwiftUI host in `iosApp/iosApp/`. The `.xcodeproj` and
   `Info.plist` are generated on CI and never committed.
 - CI: the `ios-app` job (`macos-26`) generates the project, builds the app for the simulator,
   launches it on an iPhone and an iPad on the newest iOS, fails if the app process is gone 15
-  seconds later, and uploads the screenshots as the artifact `ios-skeleton-screenshots`. It also
+  seconds later, and uploads the screenshots of the real app as the artifact `ios-skeleton-screenshots` (the name is kept from the skeleton days). It also
   uploads the built app (`ios-simulator-app`) and runs the `:shared` tests on the simulator. The
   `ios-app-ios18` job (`macos-15`) installs that same app on an iOS 18 iPhone simulator, which is
   required, and uploads `ios-skeleton-screenshots-ios18`.
 - Strings and puzzle banks: all user-visible strings live in
   `shared/src/commonMain/composeResources/values*/strings.xml`, the puzzle banks in
-  `shared/src/commonMain/composeResources/files/`. Until `:app` depends on `:shared` (step 7),
-  `:app` reads both from there: the `syncSharedStrings` task copies the string files into its
-  generated resources (so `R.string.*` keeps working), and the bank folder is a static assets
-  directory. The shared files write `'` and `"` without backslashes, because Compose resources
+  `shared/src/commonMain/composeResources/files/`. `:app` depends on `:shared` and reads both from there: the `syncSharedStrings` task copies the string files into its
+  generated resources (so `R.string.*` keeps working), and `:shared` packages its Compose resources, so the banks reach the APK under
+  `assets/composeResources/com.quietgrid.shared.resources/files/`. `:shared`'s `generateThemeCounts`
+  task builds `files/theme_counts.json` (theme counts per game, tier and locale, from the Word Search
+  and Theme Clear banks) into `shared/build/generated/themeCounts/composeResources`, which is the
+  Compose resources directory of `androidMain` and `iosMain`, so both platforms bundle it next to the
+  banks. It is never committed. The shared files write `'` and `"` without backslashes, because Compose resources
   shows a backslash literally; `syncSharedStrings` adds the `\'` and `\"` escapes Android needs and
   fails on a backslash-escaped quote. Lint checks the copied strings (`checkGeneratedSources`). The `checkLegacyResourcePaths` task fails the Android build if anything is put back in
   `app/src/main/assets/` or `app/src/main/res/values*/strings.xml`. The CLI writes to the bank

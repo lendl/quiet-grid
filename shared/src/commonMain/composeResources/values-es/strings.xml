@@ -657,7 +657,7 @@
     <string name="wordsearch_tip_1_body">Encuentra primero iniciales poco comunes en la cuadrícula y luego expande en todas las direcciones permitidas.</string>
     <string name="wordsearch_tip_2_title">Completa una línea a la vez</string>
     <string name="wordsearch_tip_2_body">Comienza una selección, arrastra hasta el punto final y confirma. Iniciar una nueva selección reemplaza la temporal.</string>
-    <string name="wordsearch_how_to_play_scoring">Empieza en 15.000 y baja mientras corre el tiempo. Cada palabra sin encontrar al resolver la palabra oculta suma un bonus de 300 puntos. Cada pulsación incorrecta en la palabra oculta cuesta 500 puntos y un 10 %% de precisión.</string>
+    <string name="wordsearch_how_to_play_scoring">Empieza en 15.000 y baja mientras corre el tiempo. Cada palabra sin encontrar al resolver la palabra oculta suma un bonus de 300 puntos. Cada pulsación incorrecta en la palabra oculta cuesta 500 puntos y un 10 % de precisión.</string>
     <string name="wordsearch_loss_abandoned_title">Sesión de Sopa de Letras terminada</string>
     <string name="wordsearch_loss_abandoned_body">Terminaste esta sesión de Sopa de Letras antes de resolver todas las palabras y la palabra oculta.</string>
 
@@ -995,7 +995,7 @@
     <string name="mix_entry_remove_content_description">Quitar</string>
     <string name="mix_entry_increase_content_description">Aumentar probabilidad</string>
     <string name="mix_entry_decrease_content_description">Reducir probabilidad</string>
-    <string name="mix_share_percent">%1$d %%</string>
+    <string name="mix_share_percent">%1$d %</string>
     <string name="mix_entry_challenger_chip">Challenger</string>
     <string name="mix_delete_button">Eliminar Mix</string>
     <string name="mix_delete_confirm_title">¿Eliminar este mix?</string>
@@ -1292,14 +1292,14 @@
     <string name="journey_goal_met">Cumplido</string>
     <string name="journey_goal_missed">No cumplido</string>
     <plurals name="journey_hints">
-        <item quantity="one">%d pista</item>
-        <item quantity="many">%d pistas</item>
-        <item quantity="other">%d pistas</item>
+        <item quantity="one">%1$d pista</item>
+        <item quantity="many">%1$d pistas</item>
+        <item quantity="other">%1$d pistas</item>
     </plurals>
     <plurals name="journey_mistakes">
-        <item quantity="one">%d error</item>
-        <item quantity="many">%d errores</item>
-        <item quantity="other">%d errores</item>
+        <item quantity="one">%1$d error</item>
+        <item quantity="many">%1$d errores</item>
+        <item quantity="other">%1$d errores</item>
     </plurals>
     <plurals name="journey_chapter_stop_count">
         <item quantity="one">%1$d parada</item>
@@ -1350,7 +1350,7 @@
     <string name="links_rule_3_body">Al terminar, todas las casillas deben formar parte de una tubería.</string>
     <string name="links_pairs_done">Pares %1$d / %2$d</string>
     <string name="links_moves">Movimientos %1$d</string>
-    <string name="links_filled">%1$d%% lleno</string>
+    <string name="links_filled">%1$d% lleno</string>
     <string name="links_hint_content_description">Trazar un par</string>
     <string name="blockescape_title">Escape de Bloques</string>
     <string name="blockescape_tagline">Aparta los bloques y libera el bloque coral</string>

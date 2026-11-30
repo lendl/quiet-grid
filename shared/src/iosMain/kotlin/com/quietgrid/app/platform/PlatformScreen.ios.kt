@@ -1,0 +1,37 @@
+package com.quietgrid.app.platform
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
+import platform.Foundation.NSDateFormatter
+import platform.Foundation.NSLocale
+import platform.Foundation.NSProcessInfo
+import platform.Foundation.currentLocale
+
+private const val MILLIS_PER_SECOND = 1000.0
+
+@Composable
+actual fun smallestScreenWidthDp(): Int {
+    val size = LocalWindowInfo.current.containerSize
+    return with(LocalDensity.current) { minOf(size.width, size.height).toDp().value.toInt() }
+}
+
+@Composable
+actual fun currentDeviceOrientation(): DeviceOrientation = DeviceOrientation.UNDEFINED
+
+@Composable
+actual fun RequestScreenOrientation(orientation: RequestedOrientation?) = Unit
+
+@Composable
+actual fun is24HourClock(): Boolean {
+    val format = NSDateFormatter.dateFormatFromTemplate("j", 0u, NSLocale.currentLocale) ?: return true
+    return 'a' !in format
+}
+
+@Composable
+actual fun rememberAppRestart(): () -> Unit = {}
+
+actual fun elapsedRealtimeMillis(): Long = (NSProcessInfo.processInfo.systemUptime * MILLIS_PER_SECOND).toLong()
+
+@Composable
+actual fun ScreenOffEffect(vararg keys: Any?, onScreenOff: (screenOffTimeoutMillis: Int) -> Unit) = Unit

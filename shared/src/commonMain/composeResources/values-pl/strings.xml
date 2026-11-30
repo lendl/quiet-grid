@@ -701,7 +701,7 @@
     <string name="wordsearch_tip_1_body">Wyszukaj najpierw nietypowe litery początkowe na siatce, a następnie sprawdzaj wokół nich wszystkie dozwolone kierunki.</string>
     <string name="wordsearch_tip_2_title">Zatwierdzaj po jednej linii</string>
     <string name="wordsearch_tip_2_body">Rozpocznij zaznaczanie, przeciągnij do punktu końcowego i zatwierdź. Rozpoczęcie nowego zaznaczenia zastępuje to tymczasowe.</string>
-    <string name="wordsearch_how_to_play_scoring">Wynik zaczyna się od 15 000 punktów i spada wraz z upływem czasu. Każde słowo pozostałe na liście w momencie odgadnięcia ukrytego hasła dodaje 300 punktów bonusu. Każde błędne stuknięcie podczas odgadywania ukrytego słowa kosztuje 500 punktów i 10%% dokładności.</string>
+    <string name="wordsearch_how_to_play_scoring">Wynik zaczyna się od 15 000 punktów i spada wraz z upływem czasu. Każde słowo pozostałe na liście w momencie odgadnięcia ukrytego hasła dodaje 300 punktów bonusu. Każde błędne stuknięcie podczas odgadywania ukrytego słowa kosztuje 500 punktów i 10% dokładności.</string>
     <string name="wordsearch_loss_abandoned_title">Sesja Wykreślanki zakończona</string>
     <string name="wordsearch_loss_abandoned_body">Zakończono tę sesję Wykreślanki przed znalezieniem wszystkich słów z listy oraz ukrytego hasła.</string>
 
@@ -1019,7 +1019,7 @@
     <string name="mix_entry_remove_content_description">Usuń</string>
     <string name="mix_entry_increase_content_description">Zwiększ szansę</string>
     <string name="mix_entry_decrease_content_description">Zmniejsz szansę</string>
-    <string name="mix_share_percent">%1$d%%</string>
+    <string name="mix_share_percent">%1$d%</string>
     <string name="mix_entry_challenger_chip">Pretendent</string>
     <string name="mix_delete_button">Usuń Miks</string>
     <string name="mix_delete_confirm_title">Usunąć ten miks?</string>
@@ -1316,16 +1316,16 @@
     <string name="journey_goal_met">Spełniony</string>
     <string name="journey_goal_missed">Niespełniony</string>
     <plurals name="journey_hints">
-        <item quantity="one">%d podpowiedź</item>
-        <item quantity="few">%d podpowiedzi</item>
-        <item quantity="many">%d podpowiedzi</item>
-        <item quantity="other">%d podpowiedzi</item>
+        <item quantity="one">%1$d podpowiedź</item>
+        <item quantity="few">%1$d podpowiedzi</item>
+        <item quantity="many">%1$d podpowiedzi</item>
+        <item quantity="other">%1$d podpowiedzi</item>
     </plurals>
     <plurals name="journey_mistakes">
-        <item quantity="one">%d błąd</item>
-        <item quantity="few">%d błędy</item>
-        <item quantity="many">%d błędów</item>
-        <item quantity="other">%d błędu</item>
+        <item quantity="one">%1$d błąd</item>
+        <item quantity="few">%1$d błędy</item>
+        <item quantity="many">%1$d błędów</item>
+        <item quantity="other">%1$d błędu</item>
     </plurals>
     <plurals name="journey_chapter_stop_count">
         <item quantity="one">%1$d przystanek</item>
@@ -1378,7 +1378,7 @@
     <string name="links_rule_3_body">Na koniec każde pole musi należeć do jakiejś rury.</string>
     <string name="links_pairs_done">Pary %1$d / %2$d</string>
     <string name="links_moves">Ruchy %1$d</string>
-    <string name="links_filled">Wypełniono %1$d%%</string>
+    <string name="links_filled">Wypełniono %1$d%</string>
     <string name="links_hint_content_description">Narysuj jedną parę</string>
     <string name="blockescape_title">Ucieczka klocków</string>
     <string name="blockescape_tagline">Przesuń klocki na bok i uwolnij koralowy klocek</string>

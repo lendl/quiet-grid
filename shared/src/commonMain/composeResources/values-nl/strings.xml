@@ -637,7 +637,7 @@
     <string name="wordsearch_tip_1_body">Zoek eerst ongewone beginletters in het raster en breid dan uit in alle toegestane richtingen.</string>
     <string name="wordsearch_tip_2_title">Voltooi één lijn tegelijk</string>
     <string name="wordsearch_tip_2_body">Begin een selectie, sleep naar het eindpunt en bevestig. Een nieuwe selectie starten vervangt de tijdelijke selectie.</string>
-    <string name="wordsearch_how_to_play_scoring">Begint op 15.000 en daalt terwijl de tijd loopt. Elk woord dat nog niet gevonden is bij het oplossen van het verborgen woord levert een bonus van 300 punten op. Elke verkeerde tik op het verborgen woord kost 500 punten en 10%% nauwkeurigheid.</string>
+    <string name="wordsearch_how_to_play_scoring">Begint op 15.000 en daalt terwijl de tijd loopt. Elk woord dat nog niet gevonden is bij het oplossen van het verborgen woord levert een bonus van 300 punten op. Elke verkeerde tik op het verborgen woord kost 500 punten en 10% nauwkeurigheid.</string>
     <string name="wordsearch_loss_abandoned_title">Woordzoeker-sessie beëindigd</string>
     <string name="wordsearch_loss_abandoned_body">Je hebt deze Woordzoeker-sessie beëindigd voordat je alle woorden en het verborgen woord had opgelost.</string>
 
@@ -993,7 +993,7 @@
     <string name="mix_entry_remove_content_description">Verwijderen</string>
     <string name="mix_entry_increase_content_description">Kans verhogen</string>
     <string name="mix_entry_decrease_content_description">Kans verlagen</string>
-    <string name="mix_share_percent">%1$d%%</string>
+    <string name="mix_share_percent">%1$d%</string>
     <string name="mix_entry_challenger_chip">Challenger</string>
     <string name="mix_delete_button">Mix Verwijderen</string>
     <string name="mix_delete_confirm_title">Deze mix verwijderen?</string>
@@ -1291,12 +1291,12 @@
     <string name="journey_goal_met">Gehaald</string>
     <string name="journey_goal_missed">Niet gehaald</string>
     <plurals name="journey_hints">
-        <item quantity="one">%d hint</item>
-        <item quantity="other">%d hints</item>
+        <item quantity="one">%1$d hint</item>
+        <item quantity="other">%1$d hints</item>
     </plurals>
     <plurals name="journey_mistakes">
-        <item quantity="one">%d fout</item>
-        <item quantity="other">%d fouten</item>
+        <item quantity="one">%1$d fout</item>
+        <item quantity="other">%1$d fouten</item>
     </plurals>
     <plurals name="journey_chapter_stop_count">
         <item quantity="one">%1$d halte</item>
@@ -1345,7 +1345,7 @@
     <string name="links_rule_3_body">Als je klaar bent, moet elk vakje deel zijn van een buis.</string>
     <string name="links_pairs_done">Paren %1$d / %2$d</string>
     <string name="links_moves">Zetten %1$d</string>
-    <string name="links_filled">%1$d%% gevuld</string>
+    <string name="links_filled">%1$d% gevuld</string>
     <string name="links_hint_content_description">Eén paar tekenen</string>
     <string name="blockescape_title">Blokkenvlucht</string>
     <string name="blockescape_tagline">Schuif de blokken opzij en bevrijd het koraalrode blok</string>

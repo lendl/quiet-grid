@@ -3,8 +3,9 @@ package com.quietgrid.app.ui.screens
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
-import com.quietgrid.app.R
 import com.quietgrid.app.core.Difficulty
+import com.quietgrid.shared.resources.Res
+import com.quietgrid.shared.resources.difficulty_expert
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -26,7 +27,7 @@ class StatsOverviewContentTest {
             rows = listOf(
                 StatsDifficultyRow(
                     difficulty = Difficulty.EXPERT,
-                    labelRes = R.string.difficulty_expert,
+                    labelRes = Res.string.difficulty_expert,
                     played = 5,
                     solved = 3,
                     bestScore = 0,

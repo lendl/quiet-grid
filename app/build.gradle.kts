@@ -88,37 +88,6 @@ android {
     }
 }
 
-abstract class GenerateThemeCountsTask : DefaultTask() {
-    @get:InputFiles
-    @get:PathSensitive(PathSensitivity.NAME_ONLY)
-    abstract val puzzleFiles: ConfigurableFileCollection
-
-    @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
-
-    @TaskAction
-    fun generate() {
-        val counts = sortedMapOf<String, MutableMap<String, MutableMap<String, MutableMap<String, Int>>>>()
-        puzzleFiles.files.sortedBy { it.name }.forEach { file ->
-            val game = file.name.substringBefore("_puzzles")
-            @Suppress("UNCHECKED_CAST")
-            val entries = groovy.json.JsonSlurper().parse(file) as List<Map<String, Any?>>
-            entries.forEach { entry ->
-                val tier = entry["difficulty"] as String? ?: file.name.substringAfter("_puzzles_").substringBefore(".json")
-                val locale = entry["locale"] as String? ?: "en"
-                val theme = entry["themeId"] as String
-                val byTheme = counts.getOrPut(game) { sortedMapOf() }
-                    .getOrPut(tier) { sortedMapOf() }
-                    .getOrPut(locale) { sortedMapOf() }
-                byTheme[theme] = (byTheme[theme] ?: 0) + 1
-            }
-        }
-        val out = outputDir.get().asFile
-        out.mkdirs()
-        out.resolve("theme_counts.json").writeText(groovy.json.JsonOutput.toJson(counts))
-    }
-}
-
 abstract class SyncSharedStringsTask : DefaultTask() {
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
@@ -140,10 +109,34 @@ abstract class SyncSharedStringsTask : DefaultTask() {
                         "iOS shows the backslash, and this task adds the Android escapes."
                 )
             }
+            val numbered = Regex("%\\d+\\$[sd]")
+            val formatted = xml.replace(Regex("(<(string|item)(?=[\\s>])[^>]*)>([^<]*)(?=<)")) { element ->
+                val (open, tag, text) = element.destructured
+                when {
+                    "formatted=\"false\"" in open -> element.value
+                    numbered.containsMatchIn(text) -> "$open>" + text.replace(Regex("%(?!\\d+\\$[sd])"), "%%")
+                    tag == "string" && '%' in text && "formatted=" !in open -> "$open formatted=\"false\">$text"
+                    else -> element.value
+                }
+            }
             out.resolve(name).apply { parentFile.mkdirs() }.writeText(
-                xml.replace(Regex(">[^<]*<")) { text -> text.value.replace("'", "\\'").replace("\"", "\\\"") }
+                formatted.replace(Regex(">[^<]*<")) { text -> text.value.replace("'", "\\'").replace("\"", "\\\"") }
             )
         }
+        writeKeepList(out)
+    }
+
+    private fun writeKeepList(out: File) {
+        val defaults = stringFiles.files.single { it.parentFile.name == "values" && it.name == "strings.xml" }
+        val document = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(defaults)
+        val keep = listOf("string" to "string", "plurals" to "plurals", "string-array" to "array").flatMap { (tag, type) ->
+            val nodes = document.getElementsByTagName(tag)
+            (0 until nodes.length).map { "@$type/" + (nodes.item(it) as org.w3c.dom.Element).getAttribute("name") }
+        }
+        out.resolve("raw/keep_shared_strings.xml").apply { parentFile.mkdirs() }.writeText(
+            "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" +
+                "<resources xmlns:tools=\"http://schemas.android.com/tools\" tools:keep=\"${keep.joinToString(",")}\" />\n"
+        )
     }
 }
 
@@ -199,14 +192,6 @@ abstract class CheckPermissionsTask : DefaultTask() {
     }
 }
 
-val generateThemeCounts = tasks.register<GenerateThemeCountsTask>("generateThemeCounts") {
-    puzzleFiles.from(
-        fileTree("../shared/src/commonMain/composeResources/files") {
-            include("wordsearch_puzzles_*.json", "themeclear_puzzles.json")
-        }
-    )
-}
-
 val checkLegacyResourcePaths = tasks.register<CheckLegacyResourcePathsTask>("checkLegacyResourcePaths") {
     legacyFiles.from(fileTree("src/main/assets"), fileTree("src/main/res") { include("values*/strings.xml") })
     projectDir.set(layout.projectDirectory)
@@ -220,9 +205,7 @@ val syncSharedStrings = tasks.register<SyncSharedStringsTask>("syncSharedStrings
 
 androidComponents {
     onVariants { variant ->
-        variant.sources.assets?.addGeneratedSourceDirectory(generateThemeCounts, GenerateThemeCountsTask::outputDir)
         variant.sources.res?.addGeneratedSourceDirectory(syncSharedStrings, SyncSharedStringsTask::outputDir)
-        variant.sources.assets?.addStaticSourceDirectory("../shared/src/commonMain/composeResources/files")
     }
     onVariants(selector().withBuildType("release")) { variant ->
         variant.outputs.forEach { output ->

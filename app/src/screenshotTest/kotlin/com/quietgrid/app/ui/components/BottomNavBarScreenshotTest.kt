@@ -5,6 +5,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.android.tools.screenshot.PreviewTest
 import com.quietgrid.app.ui.theme.QuietGridTheme
 import com.quietgrid.app.ui.theme.ResolvedTheme
+import org.jetbrains.compose.resources.PreviewContextConfigurationEffect
 
 @Composable
 private fun BottomNavBarPreview(resolvedTheme: ResolvedTheme) {
@@ -17,6 +18,7 @@ private fun BottomNavBarPreview(resolvedTheme: ResolvedTheme) {
 @Preview(name = "Light", showBackground = true)
 @Composable
 fun BottomNavBarLightPreview() {
+    PreviewContextConfigurationEffect()
     BottomNavBarPreview(ResolvedTheme.LIGHT)
 }
 
@@ -24,6 +26,7 @@ fun BottomNavBarLightPreview() {
 @Preview(name = "Dark", showBackground = true)
 @Composable
 fun BottomNavBarDarkPreview() {
+    PreviewContextConfigurationEffect()
     BottomNavBarPreview(ResolvedTheme.DARK)
 }
 
@@ -31,6 +34,7 @@ fun BottomNavBarDarkPreview() {
 @Preview(name = "Pencil", showBackground = true)
 @Composable
 fun BottomNavBarPencilPreview() {
+    PreviewContextConfigurationEffect()
     BottomNavBarPreview(ResolvedTheme.PENCIL)
 }
 
@@ -38,5 +42,6 @@ fun BottomNavBarPencilPreview() {
 @Preview(name = "Light, large font", showBackground = true, fontScale = 1.5f)
 @Composable
 fun BottomNavBarLargeFontPreview() {
+    PreviewContextConfigurationEffect()
     BottomNavBarPreview(ResolvedTheme.LIGHT)
 }

@@ -1,13 +1,20 @@
 package com.quietgrid.app.ui.screens
 
-import com.quietgrid.app.R
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.data.PlayRecord
+import com.quietgrid.shared.resources.Res
+import com.quietgrid.shared.resources.logs_reason_abandoned
+import com.quietgrid.shared.resources.logs_reason_bank_exhausted
+import com.quietgrid.shared.resources.logs_reason_generic
+import com.quietgrid.shared.resources.logs_reason_lives_exhausted
+import com.quietgrid.shared.resources.logs_reason_rule_failure
+import com.quietgrid.shared.resources.logs_reason_time_up
 import org.junit.Assert.assertEquals
 import org.junit.Test
-import java.time.LocalDate
-import java.time.LocalDateTime
-import java.time.ZoneId
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toInstant
 
 private fun record(gameId: GameId, isChallenger: Boolean, timestampMillis: Long) = PlayRecord(
     gameId = gameId.key,
@@ -75,28 +82,28 @@ class LogsFilterTest {
 
     @Test
     fun `groupLogsByDay splits by local day newest first`() {
-        val utc = ZoneId.of("UTC")
-        fun at(day: Int, hour: Int) = LocalDateTime.of(2026, 9, day, hour, 0).atZone(utc).toInstant().toEpochMilli()
+        val utc = TimeZone.UTC
+        fun at(day: Int, hour: Int) = LocalDateTime(2026, 9, day, hour, 0).toInstant(utc).toEpochMilliseconds()
         val morning24 = record(GameId.SUDOKU, isChallenger = false, timestampMillis = at(24, 8))
         val evening24 = record(GameId.TAKUZU, isChallenger = false, timestampMillis = at(24, 22))
         val noon25 = record(GameId.SUDOKU, isChallenger = false, timestampMillis = at(25, 12))
 
         val days = groupLogsByDay(listOf(morning24, noon25, evening24), utc)
 
-        assertEquals(listOf(LocalDate.of(2026, 9, 25), LocalDate.of(2026, 9, 24)), days.map { it.date })
+        assertEquals(listOf(LocalDate(2026, 9, 25), LocalDate(2026, 9, 24)), days.map { it.date })
         assertEquals(listOf(evening24, morning24), days[1].records)
     }
 
     @Test
     fun `logsReasonLabelRes maps known reasons and falls back for unknown ones`() {
-        assertEquals(R.string.logs_reason_time_up, logsReasonLabelRes("time_up"))
-        assertEquals(R.string.logs_reason_lives_exhausted, logsReasonLabelRes("lives_exhausted"))
-        assertEquals(R.string.logs_reason_lives_exhausted, logsReasonLabelRes("out_of_lives"))
-        assertEquals(R.string.logs_reason_lives_exhausted, logsReasonLabelRes("hearts_exhausted"))
-        assertEquals(R.string.logs_reason_bank_exhausted, logsReasonLabelRes("bank_exhausted"))
-        assertEquals(R.string.logs_reason_abandoned, logsReasonLabelRes("abandoned"))
-        assertEquals(R.string.logs_reason_rule_failure, logsReasonLabelRes("rule-failure"))
-        assertEquals(R.string.logs_reason_rule_failure, logsReasonLabelRes("no-moves-left"))
-        assertEquals(R.string.logs_reason_generic, logsReasonLabelRes("some-unmapped-reason"))
+        assertEquals(Res.string.logs_reason_time_up, logsReasonLabelRes("time_up"))
+        assertEquals(Res.string.logs_reason_lives_exhausted, logsReasonLabelRes("lives_exhausted"))
+        assertEquals(Res.string.logs_reason_lives_exhausted, logsReasonLabelRes("out_of_lives"))
+        assertEquals(Res.string.logs_reason_lives_exhausted, logsReasonLabelRes("hearts_exhausted"))
+        assertEquals(Res.string.logs_reason_bank_exhausted, logsReasonLabelRes("bank_exhausted"))
+        assertEquals(Res.string.logs_reason_abandoned, logsReasonLabelRes("abandoned"))
+        assertEquals(Res.string.logs_reason_rule_failure, logsReasonLabelRes("rule-failure"))
+        assertEquals(Res.string.logs_reason_rule_failure, logsReasonLabelRes("no-moves-left"))
+        assertEquals(Res.string.logs_reason_generic, logsReasonLabelRes("some-unmapped-reason"))
     }
 }

@@ -27,7 +27,7 @@ fun renderGameIconBitmap(context: Context, gameId: GameId, sizePx: Int, isPencil
     val image = ImageBitmap(sizePx, sizePx)
     CanvasDrawScope().draw(density, LayoutDirection.Ltr, Canvas(image), Size(sizePx.toFloat(), sizePx.toFloat())) {
         drawRoundRect(tile, cornerRadius = CornerRadius(sizePx * CORNER_FRACTION))
-        drawGameGlyph(gameId, tile, isPencilTheme, textMeasurer, glyphPathsFor(gameId))
+        drawGameGlyph(gameId, tile, isPencilTheme, textMeasurer, glyphPathsFor(gameId), plusJakartaSans(context.assets))
     }
     return image.asAndroidBitmap()
 }

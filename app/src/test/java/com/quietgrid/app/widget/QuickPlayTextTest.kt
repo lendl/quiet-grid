@@ -2,11 +2,18 @@ package com.quietgrid.app.widget
 
 import android.content.Context
 import android.graphics.Color
+import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.createFontFamilyResolver
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -35,6 +42,16 @@ class QuickPlayTextTest {
         val tight = renderer.render("Minesweeper", 30.sp, FontWeight.SemiBold, 80.dp, maxLines = 2)
         assertTrue(tight.width.value <= 80f)
         assertTrue(tight.height < roomy.height * 1.5f)
+    }
+
+    @Test
+    fun `widget text uses the bundled Plus Jakarta Sans`() {
+        val measurer = TextMeasurer(createFontFamilyResolver(context), Density(context), LayoutDirection.Ltr)
+        fun width(family: FontFamily, weight: FontWeight) =
+            measurer.measure("Minesweeper Quick Play", TextStyle(fontFamily = family, fontWeight = weight, fontSize = 20.sp)).size.width
+        listOf(FontWeight.Normal, FontWeight.Medium, FontWeight.Bold, FontWeight.ExtraBold).forEach { weight ->
+            assertNotEquals(weight.toString(), width(FontFamily.Default, weight), width(plusJakartaSans(context.assets), weight))
+        }
     }
 
     @Test

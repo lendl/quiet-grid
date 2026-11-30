@@ -694,7 +694,7 @@
     <string name="wordsearch_tip_1_body">Finde zuerst ungewöhnliche Anfangsbuchstaben im Raster und erweitere dann in alle erlaubten Richtungen.</string>
     <string name="wordsearch_tip_2_title">Vollende eine Linie nach der anderen</string>
     <string name="wordsearch_tip_2_body">Beginne eine Auswahl, ziehe zum Endpunkt und bestätige. Eine neue Auswahl zu beginnen ersetzt die temporäre.</string>
-    <string name="wordsearch_how_to_play_scoring">Beginnt bei 15.000 und sinkt, während die Zeit läuft. Jedes beim Lösen des versteckten Worts noch nicht gefundene Wort bringt einen Bonus von 300 Punkten. Jeder falsche Tipp beim versteckten Wort kostet 500 Punkte und 10 %% Genauigkeit.</string>
+    <string name="wordsearch_how_to_play_scoring">Beginnt bei 15.000 und sinkt, während die Zeit läuft. Jedes beim Lösen des versteckten Worts noch nicht gefundene Wort bringt einen Bonus von 300 Punkten. Jeder falsche Tipp beim versteckten Wort kostet 500 Punkte und 10 % Genauigkeit.</string>
     <string name="wordsearch_loss_abandoned_title">Wortsuche-Sitzung beendet</string>
     <string name="wordsearch_loss_abandoned_body">Du hast diese Wortsuche beendet, bevor du alle Wörter und das versteckte Wort gelöst hast.</string>
 
@@ -988,7 +988,7 @@
     <string name="mix_entry_remove_content_description">Entfernen</string>
     <string name="mix_entry_increase_content_description">Wahrscheinlichkeit erhöhen</string>
     <string name="mix_entry_decrease_content_description">Wahrscheinlichkeit verringern</string>
-    <string name="mix_share_percent">%1$d %%</string>
+    <string name="mix_share_percent">%1$d %</string>
     <string name="mix_entry_challenger_chip">Challenger</string>
     <string name="mix_delete_button">Mix Löschen</string>
     <string name="mix_delete_confirm_title">Diesen Mix löschen?</string>
@@ -1285,12 +1285,12 @@
     <string name="journey_goal_met">Erfüllt</string>
     <string name="journey_goal_missed">Nicht erfüllt</string>
     <plurals name="journey_hints">
-        <item quantity="one">%d Hinweis</item>
-        <item quantity="other">%d Hinweise</item>
+        <item quantity="one">%1$d Hinweis</item>
+        <item quantity="other">%1$d Hinweise</item>
     </plurals>
     <plurals name="journey_mistakes">
-        <item quantity="one">%d Fehler</item>
-        <item quantity="other">%d Fehler</item>
+        <item quantity="one">%1$d Fehler</item>
+        <item quantity="other">%1$d Fehler</item>
     </plurals>
     <plurals name="journey_chapter_stop_count">
         <item quantity="one">%1$d Station</item>
@@ -1339,7 +1339,7 @@
     <string name="links_rule_3_body">Am Ende muss jedes Feld Teil einer Leitung sein.</string>
     <string name="links_pairs_done">Paare %1$d / %2$d</string>
     <string name="links_moves">Züge %1$d</string>
-    <string name="links_filled">%1$d%% gefüllt</string>
+    <string name="links_filled">%1$d% gefüllt</string>
     <string name="links_hint_content_description">Ein Paar zeichnen</string>
     <string name="blockescape_title">Blockflucht</string>
     <string name="blockescape_tagline">Schiebe die Blöcke beiseite und befreie den korallenroten Block</string>

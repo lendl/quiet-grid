@@ -96,7 +96,7 @@ Anything that reads the committed banks, Journey files or word lists in `shared/
 
 - `:app` Compose behavior tests — run on the JVM via Robolectric (no emulator), living in `src/test`
   per the project convention (`androidTest` is reserved for real instrumented/device tests, which
-  this repo doesn't have yet). `BottomNavBarTest` (`app/src/test/java/com/quietgrid/app/ui/components/`)
+  this repo doesn't have yet). `QuietGridAppTest` (`app/src/test/java/com/quietgrid/app/`) composes the whole shared app and checks the home tabs; `BottomNavBarTest` (`app/src/test/java/com/quietgrid/app/ui/components/`)
   is the first one and the template to copy for more: `@RunWith(RobolectricTestRunner::class)`,
   `createAndroidComposeRule<ComponentActivity>()`, semantic matchers (`onNodeWithText`) sourced from
   real string resources via `composeRule.activity.getString(...)` rather than hardcoded copy.
@@ -128,10 +128,11 @@ Anything that reads the committed banks, Journey files or word lists in `shared/
     `app/build/reports/coverage/test/debug/index.html`.
 
 - **Dependency injection (plain constructors).** There is no Hilt or Dagger.
-  - `AppGraph` (`app/src/main/java/com/quietgrid/app/AppGraph.kt`) builds every app-wide instance
+  - `AppGraph` (`shared/src/commonMain/kotlin/com/quietgrid/app/AppGraph.kt`, with `AndroidAppGraph` in `:app`) builds every app-wide instance
     once, as a synchronized `by lazy` property: the DataStore, the Room database and its DAOs, the
-    repositories, `AppForeground`, `DailyReminderScheduler`, `QuickPlaySource` and
-    `QuickPlayWidgetUpdater`. `QuietGridApplication.graph` holds it.
+    repositories, the platform services and `AppForeground`. `AndroidAppGraph` adds the Android-only
+    `DailyReminderScheduler`, `QuickPlaySource` and `QuickPlayWidgetUpdater`.
+    `QuietGridApplication.graph` holds it.
   - Android entry points (the Activity, the worker, the widget) read it with `context.appGraph`.
     Composables read `LocalAppGraph.current`, which `MainActivity` provides around its content.
   - Screens create ViewModels with `appViewModel { graph -> XxxPlayViewModel(graph.sessionRepository,
@@ -198,7 +199,8 @@ Robolectric 4.14 only supports up to API 35, but the app's `compileSdk`/`targetS
 a pin, any Robolectric test fails to even initialize (`Package targetSdkVersion=36 > maxSdkVersion=35`).
 `app/src/test/resources/robolectric.properties` sets `sdk=35` globally so individual test classes
 don't need a per-class `@Config(sdk = [35])`. Bump this file (or remove it) once Robolectric ships
-API 36 support.
+API 36 support. `AppLocaleAndroid12Test` sets `@Config(sdk = [32])` on purpose: the in-app language
+works differently before Android 13, so that path needs an older SDK.
 
 ## Test infrastructure specifics
 

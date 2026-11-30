@@ -20,9 +20,10 @@ class AppGraphTest {
     @Test
     fun `every graph property returns the same instance on each read`() {
         val graph = context.appGraph
-        val getters = AppGraph::class.java.declaredMethods
+        val getters = (AppGraph::class.java.declaredMethods + AndroidAppGraph::class.java.declaredMethods)
             .filter { it.name.startsWith("get") && it.parameterCount == 0 && Modifier.isPublic(it.modifiers) }
-        assertTrue(getters.size >= 20)
+            .distinctBy { it.name }
+        assertTrue("expected at least 20 graph properties, found ${getters.size}", getters.size >= 20)
         getters.forEach { assertSame(it.name, it.invoke(graph), it.invoke(graph)) }
     }
 
@@ -33,7 +34,7 @@ class AppGraphTest {
 
     @Test
     fun `concurrent first reads share one instance`() {
-        val graph = AppGraph(context)
+        val graph = AndroidAppGraph(context)
         val start = CountDownLatch(1)
         val pool = Executors.newFixedThreadPool(8)
         val reads = (1..8).map { pool.submit<Any> { start.await(); graph.settingsRepository } }

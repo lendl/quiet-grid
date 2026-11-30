@@ -8,6 +8,8 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.dp
 import com.quietgrid.app.R
+import com.quietgrid.shared.resources.Res
+import com.quietgrid.shared.resources.completion_try_another_game
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -48,7 +50,7 @@ class CompactResultActionsTest {
     fun `a single link goes after the primary button`() {
         composeRule.setContent {
             MaterialTheme {
-                CompactResultActions(listOf(ResultLink(R.string.completion_try_another_game) {})) {
+                CompactResultActions(listOf(ResultLink(Res.string.completion_try_another_game) {})) {
                     Text("Primary")
                 }
             }

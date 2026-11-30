@@ -15,6 +15,7 @@ import com.quietgrid.app.core.GameCatalog
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.data.ThemeMode
 import com.quietgrid.app.games.gameDifficultyLabelRes
+import com.quietgrid.app.platform.getString
 import com.quietgrid.app.toIntent
 import org.junit.Test
 import org.junit.runner.RunWith

@@ -17,6 +17,10 @@ import com.quietgrid.engine.whodidit.WhoDidItStatement
 import com.quietgrid.engine.whodidit.WhoDidItStep
 import com.quietgrid.engine.whodidit.WhoDidItTechnique
 import com.quietgrid.engine.whodidit.WhoDidItTrait
+import kotlinx.coroutines.runBlocking
+import org.jetbrains.compose.resources.StringArrayResource
+import org.jetbrains.compose.resources.getStringArray
+import org.jetbrains.compose.resources.getSystemResourceEnvironment
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -32,6 +36,9 @@ import org.robolectric.RobolectricTestRunner
 class WhoDidItTextTest {
     private val json = Json { ignoreUnknownKeys = true }
     private val res: Resources = ApplicationProvider.getApplicationContext<Context>().resources
+    private val environment = getSystemResourceEnvironment()
+
+    private fun array(id: StringArrayResource): List<String> = runBlocking { getStringArray(environment, id) }
 
     private fun puzzle(themeId: String, categoryCount: Int = 4): WhoDidItPuzzleEntry {
         val categories = WhoDidItCategory.entries.take(categoryCount)
@@ -82,9 +89,9 @@ class WhoDidItTextTest {
         WHODIDIT_THEMES.forEach { theme ->
             val r = WHODIDIT_THEME_RES.getValue(theme.id)
             listOf(r.suspects, r.places, r.placePreps, r.items, r.motives).forEach {
-                assertEquals(theme.id, WHODIDIT_POOL_SIZE, res.getStringArray(it).size)
+                assertEquals(theme.id, WHODIDIT_POOL_SIZE, array(it).size)
             }
-            res.getStringArray(r.placePreps).forEach { assertTrue("${theme.id}: $it", it in setOf("in", "on", "at")) }
+            array(r.placePreps).forEach { assertTrue("${theme.id}: $it", it in setOf("in", "on", "at")) }
             assertEquals(theme.caseCount, r.cases.size)
         }
     }
@@ -94,7 +101,7 @@ class WhoDidItTextTest {
         WHODIDIT_THEMES.forEach { theme ->
             val r = WHODIDIT_THEME_RES.getValue(theme.id)
             listOf(r.suspects, r.places, r.items, r.motives).forEach { array ->
-                res.getStringArray(array).forEach { assertTrue("${theme.id}: $it", it.length <= 10) }
+                array(array).forEach { assertTrue("${theme.id}: $it", it.length <= 10) }
             }
         }
     }
@@ -108,7 +115,7 @@ class WhoDidItTextTest {
     fun `every clue type renders without placeholders for every theme`() {
         WHODIDIT_THEMES.forEach { theme ->
             val p = puzzle(theme.id)
-            val text = WhoDidItText(res, p)
+            val text = WhoDidItText(environment, p)
             assertTrue(text.themeTitle().isNotBlank())
             assertTrue(text.caseTitle().isNotBlank())
             assertTrue(text.caseQuestion().isNotBlank())
@@ -123,8 +130,27 @@ class WhoDidItTextTest {
     }
 
     @Test
+    fun `case text renders the same as the Android strings`() {
+        val p = puzzle("manor")
+        val text = WhoDidItText(environment, p)
+        val suspects = res.getStringArray(R.array.whodidit_theme_manor_suspects)
+        val places = res.getStringArray(R.array.whodidit_theme_manor_places)
+        val preps = res.getStringArray(R.array.whodidit_theme_manor_place_preps)
+        val items = res.getStringArray(R.array.whodidit_theme_manor_items)
+        assertEquals(res.getString(R.string.whodidit_theme_manor_case1_question), text.caseQuestion())
+        assertEquals(
+            res.getString(R.string.whodidit_sentence, suspects[1], res.getString(R.string.whodidit_rel_place, preps[2], places[2])),
+            text.clue(0),
+        )
+        assertEquals(
+            res.getString(R.string.whodidit_sentence, suspects[0], res.getString(R.string.whodidit_rel_item_not, items[3])),
+            text.clue(1),
+        )
+    }
+
+    @Test
     fun `statements use first person only for the speaker`() {
-        val text = WhoDidItText(res, puzzle("manor"))
+        val text = WhoDidItText(environment, puzzle("manor"))
         assertEquals("Dr Quill: \"I was in the Hedge Maze.\"", text.statement(0))
         assertEquals("Aunt Pru: \"Dr Gloom was not in the Crypt.\"", text.statement(1))
         assertEquals("Lord Snoot: \"I do not wear a hat.\"", text.statement(2))
@@ -132,7 +158,7 @@ class WhoDidItTextTest {
 
     @Test
     fun `entry names categories icons and card lines resolve`() {
-        val text = WhoDidItText(res, puzzle("bakery"))
+        val text = WhoDidItText(environment, puzzle("bakery"))
         assertEquals("Pip", text.entryName(WhoDidItRef(0, 0)))
         assertTrue(text.categoryLabel(WhoDidItCategory.PLACE).isNotBlank())
         assertEquals("↑👓", text.traitIcons(WhoDidItRef(0, 0)))
@@ -143,8 +169,8 @@ class WhoDidItTextTest {
     @Test
     fun `reveal renders with and without motive`() {
         WHODIDIT_THEMES.forEach { theme ->
-            val withMotive = WhoDidItText(res, puzzle(theme.id, 4)).reveal()
-            val without = WhoDidItText(res, puzzle(theme.id, 3)).reveal()
+            val withMotive = WhoDidItText(environment, puzzle(theme.id, 4)).reveal()
+            val without = WhoDidItText(environment, puzzle(theme.id, 3)).reveal()
             assertSentence(withMotive)
             assertSentence(without)
             assertTrue(withMotive.length > without.length)
@@ -153,7 +179,7 @@ class WhoDidItTextTest {
 
     @Test
     fun `hint title and body render for every technique`() {
-        val text = WhoDidItText(res, puzzle("castle"))
+        val text = WhoDidItText(environment, puzzle("castle"))
         val change = WhoDidItCellChange(WhoDidItRef(0, 0), WhoDidItRef(1, 0), WhoDidItMark.NO)
         WhoDidItTechnique.entries.forEach { technique ->
             val step = WhoDidItStep(
@@ -179,7 +205,7 @@ class WhoDidItTextTest {
 
     @Test
     fun `hint lead names the statement technique and its speakers`() {
-        val text = WhoDidItText(res, puzzle("manor"))
+        val text = WhoDidItText(environment, puzzle("manor"))
         val liar = WhoDidItStep(WhoDidItTechnique.LIAR_HYPOTHESIS, listOf(WhoDidItSource.Statement(1)), culpritRemovals = setOf(1))
         assertEquals("First: Suppose someone is lying. Statements: Dr Quill", text.hintLead(liar))
         val check = WhoDidItStep(WhoDidItTechnique.STATEMENT_CHECK, listOf(WhoDidItSource.Statement(2)), culpritRemovals = setOf(0))
@@ -188,7 +214,7 @@ class WhoDidItTextTest {
 
     @Test
     fun `hint action says which mark to place when every change agrees`() {
-        val text = WhoDidItText(res, puzzle("bakery"))
+        val text = WhoDidItText(environment, puzzle("bakery"))
         val yes = WhoDidItCellChange(WhoDidItRef(0, 0), WhoDidItRef(1, 0), WhoDidItMark.YES)
         val no = WhoDidItCellChange(WhoDidItRef(0, 1), WhoDidItRef(1, 0), WhoDidItMark.NO)
         assertEquals("Mark a match (O)", text.hintAction(WhoDidItStep(WhoDidItTechnique.SINGLE, changes = listOf(yes))))
@@ -215,7 +241,7 @@ class WhoDidItTextTest {
             clues = clues,
             statements = statements,
         )
-        return WhoDidItText(res, entry)
+        return WhoDidItText(environment, entry)
     }
 
     @Test
@@ -289,7 +315,7 @@ class WhoDidItTextTest {
         val puzzles = json.decodeFromString(ListSerializer(WhoDidItPuzzleEntry.serializer()), raw)
         assertEquals(WHODIDIT_THEMES.size * 4, puzzles.size)
         puzzles.forEach { p ->
-            val text = WhoDidItText(res, p)
+            val text = WhoDidItText(environment, p)
             val rendered = buildList {
                 add(text.caseTitle())
                 add(text.caseQuestion())

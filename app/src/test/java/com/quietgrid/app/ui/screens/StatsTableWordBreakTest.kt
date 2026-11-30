@@ -13,9 +13,13 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
-import com.quietgrid.app.R
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.ui.theme.QuietGridTheme
+import com.quietgrid.shared.resources.Res
+import com.quietgrid.shared.resources.difficulty_easy
+import com.quietgrid.shared.resources.difficulty_expert
+import com.quietgrid.shared.resources.difficulty_hard
+import com.quietgrid.shared.resources.difficulty_medium
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -77,10 +81,10 @@ class StatsTableWordBreakTest {
             StatsDifficultyRow(
                 difficulty = difficulty,
                 labelRes = when (difficulty) {
-                    Difficulty.EASY -> R.string.difficulty_easy
-                    Difficulty.MEDIUM -> R.string.difficulty_medium
-                    Difficulty.HARD -> R.string.difficulty_hard
-                    Difficulty.EXPERT -> R.string.difficulty_expert
+                    Difficulty.EASY -> Res.string.difficulty_easy
+                    Difficulty.MEDIUM -> Res.string.difficulty_medium
+                    Difficulty.HARD -> Res.string.difficulty_hard
+                    Difficulty.EXPERT -> Res.string.difficulty_expert
                 },
                 played = 135,
                 solved = 120,

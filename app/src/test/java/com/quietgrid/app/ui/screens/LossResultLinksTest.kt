@@ -1,6 +1,9 @@
 package com.quietgrid.app.ui.screens
 
-import com.quietgrid.app.R
+import com.quietgrid.shared.resources.Res
+import com.quietgrid.shared.resources.journey_back_to_map
+import com.quietgrid.shared.resources.loss_other_difficulty
+import com.quietgrid.shared.resources.loss_try_another_game
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -19,12 +22,12 @@ class LossResultLinksTest {
 
     @Test
     fun `journey loss shows back to map instead of other difficulty`() {
-        assertEquals(listOf(R.string.journey_back_to_map, R.string.loss_try_another_game), labels(onBackToJourney = {}))
+        assertEquals(listOf(Res.string.journey_back_to_map, Res.string.loss_try_another_game), labels(onBackToJourney = {}))
     }
 
     @Test
     fun `plain loss keeps other difficulty unless a mix is active`() {
-        assertEquals(listOf(R.string.loss_other_difficulty, R.string.loss_try_another_game), labels())
-        assertEquals(listOf(R.string.loss_try_another_game), labels(isMixActive = true))
+        assertEquals(listOf(Res.string.loss_other_difficulty, Res.string.loss_try_another_game), labels())
+        assertEquals(listOf(Res.string.loss_try_another_game), labels(isMixActive = true))
     }
 }

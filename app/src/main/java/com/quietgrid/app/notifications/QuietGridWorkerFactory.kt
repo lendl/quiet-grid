@@ -4,9 +4,9 @@ import android.content.Context
 import androidx.work.ListenableWorker
 import androidx.work.WorkerFactory
 import androidx.work.WorkerParameters
-import com.quietgrid.app.AppGraph
+import com.quietgrid.app.AndroidAppGraph
 
-class QuietGridWorkerFactory(private val graph: AppGraph) : WorkerFactory() {
+class QuietGridWorkerFactory(private val graph: AndroidAppGraph) : WorkerFactory() {
     override fun createWorker(
         appContext: Context,
         workerClassName: String,
