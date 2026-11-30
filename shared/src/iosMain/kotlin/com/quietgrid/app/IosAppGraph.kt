@@ -11,6 +11,7 @@ import com.quietgrid.app.platform.BundledFiles
 import com.quietgrid.app.platform.IosAppInfo
 import com.quietgrid.app.platform.IosAppLanguage
 import com.quietgrid.app.platform.IosBundledFiles
+import com.quietgrid.app.platform.IosCrashRecorder
 import com.quietgrid.app.platform.IosMotionSettings
 import com.quietgrid.app.platform.IosShareSheet
 import com.quietgrid.app.platform.MotionSettings
@@ -26,4 +27,5 @@ class IosAppGraph : AppGraph() {
     override val appInfo: AppInfo by lazy { IosAppInfo() }
     override val shareSheet: ShareSheet by lazy { IosShareSheet() }
     override val appForeground: AppForeground = AppForeground { true }
+    override val crashRecorder: IosCrashRecorder = IosCrashRecorder(appInfo).also { it.install() }
 }

@@ -262,6 +262,37 @@ class MinesweeperEndlessViewModelTest {
     }
 
     @Test
+    fun `flag mode cannot be picked before the run starts`() {
+        val viewModel = viewModel()
+
+        viewModel.selectInputMode(MinesweeperInputMode.FLAG)
+
+        assertEquals(MinesweeperInputMode.REVEAL, viewModel.inputMode)
+    }
+
+    @Test
+    fun `in flag mode a tap flags a hidden cell`() {
+        val (world, mine) = worldWithOpenMine()
+        val viewModel = viewModel(storeWith(world), resume = true)
+        viewModel.selectInputMode(MinesweeperInputMode.FLAG)
+
+        viewModel.onCellPress(mine, longPress = false)
+
+        assertEquals(EndlessCellState.FLAGGED, viewModel.session!!.world.cellStateAt(mine))
+    }
+
+    @Test
+    fun `in flag mode a long press reveals a hidden cell`() {
+        val (world, mine) = worldWithOpenMine()
+        val viewModel = viewModel(storeWith(world), resume = true)
+        viewModel.selectInputMode(MinesweeperInputMode.FLAG)
+
+        viewModel.onCellPress(mine, longPress = true)
+
+        assertEquals(EndlessCellState.KNOWN_MINE, viewModel.session!!.world.cellStateAt(mine))
+    }
+
+    @Test
     fun `third mine ends the run out of hearts`() {
         val (world, mine) = worldWithOpenMine()
         val store = storeWith(world, hearts = 1)

@@ -11,6 +11,7 @@ import com.quietgrid.app.ui.components.PuzzleBoardContainer
 import com.quietgrid.app.ui.play.GamePlayScaffold
 import com.quietgrid.app.ui.play.InfoItem
 import com.quietgrid.app.ui.play.PlayTimer
+import com.quietgrid.app.ui.play.playModeDockHeight
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.challenger_solved_label
 import com.quietgrid.shared.resources.challenger_tier_label
@@ -50,7 +51,7 @@ fun NonogramChallengerPlayScreen(
         onBack = viewModel::endRun,
         onEndPuzzle = viewModel::endRun,
         info = info,
-        dockHeight = ::nonogramDockHeight,
+        dockHeight = ::playModeDockHeight,
         dock = { sizeClass ->
             if (session != null) {
                 NonogramModeDock(sizeClass, viewModel.inputMode) { viewModel.inputMode = it }

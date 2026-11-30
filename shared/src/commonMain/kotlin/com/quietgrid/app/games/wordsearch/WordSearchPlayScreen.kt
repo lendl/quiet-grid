@@ -136,6 +136,7 @@ fun WordSearchPlayScreen(
                 flashTrigger = flashTrigger,
                 onZoomChange = { isBoardZoomed = it },
                 resetTrigger = resetZoomTrigger,
+                singleFingerPan = false,
             ) {
                 if (session != null) {
                     Box(Modifier.padding(8.dp)) {

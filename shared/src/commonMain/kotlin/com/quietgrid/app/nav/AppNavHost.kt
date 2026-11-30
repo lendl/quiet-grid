@@ -40,6 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDestination.Companion.hasRoute
+import com.quietgrid.app.platform.crashScreenName
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -137,6 +138,11 @@ fun AppNavHost(launchRequest: LaunchRequest? = null, onLaunchRequestHandled: () 
     val destination = backStackEntry?.destination
     fun isOn(route: KClass<*>): Boolean = destination?.hasRoute(route) == true
     val isTabsRoute = destination == null || isOn(TabsRoute::class)
+    LaunchedEffect(destination) {
+        val current = destination ?: return@LaunchedEffect
+        val inPuzzle = current.hasRoute<PlayRoute>() || current.hasRoute<ChallengerRoute>() || current.hasRoute<EndlessRoute>()
+        graph.crashRecorder.setCurrentScreen(crashScreenName(current.route), inPuzzle)
+    }
 
     LaunchRequestEffect(launchRequest, onLaunchRequestHandled) { request ->
         val session = graph.sessionRepository.activeSessionSummary.first()

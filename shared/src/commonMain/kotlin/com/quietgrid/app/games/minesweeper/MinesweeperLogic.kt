@@ -30,6 +30,9 @@ fun minesweeperBoardAspectRatio(puzzle: MinesweeperPuzzle): Float = puzzle.cols.
 fun minesweeperHasMeaningfulProgress(session: MinesweeperSession): Boolean =
     session.board.generated || session.board.cells.any { row -> row.any { it.state != MinesweeperCellState.HIDDEN } }
 
+fun minesweeperPressFlags(mode: MinesweeperInputMode, longPress: Boolean, revealed: Boolean): Boolean =
+    if (revealed) longPress else longPress != (mode == MinesweeperInputMode.FLAG)
+
 fun minesweeperRecordHint(session: MinesweeperSession): MinesweeperSession = session.copy(hintsUsed = session.hintsUsed + 1)
 
 fun minesweeperAllMinesFlagged(board: MinesweeperBoard): Boolean {

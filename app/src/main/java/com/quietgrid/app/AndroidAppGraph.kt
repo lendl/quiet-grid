@@ -10,6 +10,7 @@ import com.quietgrid.app.notifications.DailyReminderScheduler
 import com.quietgrid.app.platform.AndroidAppInfo
 import com.quietgrid.app.platform.AndroidAppLanguage
 import com.quietgrid.app.platform.AndroidBundledFiles
+import com.quietgrid.app.platform.AndroidCrashRecorder
 import com.quietgrid.app.platform.AndroidMotionSettings
 import com.quietgrid.app.platform.AndroidShareSheet
 import com.quietgrid.app.platform.AppInfo
@@ -32,6 +33,7 @@ class AndroidAppGraph(val appContext: Context) : AppGraph() {
     override val appInfo: AppInfo by lazy { AndroidAppInfo(appContext) }
     override val shareSheet: ShareSheet by lazy { AndroidShareSheet(appContext) }
     override val appForeground: AppForeground by lazy { ProcessAppForeground() }
+    override val crashRecorder: AndroidCrashRecorder by lazy { AndroidCrashRecorder(appContext, appInfo) }
 
     val dailyReminderScheduler: DailyReminderScheduler by lazy {
         DailyReminderScheduler(appContext, settingsRepository, dailyRepository)

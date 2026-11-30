@@ -3,7 +3,6 @@ package com.quietgrid.app.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,13 +16,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -41,6 +38,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.quietgrid.app.ui.components.GroupedButtonOption
+import com.quietgrid.app.ui.components.GroupedButtons
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.common_all
 import com.quietgrid.shared.resources.journey_card_stars
@@ -127,17 +126,23 @@ fun LogsContent(records: List<PlayRecord>, selectedGame: GameId?, modifier: Modi
 
 @Composable
 private fun LogsModeRow(mode: LogsMode, onModeChange: (LogsMode) -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .padding(top = 12.dp)
-            .horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        FilterChip(selected = mode == LogsMode.ALL, onClick = { onModeChange(LogsMode.ALL) }, label = { Text(stringResource(Res.string.common_all)) })
-        FilterChip(selected = mode == LogsMode.SOLO, onClick = { onModeChange(LogsMode.SOLO) }, label = { Text(stringResource(Res.string.logs_mode_solo)) })
-        FilterChip(selected = mode == LogsMode.CHALLENGER, onClick = { onModeChange(LogsMode.CHALLENGER) }, label = { Text(stringResource(Res.string.logs_mode_challenger)) })
-    }
+    val modes = LogsMode.entries
+    GroupedButtons(
+        options = modes.map { entry ->
+            GroupedButtonOption(
+                stringResource(
+                    when (entry) {
+                        LogsMode.ALL -> Res.string.common_all
+                        LogsMode.SOLO -> Res.string.logs_mode_solo
+                        LogsMode.CHALLENGER -> Res.string.logs_mode_challenger
+                    },
+                ),
+            )
+        },
+        selectedIndex = modes.indexOf(mode),
+        onSelect = { index -> onModeChange(modes[index]) },
+        modifier = Modifier.fillMaxWidth().padding(top = 12.dp).height(48.dp),
+    )
 }
 
 private val RAIL_WIDTH = 28.dp

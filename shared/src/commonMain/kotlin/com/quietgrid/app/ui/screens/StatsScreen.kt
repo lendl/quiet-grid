@@ -5,14 +5,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -22,6 +20,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.quietgrid.app.LocalAppGraph
@@ -29,6 +28,8 @@ import com.quietgrid.app.core.GameCatalog
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.data.GameStats
 import com.quietgrid.app.ui.components.AccountIconButton
+import com.quietgrid.app.ui.components.GroupedButtonOption
+import com.quietgrid.app.ui.components.GroupedButtons
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.common_all
 import com.quietgrid.shared.resources.stats_privacy_text
@@ -64,25 +65,22 @@ fun StatsScreen(onOpenAccount: () -> Unit, onOpenMilestones: () -> Unit = {}) {
         ) {
             AccountIconButton(onOpenAccount)
 
-            SingleChoiceSegmentedButtonRow(Modifier.weight(1f)) {
-                StatsView.entries.forEachIndexed { index, entry ->
-                    SegmentedButton(
-                        selected = view == entry,
-                        onClick = { view = entry },
-                        shape = SegmentedButtonDefaults.itemShape(index = index, count = StatsView.entries.size),
-                        icon = {},
-                    ) {
-                        Text(
-                            stringResource(
-                                when (entry) {
-                                    StatsView.OVERVIEW -> Res.string.stats_view_overview
-                                    StatsView.LOGS -> Res.string.tab_logs
-                                },
-                            ),
-                        )
-                    }
-                }
-            }
+            GroupedButtons(
+                options = StatsView.entries.map { entry ->
+                    GroupedButtonOption(
+                        stringResource(
+                            when (entry) {
+                                StatsView.OVERVIEW -> Res.string.stats_view_overview
+                                StatsView.LOGS -> Res.string.tab_logs
+                            },
+                        ),
+                    )
+                },
+                selectedIndex = view.ordinal,
+                onSelect = { index -> view = StatsView.entries[index] },
+                modifier = Modifier.weight(1f).height(48.dp),
+                role = Role.Tab,
+            )
         }
 
         Row(

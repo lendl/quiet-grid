@@ -20,6 +20,7 @@ import com.quietgrid.app.ui.play.GamePlayScaffold
 import com.quietgrid.app.ui.play.InfoItem
 import com.quietgrid.app.ui.play.PlayTimer
 import com.quietgrid.app.ui.play.heartsInfo
+import com.quietgrid.app.ui.play.playModeDockHeight
 import com.quietgrid.app.ui.seasonal.rememberHalloweenActive
 import com.quietgrid.engine.minesweeper.endless.WorldCell
 import com.quietgrid.shared.resources.Res
@@ -48,10 +49,13 @@ fun MinesweeperEndlessPlayScreen(
         playFresh = !resume,
         building = viewModel.building,
         revealMines = viewModel.revealMines,
+        inputMode = viewModel.inputMode,
+        flagModeAvailable = viewModel.flagModeAvailable,
+        onInputModeChange = viewModel::selectInputMode,
         onBack = onBack,
         onEndRun = { viewModel.endRun() },
-        onReveal = { cell -> haptics.tapFeedback(); viewModel.onReveal(cell) },
-        onToggleFlag = { cell -> haptics.tapFeedback(); viewModel.onToggleFlag(cell) },
+        onTap = { cell -> haptics.tapFeedback(); viewModel.onCellPress(cell, longPress = false) },
+        onLongPress = { cell -> haptics.tapFeedback(); viewModel.onCellPress(cell, longPress = true) },
         onCameraChanged = { viewModel.onCameraChanged(it) },
         halloween = rememberHalloweenActive(),
     )
@@ -64,10 +68,13 @@ fun MinesweeperEndlessPlayContent(
     playFresh: Boolean,
     building: Boolean,
     revealMines: Boolean,
+    inputMode: MinesweeperInputMode,
+    flagModeAvailable: Boolean,
+    onInputModeChange: (MinesweeperInputMode) -> Unit,
     onBack: () -> Unit,
     onEndRun: () -> Unit,
-    onReveal: (WorldCell) -> Unit,
-    onToggleFlag: (WorldCell) -> Unit,
+    onTap: (WorldCell) -> Unit,
+    onLongPress: (WorldCell) -> Unit,
     onCameraChanged: (MinesweeperEndlessCamera) -> Unit,
     halloween: Boolean = false,
 ) {
@@ -89,6 +96,12 @@ fun MinesweeperEndlessPlayContent(
                 }
             }
         },
+        dockHeight = ::playModeDockHeight,
+        dock = { sizeClass ->
+            if (session != null) {
+                MinesweeperModeDock(sizeClass, inputMode, flagModeAvailable, onInputModeChange)
+            }
+        },
         board = {
             PuzzleBoardContainer(visible = session != null, playFresh = playFresh, zoomable = false, showFrame = false) {
                 if (session != null) {
@@ -98,8 +111,8 @@ fun MinesweeperEndlessPlayContent(
                             camera = session.camera,
                             revealMines = revealMines,
                             onCameraChanged = onCameraChanged,
-                            onReveal = onReveal,
-                            onToggleFlag = onToggleFlag,
+                            onTap = onTap,
+                            onLongPress = onLongPress,
                             modifier = Modifier.fillMaxSize(),
                             halloween = halloween,
                         )

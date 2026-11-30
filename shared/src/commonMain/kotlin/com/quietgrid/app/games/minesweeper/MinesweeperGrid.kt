@@ -94,8 +94,8 @@ private val PENCIL_NUMBER_COLORS = mapOf(
 @Composable
 fun MinesweeperGrid(
     board: MinesweeperBoard,
-    onReveal: (row: Int, col: Int) -> Unit,
-    onToggleFlag: (row: Int, col: Int) -> Unit,
+    onTap: (row: Int, col: Int) -> Unit,
+    onLongPress: (row: Int, col: Int) -> Unit,
     hintEvidenceCells: Set<Pair<Int, Int>> = emptySet(),
     hintTargetCells: Set<Pair<Int, Int>> = emptySet(),
     halloween: Boolean = false,
@@ -141,8 +141,8 @@ fun MinesweeperGrid(
                             .offset(x = stride * col, y = stride * row)
                             .size(cellSize - GAP)
                             .combinedClickable(
-                                onClick = { onReveal(row, col) },
-                                onLongClick = { onToggleFlag(row, col) },
+                                onClick = { onTap(row, col) },
+                                onLongClick = { onLongPress(row, col) },
                             )
                             .clip(RoundedCornerShape(percent = 20))
                             .background(backgroundColor)

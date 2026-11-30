@@ -25,6 +25,7 @@ import com.quietgrid.app.data.ThemePreferencesRepository
 import com.quietgrid.app.platform.AppInfo
 import com.quietgrid.app.platform.AppLanguage
 import com.quietgrid.app.platform.BundledFiles
+import com.quietgrid.app.platform.CrashRecorder
 import com.quietgrid.app.platform.MotionSettings
 import com.quietgrid.app.platform.ShareSheet
 import com.quietgrid.app.session.AppForeground
@@ -38,6 +39,7 @@ abstract class AppGraph {
     abstract val appInfo: AppInfo
     abstract val shareSheet: ShareSheet
     abstract val appForeground: AppForeground
+    abstract val crashRecorder: CrashRecorder
 
     val playHistoryDao: PlayHistoryDao by lazy { database.playHistoryDao() }
     val journeyProgressDao: JourneyProgressDao by lazy { database.journeyProgressDao() }

@@ -10,23 +10,27 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Undo
+import androidx.compose.material.icons.outlined.Category
+import androidx.compose.material.icons.outlined.ChatBubbleOutline
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.Place
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SecondaryScrollableTabRow
-import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -35,6 +39,8 @@ import com.quietgrid.app.appViewModel
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.ui.components.CollectPuzzleResult
+import com.quietgrid.app.ui.components.GroupedButtonOption
+import com.quietgrid.app.ui.components.GroupedButtons
 import com.quietgrid.app.ui.components.PuzzleBoardContainer
 import com.quietgrid.app.ui.components.rememberHapticController
 import com.quietgrid.app.ui.play.GamePlayScaffold
@@ -195,12 +201,12 @@ private fun whoDidItHintMessage(hint: WhoDidItHint, text: WhoDidItText?, noHintT
     return PlayHintMessage(text.hintTitle(step), body)
 }
 
-private enum class InfoTab(val labelRes: StringResource) {
-    CLUES(Res.string.whodidit_tab_clues),
-    SUSPECTS(Res.string.whodidit_tab_suspects),
-    PLACES(Res.string.whodidit_tab_places),
-    ITEMS(Res.string.whodidit_tab_items),
-    STATEMENTS(Res.string.whodidit_tab_statements),
+private enum class InfoTab(val labelRes: StringResource, val icon: ImageVector) {
+    CLUES(Res.string.whodidit_tab_clues, Icons.Outlined.Search),
+    SUSPECTS(Res.string.whodidit_tab_suspects, Icons.Outlined.Person),
+    PLACES(Res.string.whodidit_tab_places, Icons.Outlined.Place),
+    ITEMS(Res.string.whodidit_tab_items, Icons.Outlined.Category),
+    STATEMENTS(Res.string.whodidit_tab_statements, Icons.Outlined.ChatBubbleOutline),
 }
 
 @Composable
@@ -210,16 +216,21 @@ private fun WhoDidItInfoPanel(puzzle: WhoDidItPuzzleEntry, text: WhoDidItText, m
     }
     var selected by remember(puzzle.id) { mutableIntStateOf(0) }
     Column(modifier.fillMaxWidth()) {
-        SecondaryScrollableTabRow(selectedTabIndex = selected, edgePadding = 0.dp) {
-            tabs.forEachIndexed { index, tab ->
-                Tab(
-                    selected = index == selected,
-                    onClick = { selected = index },
-                    modifier = Modifier.testTag("whodidit-tab-${tab.name.lowercase()}"),
-                    text = { Text(stringResource(tab.labelRes), style = MaterialTheme.typography.labelMedium) },
+        GroupedButtons(
+            options = tabs.map { tab ->
+                GroupedButtonOption(
+                    stringResource(tab.labelRes),
+                    icon = { Icon(tab.icon, contentDescription = null) },
+                    testTag = "whodidit-tab-${tab.name.lowercase()}",
                 )
-            }
-        }
+            },
+            selectedIndex = selected.coerceIn(0, tabs.lastIndex),
+            onSelect = { selected = it },
+            modifier = Modifier.fillMaxWidth().height(44.dp),
+            expandSelected = true,
+            iconSize = 18.dp,
+            role = Role.Tab,
+        )
         Column(
             Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(top = 8.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),

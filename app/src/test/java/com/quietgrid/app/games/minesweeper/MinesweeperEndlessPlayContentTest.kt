@@ -39,10 +39,13 @@ class MinesweeperEndlessPlayContentTest {
                     playFresh = false,
                     building = false,
                     revealMines = false,
+                    inputMode = MinesweeperInputMode.REVEAL,
+                    flagModeAvailable = true,
+                    onInputModeChange = {},
                     onBack = {},
                     onEndRun = {},
-                    onReveal = {},
-                    onToggleFlag = {},
+                    onTap = {},
+                    onLongPress = {},
                     onCameraChanged = {},
                 )
             }

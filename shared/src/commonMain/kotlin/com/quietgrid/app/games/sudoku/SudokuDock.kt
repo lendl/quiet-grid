@@ -1,7 +1,6 @@
 package com.quietgrid.app.games.sudoku
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -42,7 +41,8 @@ import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
-import com.quietgrid.app.ui.play.PlaySegmentedButtons
+import com.quietgrid.app.ui.components.GroupedButtonOption
+import com.quietgrid.app.ui.components.GroupedButtons
 import com.quietgrid.app.ui.play.PlaySizeClass
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.sudoku_auto_candidates
@@ -292,12 +292,14 @@ private fun RowScope.SudokuTool(
 
 @Composable
 private fun SudokuModeSwitch(edit: SudokuEditControls, modifier: Modifier) {
-    PlaySegmentedButtons(
-        labels = listOf(stringResource(Res.string.sudoku_normal_mode_label), stringResource(Res.string.sudoku_candidate_mode_label)),
+    GroupedButtons(
+        options = listOf(
+            GroupedButtonOption(stringResource(Res.string.sudoku_normal_mode_label)),
+            GroupedButtonOption(stringResource(Res.string.sudoku_candidate_mode_label), enabled = !edit.autoCandidateMode),
+        ),
         selectedIndex = if (edit.noteMode) 1 else 0,
         onSelect = { edit.onToggleNoteMode() },
         modifier = modifier.fillMaxHeight(),
-        isEnabled = { index -> index == 0 || !edit.autoCandidateMode },
     )
 }
 

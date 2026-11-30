@@ -18,6 +18,7 @@ import com.quietgrid.app.ui.play.InfoItem
 import com.quietgrid.app.ui.play.PlayHintAction
 import com.quietgrid.app.ui.play.PlayHintMessage
 import com.quietgrid.app.ui.play.PlayTimer
+import com.quietgrid.app.ui.play.playModeDockHeight
 import com.quietgrid.app.ui.seasonal.rememberHalloweenActive
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.minesweeper_hint_all_mines_accounted_for_body
@@ -99,14 +100,20 @@ fun MinesweeperPlayScreen(
             val minesLeft = maxOf(0, session.board.mines - countFlaggedMinesweeperCells(session.board))
             listOf(InfoItem.Label(stringResource(Res.string.minesweeper_mines_left_count, minesLeft), emphasized = true))
         },
+        dockHeight = ::playModeDockHeight,
+        dock = { sizeClass ->
+            if (session != null) {
+                MinesweeperModeDock(sizeClass, viewModel.inputMode, viewModel.flagModeAvailable, viewModel::selectInputMode)
+            }
+        },
         board = {
             PuzzleBoardContainer(visible = session != null, playFresh = !resume) {
                 if (session != null) {
                     Box(Modifier.padding(8.dp)) {
                         MinesweeperGrid(
                             board = session.board,
-                            onReveal = { row, col -> haptics.tapFeedback(); viewModel.onReveal(row, col) },
-                            onToggleFlag = { row, col -> haptics.tapFeedback(); viewModel.onToggleFlag(row, col) },
+                            onTap = { row, col -> haptics.tapFeedback(); viewModel.onCellPress(row, col, longPress = false) },
+                            onLongPress = { row, col -> haptics.tapFeedback(); viewModel.onCellPress(row, col, longPress = true) },
                             hintEvidenceCells = hint?.evidenceCells?.toSet() ?: emptySet(),
                             hintTargetCells = hint?.targetCells?.toSet() ?: emptySet(),
                             halloween = halloween,

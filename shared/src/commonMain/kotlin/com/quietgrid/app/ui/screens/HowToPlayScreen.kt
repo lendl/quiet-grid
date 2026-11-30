@@ -201,6 +201,7 @@ import com.quietgrid.shared.resources.links_rule_3_body
 import com.quietgrid.shared.resources.links_rule_3_title
 import com.quietgrid.shared.resources.minesweeper_how_to_play_chord
 import com.quietgrid.shared.resources.minesweeper_how_to_play_controls
+import com.quietgrid.shared.resources.minesweeper_how_to_play_flag_mode
 import com.quietgrid.shared.resources.minesweeper_how_to_play_goal
 import com.quietgrid.shared.resources.minesweeper_how_to_play_scoring
 import com.quietgrid.shared.resources.minesweeper_how_to_play_wrong_move
@@ -627,6 +628,7 @@ private fun MinesweeperHowToPlay() {
     HorizontalDivider(Modifier.padding(vertical = 20.dp))
     SectionHeader(Icons.Outlined.PanTool, stringResource(Res.string.how_to_play_controls_title))
     BodyText(stringResource(Res.string.minesweeper_how_to_play_controls))
+    Box(Modifier.padding(top = 8.dp)) { BodyText(stringResource(Res.string.minesweeper_how_to_play_flag_mode)) }
     Box(Modifier.padding(top = 8.dp)) { BodyText(stringResource(Res.string.minesweeper_how_to_play_chord)) }
 
     HorizontalDivider(Modifier.padding(vertical = 20.dp))

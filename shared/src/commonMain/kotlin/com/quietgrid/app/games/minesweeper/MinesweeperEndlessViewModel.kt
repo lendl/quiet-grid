@@ -65,6 +65,9 @@ class MinesweeperEndlessViewModel(
         private set
     var revealMines by mutableStateOf(false)
         private set
+    var inputMode by mutableStateOf(MinesweeperInputMode.REVEAL)
+        private set
+    val flagModeAvailable: Boolean get() = session?.started == true
 
     private val _result = MutableSharedFlow<MinesweeperEndlessResult>(extraBufferCapacity = 1)
     val result: SharedFlow<MinesweeperEndlessResult> = _result
@@ -85,6 +88,17 @@ class MinesweeperEndlessViewModel(
             session?.takeIf { it.started && endlessNeedsSettle(it.world) }?.let(::settle)
         }
         viewModelScope.launch { runTicker() }
+    }
+
+    fun selectInputMode(mode: MinesweeperInputMode) {
+        if (mode == MinesweeperInputMode.FLAG && !flagModeAvailable) return
+        inputMode = mode
+    }
+
+    fun onCellPress(cell: WorldCell, longPress: Boolean) {
+        val current = session ?: return
+        val revealed = current.world.cellStateAt(cell) == EndlessCellState.REVEALED
+        if (minesweeperPressFlags(inputMode, longPress, revealed)) onToggleFlag(cell) else onReveal(cell)
     }
 
     fun onReveal(cell: WorldCell) {

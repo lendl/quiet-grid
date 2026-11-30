@@ -69,4 +69,29 @@ class MinesweeperLogicTest {
 
         assertTrue(minesweeperHasMeaningfulProgress(flagged))
     }
+
+    @Test
+    fun `in reveal mode a tap on a hidden cell reveals it`() {
+        assertFalse("tap should reveal", minesweeperPressFlags(MinesweeperInputMode.REVEAL, longPress = false, revealed = false))
+    }
+
+    @Test
+    fun `in reveal mode a long press on a hidden cell flags it`() {
+        assertTrue("long press should flag", minesweeperPressFlags(MinesweeperInputMode.REVEAL, longPress = true, revealed = false))
+    }
+
+    @Test
+    fun `in flag mode a tap on a hidden cell flags it`() {
+        assertTrue("tap should flag", minesweeperPressFlags(MinesweeperInputMode.FLAG, longPress = false, revealed = false))
+    }
+
+    @Test
+    fun `in flag mode a long press on a hidden cell reveals it`() {
+        assertFalse("long press should reveal", minesweeperPressFlags(MinesweeperInputMode.FLAG, longPress = true, revealed = false))
+    }
+
+    @Test
+    fun `in flag mode a tap on a revealed number goes to the reveal path so it can chord`() {
+        assertFalse("tap on a revealed number should chord", minesweeperPressFlags(MinesweeperInputMode.FLAG, longPress = false, revealed = true))
+    }
 }

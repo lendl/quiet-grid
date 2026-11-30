@@ -18,6 +18,7 @@ import com.quietgrid.app.ui.play.GamePlayScaffold
 import com.quietgrid.app.ui.play.PlayHintAction
 import com.quietgrid.app.ui.play.PlayHintMessage
 import com.quietgrid.app.ui.play.PlayTimer
+import com.quietgrid.app.ui.play.playModeDockHeight
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.nonogram_hint_complete_line_body_one
 import com.quietgrid.shared.resources.nonogram_hint_complete_line_body_other
@@ -95,7 +96,7 @@ fun NonogramPlayScreen(
         } else {
             null
         },
-        dockHeight = ::nonogramDockHeight,
+        dockHeight = ::playModeDockHeight,
         dock = { sizeClass ->
             NonogramModeDock(sizeClass, viewModel.inputMode) { viewModel.inputMode = it }
         },

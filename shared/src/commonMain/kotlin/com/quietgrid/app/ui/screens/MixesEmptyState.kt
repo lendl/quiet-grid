@@ -1,28 +1,20 @@
 package com.quietgrid.app.ui.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.outlined.Shuffle
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -39,6 +31,8 @@ import com.quietgrid.app.core.mix.MixEntry
 import com.quietgrid.app.core.mix.MixEntryMode
 import com.quietgrid.app.core.mix.entrySharePercent
 import com.quietgrid.app.games.gameDifficultyLabelRes
+import com.quietgrid.app.ui.components.EmptyPageExampleCard
+import com.quietgrid.app.ui.components.EmptyPageLayout
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.mix_empty_add_hint
 import com.quietgrid.shared.resources.mix_empty_body
@@ -62,48 +56,16 @@ private const val EXAMPLE_NEXT_UP_INDEX = 1
 
 @Composable
 fun MixesEmptyState(onNewMix: () -> Unit, modifier: Modifier = Modifier) {
-    BoxWithConstraints(modifier.fillMaxWidth()) {
-        val minHeight = maxHeight
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState()),
-            contentAlignment = Alignment.TopCenter,
-        ) {
-            Column(
-                Modifier
-                    .widthIn(max = 440.dp)
-                    .fillMaxWidth()
-                    .heightIn(min = minHeight)
-                    .padding(horizontal = 8.dp, vertical = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(28.dp, Alignment.CenterVertically),
-            ) {
-                ExampleMixCard()
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(stringResource(Res.string.mix_empty_title), style = MaterialTheme.typography.headlineSmall)
-                    Text(
-                        stringResource(Res.string.mix_empty_body),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Button(onClick = onNewMix, modifier = Modifier.fillMaxWidth().height(48.dp)) {
-                        Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(20.dp))
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(Res.string.mix_empty_create))
-                    }
-                    Text(
-                        stringResource(Res.string.mix_empty_add_hint),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-            }
-        }
-    }
+    EmptyPageLayout(
+        title = stringResource(Res.string.mix_empty_title),
+        body = stringResource(Res.string.mix_empty_body),
+        actionLabel = stringResource(Res.string.mix_empty_create),
+        actionIcon = Icons.Filled.Add,
+        onAction = onNewMix,
+        modifier = modifier,
+        footnote = stringResource(Res.string.mix_empty_add_hint),
+        example = { ExampleMixCard() },
+    )
 }
 
 @Composable
@@ -111,27 +73,10 @@ private fun ExampleMixCard() {
     val entries = exampleMixRows.map {
         MixEntry(gameId = it.gameId.key, mode = MixEntryMode.PUZZLE, difficulty = it.difficulty.key, weight = it.weight)
     }
-    val shape = RoundedCornerShape(20.dp)
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surface, shape)
-            .border(1.dp, MaterialTheme.colorScheme.outline, shape)
-            .padding(14.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+    EmptyPageExampleCard(
+        name = stringResource(Res.string.mix_empty_example_name),
+        label = stringResource(Res.string.mix_empty_example_label),
     ) {
-        Row(
-            Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, top = 2.dp, bottom = 8.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(stringResource(Res.string.mix_empty_example_name), style = MaterialTheme.typography.titleMedium)
-            Text(
-                stringResource(Res.string.mix_empty_example_label),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
         exampleMixRows.forEachIndexed { index, row ->
             ExampleMixShareRow(
                 row = row,

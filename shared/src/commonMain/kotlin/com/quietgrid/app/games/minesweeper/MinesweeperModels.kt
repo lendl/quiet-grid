@@ -4,6 +4,7 @@ import kotlinx.serialization.Serializable
 
 enum class MinesweeperCellState { HIDDEN, REVEALED, FLAGGED }
 enum class MinesweeperStatus { PLAYING, WON, LOST }
+enum class MinesweeperInputMode { REVEAL, FLAG }
 
 @Serializable
 data class MinesweeperCell(

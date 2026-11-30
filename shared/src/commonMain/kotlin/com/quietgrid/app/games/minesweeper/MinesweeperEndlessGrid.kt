@@ -90,8 +90,8 @@ fun MinesweeperEndlessGrid(
     camera: MinesweeperEndlessCamera,
     revealMines: Boolean,
     onCameraChanged: (MinesweeperEndlessCamera) -> Unit,
-    onReveal: (WorldCell) -> Unit,
-    onToggleFlag: (WorldCell) -> Unit,
+    onTap: (WorldCell) -> Unit,
+    onLongPress: (WorldCell) -> Unit,
     modifier: Modifier = Modifier,
     halloween: Boolean = false,
 ) {
@@ -118,8 +118,8 @@ fun MinesweeperEndlessGrid(
     var liveCamera by remember { mutableStateOf(camera) }
     LaunchedEffect(camera) { liveCamera = camera }
     val bounds by rememberUpdatedState(endlessCameraBounds(world))
-    val currentOnReveal by rememberUpdatedState(onReveal)
-    val currentOnToggleFlag by rememberUpdatedState(onToggleFlag)
+    val currentOnTap by rememberUpdatedState(onTap)
+    val currentOnLongPress by rememberUpdatedState(onLongPress)
     val currentOnCameraChanged by rememberUpdatedState(onCameraChanged)
 
     val openFades = remember { EndlessOpenFades() }
@@ -154,10 +154,10 @@ fun MinesweeperEndlessGrid(
                     }
                     when (val start = withTimeoutOrNull(longPressMillis) { awaitTapOrMove(slop) }) {
                         null -> {
-                            endlessCellAt(liveCamera, width, height, down.position.x, down.position.y)?.let(currentOnToggleFlag)
+                            endlessCellAt(liveCamera, width, height, down.position.x, down.position.y)?.let(currentOnLongPress)
                             awaitAllUp()
                         }
-                        GestureStart.Tap -> endlessCellAt(liveCamera, width, height, down.position.x, down.position.y)?.let(currentOnReveal)
+                        GestureStart.Tap -> endlessCellAt(liveCamera, width, height, down.position.x, down.position.y)?.let(currentOnTap)
                         GestureStart.Cancel -> Unit
                         is GestureStart.Move -> {
                             moveCamera(start.event)

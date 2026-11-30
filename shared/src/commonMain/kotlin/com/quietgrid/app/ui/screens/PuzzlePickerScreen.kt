@@ -1,6 +1,5 @@
 package com.quietgrid.app.ui.screens
 
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -24,8 +23,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
@@ -48,12 +45,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.quietgrid.app.LocalAppGraph
@@ -92,6 +85,8 @@ import com.quietgrid.app.games.killersudoku.killerSudokuDifficultyDescriptionRes
 import com.quietgrid.app.games.themeclear.themeClearDifficultyDescriptionRes
 import com.quietgrid.app.games.wordguess.wordGuessDifficultyDescriptionRes
 import com.quietgrid.app.games.wordsearch.wordSearchDifficultyDescriptionRes
+import com.quietgrid.app.ui.components.GroupedButtonOption
+import com.quietgrid.app.ui.components.GroupedButtons
 import com.quietgrid.app.ui.components.pressScale
 import com.quietgrid.app.ui.components.StatGroup
 import com.quietgrid.app.ui.components.StatItem
@@ -210,6 +205,7 @@ fun PuzzlePickerScreen(
         GamePageTabs(
             tabs = tabs,
             selectedIndex = pagerState.currentPage,
+            swipePosition = { pagerState.currentPage + pagerState.currentPageOffsetFraction },
             onSelect = { index -> coroutineScope.launch { pagerState.animateScrollToPage(index) } },
         )
         HorizontalPager(
@@ -229,7 +225,11 @@ fun PuzzlePickerScreen(
                     onOpenJourney = onOpenJourney,
                 )
                 GamePageTab.RULES -> HowToPlayScreen(gameId)
-                GamePageTab.STATS -> GameStatsTab(gameId, endlessCopy)
+                GamePageTab.STATS -> GameStatsTab(
+                    gameId,
+                    endlessCopy,
+                    onPlay = { coroutineScope.launch { pagerState.animateScrollToPage(tabs.indexOf(GamePageTab.PLAY)) } },
+                )
                 GamePageTab.SETTINGS -> GameSettingsTab(gameId)
             }
         }
@@ -251,50 +251,18 @@ private fun GamePageTab.labelRes(): StringResource = when (this) {
 }
 
 @Composable
-private fun GamePageTabs(tabs: List<GamePageTab>, selectedIndex: Int, onSelect: (Int) -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 4.dp)
-            .clip(RoundedCornerShape(22.dp))
-            .background(MaterialTheme.colorScheme.surface)
-            .padding(4.dp)
-            .selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        tabs.forEachIndexed { index, tab ->
-            val selected = index == selectedIndex
-            val containerColor by animateColorAsState(
-                if (selected) MaterialTheme.colorScheme.surfaceContainerHighest else Color.Transparent,
-                label = "gamePageTabContainer",
-            )
-            val label = stringResource(tab.labelRes())
-            Row(
-                Modifier
-                    .weight(if (selected) 2.2f else 1f)
-                    .heightIn(min = 40.dp)
-                    .clip(RoundedCornerShape(18.dp))
-                    .background(containerColor)
-                    .semantics { if (!selected) contentDescription = label }
-                    .selectable(selected = selected, role = Role.Tab, onClick = { onSelect(index) }),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                val contentColor = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
-                Icon(tab.icon(), contentDescription = null, tint = contentColor, modifier = Modifier.size(20.dp))
-                if (selected) {
-                    Text(
-                        label,
-                        style = MaterialTheme.typography.labelLarge,
-                        color = contentColor,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(start = 8.dp),
-                    )
-                }
-            }
-        }
-    }
+private fun GamePageTabs(tabs: List<GamePageTab>, selectedIndex: Int, swipePosition: () -> Float, onSelect: (Int) -> Unit) {
+    GroupedButtons(
+        options = tabs.map { tab ->
+            GroupedButtonOption(stringResource(tab.labelRes()), icon = { Icon(tab.icon(), contentDescription = null) })
+        },
+        selectedIndex = selectedIndex,
+        onSelect = onSelect,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp).height(48.dp),
+        expandSelected = true,
+        selectionPosition = swipePosition,
+        role = Role.Tab,
+    )
 }
 
 private fun pickableDifficultiesFor(gameId: GameId): List<Difficulty> = Difficulty.entries
@@ -543,11 +511,21 @@ private fun PickerModeTile(label: String, description: String, detail: String?, 
 }
 
 @Composable
-private fun GameStatsTab(gameId: GameId, endlessCopy: EndlessModeCopy?) {
+private fun GameStatsTab(gameId: GameId, endlessCopy: EndlessModeCopy?, onPlay: () -> Unit) {
     val graph = LocalAppGraph.current
     val stats by remember(graph, gameId) { graph.statsRepository.statsFor(gameId) }.collectAsStateWithLifecycle(initialValue = null)
+    val challengerStats by remember(graph, gameId) { graph.statsRepository.challengerStatsFor(gameId) }
+        .collectAsStateWithLifecycle(initialValue = null)
+    val endlessStats by remember(graph, gameId) { graph.statsRepository.endlessStatsFor(gameId) }
+        .collectAsStateWithLifecycle(initialValue = null)
     val currentStats = stats ?: return
+    val currentChallengerStats = challengerStats ?: return
+    val currentEndlessStats = endlessStats ?: return
     val overview = remember(currentStats) { buildStatsOverview(gameId, mapOf(gameId to currentStats)) }
+    if (overview.totalPlayed == 0 && currentChallengerStats.played == 0 && currentEndlessStats.bestScore == 0) {
+        GameStatsEmptyState(gameId, onPlay)
+        return
+    }
 
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp)) {
         StatsOverviewContent(overview, belowSummary = { GameBadgesRow(gameId, Modifier.padding(top = 16.dp)) })
@@ -557,9 +535,7 @@ private fun GameStatsTab(gameId: GameId, endlessCopy: EndlessModeCopy?) {
         val challengerSolvedLabelRes = GameRegistry.of(gameId).challenger?.puzzlesSolvedLabelRes
         val challengerScoreLabelRes = GameRegistry.of(gameId).challenger?.let { Res.string.challenger_result_score }
         if (challengerStatsTitleRes != null && challengerStatsBestRunRes != null && challengerSolvedLabelRes != null && challengerScoreLabelRes != null) {
-            val challengerStats by remember(graph, gameId) { graph.statsRepository.challengerStatsFor(gameId) }
-                .collectAsStateWithLifecycle(initialValue = null)
-            challengerStats?.let { current ->
+            currentChallengerStats.let { current ->
                 HorizontalDivider(Modifier.padding(top = 20.dp))
                 Text(
                     stringResource(challengerStatsTitleRes),
@@ -583,9 +559,7 @@ private fun GameStatsTab(gameId: GameId, endlessCopy: EndlessModeCopy?) {
             }
         }
         if (endlessCopy != null) {
-            val endlessStats by remember(graph, gameId) { graph.statsRepository.endlessStatsFor(gameId) }
-                .collectAsStateWithLifecycle(initialValue = null)
-            endlessStats?.let { current ->
+            currentEndlessStats.let { current ->
                 HorizontalDivider(Modifier.padding(top = 20.dp))
                 Text(
                     stringResource(endlessCopy.statsTitle),

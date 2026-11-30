@@ -19,6 +19,7 @@ class QuietGridApplication : Application(), Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
+        graph.crashRecorder.install()
         AppLocale.reapplyDefault(this)
         graph.dailyReminderScheduler.start()
         graph.quickPlayWidgetUpdater.start()

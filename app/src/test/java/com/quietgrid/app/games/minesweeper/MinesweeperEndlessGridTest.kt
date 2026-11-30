@@ -29,8 +29,8 @@ class MinesweeperEndlessGridTest {
     @get:Rule
     val composeRule = createAndroidComposeRule<ComponentActivity>()
 
-    private val reveals = mutableListOf<WorldCell>()
-    private val flags = mutableListOf<WorldCell>()
+    private val taps = mutableListOf<WorldCell>()
+    private val longPresses = mutableListOf<WorldCell>()
     private val cameras = mutableListOf<MinesweeperEndlessCamera>()
 
     private fun showGrid() {
@@ -42,8 +42,8 @@ class MinesweeperEndlessGridTest {
                     camera = MinesweeperEndlessCamera(),
                     revealMines = false,
                     onCameraChanged = { cameras += it },
-                    onReveal = { reveals += it },
-                    onToggleFlag = { flags += it },
+                    onTap = { taps += it },
+                    onLongPress = { longPresses += it },
                     modifier = Modifier.size(330.dp).testTag("grid"),
                 )
             }
@@ -51,39 +51,39 @@ class MinesweeperEndlessGridTest {
     }
 
     @Test
-    fun `a tap reveals the cell under the finger`() {
+    fun `a tap reports the cell under the finger`() {
         showGrid()
 
         composeRule.onNodeWithTag("grid").performTouchInput { down(center); up() }
 
-        assertEquals(listOf(WorldCell(4, 4)), reveals)
-        assertTrue(flags.isEmpty())
+        assertEquals(listOf(WorldCell(4, 4)), taps)
+        assertTrue(longPresses.isEmpty())
     }
 
     @Test
-    fun `a cancelled touch reveals nothing`() {
+    fun `a cancelled touch reports nothing`() {
         showGrid()
 
         composeRule.onNodeWithTag("grid").performTouchInput { down(center); cancel() }
 
-        assertTrue(reveals.isEmpty())
-        assertTrue(flags.isEmpty())
+        assertTrue(taps.isEmpty())
+        assertTrue(longPresses.isEmpty())
     }
 
     @Test
-    fun `a long press flags instead of revealing`() {
+    fun `a long press reports a long press instead of a tap`() {
         showGrid()
 
         composeRule.onNodeWithTag("grid").performTouchInput { down(center) }
         composeRule.mainClock.advanceTimeBy(1_000)
         composeRule.onNodeWithTag("grid").performTouchInput { up() }
 
-        assertEquals(listOf(WorldCell(4, 4)), flags)
-        assertTrue(reveals.isEmpty())
+        assertEquals(listOf(WorldCell(4, 4)), longPresses)
+        assertTrue(taps.isEmpty())
     }
 
     @Test
-    fun `a tap in a gutter reveals nothing`() {
+    fun `a tap in a gutter reports nothing`() {
         showGrid()
 
         composeRule.onNodeWithTag("grid").performTouchInput {
@@ -92,24 +92,24 @@ class MinesweeperEndlessGridTest {
             up()
         }
 
-        assertTrue(reveals.isEmpty())
-        assertTrue(flags.isEmpty())
+        assertTrue(taps.isEmpty())
+        assertTrue(longPresses.isEmpty())
     }
 
     @Test
-    fun `a long press in a gutter flags nothing`() {
+    fun `a long press in a gutter reports nothing`() {
         showGrid()
 
         composeRule.onNodeWithTag("grid").performTouchInput { down(Offset(center.x + width / 11f * 4.6f, center.y)) }
         composeRule.mainClock.advanceTimeBy(1_000)
         composeRule.onNodeWithTag("grid").performTouchInput { up() }
 
-        assertTrue(flags.isEmpty())
-        assertTrue(reveals.isEmpty())
+        assertTrue(longPresses.isEmpty())
+        assertTrue(taps.isEmpty())
     }
 
     @Test
-    fun `a drag pans instead of revealing`() {
+    fun `a drag pans instead of tapping`() {
         showGrid()
 
         composeRule.onNodeWithTag("grid").performTouchInput {
@@ -118,7 +118,7 @@ class MinesweeperEndlessGridTest {
             up()
         }
 
-        assertTrue(reveals.isEmpty())
+        assertTrue(taps.isEmpty())
         assertTrue(cameras.single().centerX > 4.5f)
     }
 }

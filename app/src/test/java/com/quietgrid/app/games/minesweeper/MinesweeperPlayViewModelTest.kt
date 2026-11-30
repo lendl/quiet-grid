@@ -4,6 +4,8 @@ import com.quietgrid.app.platform.MotionSettings
 import com.quietgrid.app.session.AppForeground
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.Difficulty
+import com.quietgrid.app.core.GameId
+import com.quietgrid.app.data.ActiveSessionEnvelope
 import com.quietgrid.app.session.LossReason
 import com.quietgrid.app.testutil.FakeBadgeStore
 import com.quietgrid.app.testutil.FakeHistoryStore
@@ -13,6 +15,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -26,6 +29,55 @@ class MinesweeperPlayViewModelTest {
 
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
+
+    private fun resumedOnSingleMineBoard(): MinesweeperPlayViewModel {
+        val cells = List(3) { r ->
+            List(3) { c ->
+                MinesweeperCell(isMine = r == 0 && c == 0, adjacentMines = if (r <= 1 && c <= 1 && !(r == 0 && c == 0)) 1 else 0)
+            }
+        }
+        val board = MinesweeperBoard(rows = 3, cols = 3, mines = 1, generated = true, cells = cells, status = MinesweeperStatus.PLAYING)
+        val puzzle = MinesweeperPuzzle(difficulty = Difficulty.EASY.key, profileId = "test", rows = 3, cols = 3, mines = 1)
+        val store = FakeSessionStore().apply {
+            preload(
+                ActiveSessionEnvelope(
+                    gameId = GameId.MINESWEEPER.key,
+                    elapsedSeconds = 0.0,
+                    payload = Json.encodeToString(MinesweeperPersistedSession.serializer(), MinesweeperPersistedSession(puzzle, board)),
+                ),
+            )
+        }
+        return MinesweeperPlayViewModel(store, FakeStatsStore(), FakeHistoryStore(), FakeBadgeStore(), AppForeground { false }, MotionSettings { false }, Difficulty.EASY, resume = true)
+    }
+
+    @Test
+    fun `flag mode cannot be picked before the first cell is revealed`() {
+        val viewModel = MinesweeperPlayViewModel(FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), FakeBadgeStore(), AppForeground { false }, MotionSettings { false }, Difficulty.EASY, resume = false)
+
+        viewModel.selectInputMode(MinesweeperInputMode.FLAG)
+
+        assertEquals(MinesweeperInputMode.REVEAL, viewModel.inputMode)
+    }
+
+    @Test
+    fun `in flag mode a tap flags a hidden cell`() {
+        val viewModel = resumedOnSingleMineBoard()
+        viewModel.selectInputMode(MinesweeperInputMode.FLAG)
+
+        viewModel.onCellPress(2, 2, longPress = false)
+
+        assertEquals(MinesweeperCellState.FLAGGED, viewModel.session!!.board.cells[2][2].state)
+    }
+
+    @Test
+    fun `in flag mode a long press reveals a hidden cell`() {
+        val viewModel = resumedOnSingleMineBoard()
+        viewModel.selectInputMode(MinesweeperInputMode.FLAG)
+
+        viewModel.onCellPress(1, 1, longPress = true)
+
+        assertEquals(MinesweeperCellState.REVEALED, viewModel.session!!.board.cells[1][1].state)
+    }
 
     @Test
     fun `starting fresh creates an ungenerated playable session with zero elapsed seconds`() {

@@ -109,6 +109,9 @@ class MinesweeperPlayViewModel(
         private set
     var isComputingHint by mutableStateOf(false)
         private set
+    var inputMode by mutableStateOf(MinesweeperInputMode.REVEAL)
+        private set
+    val flagModeAvailable: Boolean get() = session?.board?.generated == true
 
     var hintDispatcher: CoroutineDispatcher = Dispatchers.Default
     private var hintJob: Job? = null
@@ -124,6 +127,17 @@ class MinesweeperPlayViewModel(
         hintJob = null
         isComputingHint = false
         nextMoveHint = null
+    }
+
+    fun selectInputMode(mode: MinesweeperInputMode) {
+        if (mode == MinesweeperInputMode.FLAG && !flagModeAvailable) return
+        inputMode = mode
+    }
+
+    fun onCellPress(row: Int, col: Int, longPress: Boolean) {
+        val current = session ?: return
+        val revealed = current.board.cells.getOrNull(row)?.getOrNull(col)?.state == MinesweeperCellState.REVEALED
+        if (minesweeperPressFlags(inputMode, longPress, revealed)) onToggleFlag(row, col) else onReveal(row, col)
     }
 
     fun onReveal(row: Int, col: Int) {
