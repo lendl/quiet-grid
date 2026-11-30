@@ -4,6 +4,9 @@ import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.data.ActiveSessionEnvelope
 import com.quietgrid.app.data.PlayRecord
+import com.quietgrid.app.core.isHalloween
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.plus
 import org.junit.Assert.assertEquals
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
@@ -30,6 +33,45 @@ class DailyReminderLogicTest {
         timestampMillis = 1L,
         dailyDate = today.toString(),
     )
+
+    @Test
+    fun `plan starts today when the reminder time is still ahead`() {
+        val plan = plannedReminders(at(today, 7, 0), zone, LocalTime(9, 0), days = 3, gamesOn = { listOf(GameId.SUDOKU) }, halloweenOn = { false })
+        assertEquals(listOf(today, today.plus(1, DateTimeUnit.DAY), today.plus(2, DateTimeUnit.DAY)), plan.map { it.fireAt.date })
+        assertEquals(LocalTime(9, 0), plan.first().fireAt.time)
+    }
+
+    @Test
+    fun `plan starts tomorrow when the reminder time has passed`() {
+        val plan = plannedReminders(at(today, 10, 0), zone, LocalTime(9, 0), days = 1, gamesOn = { listOf(GameId.SUDOKU) }, halloweenOn = { false })
+        assertEquals(listOf(today.plus(1, DateTimeUnit.DAY)), plan.map { it.fireAt.date })
+    }
+
+    @Test
+    fun `today is skipped once every subscribed tier is played`() {
+        val plan = plannedReminders(at(today, 7, 0), zone, LocalTime(9, 0), days = 2, gamesOn = { if (it == today) emptyList() else listOf(GameId.SUDOKU) }, halloweenOn = { false })
+        assertEquals(listOf(today.plus(1, DateTimeUnit.DAY)), plan.map { it.fireAt.date })
+    }
+
+    @Test
+    fun `reminder on the spring-forward day keeps its wall-clock time`() {
+        val beforeDst = LocalDate(2026, 3, 28)
+        val plan = plannedReminders(at(beforeDst, 10, 0), zone, LocalTime(9, 0), days = 1, gamesOn = { listOf(GameId.SUDOKU) }, halloweenOn = { false })
+        assertEquals(LocalDateTime(LocalDate(2026, 3, 29), LocalTime(9, 0)), plan.single().fireAt)
+    }
+
+    @Test
+    fun `plan is empty when no day has games`() {
+        val plan = plannedReminders(at(today, 7, 0), zone, LocalTime(9, 0), days = 7, gamesOn = { emptyList() }, halloweenOn = { false })
+        assertEquals(emptyList<PlannedReminder>(), plan)
+    }
+
+    @Test
+    fun `halloween flag follows the date`() {
+        val oct30 = LocalDate(2026, 10, 30)
+        val plan = plannedReminders(at(oct30, 10, 0), zone, LocalTime(9, 0), days = 2, gamesOn = { listOf(GameId.SUDOKU) }, halloweenOn = ::isHalloween)
+        assertEquals(listOf(true, false), plan.map { it.halloween })
+    }
 
     @Test
     fun `delay targets later today when time still ahead`() {

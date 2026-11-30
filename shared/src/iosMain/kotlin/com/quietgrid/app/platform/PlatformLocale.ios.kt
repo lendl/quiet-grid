@@ -3,19 +3,19 @@ package com.quietgrid.app.platform
 import androidx.compose.runtime.Composable
 import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.ExperimentalForeignApi
+import platform.Foundation.NSBundle
 import platform.Foundation.NSLocale
 import platform.Foundation.NSLocaleIdentifier
 import platform.Foundation.NSMakeRange
 import platform.Foundation.NSString
 import platform.Foundation.compare
 import platform.Foundation.create
-import platform.Foundation.currentLocale
-import platform.Foundation.languageCode
 import platform.Foundation.preferredLanguages
 
 private const val FALLBACK_LANGUAGE = "en"
 
-actual fun defaultLanguage(): String = NSLocale.currentLocale.languageCode
+actual fun defaultLanguage(): String =
+    (NSBundle.mainBundle.preferredLocalizations.firstOrNull() as? String)?.substringBefore('-') ?: FALLBACK_LANGUAGE
 
 @Composable
 actual fun configurationLocaleTag(): String =

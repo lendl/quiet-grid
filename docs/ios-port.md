@@ -99,6 +99,22 @@ iOS targets are only declared when the Gradle property `quietgrid.ios=true` is p
   uploads the built app (`ios-simulator-app`) and runs the `:shared` tests on the simulator. The
   `ios-app-ios18` job (`macos-15`) installs that same app on an iOS 18 iPhone simulator, which is
   required, and uploads `ios-skeleton-screenshots-ios18`.
+- When the app is gone after those 15 seconds, `.github/scripts/ios-simulator-screenshots.sh`
+  saves the crash evidence into the screenshot artifact and prints it in collapsed groups in the
+  job log: the exception lines and the first and last lines of the app's stderr, the crash text
+  the app recorded in its user defaults (`crash_report_text`), the system log of the last 3
+  minutes, and any `.ips` crash report. The first group usually names the exception.
+- Orientation: the rotation setting locks the orientation on iPhone. iPadOS ignores orientation
+  locks for apps that support multitasking (Split View, Stage Manager), so on iPad the setting has
+  no effect. The setting rows stay on both.
+- Language: iOS picks the app language in the Settings app (Settings > Quiet Grid > Language) and
+  restarts the app when it changes; an app cannot restart itself, so the in-app picker cannot work
+  on iOS. The Language row in Settings opens that page instead of a dropdown. iOS only shows the
+  Language option because the bundle has one `<lang>.lproj/InfoPlist.strings` per app language
+  (`iosApp/iosApp/`); add one for every new app language. iOS also only shows it when the device
+  has more than one preferred language (Settings > General > Language & Region), so with only one
+  the page has no Language option and that is not a bug. When the first device language has no
+  translation (for example Frisian, then Dutch), the strings fall back to English, as on Android.
 - Strings and puzzle banks: all user-visible strings live in
   `shared/src/commonMain/composeResources/values*/strings.xml`, the puzzle banks in
   `shared/src/commonMain/composeResources/files/`. `:app` depends on `:shared` and reads both from there: the `syncSharedStrings` task copies the string files into its

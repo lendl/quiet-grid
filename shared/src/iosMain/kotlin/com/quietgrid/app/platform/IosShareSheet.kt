@@ -4,10 +4,7 @@ import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.useContents
 import platform.CoreGraphics.CGRectMake
 import platform.UIKit.UIActivityViewController
-import platform.UIKit.UIApplication
 import platform.UIKit.UIViewController
-import platform.UIKit.UIWindow
-import platform.UIKit.UIWindowScene
 import platform.UIKit.popoverPresentationController
 
 class IosShareSheet : ShareSheet {
@@ -29,10 +26,4 @@ class IosShareSheet : ShareSheet {
         val root = keyWindow()?.rootViewController ?: return null
         return generateSequence(root) { it.presentedViewController }.last()
     }
-
-    private fun keyWindow(): UIWindow? =
-        UIApplication.sharedApplication.connectedScenes
-            .filterIsInstance<UIWindowScene>()
-            .flatMap { scene -> scene.windows.filterIsInstance<UIWindow>() }
-            .firstOrNull { it.isKeyWindow() }
 }

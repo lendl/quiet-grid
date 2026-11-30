@@ -3,6 +3,8 @@ import Shared
 
 @main
 struct QuietGridApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+
     var body: some Scene {
         WindowGroup {
             ComposeView().ignoresSafeArea()

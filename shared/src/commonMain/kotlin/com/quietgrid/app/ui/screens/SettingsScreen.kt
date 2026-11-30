@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.AcUnit
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Check
@@ -69,6 +70,7 @@ import com.quietgrid.shared.resources.settings_keep_screen_on_detail
 import com.quietgrid.shared.resources.settings_keep_screen_on_label
 import com.quietgrid.shared.resources.settings_language
 import com.quietgrid.shared.resources.settings_language_ai_disclaimer
+import com.quietgrid.shared.resources.settings_language_device_settings_detail
 import com.quietgrid.shared.resources.settings_language_dutch_detail
 import com.quietgrid.shared.resources.settings_language_english_detail
 import com.quietgrid.shared.resources.settings_language_french_detail
@@ -224,30 +226,42 @@ fun PreferencesSection() {
         HorizontalDivider(Modifier.padding(vertical = 4.dp))
 
         val selectedLanguage = LANGUAGE_OPTIONS.firstOrNull { it.tag == currentLanguageTag } ?: LANGUAGE_OPTIONS[0]
-        Box {
+        if (graph.appLanguage.pickedInSystemSettings) {
             SettingsDropdownRow(
                 emoji = selectedLanguage.flag,
                 label = stringResource(Res.string.settings_language),
                 value = stringResource(selectedLanguage.labelRes),
-                expanded = languageMenuOpen,
-                onClick = { languageMenuOpen = true },
+                expanded = false,
+                onClick = { graph.appLanguage.openSystemSettings() },
+                detail = stringResource(Res.string.settings_language_device_settings_detail),
+                trailingIcon = Icons.AutoMirrored.Filled.KeyboardArrowRight,
             )
-            DropdownMenu(expanded = languageMenuOpen, onDismissRequest = { languageMenuOpen = false }) {
-                LANGUAGE_OPTIONS.forEach { option ->
-                    DropdownMenuItem(
-                        leadingIcon = { Text(option.flag, style = MaterialTheme.typography.titleMedium) },
-                        trailingIcon = {
-                            if (option.tag == currentLanguageTag) {
-                                Icon(Icons.Filled.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                            }
-                        },
-                        text = { Text(stringResource(option.labelRes)) },
-                        onClick = {
-                            languageMenuOpen = false
-                            graph.appLanguage.setLanguage(option.tag)
-                            restartApp()
-                        },
-                    )
+        } else {
+            Box {
+                SettingsDropdownRow(
+                    emoji = selectedLanguage.flag,
+                    label = stringResource(Res.string.settings_language),
+                    value = stringResource(selectedLanguage.labelRes),
+                    expanded = languageMenuOpen,
+                    onClick = { languageMenuOpen = true },
+                )
+                DropdownMenu(expanded = languageMenuOpen, onDismissRequest = { languageMenuOpen = false }) {
+                    LANGUAGE_OPTIONS.forEach { option ->
+                        DropdownMenuItem(
+                            leadingIcon = { Text(option.flag, style = MaterialTheme.typography.titleMedium) },
+                            trailingIcon = {
+                                if (option.tag == currentLanguageTag) {
+                                    Icon(Icons.Filled.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                                }
+                            },
+                            text = { Text(stringResource(option.labelRes)) },
+                            onClick = {
+                                languageMenuOpen = false
+                                graph.appLanguage.setLanguage(option.tag)
+                                restartApp()
+                            },
+                        )
+                    }
                 }
             }
         }
@@ -406,14 +420,16 @@ fun PreferencesSection() {
             onCheckedChange = { scope.launch { graph.settingsRepository.setSeasonalTouchesEnabled(it) } },
         )
 
-        HorizontalDivider(Modifier.padding(vertical = 4.dp))
+        if (graph.betaGamesOffered) {
+            HorizontalDivider(Modifier.padding(vertical = 4.dp))
 
-        SettingsToggleRow(
-            label = stringResource(Res.string.settings_beta_games_label),
-            detail = stringResource(Res.string.settings_beta_games_detail),
-            checked = settings.betaGamesEnabled,
-            onCheckedChange = { scope.launch { graph.settingsRepository.setBetaGamesEnabled(it) } },
-        )
+            SettingsToggleRow(
+                label = stringResource(Res.string.settings_beta_games_label),
+                detail = stringResource(Res.string.settings_beta_games_detail),
+                checked = settings.betaGamesEnabled,
+                onCheckedChange = { scope.launch { graph.settingsRepository.setBetaGamesEnabled(it) } },
+            )
+        }
     }
 }
 
@@ -427,6 +443,7 @@ private fun SettingsDropdownRow(
     icon: ImageVector? = null,
     iconTint: Color? = null,
     emoji: String? = null,
+    trailingIcon: ImageVector = Icons.Filled.ExpandMore,
 ) {
     Row(
         Modifier
@@ -450,7 +467,7 @@ private fun SettingsDropdownRow(
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(value, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
-            Icon(Icons.Filled.ExpandMore, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(trailingIcon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

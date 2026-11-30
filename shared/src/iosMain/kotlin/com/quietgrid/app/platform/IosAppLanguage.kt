@@ -2,14 +2,24 @@ package com.quietgrid.app.platform
 
 import platform.Foundation.NSBundle
 import platform.Foundation.NSLocale
+import platform.Foundation.NSURL
 import platform.Foundation.NSUserDefaults
 import platform.Foundation.preferredLanguages
+import platform.UIKit.UIApplication
+import platform.UIKit.UIApplicationOpenSettingsURLString
 
 private const val APPLE_LANGUAGES_KEY = "AppleLanguages"
 private const val FALLBACK_LANGUAGE_TAG = "en"
 
 class IosAppLanguage : AppLanguage {
     private val defaults = NSUserDefaults.standardUserDefaults
+
+    override val pickedInSystemSettings: Boolean = true
+
+    override fun openSystemSettings() {
+        val url = NSURL.URLWithString(UIApplicationOpenSettingsURLString) ?: return
+        UIApplication.sharedApplication.openURL(url, emptyMap<Any?, Any?>(), null)
+    }
 
     override fun currentTag(): String {
         val appDomain = NSBundle.mainBundle.bundleIdentifier?.let { defaults.persistentDomainForName(it) }

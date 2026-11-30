@@ -43,7 +43,10 @@ data class AppSettings(
     val showMilestones: Boolean get() = milestonesEnabled && !beQuiet
 }
 
-class SettingsRepository(private val dataStore: DataStore<Preferences>) {
+class SettingsRepository(
+    private val dataStore: DataStore<Preferences>,
+    private val betaGamesOffered: Boolean = true,
+) {
     private object Keys {
         val THEME_MODE = stringPreferencesKey("theme_mode")
         val SHOW_TIMER_IN_PLAY = booleanPreferencesKey("show_timer_in_play")
@@ -85,7 +88,7 @@ class SettingsRepository(private val dataStore: DataStore<Preferences>) {
             leftHandedInPlay = prefs[Keys.LEFT_HANDED_IN_PLAY] ?: false,
             pinchZoomInPlay = prefs[Keys.PINCH_ZOOM_IN_PLAY] ?: true,
             confirmEndPuzzle = prefs[Keys.CONFIRM_END_PUZZLE] ?: true,
-            betaGamesEnabled = prefs[Keys.BETA_GAMES_ENABLED] ?: false,
+            betaGamesEnabled = betaGamesOffered && (prefs[Keys.BETA_GAMES_ENABLED] ?: false),
             puzzleLanguage = prefs[Keys.PUZZLE_LANGUAGE] ?: "",
             quickStartSeenGameIds = prefs[Keys.QUICK_START_SEEN] ?: emptySet(),
             favoriteGameIds = prefs[Keys.FAVORITE_GAMES] ?: emptySet(),

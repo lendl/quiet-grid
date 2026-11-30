@@ -83,7 +83,7 @@ fun GamesScreen(
     )
 
     val readyGames = if (loadedSettings == null) emptyList() else sortedBy(GameCatalog.games.filter { !it.beta })
-    val betaGames = if (loadedSettings == null) emptyList() else sortedBy(GameCatalog.games.filter { it.beta })
+    val betaGames = if (loadedSettings == null || !graph.betaGamesOffered) emptyList() else sortedBy(GameCatalog.games.filter { it.beta })
     val betaGamesEnabled = settings.betaGamesEnabled
     val isFavorite = { meta: GameMeta -> meta.id.key in settings.favoriteGameIds }
     val enabledGameIds = remember(betaGamesEnabled) { GameCatalog.enabledGameIds(betaGamesEnabled) }

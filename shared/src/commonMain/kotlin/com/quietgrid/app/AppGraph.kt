@@ -40,11 +40,12 @@ abstract class AppGraph {
     abstract val shareSheet: ShareSheet
     abstract val appForeground: AppForeground
     abstract val crashRecorder: CrashRecorder
+    open val betaGamesOffered: Boolean = true
 
     val playHistoryDao: PlayHistoryDao by lazy { database.playHistoryDao() }
     val journeyProgressDao: JourneyProgressDao by lazy { database.journeyProgressDao() }
 
-    val settingsRepository: SettingsRepository by lazy { SettingsRepository(dataStore) }
+    val settingsRepository: SettingsRepository by lazy { SettingsRepository(dataStore, betaGamesOffered) }
     val sessionRepository: SessionRepository by lazy { SessionRepository(dataStore) }
     val playHistoryRepository: PlayHistoryRepository by lazy { PlayHistoryRepository(dataStore, playHistoryDao) }
     val statsRepository: StatsRepository by lazy { StatsRepository(dataStore, playHistoryRepository) }

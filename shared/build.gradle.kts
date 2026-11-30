@@ -61,6 +61,7 @@ kotlin {
         if (iosTargetsEnabled) {
             iosMain.dependencies {
                 implementation("androidx.sqlite:sqlite-bundled:2.6.2")
+                implementation("org.jetbrains.androidx.navigationevent:navigationevent-compose:1.1.0")
             }
         }
         commonTest.dependencies {

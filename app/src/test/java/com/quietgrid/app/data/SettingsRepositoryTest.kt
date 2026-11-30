@@ -102,6 +102,16 @@ class SettingsRepositoryTest {
     }
 
     @Test
+    fun `beta games stay off when not offered even if stored on`() = runTest {
+        val dataStore = newDataStore(backgroundScope)
+        SettingsRepository(dataStore).setBetaGamesEnabled(true)
+
+        val settings = SettingsRepository(dataStore, betaGamesOffered = false).settings.first()
+
+        assertFalse("beta games must read off when the platform does not offer them", settings.betaGamesEnabled)
+    }
+
+    @Test
     fun `settings default to haptics disabled`() = runTest {
         val repository = SettingsRepository(newDataStore(backgroundScope))
 

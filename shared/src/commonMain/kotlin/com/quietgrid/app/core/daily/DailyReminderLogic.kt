@@ -32,3 +32,24 @@ fun gamesNeedingReminder(
 ): List<GameId> = buildDailyGames(subscribed, eligible, poolSizes, records, envelope, today)
     .filter { game -> game.tiers.any { it.status == DailyTierStatus.Unplayed || it.status == DailyTierStatus.InProgress } }
     .map { it.gameId }
+
+const val REMINDER_DAYS_AHEAD = 7
+
+data class PlannedReminder(val fireAt: LocalDateTime, val games: List<GameId>, val halloween: Boolean)
+
+fun plannedReminders(
+    now: Instant,
+    zone: TimeZone,
+    time: LocalTime,
+    days: Int,
+    gamesOn: (LocalDate) -> List<GameId>,
+    halloweenOn: (LocalDate) -> Boolean,
+): List<PlannedReminder> {
+    val todayDate = now.toLocalDateTime(zone).date
+    val firstDate = if (LocalDateTime(todayDate, time).toInstant(zone) > now) todayDate else todayDate.plus(1, DateTimeUnit.DAY)
+    return (0 until days).mapNotNull { offset ->
+        val date = firstDate.plus(offset, DateTimeUnit.DAY)
+        val games = gamesOn(date)
+        if (games.isEmpty()) null else PlannedReminder(LocalDateTime(date, time), games, halloweenOn(date))
+    }
+}
