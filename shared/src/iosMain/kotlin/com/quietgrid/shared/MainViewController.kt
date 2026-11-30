@@ -19,11 +19,13 @@ import platform.UserNotifications.UNUserNotificationCenter
 
 internal val iosAppGraph: IosAppGraph by lazy { IosAppGraph() }
 
+private val notificationDelegate = IosNotificationDelegate()
+
 fun MainViewController(): UIViewController = ComposeUIViewController { IosApp() }
 
 fun startQuietGrid() {
     val graph = iosAppGraph
-    UNUserNotificationCenter.currentNotificationCenter().delegate = IosNotificationDelegate
+    UNUserNotificationCenter.currentNotificationCenter().delegate = notificationDelegate
     graph.dailyReminderScheduler.start()
 }
 
