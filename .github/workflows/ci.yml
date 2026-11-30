@@ -114,6 +114,12 @@ jobs:
           name: ios-simulator-app
           path: build/QuietGrid-simulator.tar.gz
 
+      - name: Run the shared tests on the iPhone simulator
+        run: |
+          DEVICE=$(xcrun simctl list devices available --json | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
+          echo "Using simulator $DEVICE"
+          ./gradlew -Pquietgrid.ios=true :shared:iosSimulatorArm64Test -PiosSimulatorDevice="$DEVICE"
+
       - name: Launch on simulators and take screenshots
         env:
           IOS18: skip
@@ -126,12 +132,6 @@ jobs:
           name: ios-skeleton-screenshots
           path: build/ios-screenshots
           if-no-files-found: warn
-
-      - name: Run the shared tests on the iPhone simulator
-        run: |
-          DEVICE=$(xcrun simctl list devices available --json | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
-          echo "Using simulator $DEVICE"
-          ./gradlew -Pquietgrid.ios=true :shared:iosSimulatorArm64Test -PiosSimulatorDevice="$DEVICE"
 
   ios-app-ios18:
     name: iOS app on the iOS 18 simulator

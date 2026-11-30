@@ -54,9 +54,11 @@ import com.quietgrid.shared.resources.wordsearch_tagline
 import com.quietgrid.shared.resources.wordsearch_title
 import com.quietgrid.shared.resources.wordswap_tagline
 import com.quietgrid.shared.resources.wordswap_title
+import kotlinx.serialization.Serializable
 import org.jetbrains.compose.resources.StringResource
 
 @Keep
+@Serializable
 enum class GameId(val key: String) {
     CHIMPTEST("chimptest"),
     TAKUZU("takuzu"),

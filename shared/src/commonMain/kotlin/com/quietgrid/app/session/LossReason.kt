@@ -1,8 +1,10 @@
 package com.quietgrid.app.session
 
 import com.quietgrid.app.platform.Keep
+import kotlinx.serialization.Serializable
 
 @Keep
+@Serializable
 enum class LossReason(val key: String) {
     ABANDONED("abandoned"),
     RULE_FAILURE("rule-failure"),

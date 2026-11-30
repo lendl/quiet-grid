@@ -34,6 +34,12 @@ collect_crash_evidence() {
     --predicate 'process == "QuietGrid" OR eventMessage CONTAINS "com.quietgrid.app"' \
     > "$out/$label-system.log" 2>&1 || true
   find "$HOME/Library/Logs/DiagnosticReports" -name 'QuietGrid*' -mmin -10 -exec cp {} "$out/" \; 2>/dev/null || true
+  echo "::group::$label exception messages"
+  grep -n -E 'Exception|Error' "$out/$label-stderr.log" 2>/dev/null | grep -v -E '^\S+\s+at ' | head -n 20 || echo "no exception line in stderr"
+  echo "::endgroup::"
+  echo "::group::$label app stderr (first 40 lines)"
+  head -n 40 "$out/$label-stderr.log" 2>/dev/null || echo "no stderr captured"
+  echo "::endgroup::"
   echo "::group::$label app stderr (last 80 lines)"
   tail -n 80 "$out/$label-stderr.log" 2>/dev/null || echo "no stderr captured"
   echo "::endgroup::"
