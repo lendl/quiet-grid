@@ -224,7 +224,7 @@ fun AppNavHost(launchRequest: LaunchRequest? = null, onLaunchRequestHandled: () 
                         predictivePopEnterTransition = { fadeIn(animationSpec = tween(250)) },
                         predictivePopExitTransition = { fadeOut(animationSpec = tween(200)) },
                     ) {
-                        composable<TabsRoute> {
+                        composable<TabsRoute>(typeMap = ROUTE_NAV_TYPES) {
                             CompositionLocalProvider(
                                 LocalSharedTransitionScope provides this@SharedTransitionLayout,
                                 LocalAnimatedVisibilityScope provides this,

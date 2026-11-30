@@ -59,6 +59,7 @@ private const val FOLD_TAIL_MS = 300
 @OptIn(ExperimentalSharedTransitionApi::class)
 fun NavGraphBuilder.playGraph(navigator: AppNavigator, sharedScope: SharedTransitionScope) {
     composable<PlayRoute>(
+        typeMap = ROUTE_NAV_TYPES,
         exitTransition = {
             if (targetState.destination.hasRoute<CompletionRoute>() || targetState.destination.hasRoute<LossRoute>()) {
                 fadeOut(animationSpec = snap(delayMillis = if (FinishMotion.reduced) 0 else FOLD_TAIL_MS))
@@ -77,7 +78,7 @@ fun NavGraphBuilder.playGraph(navigator: AppNavigator, sharedScope: SharedTransi
         }
     }
 
-    composable<CompletionRoute>(enterTransition = { EnterTransition.None }) { entry ->
+    composable<CompletionRoute>(typeMap = ROUTE_NAV_TYPES, enterTransition = { EnterTransition.None }) { entry ->
         val route = entry.toRoute<CompletionRoute>()
         CompositionLocalProvider(
             LocalSharedTransitionScope provides sharedScope,
@@ -87,7 +88,7 @@ fun NavGraphBuilder.playGraph(navigator: AppNavigator, sharedScope: SharedTransi
         }
     }
 
-    composable<LossRoute>(enterTransition = { EnterTransition.None }) { entry ->
+    composable<LossRoute>(typeMap = ROUTE_NAV_TYPES, enterTransition = { EnterTransition.None }) { entry ->
         val route = entry.toRoute<LossRoute>()
         CompositionLocalProvider(
             LocalSharedTransitionScope provides sharedScope,
@@ -97,7 +98,7 @@ fun NavGraphBuilder.playGraph(navigator: AppNavigator, sharedScope: SharedTransi
         }
     }
 
-    composable<AnalyzerRoute> { entry ->
+    composable<AnalyzerRoute>(typeMap = ROUTE_NAV_TYPES) { entry ->
         val route = entry.toRoute<AnalyzerRoute>()
         val snapshot = rememberSaveable { mutableStateOf(AnalyzerHandoff.consume()) }.value
         GameRegistry.of(route.gameId).analyzerScreen?.invoke(snapshot)

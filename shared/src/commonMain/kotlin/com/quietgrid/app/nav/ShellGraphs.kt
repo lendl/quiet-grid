@@ -35,11 +35,11 @@ class MixEditorTriggers {
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 fun NavGraphBuilder.gamePageGraph(navigator: AppNavigator, sharedScope: SharedTransitionScope) {
-    composable<RulesRoute> { entry ->
+    composable<RulesRoute>(typeMap = ROUTE_NAV_TYPES) { entry ->
         HowToPlayScreen(entry.toRoute<RulesRoute>().gameId)
     }
 
-    composable<PickerRoute> { entry ->
+    composable<PickerRoute>(typeMap = ROUTE_NAV_TYPES) { entry ->
         val gameId = entry.toRoute<PickerRoute>().gameId
         CompositionLocalProvider(
             LocalSharedTransitionScope provides sharedScope,
@@ -67,7 +67,7 @@ fun NavGraphBuilder.gamePageGraph(navigator: AppNavigator, sharedScope: SharedTr
 }
 
 fun NavGraphBuilder.journeyGraph(navigator: AppNavigator) {
-    composable<JourneyRoute> { entry ->
+    composable<JourneyRoute>(typeMap = ROUTE_NAV_TYPES) { entry ->
         val gameId = entry.toRoute<JourneyRoute>().gameId
         JourneyScreen(
             gameId = gameId,
@@ -76,7 +76,7 @@ fun NavGraphBuilder.journeyGraph(navigator: AppNavigator) {
         )
     }
 
-    composable<JourneyMapRoute> { entry ->
+    composable<JourneyMapRoute>(typeMap = ROUTE_NAV_TYPES) { entry ->
         val route = entry.toRoute<JourneyMapRoute>()
         JourneyMapScreen(
             gameId = route.gameId,
@@ -89,7 +89,7 @@ fun NavGraphBuilder.journeyGraph(navigator: AppNavigator) {
         )
     }
 
-    composable<JourneyResultRoute> { entry ->
+    composable<JourneyResultRoute>(typeMap = ROUTE_NAV_TYPES) { entry ->
         val route = entry.toRoute<JourneyResultRoute>()
         ProvideGamePlayPreferences(navigator.playPreferencesFor(route.gameId)) {
             JourneyResultScreen(
@@ -108,7 +108,7 @@ fun NavGraphBuilder.journeyGraph(navigator: AppNavigator) {
         }
     }
 
-    composable<JourneyMasteredRoute> { entry ->
+    composable<JourneyMasteredRoute>(typeMap = ROUTE_NAV_TYPES) { entry ->
         val route = entry.toRoute<JourneyMasteredRoute>()
         ProvideGamePlayPreferences(navigator.playPreferencesFor(route.gameId)) {
             MasteredCelebrationScreen(
@@ -122,7 +122,7 @@ fun NavGraphBuilder.journeyGraph(navigator: AppNavigator) {
 }
 
 fun NavGraphBuilder.mixGraph(navigator: AppNavigator, triggers: MixEditorTriggers) {
-    composable<MixEditorRoute> { entry ->
+    composable<MixEditorRoute>(typeMap = ROUTE_NAV_TYPES) { entry ->
         val mixId = entry.toRoute<MixEditorRoute>().mixId
         LaunchedEffect(mixId) {
             triggers.rename = 0
@@ -136,7 +136,7 @@ fun NavGraphBuilder.mixGraph(navigator: AppNavigator, triggers: MixEditorTrigger
         )
     }
 
-    composable<AddToMixRoute> { entry ->
+    composable<AddToMixRoute>(typeMap = ROUTE_NAV_TYPES) { entry ->
         val route = entry.toRoute<AddToMixRoute>()
         AddToMixScreen(
             gameId = route.gameId,
@@ -146,7 +146,7 @@ fun NavGraphBuilder.mixGraph(navigator: AppNavigator, triggers: MixEditorTrigger
         )
     }
 
-    composable<AddToNewMixRoute> { entry ->
+    composable<AddToNewMixRoute>(typeMap = ROUTE_NAV_TYPES) { entry ->
         val route = entry.toRoute<AddToNewMixRoute>()
         NewMixScreen(
             gameId = route.gameId,
@@ -157,12 +157,12 @@ fun NavGraphBuilder.mixGraph(navigator: AppNavigator, triggers: MixEditorTrigger
 }
 
 fun NavGraphBuilder.accountGraph(navigator: AppNavigator) {
-    composable<SupportInfoRoute> { entry ->
+    composable<SupportInfoRoute>(typeMap = ROUTE_NAV_TYPES) { entry ->
         SupportInfoScreen(entry.toRoute<SupportInfoRoute>().key)
     }
-    composable<SettingsRoute> { SettingsPageScreen() }
-    composable<MilestonesRoute> { MilestonesScreen() }
-    composable<SupportRoute> { SupportPageScreen() }
-    composable<TrustRoute> { TrustPageScreen(onOpenInfo = { key -> navigator.navigate(SupportInfoRoute(key)) }) }
-    composable<AboutRoute> { AboutPageScreen(onOpenInfo = { key -> navigator.navigate(SupportInfoRoute(key)) }) }
+    composable<SettingsRoute>(typeMap = ROUTE_NAV_TYPES) { SettingsPageScreen() }
+    composable<MilestonesRoute>(typeMap = ROUTE_NAV_TYPES) { MilestonesScreen() }
+    composable<SupportRoute>(typeMap = ROUTE_NAV_TYPES) { SupportPageScreen() }
+    composable<TrustRoute>(typeMap = ROUTE_NAV_TYPES) { TrustPageScreen(onOpenInfo = { key -> navigator.navigate(SupportInfoRoute(key)) }) }
+    composable<AboutRoute>(typeMap = ROUTE_NAV_TYPES) { AboutPageScreen(onOpenInfo = { key -> navigator.navigate(SupportInfoRoute(key)) }) }
 }

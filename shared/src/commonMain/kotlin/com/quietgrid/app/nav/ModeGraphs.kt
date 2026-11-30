@@ -24,7 +24,7 @@ import com.quietgrid.app.ui.screens.ChallengerRunDetails
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 fun NavGraphBuilder.challengerGraph(navigator: AppNavigator, sharedScope: SharedTransitionScope) {
-    composable<ChallengerRoute> { entry ->
+    composable<ChallengerRoute>(typeMap = ROUTE_NAV_TYPES) { entry ->
         val gameId = entry.toRoute<ChallengerRoute>().gameId
         val playPreferences = navigator.playPreferencesFor(gameId)
         if (playPreferences.keepScreenOn) Box(Modifier.keepScreenOn())
@@ -47,7 +47,7 @@ fun NavGraphBuilder.challengerGraph(navigator: AppNavigator, sharedScope: Shared
         }
     }
 
-    composable<ChallengerResultRoute> { entry ->
+    composable<ChallengerResultRoute>(typeMap = ROUTE_NAV_TYPES) { entry ->
         val route = entry.toRoute<ChallengerResultRoute>()
         CompositionLocalProvider(
             LocalSharedTransitionScope provides sharedScope,
@@ -77,7 +77,7 @@ fun NavGraphBuilder.challengerGraph(navigator: AppNavigator, sharedScope: Shared
 }
 
 fun NavGraphBuilder.endlessGraph(navigator: AppNavigator) {
-    composable<EndlessRoute> { entry ->
+    composable<EndlessRoute>(typeMap = ROUTE_NAV_TYPES) { entry ->
         val route = entry.toRoute<EndlessRoute>()
         val gameId = if (route.gameId == GameId.MINESWEEPER) GameId.MINESWEEPER else GameId.BLOCKFILL
         val playPreferences = navigator.playPreferencesFor(gameId)
@@ -115,7 +115,7 @@ fun NavGraphBuilder.endlessGraph(navigator: AppNavigator) {
         }
     }
 
-    composable<MinesweeperEndlessResultRoute> { entry ->
+    composable<MinesweeperEndlessResultRoute>(typeMap = ROUTE_NAV_TYPES) { entry ->
         val route = entry.toRoute<MinesweeperEndlessResultRoute>()
         ProvideGamePlayPreferences(navigator.playPreferencesFor(GameId.MINESWEEPER)) {
             MinesweeperEndlessResultScreen(
@@ -127,7 +127,7 @@ fun NavGraphBuilder.endlessGraph(navigator: AppNavigator) {
         }
     }
 
-    composable<BlockFillEndlessResultRoute> { entry ->
+    composable<BlockFillEndlessResultRoute>(typeMap = ROUTE_NAV_TYPES) { entry ->
         val route = entry.toRoute<BlockFillEndlessResultRoute>()
         ProvideGamePlayPreferences(navigator.playPreferencesFor(GameId.BLOCKFILL)) {
             BlockFillEndlessResultScreen(
