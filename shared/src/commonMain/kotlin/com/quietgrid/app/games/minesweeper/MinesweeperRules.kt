@@ -300,6 +300,15 @@ private fun needsNoGuessing(board: WorkingBoard, mineIndexes: Set<Int>, row: Int
         start = row * board.cols + col,
     )
 
+private fun WorkingBoard.keepFlagsFrom(previous: WorkingBoard): WorkingBoard {
+    for (row in 0 until rows) {
+        for (col in 0 until cols) {
+            if (previous.cells[row][col].state == MinesweeperCellState.FLAGGED) cells[row][col].state = MinesweeperCellState.FLAGGED
+        }
+    }
+    return this
+}
+
 private fun finalizeGeneratedBoard(board: WorkingBoard, puzzle: MinesweeperPuzzle, row: Int, col: Int): WorkingBoard {
     if (board.generated) return board
 
@@ -317,7 +326,7 @@ private fun finalizeGeneratedBoard(board: WorkingBoard, puzzle: MinesweeperPuzzl
         if (!meetsOpeningQualityRules(candidate, row, col, config)) return@repeat
         if (!needsNoGuessing(candidate, mineIndexes, row, col)) return@repeat
 
-        return candidate
+        return candidate.keepFlagsFrom(board)
     }
 
     error("Unable to generate ${puzzle.difficulty} Minesweeper board within retry limit.")
@@ -325,13 +334,13 @@ private fun finalizeGeneratedBoard(board: WorkingBoard, puzzle: MinesweeperPuzzl
 
 fun revealMinesweeperCell(board: MinesweeperBoard, puzzle: MinesweeperPuzzle, row: Int, col: Int): MinesweeperBoard {
     if (!(row in 0 until board.rows && col in 0 until board.cols) || board.status != MinesweeperStatus.PLAYING) return board
+    if (board.cells[row][col].state == MinesweeperCellState.FLAGGED) return board
 
     var working = board.toWorking()
     if (!working.generated) working = finalizeGeneratedBoard(working, puzzle, row, col)
 
     val currentCell = working.cells[row][col]
     if (currentCell.state == MinesweeperCellState.REVEALED) return chordMinesweeperCell(board, row, col)
-    if (currentCell.state == MinesweeperCellState.FLAGGED) return working.toImmutable()
 
     val next = working.deepCopy()
     val cell = next.cells[row][col]

@@ -103,7 +103,7 @@ fun MinesweeperPlayScreen(
         dockHeight = ::playModeDockHeight,
         dock = { sizeClass ->
             if (session != null) {
-                MinesweeperModeDock(sizeClass, viewModel.inputMode, viewModel.flagModeAvailable, viewModel::selectInputMode)
+                MinesweeperModeDock(sizeClass, viewModel.inputMode, flagModeAvailable = true, onModeChange = viewModel::selectInputMode)
             }
         },
         board = {

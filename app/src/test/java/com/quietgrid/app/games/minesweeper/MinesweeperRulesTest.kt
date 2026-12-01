@@ -185,6 +185,27 @@ class MinesweeperRulesTest {
     }
 
     @Test
+    fun `flags placed before the first reveal stay after the board is dealt`() {
+        val dealt = createMinesweeperPuzzle(Difficulty.EASY)
+        val flagged = toggleMinesweeperFlag(createMinesweeperBoard(dealt), row = 0, col = 0)
+
+        val board = revealMinesweeperCell(flagged, dealt, row = dealt.rows / 2, col = dealt.cols / 2)
+
+        assertTrue("board should be dealt", board.generated)
+        assertEquals(MinesweeperCellState.FLAGGED, board.cells[0][0].state)
+    }
+
+    @Test
+    fun `revealing a flagged cell before the board is dealt leaves it undealt`() {
+        val dealt = createMinesweeperPuzzle(Difficulty.EASY)
+        val flagged = toggleMinesweeperFlag(createMinesweeperBoard(dealt), row = 2, col = 3)
+
+        val board = revealMinesweeperCell(flagged, dealt, row = 2, col = 3)
+
+        assertEquals(flagged, board)
+    }
+
+    @Test
     fun `the first reveal deals a board that can be finished without guessing`() {
         for (difficulty in listOf(Difficulty.EASY, Difficulty.MEDIUM, Difficulty.HARD, Difficulty.EXPERT)) {
             val dealt = createMinesweeperPuzzle(difficulty)

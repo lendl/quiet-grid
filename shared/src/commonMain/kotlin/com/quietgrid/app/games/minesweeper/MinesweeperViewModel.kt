@@ -111,7 +111,6 @@ class MinesweeperPlayViewModel(
         private set
     var inputMode by mutableStateOf(MinesweeperInputMode.REVEAL)
         private set
-    val flagModeAvailable: Boolean get() = session?.board?.generated == true
 
     var hintDispatcher: CoroutineDispatcher = Dispatchers.Default
     private var hintJob: Job? = null
@@ -130,7 +129,6 @@ class MinesweeperPlayViewModel(
     }
 
     fun selectInputMode(mode: MinesweeperInputMode) {
-        if (mode == MinesweeperInputMode.FLAG && !flagModeAvailable) return
         inputMode = mode
     }
 

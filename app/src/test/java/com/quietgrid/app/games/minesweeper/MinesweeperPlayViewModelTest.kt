@@ -51,12 +51,13 @@ class MinesweeperPlayViewModelTest {
     }
 
     @Test
-    fun `flag mode cannot be picked before the first cell is revealed`() {
+    fun `in flag mode a tap flags a cell before the first cell is revealed`() {
         val viewModel = MinesweeperPlayViewModel(FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), FakeBadgeStore(), AppForeground { false }, MotionSettings { false }, Difficulty.EASY, resume = false)
-
         viewModel.selectInputMode(MinesweeperInputMode.FLAG)
 
-        assertEquals(MinesweeperInputMode.REVEAL, viewModel.inputMode)
+        viewModel.onCellPress(0, 0, longPress = false)
+
+        assertEquals(MinesweeperCellState.FLAGGED, viewModel.session!!.board.cells[0][0].state)
     }
 
     @Test
