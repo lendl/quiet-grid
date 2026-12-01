@@ -283,6 +283,7 @@
     <string name="add_to_mix_create">Crea</string>
     <string name="report_puzzle_problem">Segnala un problema</string>
     <string name="result_more_options">Altre opzioni</string>
+    <string name="result_game_page">Pagina del gioco</string>
     <string name="completion_flawless_badge">Impeccabile</string>
     <string name="completion_bounced_back_badge">Riscossa</string>
 
@@ -354,6 +355,20 @@
     <string name="logs_mode_challenger">Challenger</string>
     <string name="logs_game_chip_prefix">Gioco: %1$s</string>
     <string name="logs_empty">Nessuna partita giocata finora.</string>
+    <string name="crash_title">Quiet Grid si è chiuso inaspettatamente</string>
+    <string name="crash_progress_kept">Il tuo puzzle incompleto è stato conservato, così puoi riprendere da dove avevi lasciato.</string>
+    <string name="crash_progress_lost">Non è stato possibile conservare il puzzle che stavi giocando. Ci dispiace.</string>
+    <string name="crash_startup_body">Si è chiuso di nuovo subito dopo l'apertura. Ricominciare senza il puzzle salvato può risolvere il problema. Statistiche e impostazioni restano come sono.</string>
+    <string name="crash_report_body">Puoi inviare un rapporto per aiutare a risolverlo. Contiene solo dettagli tecnici, come l'errore e il modello del dispositivo, e lo vedi prima che venga inviato.</string>
+    <string name="crash_send_report">Invia rapporto</string>
+    <string name="crash_not_now">Non ora</string>
+    <string name="crash_start_fresh">Ricomincia da capo</string>
+    <string name="crash_share_title">Invia rapporto di arresto anomalo</string>
+    <string name="stats_empty_title">Ancora nessuna statistica</string>
+    <string name="stats_empty_body">Completa un puzzle e qui vedrai risolti, serie e percentuale di vittorie per %1$s, per ogni difficoltà.</string>
+    <string name="stats_empty_play">Gioca un puzzle</string>
+    <string name="stats_empty_example_name">Le tue statistiche</string>
+    <string name="stats_empty_example_label">Esempio</string>
     <string name="logs_result_won">Vinto</string>
     <string name="logs_result_lost">Perso</string>
     <string name="logs_challenger_summary">Punteggio %1$d · %2$d risolti</string>
@@ -566,6 +581,9 @@
     <string name="minesweeper_mines_left_count">%1$d mine rimaste</string>
     <string name="minesweeper_how_to_play_goal">Scopri tutte le caselle sicure senza aprire una mina.</string>
     <string name="minesweeper_how_to_play_controls">Tocca per scoprire una casella. Tieni premuto per mettere o togliere una bandierina.</string>
+    <string name="minesweeper_how_to_play_flag_mode">Scegli Bandierina accanto alla griglia per mettere o togliere bandierine con un tocco. Tenendo premuto, invece, scopri una casella.</string>
+    <string name="minesweeper_input_mode_reveal">Scopri</string>
+    <string name="minesweeper_input_mode_flag">Bandierina</string>
     <string name="minesweeper_how_to_play_chord">Tocca un numero scoperto quando tutte le sue mine hanno la bandierina per scoprire tutte le altre caselle intorno. Una bandierina sbagliata scopre una mina.</string>
     <string name="minesweeper_how_to_play_wrong_move">Aprire una mina termina subito il puzzle.</string>
     <string name="minesweeper_rule_1_title">Scopri le caselle sicure</string>
