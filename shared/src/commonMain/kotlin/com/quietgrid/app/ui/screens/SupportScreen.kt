@@ -50,8 +50,6 @@ import androidx.compose.ui.unit.dp
 import com.quietgrid.app.LocalAppGraph
 import com.quietgrid.app.core.HELP_WANTED_ITEMS
 import com.quietgrid.app.core.HelpWantedItem
-import com.quietgrid.app.core.PLAY_STORE_APP_URL
-import com.quietgrid.app.core.PLAY_STORE_WEB_URL
 import com.quietgrid.app.core.REPO_URL
 import com.quietgrid.app.core.SUPPORT_EMAIL
 import com.quietgrid.app.core.buildBugReportUrl
@@ -202,14 +200,11 @@ private fun HelpWantedRow(item: HelpWantedItem, onClick: () -> Unit) {
 }
 
 @Composable
-fun ShowYourSupportSection(modifier: Modifier = Modifier) {
+fun ShowYourSupportSection(storeReviewUrls: List<String>, modifier: Modifier = Modifier) {
     val uriHandler = LocalUriHandler.current
     fun openUrl(url: String): Boolean =
         uriHandler.tryOpen(url)
-    fun openRateApp() {
-        if (!openUrl(PLAY_STORE_APP_URL)) openUrl(PLAY_STORE_WEB_URL)
-    }
-    val onRate = { openRateApp() }
+    val onRate = { storeReviewUrls.firstOrNull { openUrl(it) }; Unit }
     val onStar = { openUrl(REPO_URL); Unit }
 
     Column(modifier) {
@@ -221,12 +216,14 @@ fun ShowYourSupportSection(modifier: Modifier = Modifier) {
             modifier = Modifier.padding(bottom = 12.dp, top = 2.dp),
         )
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            SupportCallToActionButton(
-                label = stringResource(Res.string.support_rate_on_play_store),
-                icon = Icons.Filled.PlayArrow,
-                modifier = Modifier.weight(1f),
-                onClick = onRate,
-            )
+            if (storeReviewUrls.isNotEmpty()) {
+                SupportCallToActionButton(
+                    label = stringResource(Res.string.support_rate_on_play_store),
+                    icon = Icons.Filled.PlayArrow,
+                    modifier = Modifier.weight(1f),
+                    onClick = onRate,
+                )
+            }
             SupportCallToActionButton(
                 label = stringResource(Res.string.support_star_on_github),
                 iconRes = Res.drawable.ic_github,

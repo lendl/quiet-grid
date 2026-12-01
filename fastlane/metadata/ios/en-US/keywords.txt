@@ -1,0 +1,1 @@
+sudoku,nonogram,minesweeper,word search,takuzu,binairo,killer,star battle,brain,binary,2048,hanjie

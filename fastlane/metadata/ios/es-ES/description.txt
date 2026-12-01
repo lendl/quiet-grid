@@ -1,0 +1,47 @@
+Quiet Grid es una colección tranquila de puzzles de lógica y juegos de palabras: Sudoku, Nonograma, Takuzu, Buscaminas, Batalla de Estrellas, Sopa de Letras, 2048 y más. Sin anuncios, sin cuenta, sin internet. Todo se queda en tu dispositivo.
+
+UN PUZZLE NUEVO CADA DÍA
+Elige qué juegos te dan un puzzle nuevo cada día, en cada dificultad. Comparte tu resultado al terminar y recibe un recordatorio opcional si aún no has jugado.
+
+VIAJE
+Avanza por capítulos de puzzles cada vez más difíciles y gana hasta tres estrellas en cada parada. En 12 juegos.
+
+PUZZLES JUSTOS
+• Cuatro niveles, de Fácil a Experto, clasificados según la lógica que necesita cada puzzle, no según cuántas casillas están vacías.
+• ¿Te has atascado? Una pista te muestra el siguiente paso.
+• Modo Challenger: resuelve tantos puzzles como puedas antes de que se acabe el tiempo.
+• Crea Mixes con tus juegos y dificultades favoritos y juégalos uno tras otro.
+• Sigue tus victorias, rachas y puntuaciones en cada juego y dificultad, con un historial completo de cada puzzle que juegas.
+
+PUZZLES DE LÓGICA
+• Sudoku — Cada dígito del 1 al 9, una vez por fila, columna y caja de 3×3.
+• Killer Sudoku — Sin dígitos iniciales: las sumas de cada jaula punteada te dicen qué va en cada sitio.
+• Mini Sudoku — Sudokus rápidos de 4×4 y 6×6 para una pausa corta.
+• Takuzu (Binairo) — Llena la cuadrícula con 0 y 1, sin tres seguidos ni filas idénticas.
+• Nonograma (Hanjie) — Descubre una imagen oculta con las pistas numéricas de cada fila y columna.
+• Buscaminas — Descubre las casillas seguras sin tocar ninguna mina. Nunca hay que adivinar, y hay un modo sin fin.
+• Batalla de Estrellas — Coloca estrellas en cada fila, columna y región, sin que dos se toquen.
+• Animal Doku — Un animal por fila, columna y región de color, sin tocarse nunca, ni siquiera en diagonal.
+• Enlaces — Une cada par de puntos y llena la cuadrícula.
+• Circuito — Gira las fichas hasta que todos los cables tengan corriente.
+
+JUEGOS DE PALABRAS
+• Sopa de Letras — Encuentra palabras ocultas en cuadrículas temáticas.
+• Adivina la Palabra — Adivina la palabra oculta en seis intentos.
+• Adivina por Números — Adivina la palabra en diez intentos; dos números muestran lo cerca que estás.
+• Despeja el Tema — Forma palabras de un mismo tema hasta usar todas las letras.
+• Intercambio de Palabras — Intercambia fichas de letras hasta que cada línea forme una palabra.
+
+MEMORIA, NÚMEROS Y BLOQUES
+• Chimp Test — Toca los números en orden antes de que desaparezcan.
+• Memoria de Secuencias — Mira cómo se iluminan las casillas y repite la secuencia mientras crece.
+• 2048 — Desliza y combina fichas hasta llegar a 2048.
+• Block Fill — Arrastra piezas al tablero y despeja filas y columnas completas. Incluye un modo sin fin.
+• Escape de Flechas — Toca una flecha para sacarla del tablero. Solo sale si nada le bloquea el paso.
+• Escape de Bloques — Aparta los bloques y libera el bloque coral.
+
+A TU MANERA
+Siete temas de color, entre ellos Lápiz, en grises con aspecto de papel, ideal para daltónicos. Juegos favoritos y ajustes por juego. Juega en 8 idiomas, con un idioma aparte para los juegos de palabras.
+
+TRANQUILO, PRIVADO Y DE CÓDIGO ABIERTO
+Hecho para ratos tranquilos: solo hay presión de tiempo si inicias tú el modo Challenger. Sin anuncios, sin rastreo, sin cuenta y nunca se conecta a internet. Solo pide enviar notificaciones, para recordatorios opcionales. Código abierto bajo GPLv3.

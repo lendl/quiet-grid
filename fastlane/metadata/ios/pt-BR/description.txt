@@ -1,0 +1,47 @@
+Quiet Grid é uma coleção tranquila de quebra-cabeças de lógica e jogos de palavras: Sudoku, Nonograma, Takuzu, Campo Minado, Batalha de Estrelas, Caça-Palavras, 2048 e mais. Sem anúncios, sem conta, sem internet. Tudo fica no seu dispositivo.
+
+UM QUEBRA-CABEÇA NOVO TODO DIA
+Escolha quais jogos oferecem um quebra-cabeça novo todo dia, em cada dificuldade. Compartilhe seu resultado ao terminar e receba um lembrete opcional se ainda não tiver jogado.
+
+JORNADA
+Avance por capítulos de quebra-cabeças cada vez mais difíceis e ganhe até três estrelas em cada parada. Em 12 jogos.
+
+QUEBRA-CABEÇAS JUSTOS
+• Quatro níveis, de Fácil a Especialista, classificados pela lógica que cada quebra-cabeça exige, não pela quantidade de casas vazias.
+• Travou? Uma dica mostra o próximo passo.
+• Modo Desafiante: resolva o máximo de quebra-cabeças possível antes que o tempo acabe.
+• Monte Combinados com seus jogos e dificuldades favoritos e jogue um atrás do outro.
+• Acompanhe vitórias, sequências e pontuações de cada jogo e dificuldade, com o histórico completo de cada quebra-cabeça que você jogar.
+
+QUEBRA-CABEÇAS DE LÓGICA
+• Sudoku — Cada dígito de 1 a 9, uma vez por linha, coluna e bloco 3×3.
+• Killer Sudoku — Sem dígitos iniciais: as somas de cada gaiola tracejada mostram o que vai onde.
+• Mini Sudoku — Sudokus rápidos de 4×4 e 6×6 para uma pausa curta.
+• Takuzu (Binairo) — Preencha a grade com 0 e 1, sem três seguidos nem linhas idênticas.
+• Nonograma (Hanjie) — Revele uma imagem escondida usando as pistas numéricas de cada linha e coluna.
+• Campo Minado — Descubra as casas seguras sem acertar uma mina. Nunca exige palpites, e há um modo infinito.
+• Batalha de Estrelas — Coloque estrelas em cada linha, coluna e região, sem que duas se toquem.
+• Animal Doku — Um animal por linha, coluna e região colorida, sem nunca se tocarem, nem na diagonal.
+• Ligações — Ligue cada par de pontos e preencha a grade.
+• Circuito — Gire as fichas até que todos os fios tenham energia.
+
+JOGOS DE PALAVRAS
+• Caça-Palavras — Encontre palavras escondidas em grades temáticas.
+• Adivinhe a Palavra — Adivinhe a palavra escondida em seis tentativas.
+• Adivinhe por Números — Adivinhe a palavra em dez tentativas, guiado por dois números.
+• Limpe o Tema — Forme palavras de um mesmo tema até usar todas as letras.
+• Troca de Palavras — Troque as fichas de letras até cada linha formar uma palavra.
+
+MEMÓRIA, NÚMEROS E BLOCOS
+• Chimp Test — Toque nos números em ordem antes que desapareçam.
+• Memória de Sequências — Veja os quadrados acenderem e repita a sequência, que cresce a cada rodada.
+• 2048 — Deslize e junte peças até chegar a 2048.
+• Block Fill — Arraste peças para o tabuleiro e limpe linhas e colunas inteiras. Inclui modo infinito.
+• Escape das Setas — Toque em uma seta para tirá-la do tabuleiro. Ela só sai se nada bloquear o caminho.
+• Escape dos Blocos — Afaste os blocos e liberte o bloco coral.
+
+DO SEU JEITO
+Sete temas de cores, incluindo Lápis, em tons de cinza como papel, ótimo para daltônicos. Jogos favoritos e ajustes por jogo. Jogue em 8 idiomas, com um idioma à parte para os jogos de palavras.
+
+CALMO, PRIVADO E DE CÓDIGO ABERTO
+Feito para momentos tranquilos: só há pressão de tempo quando você inicia o modo Desafiante por conta própria. Sem anúncios, sem rastreamento, sem conta, e o app nunca fica online. Só pede para enviar notificações, para lembretes opcionais. Código aberto sob a licença GPLv3.

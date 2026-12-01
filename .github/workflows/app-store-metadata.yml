@@ -1,0 +1,81 @@
+name: App Store metadata
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+concurrency: app-store-metadata
+
+jobs:
+  upload:
+    name: Upload the App Store listing text and screenshots
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-26
+    timeout-minutes: 30
+    env:
+      FASTLANE_VERSION: '2.242.0'
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the listing text
+        run: python3 .github/scripts/check_app_store_metadata.py fastlane/metadata/ios
+
+      - name: Check signing secrets
+        env:
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_P8: ${{ secrets.APP_STORE_CONNECT_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+        run: |
+          missing=0
+          for name in APP_STORE_CONNECT_KEY_ID APP_STORE_CONNECT_ISSUER_ID APP_STORE_CONNECT_KEY_P8 APPLE_TEAM_ID; do
+            if [ -z "${!name}" ]; then
+              echo "::error::$name is not set"
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            exit 1
+          fi
+          key_path="$RUNNER_TEMP/AuthKey_$APP_STORE_CONNECT_KEY_ID.p8"
+          printf '%s\n' "$APP_STORE_CONNECT_KEY_P8" > "$key_path"
+          jq -n \
+            --arg id "$APP_STORE_CONNECT_KEY_ID" \
+            --arg issuer "$APP_STORE_CONNECT_ISSUER_ID" \
+            --rawfile key "$key_path" \
+            '{key_id: $id, issuer_id: $issuer, key: $key, in_house: false}' \
+            > "$RUNNER_TEMP/asc_api_key.json"
+          echo "ASC_API_KEY_JSON=$RUNNER_TEMP/asc_api_key.json" >> "$GITHUB_ENV"
+
+      - name: Read the app version
+        run: |
+          version=$(sed -n 's/^ *MARKETING_VERSION: *"\{0,1\}\([0-9.]*\)"\{0,1\} *$/\1/p' iosApp/project.yml | head -1)
+          if [ -z "$version" ]; then
+            echo "::error::MARKETING_VERSION not found in iosApp/project.yml"
+            exit 1
+          fi
+          echo "App Store version $version"
+          echo "APP_VERSION=$version" >> "$GITHUB_ENV"
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+
+      - name: Install fastlane
+        run: gem install fastlane --no-document -v "$FASTLANE_VERSION"
+
+      - name: Upload with deliver
+        run: |
+          fastlane deliver \
+            --api_key_path "$ASC_API_KEY_JSON" \
+            --app_identifier com.quietgrid.app \
+            --platform ios \
+            --app_version "$APP_VERSION" \
+            --metadata_path fastlane/metadata/ios \
+            --screenshots_path fastlane/screenshots/ios \
+            --skip_binary_upload true \
+            --overwrite_screenshots true \
+            --submit_for_review false \
+            --run_precheck_before_submit false \
+            --force true

@@ -44,6 +44,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - uses: ./.github/actions/select-xcode-27
+
       - uses: actions/setup-java@v6
         with:
           java-version: '17'
@@ -75,6 +77,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - uses: ./.github/actions/select-xcode-27
+
       - uses: actions/setup-java@v6
         with:
           java-version: '17'
@@ -92,6 +96,9 @@ jobs:
 
       - name: Install XcodeGen
         run: brew install xcodegen
+
+      - name: Check the privacy manifest
+        run: plutil -lint iosApp/iosApp/PrivacyInfo.xcprivacy
 
       - name: Generate the Xcode project
         run: xcodegen generate --spec iosApp/project.yml

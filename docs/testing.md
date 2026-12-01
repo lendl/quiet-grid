@@ -148,7 +148,7 @@ Anything that reads the committed banks, Journey files or word lists in `shared/
     `ApplicationProvider.getApplicationContext<Context>().appGraph`. Composables under test that call
     `appViewModel` or read `LocalAppGraph` need
     `CompositionLocalProvider(LocalAppGraph provides context.appGraph)` (see
-    `TabletStoreArtCaptureTest`), or the `setContentWithGraph` helper in
+    `StoreArtCaptureTest`), or the `setContentWithGraph` helper in
     `app/src/test/java/com/quietgrid/app/ui/TestGraph.kt`. `AppGraphTest` and
     `QuietGridWorkerFactoryTest` cover the wiring.
   - `AppArchitectureTest` fails in these cases:
@@ -177,13 +177,15 @@ Anything that reads the committed banks, Journey files or word lists in `shared/
     - `SupportLinksTest`: `encodeUrlComponent` and the support link URLs.
     - `AndroidPlatformTest`: the Android platform implementations.
 
-- **Store screenshots** — `TabletStoreArtCaptureTest`
-  (`app/src/test/java/com/quietgrid/app/storeart/TabletStoreArtCaptureTest.kt`) is a Roborazzi capture
-  class that seeds demo data and Robolectric-renders the real app at 7" and 10" tablet sizes into
-  `tools/store-art/captures/<device>/*.png` for framing into store listing images. `app/build.gradle.kts`
-  leaves the `storeart` package out of `testDebugUnitTest` unless a `recordRoborazzi*` task or
-  `-Proborazzi.test.record=true` is on the command line, so normal runs don't start it at all. Run it with
-  `./gradlew :app:recordRoborazziDebug --tests "com.quietgrid.app.storeart.TabletStoreArtCaptureTest"`.
+- **Store screenshots** — `StoreArtCaptureTest`
+  (`app/src/test/java/com/quietgrid/app/storeart/StoreArtCaptureTest.kt`) is a Roborazzi capture
+  class that seeds demo data and Robolectric-renders the real app at 7" and 10" tablet sizes (Play)
+  and iPhone 6.9" and iPad 13" sizes (App Store, through `IosLookalikeGraph`, which hides beta games
+  like the iOS app) into `tools/store-art/captures/<device>/*.png` for framing into store listing
+  images. `app/build.gradle.kts` leaves the `storeart` package out of `testDebugUnitTest` unless a
+  `recordRoborazzi*` task or `-Proborazzi.test.record=true` is on the command line, so normal runs
+  don't start it at all. Run it with
+  `./gradlew :app:recordRoborazziDebug --tests "com.quietgrid.app.storeart.StoreArtCaptureTest"`.
   See [`tools/store-art/README.md`](../tools/store-art/README.md) for the full capture-to-store-art
   pipeline.
 

@@ -1,0 +1,47 @@
+Quiet Grid ist eine ruhige Sammlung von Logikrätseln und Wortspielen: Sudoku, Nonogramm, Takuzu, Minesweeper, Star Battle, Wortsuche, 2048 und mehr. Keine Werbung, kein Konto, kein Internet. Alles bleibt auf deinem Gerät.
+
+JEDEN TAG EIN NEUES RÄTSEL
+Wähle, welche Spiele dir jeden Tag ein neues Rätsel geben, in jeder Schwierigkeitsstufe. Teile dein Ergebnis, wenn du fertig bist, und erhalte auf Wunsch eine Erinnerung, falls du noch nicht gespielt hast.
+
+REISE
+Arbeite dich durch Kapitel mit Rätseln, die langsam schwerer werden, und hol dir bis zu drei Sterne pro Station. In 12 Spielen.
+
+FAIRE RÄTSEL
+• Vier Stufen von Leicht bis Experte, eingestuft nach der Logik, die ein Rätsel verlangt, nicht nach der Zahl leerer Felder.
+• Nicht weiter? Ein Hinweis zeigt dir den nächsten Schritt.
+• Challenger-Modus: Löse so viele Rätsel wie möglich, bevor die Zeit abläuft.
+• Stelle Mixe aus deinen Lieblingsspielen und Schwierigkeitsstufen zusammen und spiele sie nacheinander.
+• Verfolge Siege, Streaks und Punkte für jedes Spiel und jede Stufe, mit einem vollständigen Verlauf aller gespielten Rätsel.
+
+LOGIKRÄTSEL
+• Sudoku — Jede Ziffer 1–9 einmal pro Zeile, Spalte und 3×3-Block.
+• Killer Sudoku — Keine vorgegebenen Ziffern: Die Summen in den gestrichelten Käfigen zeigen, was wohin gehört.
+• Mini Sudoku — Schnelle 4×4- und 6×6-Sudokus für eine kurze Pause.
+• Takuzu (Binairo) — Fülle das Raster mit Nullen und Einsen, nie drei in Folge, keine gleichen Zeilen.
+• Nonogramm (Hanjie) — Decke mit den Zahlenhinweisen an jeder Zeile und Spalte ein verborgenes Bild auf.
+• Minesweeper — Decke alle sicheren Felder auf, ohne eine Mine zu treffen. Nie raten, plus Endlos-Modus.
+• Star Battle — Setze Sterne in jede Zeile, Spalte und Region, ohne dass sich zwei berühren.
+• Animal Doku — Ein Tier pro Zeile, Spalte und farbiger Region, die sich nie berühren, auch nicht diagonal.
+• Verbinden — Verbinde jedes Punktepaar und fülle das Gitter.
+• Stromkreis — Drehe die Kacheln, bis jeder Draht Strom führt.
+
+WORTSPIELE
+• Wortsuche — Finde versteckte Wörter in thematischen Rastern.
+• Wort erraten — Errate das verborgene Wort in sechs Versuchen.
+• Zahlenraten — Errate das Wort in zehn Versuchen, mit zwei Zahlen als Hilfe.
+• Thema Leeren — Bilde Wörter aus einem Thema, bis jeder Buchstabe verwendet ist.
+• Worttausch — Tausche Buchstabenkacheln, bis jede Zeile ein Wort ergibt.
+
+GEDÄCHTNIS, ZAHLEN UND BLÖCKE
+• Chimp Test — Tippe die Zahlen der Reihe nach an, bevor sie verschwinden.
+• Sequenzgedächtnis — Sieh zu, wie die Felder aufleuchten, und tippe die wachsende Folge nach.
+• 2048 — Schiebe und verbinde Kacheln, bis du 2048 erreichst.
+• Block Fill — Ziehe Teile aufs Feld und räume volle Reihen und Spalten. Mit Endlos-Modus.
+• Pfeilflucht — Tippe einen Pfeil an. Er fliegt nur raus, wenn nichts im Weg ist.
+• Blockflucht — Schiebe die Blöcke beiseite und befreie den korallenroten Block.
+
+GANZ NACH DEINEM GESCHMACK
+Sieben Farbthemen, darunter Bleistift in papierartigen Graustufen, gut für Farbenblinde. Lieblingsspiele und Einstellungen pro Spiel. Spiele in 8 Sprachen, mit eigener Sprache für Worträtsel.
+
+RUHIG, PRIVAT UND OPEN SOURCE
+Gemacht für ruhige Rätselzeit: Zeitdruck gibt es nur, wenn du selbst den Challenger-Modus startest. Keine Werbung, kein Tracking, kein Konto, und die App geht nie online. Sie fragt nur nach Mitteilungen, für optionale Erinnerungen. Open Source unter GPLv3.

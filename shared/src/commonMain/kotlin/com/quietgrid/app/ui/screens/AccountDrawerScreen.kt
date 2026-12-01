@@ -33,6 +33,7 @@ fun AccountDrawerContent(
     onOpenSupport: () -> Unit,
     onOpenTrust: () -> Unit,
     onOpenAbout: () -> Unit,
+    storeReviewUrls: List<String>,
 ) {
     Column(
         Modifier
@@ -48,6 +49,6 @@ fun AccountDrawerContent(
 
         HorizontalDivider(Modifier.padding(vertical = 16.dp))
 
-        ShowYourSupportSection()
+        ShowYourSupportSection(storeReviewUrls)
     }
 }

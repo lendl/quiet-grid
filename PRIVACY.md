@@ -1,8 +1,8 @@
 # Privacy Policy for Quiet Grid
 
-Last updated: 2026-06-02
+Last updated: 2026-12-01
 
-Quiet Grid is a fully offline Android puzzle app.
+Quiet Grid is a fully offline puzzle app for Android, iPhone and iPad.
 
 ## What Quiet Grid collects
 
@@ -16,6 +16,7 @@ Quiet Grid stores a small amount of app data locally on your device so the app c
 
 - app settings, such as theme preference
 - active puzzle state and local puzzle statistics
+- optional daily reminder times, used only to schedule notifications on your device
 
 This data stays on your device and is not transmitted anywhere.
 

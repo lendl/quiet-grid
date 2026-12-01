@@ -69,6 +69,7 @@
     <string name="settings_theme">Thema</string>
     <string name="settings_language">Sprache</string>
     <string name="settings_language_ai_disclaimer">Sprachtexte wurden mit KI erstellt und können kleine Fehler enthalten.</string>
+    <string name="settings_language_device_settings_detail">In den Geräteeinstellungen ändern</string>
     <string name="settings_dark">Dunkel</string>
     <string name="settings_dark_detail">Hält Brett und Menüs in einer dunkleren Palette.</string>
     <string name="settings_light">Hell</string>

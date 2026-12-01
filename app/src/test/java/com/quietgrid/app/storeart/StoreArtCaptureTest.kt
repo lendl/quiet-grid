@@ -21,6 +21,7 @@ import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeUp
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
@@ -82,7 +83,7 @@ import kotlin.math.abs
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-class TabletStoreArtCaptureTest {
+class StoreArtCaptureTest {
     @get:Rule
     val composeRule = createEmptyComposeRule()
 
@@ -100,27 +101,36 @@ class TabletStoreArtCaptureTest {
 
     val badgeRepository: BadgeRepository get() = app.appGraph.badgeRepository
 
-    private enum class Tablet(val folder: String, val qualifiers: String) {
-        SEVEN_INCH("tablet-7", "w600dp-h960dp-large-port-xhdpi"),
-        TEN_INCH("tablet-10", "w1280dp-h800dp-xlarge-land-xhdpi"),
+    private enum class Device(val folder: String, val qualifiers: String, val ios: Boolean) {
+        SEVEN_INCH("tablet-7", "w600dp-h960dp-large-port-xhdpi", false),
+        TEN_INCH("tablet-10", "w1280dp-h800dp-xlarge-land-xhdpi", false),
+        IPHONE_69("iphone-69", "w440dp-h956dp-normal-port-xxhdpi", true),
+        IPAD_13("ipad-13", "w1376dp-h1032dp-xlarge-land-xhdpi", true),
     }
+
+    private var device = Device.SEVEN_INCH
+
+    private val iosGraph by lazy { IosLookalikeGraph(app.appGraph) }
 
     private class Shot(
         val name: String,
         val theme: ResolvedTheme,
         val launch: LaunchRequest? = null,
         val waitForText: String? = null,
-        val prepare: suspend TabletStoreArtCaptureTest.() -> Unit = {},
-        val steps: TabletStoreArtCaptureTest.() -> Unit = {},
+        val prepare: suspend StoreArtCaptureTest.() -> Unit = {},
+        val steps: StoreArtCaptureTest.() -> Unit = {},
     )
 
     private val shots = listOf(
         Shot("01-daily", ResolvedTheme.DARK, launch = LaunchRequest.DailyTab, waitForText = "Sudoku"),
-        Shot("02-games", ResolvedTheme.DARK, waitForText = "Continue"),
+        Shot("02-games", ResolvedTheme.DARK, waitForText = "Continue") { checkBetaSection() },
         Shot("03-sudoku-play", ResolvedTheme.DARK, launch = LaunchRequest.StartGame(GameId.SUDOKU, Difficulty.MEDIUM), waitForText = "Undo") {
             selectEmptySudokuCell()
         },
-        Shot("04-game-page", ResolvedTheme.DARK, waitForText = "Sudoku") { clickText("Sudoku") },
+        Shot("04-game-page", ResolvedTheme.DARK, waitForText = "Sudoku") {
+            clickText("Sudoku")
+            check(exists(SUDOKU_TAGLINE)) { "04-game-page on ${device.folder} did not open the Sudoku page" }
+        },
         Shot("05-wordsearch", ResolvedTheme.LIGHT, launch = LaunchRequest.StartGame(GameId.WORDSEARCH, Difficulty.EASY)) {
             settleUntil { letterNodes().size > 9 }
             findWordSearchWords(WORDS_TO_FIND)
@@ -151,23 +161,25 @@ class TabletStoreArtCaptureTest {
     }
 
     @Test
-    fun captureTabletStoreScreens() {
-        Tablet.entries.forEach { tablet ->
-            shots.forEach { shot -> capture(tablet, shot) }
+    fun captureStoreScreens() {
+        Device.entries.forEach { target ->
+            device = target
+            shots.forEach { shot -> capture(target, shot) }
         }
     }
 
-    private fun capture(tablet: Tablet, shot: Shot) {
+    private fun capture(target: Device, shot: Shot) {
         runWhilePumpingMainLooper {
             sessionRepository.clear()
-            shot.prepare(this@TabletStoreArtCaptureTest)
+            shot.prepare(this@StoreArtCaptureTest)
         }
-        RuntimeEnvironment.setQualifiers(tablet.qualifiers)
+        RuntimeEnvironment.setQualifiers(target.qualifiers)
         val launchRequest = mutableStateOf<LaunchRequest?>(null)
         val scenario = ActivityScenario.launch(StoreArtHostActivity::class.java)
         scenario.onActivity { activity ->
+            val graph = if (target.ios) iosGraph else activity.appGraph
             activity.setContent {
-                CompositionLocalProvider(LocalAppGraph provides activity.appGraph) {
+                CompositionLocalProvider(LocalAppGraph provides graph) {
                     QuietGridTheme(resolvedTheme = shot.theme) {
                         CompositionLocalProvider(LocalHapticsEnabled provides false) {
                             Box(Modifier.fillMaxSize()) {
@@ -188,7 +200,7 @@ class TabletStoreArtCaptureTest {
         shot.waitForText?.let { text -> settleUntil { exists(text) } }
         shot.steps(this)
         settle(3_000)
-        composeRule.onRoot().captureRoboImage("$OUTPUT_DIR/${tablet.folder}/${shot.name}.png")
+        composeRule.onRoot().captureRoboImage("$OUTPUT_DIR/${target.folder}/${shot.name}.png")
         scenario.close()
     }
 
@@ -202,7 +214,7 @@ class TabletStoreArtCaptureTest {
     private fun visibleLabelIndex(text: String): Int? {
         val root = composeRule.onRoot().fetchSemanticsNode().boundsInRoot
         return composeRule.onAllNodes(labelledOnly(text)).fetchSemanticsNodes()
-            .indexOfFirst { it.boundsInRoot.height > 0f && it.boundsInRoot.overlaps(root) }
+            .indexOfFirst { it.boundsInRoot.height >= it.size.height - 1f && it.boundsInRoot.overlaps(root) }
             .takeIf { it >= 0 }
     }
 
@@ -215,6 +227,21 @@ class TabletStoreArtCaptureTest {
         val index = visibleLabelIndex(text) ?: return
         composeRule.onAllNodes(labelledOnly(text))[index].performClick()
         settle(1_500)
+    }
+
+    private fun checkBetaSection() {
+        repeat(MAX_SCROLLS) {
+            composeRule.onRoot().performTouchInput { swipeUp(startY = height * 0.8f, endY = height * 0.2f) }
+            settle(1_000)
+        }
+        val betaSectionShown = exists(BETA_SECTION_TITLE)
+        repeat(MAX_SCROLLS) {
+            composeRule.onRoot().performTouchInput { swipeDown(startY = height * 0.2f, endY = height * 0.8f) }
+            settle(1_000)
+        }
+        check(betaSectionShown == !device.ios) {
+            "'$BETA_SECTION_TITLE' shown=$betaSectionShown on ${device.folder}, expected ${!device.ios}"
+        }
     }
 
     private fun textNodes(predicate: (String) -> Boolean): List<Pair<String, Rect>> =
@@ -489,5 +516,7 @@ class TabletStoreArtCaptureTest {
         const val JOURNEY_STOPS_CLEARED = 7
         const val STARS_PLACED = 3
         const val STARBATTLE_ELAPSED_SECONDS = 140.0
+        const val BETA_SECTION_TITLE = "Coming Soon"
+        const val SUDOKU_TAGLINE = "Place digits 1 through 9 so every row, column, and box stays valid."
     }
 }

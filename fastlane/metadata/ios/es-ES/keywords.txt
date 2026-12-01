@@ -1,0 +1,1 @@
+sudoku,nonograma,buscaminas,sopa de letras,takuzu,binairo,killer,estrellas,cerebro,lógica,2048

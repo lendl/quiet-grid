@@ -1,0 +1,1 @@
+sudoku,nonogramm,minesweeper,wortsuche,takuzu,binairo,killer,star battle,gehirn,denksport,2048

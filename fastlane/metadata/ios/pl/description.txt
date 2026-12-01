@@ -1,0 +1,47 @@
+Quiet Grid to spokojna kolekcja łamigłówek logicznych i gier słownych: Sudoku, Nonogram, Takuzu, Saper, Bitwa gwiazd, Wykreślanka, 2048 i więcej. Bez reklam, bez konta, bez internetu. Wszystko zostaje na Twoim urządzeniu.
+
+NOWA ŁAMIGŁÓWKA CODZIENNIE
+Wybierz, które gry mają codziennie dawać Ci nową łamigłówkę, na każdym poziomie trudności. Udostępnij wynik po ukończeniu i włącz opcjonalne przypomnienie, gdy dzisiejsza łamigłówka wciąż czeka.
+
+PODRÓŻ
+Przemierzaj rozdziały coraz trudniejszych łamigłówek i zdobywaj do trzech gwiazdek na każdym przystanku. W 12 grach.
+
+UCZCIWE ŁAMIGŁÓWKI
+• Cztery poziomy: Łatwy, Średni, Trudny i Ekspert, oceniane według logiki, jakiej wymaga łamigłówka, a nie liczby pustych pól.
+• Brak pomysłu? Podpowiedź pokaże Ci następny krok.
+• Tryb Pretendent: rozwiąż jak najwięcej łamigłówek, zanim skończy się czas.
+• Twórz Miksy ulubionych gier i poziomów trudności i graj w nie jedna po drugiej.
+• Śledź zwycięstwa, serie i wyniki dla każdej gry i poziomu, z pełną historią każdej rozegranej łamigłówki.
+
+ŁAMIGŁÓWKI LOGICZNE
+• Sudoku — Każda cyfra 1–9 raz w wierszu, kolumnie i bloku 3×3.
+• Killer Sudoku — Bez cyfr startowych: sumy w przerywanych klatkach podpowiadają, co gdzie wpisać.
+• Mini Sudoku — Szybkie sudoku 4×4 i 6×6 na krótką przerwę.
+• Takuzu (Binairo) — Wypełnij siatkę zerami i jedynkami, bez trzech z rzędu i identycznych wierszy.
+• Nonogram (Hanjie) — Odkryj ukryty obrazek dzięki wskazówkom liczbowym przy każdym wierszu i kolumnie.
+• Saper — Odkryj bezpieczne pola, nie trafiając na minę. Bez zgadywania, z trybem bez końca.
+• Bitwa gwiazd — Rozmieść gwiazdy w każdym wierszu, kolumnie i obszarze tak, aby żadne dwie się nie stykały.
+• Zwierzęce Doku — Jedno zwierzę w każdym wierszu, kolumnie i kolorowym obszarze, bez stykania się, nawet po przekątnej.
+• Połączenia — Połącz każdą parę kropek i wypełnij siatkę.
+• Obwód — Obracaj kafelki, aż każdy przewód będzie pod napięciem.
+
+GRY SŁOWNE
+• Wykreślanka — Znajdź ukryte słowa w tematycznych siatkach.
+• Zgadnij słowo — Odgadnij ukryte słowo w sześciu próbach.
+• Zgadnij po liczbach — Odgadnij słowo w dziesięciu próbach; dwie liczby pokazują, jak blisko jesteś.
+• Wyczyść temat — Układaj słowa z jednego tematu, aż wykorzystasz wszystkie litery.
+• Zamiana słów — Zamieniaj kafelki z literami, aż każda linia utworzy słowo.
+
+PAMIĘĆ, LICZBY I KLOCKI
+• Test szympansa — Stukaj liczby po kolei, zanim znikną.
+• Pamięć sekwencji — Patrz, jak pola się podświetlają, i powtórz coraz dłuższą sekwencję.
+• 2048 — Przesuwaj i łącz kafelki, aż osiągniesz 2048.
+• Układanka z klocków — Przeciągaj klocki na planszę i oczyszczaj pełne wiersze i kolumny. Z trybem bez końca.
+• Ucieczka strzałek — Stuknij strzałkę, aby zsunąć ją z planszy. Wydostanie się tylko wtedy, gdy nic nie blokuje jej drogi.
+• Ucieczka klocków — Przesuń klocki na bok i uwolnij koralowy klocek.
+
+PO SWOJEMU
+Siedem motywów kolorystycznych, w tym Ołówek w szarościach jak papier, przyjazny dla osób z daltonizmem. Ulubione gry i ustawienia dla każdej gry. Graj w 8 językach, z osobnym językiem gier słownych.
+
+SPOKOJNIE, PRYWATNIE I OPEN SOURCE
+Stworzone z myślą o spokojnym czasie z łamigłówkami: presja czasu pojawia się tylko wtedy, gdy samodzielnie włączysz tryb Pretendent. Bez reklam, bez śledzenia, bez konta, a aplikacja nigdy nie łączy się z internetem. Prosi tylko o zgodę na powiadomienia – do opcjonalnych codziennych przypomnień. Open source na licencji GPLv3.

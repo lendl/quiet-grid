@@ -12,11 +12,11 @@ and F-Droid keeps building and working from the same codebase.
 | Build machines | No Mac or iPhone is needed; the only Apple device is an iPad. Every iOS build, link, simulator run, signing step and upload runs on GitHub-hosted macOS runners. |
 | Xcode project | Generated on CI from an XcodeGen `project.yml`. No hand-edited `.xcodeproj`. |
 | Signing | Xcode automatic signing with an App Store Connect API key (`-allowProvisioningUpdates`); Apple holds the distribution certificate (cloud-managed). `xcodebuild -exportArchive` uploads the build to TestFlight. Secrets live in GitHub Actions secrets. If cloud signing fails, the fallback is fastlane with a stored `.p12` certificate. |
-| Testing | Nobody tests on a real iPhone. QA is automated: simulator UI smoke tests, a CI screenshot gallery of every screen and game (iPhone and iPad, upright and sideways) as build artifacts, and crash-free run-throughs of every game. From step 2b on, builds are also checked on a real iPad through TestFlight internal testing. iPhone screen sizes, the notch and haptics (iPads have no haptic motor) stay simulator-only. |
+| Testing | Nobody tests on a real iPhone. CI runs the `:shared` tests on the simulator and a start check on iPhone and iPad simulators (newest iOS and iOS 18) that saves crash evidence. From step 2b on, builds are checked on a real iPad through TestFlight internal testing; the planned CI screenshot gallery was dropped in step 8 in favour of those checks. iPhone screen sizes, the notch and haptics (iPads have no haptic motor) stay unchecked on a real device. |
 | Devices | iPhone and iPad. iPad reuses the Android tablet layouts. |
 | Minimum iOS | iOS 18.0 (iPhone XS/XR and newer). The `macos-26` runners only ship iOS 26 simulators, so a separate `macos-15` job runs the same app on an iOS 18 simulator and the oldest supported version is tested. |
 | Framework integration | The Xcode pre-build script runs `./gradlew -Pquietgrid.ios=true :shared:embedAndSignAppleFrameworkForXcode`, so one `xcodebuild` call builds the Kotlin code and the app. |
-| Xcode version | CI uses `macos-26` runners (Xcode 26). App Store uploads need Xcode 26 or newer. |
+| Xcode version | CI selects the newest stable Xcode 27 on its `macos-26` runners (`.github/actions/select-xcode-27`, used by `ios-engine`, `ios-app` and `testflight`). From April 2027, App Store Connect only accepts builds made with the iOS 27 SDK. |
 | v1 scope | Every non-beta game, Journey, badges, mixes, stats, daily puzzles, and daily puzzle reminders (local notifications, Kotlin in `iosMain`, no Swift). Beta games are hidden on iOS. |
 | Later | Home-screen widgets (WidgetKit, Swift). |
 | Dependency injection | Plain constructor wiring replaces Hilt. Koin was rejected: a missing binding fails at runtime, and without a device runtime failures are found late. |
@@ -57,18 +57,28 @@ refactor. Each step leaves the Android app building and passing its tests.
   - **Dates.** Dates use kotlinx-datetime.
   - **Portability guard.** A Konsist rule keeps the code that moves in step 7 free of Android and JVM APIs.
 - [x] 7. **Screens move.** Games, navigation and the shell moved into `:shared`'s commonMain in one move, under the same `com.quietgrid.app.*` packages. `:app` is now the Android shell: `MainActivity` (splash, window background, status bar), `AndroidAppGraph`, widgets, workers, notifications and the Android platform services. `QuietGridApp` in `:shared` is the app content both hosts call, and `IosAppGraph` plus `MainViewController` (iosMain) are the iOS host. The iOS app now shows the real app instead of the skeleton screen; `MainViewController` shares one `IosAppGraph` per process, so a second iPad window does not open the DataStore twice. Tests stay in `:app`, except `SudokuEntryBankTest` in `:shared` `commonTest` (it also runs on the iOS simulator) and the string-file checks in `:shared` `androidHostTest`. `AppForeground` on iOS is `{ true }` until step 8.
-- [ ] 8. **iOS polish and QA.** Safe areas, swipe-back, hidden beta games, simulator smoke tests,
-  screenshot gallery for iPhone and iPad. Kept for this step from step 7:
-  - **In-app language.** Provide `LocalComposeEnvironment` from the language setting.
-  - **Back gesture.** The iOS swipe-back gesture.
-  - **Orientation lock.** The rotation setting.
-  - **Notifications.** Local notifications.
-  - **Foreground.** `AppForeground` from the iOS app lifecycle, replacing `{ true }`.
-  - **Safe areas and screenshots.** Safe areas, and the screenshot gallery.
-  - **Daily reminders on iOS.** These are local notifications. On Android the reminder text is worked out when the reminder fires: it checks whether today's daily is already played. iOS has no such hook, so the notification content is worked out when it is scheduled, and it is rescheduled after each daily.
-- [ ] 9. **Store.** Signing, TestFlight upload, App Store listing in 8 languages (reusing
-  `fastlane/metadata`), privacy label, review submission. (`PrivacyInfo.xcprivacy` already ships
-  from step 2b; extend it if later code uses more required-reason APIs.)
+- [x] 8. **iOS polish and QA.** Beta games are hidden on iOS. The iOS swipe-back gesture acts as
+  back: it pops sub-pages, closes the rules peek on a play screen, and does nothing during the
+  finish animation. The rotation setting locks the orientation on iPhone. `AppForeground` follows
+  the iOS app lifecycle, so the timer stops while the app is in the background. Daily reminders are
+  local notifications planned 7 days ahead, with the text worked out when they are planned (iOS has
+  no hook when a notification fires), and planned again whenever the app becomes active; tapping
+  one opens the Daily tab. The app language is picked in the Settings app. The window and status
+  bar follow the app theme. The database and DataStore live in Application Support. The CI
+  screenshot gallery was dropped; CI keeps the start check, which now saves crash evidence, and runs
+  the `:shared` tests on the simulator. Checked on the owner's iPad through TestFlight on
+  2026-12-01.
+- [ ] 9. **Store.** Built so far, waiting for the owner's submission (see "Submitting to the App
+  Store" below):
+  - **Xcode 27.** CI builds with Xcode 27.
+  - **Privacy.** The privacy manifest declares the UserDefaults reason `CA92.1`, and `PRIVACY.md`
+    covers iPhone and iPad.
+  - **Translation.** The iOS language row is translated.
+  - **Other platforms.** The Play Store rating button and the "Android" wording in the Polish and
+    Portuguese language row no longer show on iOS.
+  - **Listing.** The App Store listing text is in 8 languages in `fastlane/metadata/ios`.
+  - **Screenshots.** The iPhone 6.9" and iPad 13" screenshots are in `fastlane/screenshots/ios`, and
+    a workflow uploads them and the listing.
 
 ## Building for iOS
 
@@ -104,6 +114,10 @@ iOS targets are only declared when the Gradle property `quietgrid.ios=true` is p
   job log: the exception lines and the first and last lines of the app's stderr, the crash text
   the app recorded in its user defaults (`crash_report_text`), the system log of the last 3
   minutes, and any `.ips` crash report. The first group usually names the exception.
+- Safe areas: on iOS, Compose's `WindowInsets.systemBars` covers the whole safe area, left and
+  right included (the notch side of an iPhone in landscape). The app's `Scaffold`, top bars and
+  bottom bar use the Material defaults, which pad for `systemBars`, so screens need no inset code of
+  their own. `WindowInsets.displayCutout` on iOS covers only the notch side, not both.
 - Orientation: the rotation setting locks the orientation on iPhone. iPadOS ignores orientation
   locks for apps that support multitasking (Split View, Stage Manager), so on iPad the setting has
   no effect. The setting rows stay on both.
@@ -136,6 +150,25 @@ iOS targets are only declared when the Gradle property `quietgrid.ios=true` is p
   uploaded as the artifact `testflight-logs`. The app icon is
   `iosApp/iosApp/Assets.xcassets/AppIcon.appiconset/AppIcon.png` (1024x1024, no alpha channel:
   App Store Connect rejects transparent icons).
+- App Store listing: the text lives in `fastlane/metadata/ios/<locale>/` in fastlane `deliver`'s
+  layout. The locale folders use App Store Connect's codes: `en-US`, `de-DE`, `es-ES`, `fr-FR`,
+  `it`, `nl-NL`, `pl`, `pt-BR`. The screenshots live in `fastlane/screenshots/ios/en-US/`; see
+  `tools/store-art/README.md` for how they are made.
+  - Check the text with `python .github/scripts/check_app_store_metadata.py fastlane/metadata/ios`.
+    It checks Apple's character limits, the exact store name, and the locale folders. It also
+    rejects HTML, other platforms, widgets, permissions and beta games. Its tests are in
+    `.github/scripts/test_check_app_store_metadata.py`.
+  - The `App Store metadata` workflow (`.github/workflows/app-store-metadata.yml`) runs only when
+    started by hand, and only on `main`. It runs that check, then uploads the text, the categories
+    and the screenshots with `fastlane deliver` to the version in `MARKETING_VERSION`. It never
+    uploads a build and never submits.
+  - The repo is the source of truth: text edited by hand in App Store Connect is overwritten on the
+    next run.
+  - If `deliver` rejects a screenshot size, upload the 16 screenshots by hand and add
+    `--skip_screenshots true` to the workflow's `deliver` call.
+- Platform differences in the shared UI: `AppGraph.betaGamesOffered` (beta games and the beta
+  toggle) and `AppGraph.storeReviewUrls` (the "Rate on Play Store" button in the account drawer) are
+  off on iOS, because App Review rejects apps that point to another platform's store.
 
 ## Owner steps (Apple account)
 
@@ -162,8 +195,42 @@ Needed before step 2b. All in a browser on Windows:
 Then run the `TestFlight` workflow. After Apple has processed the build (about 10 to 30 minutes),
 it appears in the TestFlight app on the iPad.
 
-Needed before step 9, not before:
+### Submitting to the App Store
 
-1. In App Store Connect: accept any new agreements and set EU trader status.
-2. Host `PRIVACY.md` at a public URL for the listing.
-3. Fill in the App Privacy label ("Data Not Collected").
+In this order, all in App Store Connect in a browser:
+
+1. Business: accept any new agreements. Set the EU trader status: your choice. A trader's address
+   and phone number are shown on the store page in the EU.
+2. GitHub > Actions: run the `App Store metadata` workflow. Then open the app's 1.15.0 version page
+   and check that it shows:
+   - the name, subtitle, description, keywords and promotional text in all 8 languages;
+   - the categories Games > Puzzle and Word;
+   - 8 iPhone screenshots and 8 iPad screenshots.
+3. App Privacy:
+   - Set the privacy policy URL: `https://github.com/lendl/quiet-grid/blob/main/PRIVACY.md`.
+   - Answer that the app does not collect data ("Data Not Collected"). The crash report counts as
+     not collected, because it leaves the device only through the share sheet, when the user
+     chooses to send it.
+4. App Information > Age Rating: answer the questionnaire. Every answer is None or No, so expect 4+.
+5. Pricing and Availability: price Free. Make it available in every country except China mainland,
+   where games need a government license.
+6. App Information > Content Rights: yes, the app contains third-party content (the word lists),
+   used under their licenses.
+7. The 1.15.0 version page:
+   - Copyright: `2026 <your name>`.
+   - Build: choose the TestFlight build made with Xcode 27.
+   - App Review Information: your contact details, and "Sign-in required" off. Notes: "No account
+     and no network use. Notifications are optional, for daily puzzle reminders."
+   - Version Release: manual.
+8. Optional, and recommended because nobody has tested on an iPhone: TestFlight > External Testing.
+   Create a group with a public link; it needs Beta App Review, which takes about a day. Ask people
+   with iPhones to play a few games before you submit.
+9. Decide the GPL question below. Then press Add for Review, and Submit.
+
+**GPL on the App Store.** The app is GPL-3.0. It bundles word lists under the GPL and LGPL (the
+German and Italian lists are GPL; the Polish one is GPL, LGPL and MPL). It also contains a Polish
+translation from an outside contributor. The Free Software Foundation holds that the App Store's
+terms conflict with the GPL, and in 2011 VLC was pulled after one of its contributors objected. You
+may ship your own code under any license; the third-party GPL parts are the risk. If a rights holder
+objects, Apple removes the app. The options are: accept the risk; leave Word Guess's GPL-only
+languages out of the iOS build; or ask the rights holders for permission.

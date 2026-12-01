@@ -1,0 +1,1 @@
+sudoku,nonogram,saper,wykreślanka,takuzu,binairo,killer,gwiazdy,mózg,logika,2048,zagadki

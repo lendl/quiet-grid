@@ -1,0 +1,47 @@
+Quiet Grid is een rustige verzameling logicapuzzels en woordspellen: Sudoku, Nonogram, Takuzu, Mijnenveger, Star Battle, Woordzoeker, 2048 en meer. Geen advertenties, geen account, geen internet. Alles blijft op je apparaat.
+
+ELKE DAG EEN NIEUWE PUZZEL
+Kies zelf welke spellen je elke dag een nieuwe puzzel geven, in elke moeilijkheidsgraad. Deel je resultaat als je klaar bent, en krijg een optionele herinnering als je nog niet hebt gespeeld.
+
+REIS
+Reis door hoofdstukken met puzzels die langzaam moeilijker worden, en verdien tot drie sterren per halte. In 12 spellen.
+
+EERLIJKE PUZZELS
+• Vier niveaus, van Makkelijk tot Expert, ingedeeld op de logica die een puzzel vraagt, niet op het aantal lege vakjes.
+• Vast? Een hint laat je de volgende stap zien.
+• Challenger-modus: los zoveel mogelijk puzzels op voordat de tijd om is.
+• Stel Mixen samen van je favoriete spellen en moeilijkheidsgraden en speel ze achter elkaar.
+• Houd overwinningen, streaks en scores bij voor elk spel en elke moeilijkheidsgraad, met een volledige geschiedenis van elke puzzel die je speelt.
+
+LOGICAPUZZELS
+• Sudoku — Plaats de cijfers 1–9 zodat elke rij, kolom en elk 3×3-blok elk cijfer precies één keer bevat.
+• Killer Sudoku — Geen startcijfers: de sommen in de gestippelde kooien vertellen wat waar hoort.
+• Mini Sudoku — Snelle 4×4- en 6×6-sudoku's voor een korte pauze.
+• Takuzu (Binairo) — Vul het raster met nullen en enen. Evenveel van elk, nooit drie op een rij, geen gelijke rijen.
+• Nonogram (Hanjie) — Onthul een verborgen afbeelding met de cijferhints bij elke rij en kolom.
+• Mijnenveger — Open elk veilig vakje zonder een mijn te raken. Nooit gokken, en een eindeloze modus.
+• Star Battle — Plaats sterren in elke rij, kolom en regio, zonder dat twee sterren elkaar raken.
+• Animal Doku — Eén dier per rij, kolom en gekleurde regio, nooit naast elkaar, ook niet diagonaal.
+• Verbinden — Verbind elk paar stippen en vul het raster.
+• Stroomkring — Draai de tegels tot elke draad onder stroom staat.
+
+WOORDSPELLEN
+• Woordzoeker — Vind verborgen woorden in rasters met een thema.
+• Woord Raden — Raad het verborgen woord in zes pogingen.
+• Cijfers Raden — Raad het woord in tien pogingen; twee getallen laten zien hoe dichtbij je bent.
+• Thema Wissen — Vorm woorden uit één thema tot elke letter is gebruikt.
+• Woordwissel — Wissel lettertegels tot elke regel een woord vormt.
+
+GEHEUGEN, GETALLEN EN BLOKKEN
+• Chimp Test — Tik de cijfers op volgorde aan voordat ze verdwijnen.
+• Reeks Onthouden — Kijk hoe de vakjes oplichten en tik de groeiende reeks na.
+• 2048 — Schuif en voeg tegels samen tot je 2048 bereikt.
+• Block Fill — Sleep stukken op het bord en maak volle rijen en kolommen leeg. Met eindeloze modus.
+• Pijlenvlucht — Tik een pijl aan om hem van het bord te halen. Hij komt alleen vrij als niets in de weg zit.
+• Blokkenvlucht — Schuif de blokken opzij en bevrijd het koraalrode blok.
+
+HELEMAAL VAN JOU
+Zeven kleurthema's, waaronder Potlood in grijstinten als op papier, prettig bij kleurenblindheid. Favoriete spellen en instellingen per spel. Speel in 8 talen, met een eigen taal voor woordpuzzels.
+
+RUSTIG, PRIVÉ EN OPEN SOURCE
+Gemaakt voor rustige puzzeltijd: tijdsdruk is er alleen als je zelf de Challenger-modus start. Geen advertenties, geen tracking, geen account, en de app gaat nooit online. De app vraagt alleen om meldingen te sturen, voor optionele dagelijkse herinneringen. Open source onder GPLv3.

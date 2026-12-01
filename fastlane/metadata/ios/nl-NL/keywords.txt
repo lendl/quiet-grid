@@ -1,0 +1,1 @@
+sudoku,nonogram,mijnenveger,woordzoeker,takuzu,binairo,killer,star battle,hersenen,logica,2048

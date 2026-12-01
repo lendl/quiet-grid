@@ -30,6 +30,7 @@ class IosAppGraph : AppGraph() {
     override val appInfo: AppInfo by lazy { IosAppInfo() }
     override val shareSheet: ShareSheet by lazy { IosShareSheet() }
     override val betaGamesOffered: Boolean = false
+    override val storeReviewUrls: List<String> = emptyList()
     override val appForeground: AppForeground = IosAppForeground()
     val launchRequests: MutableStateFlow<LaunchRequest?> = MutableStateFlow(null)
     val dailyReminderScheduler: IosDailyReminderScheduler by lazy {

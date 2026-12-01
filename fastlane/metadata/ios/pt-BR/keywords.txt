@@ -1,0 +1,1 @@
+sudoku,nonograma,campo minado,caça-palavras,takuzu,binairo,killer,estrelas,cérebro,lógica,2048

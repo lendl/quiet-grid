@@ -73,6 +73,7 @@
     <string name="settings_theme">Tema</string>
     <string name="settings_language">Lingua</string>
     <string name="settings_language_ai_disclaimer">I testi nelle varie lingue sono stati generati con l'IA e potrebbero contenere piccoli errori.</string>
+    <string name="settings_language_device_settings_detail">Cambiala nelle impostazioni del dispositivo</string>
     <string name="settings_dark">Scuro</string>
     <string name="settings_dark_detail">Mantiene griglia e menu in una tavolozza più scura.</string>
     <string name="settings_light">Chiaro</string>

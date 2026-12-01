@@ -1,0 +1,17 @@
+name: Select Xcode 27
+description: Switches the runner to the newest stable Xcode 27, and fails when the image has none.
+
+runs:
+  using: composite
+  steps:
+    - name: Select Xcode 27
+      shell: bash
+      run: |
+        xcode=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | grep -v -i -E 'beta|_rc' | sort -V | tail -1 || true)
+        if [ -z "$xcode" ]; then
+          echo "::error::no Xcode 27 on this runner image"
+          ls -d /Applications/Xcode*.app || true
+          exit 1
+        fi
+        sudo xcode-select -s "$xcode"
+        xcodebuild -version
