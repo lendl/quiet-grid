@@ -9,8 +9,9 @@ import androidx.test.core.app.ApplicationProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -34,7 +35,7 @@ class QuietGridStorageTest {
         val key = stringPreferencesKey("probe")
         val legacyScope = CoroutineScope(Dispatchers.IO + Job())
         PreferenceDataStoreFactory.create(scope = legacyScope) { File(quietGridDataStorePath(context)) }.edit { it[key] = "kept" }
-        legacyScope.cancel()
+        legacyScope.coroutineContext.job.cancelAndJoin()
         assertEquals("kept", quietGridDataStore(context).data.first()[key])
     }
 }
