@@ -19,7 +19,10 @@ newest=$(echo "$runtimes" | tail -1)
 ios18=$(echo "$runtimes" | grep '\.iOS-18-' | tail -1 || true)
 
 pick() {
-  echo "$json" | jq -r --arg rt "$1" --arg prefix "$2" '[.devices[$rt][]? | select(.name | startswith($prefix)) | .udid] | first // empty'
+  echo "$json" | jq -r --arg rt "$1" --arg prefix "$2" '
+    [.devices[$rt][]? | select(.name | startswith($prefix))] as $all
+    | [$all[] | select(.name | test("^" + $prefix + " [0-9]"))] + $all
+    | first | .udid // empty'
 }
 
 collect_crash_evidence() {
