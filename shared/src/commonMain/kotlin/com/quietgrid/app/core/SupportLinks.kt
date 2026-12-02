@@ -3,6 +3,7 @@ package com.quietgrid.app.core
 const val SUPPORT_EMAIL = "quiet-grid@outlook.com"
 const val REPO_URL = "https://github.com/lendl/quiet-grid"
 const val ISSUES_URL = "$REPO_URL/issues"
+const val DISCUSSIONS_URL = "$REPO_URL/discussions"
 const val PLAY_STORE_APP_URL = "market://details?id=com.quietgrid.app"
 const val PLAY_STORE_WEB_URL = "https://play.google.com/store/apps/details?id=com.quietgrid.app"
 

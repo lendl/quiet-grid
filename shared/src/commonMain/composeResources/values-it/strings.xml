@@ -435,8 +435,12 @@
     <string name="contributors_intro">Quiet Grid è migliore grazie alle persone che vi contribuiscono. Grazie.</string>
     <string name="contributors_cta_title">Vuoi vedere il tuo nome qui?</string>
     <string name="contributors_cta_body">Quiet Grid è open source. Correzioni di bug, traduzioni e nuove idee di puzzle sono tutte benvenute: apri una pull request su GitHub.</string>
-    <string name="help_wanted_heading">Cerchiamo aiuto</string>
-    <string name="help_wanted_disclaimer">L'app funziona offline: questo elenco potrebbe non essere aggiornato. Controlla GitHub per lo stato attuale.</string>
+    <string name="community_heading">Comunità</string>
+    <string name="community_note">Parla con altri giocatori su GitHub. Per scrivere serve un account gratuito.</string>
+    <string name="community_asking_detail">Ti chiediamo · Rispondi su GitHub</string>
+    <string name="community_ask_difficulty">Com'è la difficoltà nei giochi a cui giochi di più?</string>
+    <string name="community_browse">Sfoglia tutte le discussioni</string>
+    <string name="community_browse_detail">Idee, domande e chiacchiere sui puzzle</string>
 
     <!-- Chimp Test -->
     <string name="chimp_title">Chimp Test</string>

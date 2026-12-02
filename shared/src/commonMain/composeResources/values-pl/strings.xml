@@ -380,8 +380,12 @@
     <string name="contributors_intro">Quiet Grid jest lepsze dzięki osobom, które wnoszą w nie swój wkład. Dziękujemy.</string>
     <string name="contributors_cta_title">Chcesz zobaczyć tu swoje imię?</string>
     <string name="contributors_cta_body">Quiet Grid to oprogramowanie o otwartym kodzie źródłowym. Poprawki błędów, tłumaczenia i nowe pomysły na łamigłówki są mile widziane — otwórz pull request na GitHub.</string>
-    <string name="help_wanted_heading">Potrzebna pomoc</string>
-    <string name="help_wanted_disclaimer">Aplikacja działa offline — ta lista może być nieaktualna. Sprawdź aktualny stan na GitHubie.</string>
+    <string name="community_heading">Społeczność</string>
+    <string name="community_note">Rozmawiaj z innymi graczami na GitHubie. Do pisania potrzebne jest darmowe konto.</string>
+    <string name="community_asking_detail">Pytamy · Odpowiedz na GitHubie</string>
+    <string name="community_ask_difficulty">Jak oceniasz poziom trudności w grach, w które grasz najczęściej?</string>
+    <string name="community_browse">Przeglądaj wszystkie dyskusje</string>
+    <string name="community_browse_detail">Pomysły, pytania i rozmowy o łamigłówkach</string>
 
     <!-- Chimp Test -->
     <string name="chimp_title">Test szympansa</string>
