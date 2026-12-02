@@ -127,11 +127,28 @@ jobs:
           echo "Using simulator $DEVICE"
           ./gradlew -Pquietgrid.ios=true :shared:iosSimulatorArm64Test -PiosSimulatorDevice="$DEVICE"
 
+  ios-app-screenshots:
+    name: iOS app screenshots on the simulator
+    needs: ios-app
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Download the simulator app
+        uses: actions/download-artifact@v4
+        with:
+          name: ios-simulator-app
+          path: build
+
+      - name: Unpack the simulator app
+        run: tar -xzf build/QuietGrid-simulator.tar.gz -C build
+
       - name: Launch on simulators and take screenshots
-        timeout-minutes: 25
+        timeout-minutes: 35
         env:
           IOS18: skip
-        run: bash .github/scripts/ios-simulator-screenshots.sh build/ios/Build/Products/Debug-iphonesimulator/QuietGrid.app build/ios-screenshots
+        run: bash .github/scripts/ios-simulator-screenshots.sh build/QuietGrid.app build/ios-screenshots
 
       - name: Upload screenshots
         if: always()

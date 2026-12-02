@@ -114,22 +114,22 @@ collect_simulator_evidence() {
 shoot() {
   local label=$1 udid=$2
   shift 2
-  sim 240 boot "$udid"
-  sim 240 bootstatus "$udid" -b
-  sim 180 install "$udid" "$app"
+  sim 300 boot "$udid"
+  sim 600 bootstatus "$udid" -b
+  sim 300 install "$udid" "$app"
   local launched pid
-  launched=$(sim 120 launch --stdout="$out/$label-stdout.log" --stderr="$out/$label-stderr.log" "$udid" "$bundle_id" ${@+"$@"})
+  launched=$(sim 300 launch --stdout="$out/$label-stdout.log" --stderr="$out/$label-stderr.log" "$udid" "$bundle_id" ${@+"$@"})
   pid=${launched##* }
   echo "$label: launched as pid $pid"
   sleep 15
   if ! kill -0 "$pid" 2>/dev/null; then
     echo "::error::$label: app is not running (pid $pid is gone)"
-    sim 60 io "$udid" screenshot "$out/$label-not-running.png" || true
+    sim 300 io "$udid" screenshot "$out/$label-not-running.png" || true
     collect_crash_evidence "$label" "$udid"
     exit 1
   fi
-  sim 60 io "$udid" screenshot "$out/$label.png"
-  sim 180 shutdown "$udid"
+  sim 300 io "$udid" screenshot "$out/$label.png"
+  sim 300 shutdown "$udid"
 }
 
 run_shot() {
@@ -157,7 +157,7 @@ run_shot() {
     echo "::error::$label failed (exit code $status), going on with the next simulator"
     failed="$failed $label"
     collect_simulator_evidence "$label" "$udid"
-    sim 180 shutdown "$udid" || true
+    sim 300 shutdown "$udid" || true
   fi
 }
 

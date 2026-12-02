@@ -12,7 +12,7 @@ and F-Droid keeps building and working from the same codebase.
 | Build machines | No Mac or iPhone is needed; the only Apple device is an iPad. Every iOS build, link, simulator run, signing step and upload runs on GitHub-hosted macOS runners. |
 | Xcode project | Generated on CI from an XcodeGen `project.yml`. No hand-edited `.xcodeproj`. |
 | Signing | Xcode automatic signing with an App Store Connect API key (`-allowProvisioningUpdates`); Apple holds the distribution certificate (cloud-managed). `xcodebuild -exportArchive` uploads the build to TestFlight. Secrets live in GitHub Actions secrets. If cloud signing fails, the fallback is fastlane with a stored `.p12` certificate. |
-| Testing | Nobody tests on a real iPhone. CI runs the `:shared` tests on the simulator and a start check on iPhone and iPad simulators (newest iOS and iOS 18) that saves crash evidence. From step 2b on, builds are checked on a real iPad through TestFlight internal testing; the planned CI screenshot gallery was dropped in step 8 in favour of those checks. iPhone screen sizes, the notch and haptics (iPads have no haptic motor) stay unchecked on a real device. |
+| Testing | Nobody tests on a real iPhone. CI runs the `:shared` tests on the simulator and a start check on iPhone and iPad simulators (iOS 26 and iOS 18) that saves crash evidence. From step 2b on, builds are checked on a real iPad through TestFlight internal testing; the planned CI screenshot gallery was dropped in step 8 in favour of those checks. iPhone screen sizes, the notch and haptics (iPads have no haptic motor) stay unchecked on a real device. |
 | Devices | iPhone and iPad. iPad reuses the Android tablet layouts. |
 | Minimum iOS | iOS 18.0 (iPhone XS/XR and newer). The `xcode-27` runners only ship iOS 27 simulators, so a separate `macos-15` job runs the same app on an iOS 18 simulator and the oldest supported version is tested. |
 | Framework integration | The Xcode pre-build script runs `./gradlew -Pquietgrid.ios=true :shared:embedAndSignAppleFrameworkForXcode`, so one `xcodebuild` call builds the Kotlin code and the app. |
@@ -104,11 +104,19 @@ iOS targets are only declared when the Gradle property `quietgrid.ios=true` is p
   18.0, iPhone and iPad), with the SwiftUI host in `iosApp/iosApp/`. The `.xcodeproj` and
   `Info.plist` are generated on CI and never committed.
 - CI: the `ios-app` job (`xcode-27`) generates the project, builds the app for the simulator,
-  launches it on an iPhone and an iPad on the newest iOS, fails if the app process is gone 15
-  seconds later, and uploads the screenshots of the real app as the artifact `ios-skeleton-screenshots` (the name is kept from the skeleton days). It also
   uploads the built app (`ios-simulator-app`) and runs the `:shared` tests on the simulator. The
-  `ios-app-ios18` job (`macos-15`) installs that same app on an iOS 18 iPhone simulator, which is
-  required, and uploads `ios-skeleton-screenshots-ios18`.
+  `ios-app-screenshots` job (`macos-26`) installs that app on an iPhone and an iPad on the newest
+  iOS there (iOS 26), fails if the app process is gone 15 seconds later, and uploads the
+  screenshots of the real app as the artifact `ios-skeleton-screenshots` (the name is kept from
+  the skeleton days). It runs on `macos-26` because the CoreSimulator service on the `xcode-27`
+  image stalls for minutes (simulator boots and `simctl` calls time out), so the app gets no start
+  check on iOS 27 until that image works. The `ios-app-ios18` job (`macos-15`) installs the same
+  app on an iOS 18 iPhone simulator, which is required, and uploads
+  `ios-skeleton-screenshots-ios18`.
+- `.github/scripts/ios-simulator-screenshots.sh` gives every `simctl` call a time limit, retries
+  calls that abort (exit 134), goes on with the next simulator after a failure and fails at the
+  end with the list of failed simulators. Every run saves `simctl list --json` into the screenshot
+  artifact, and a failed simulator adds the CoreSimulator logs and the simulator processes.
 - When the app is gone after those 15 seconds, `.github/scripts/ios-simulator-screenshots.sh`
   saves the crash evidence into the screenshot artifact and prints it in collapsed groups in the
   job log: the exception lines and the first and last lines of the app's stderr, the crash text
