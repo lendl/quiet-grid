@@ -14,9 +14,9 @@ and F-Droid keeps building and working from the same codebase.
 | Signing | Xcode automatic signing with an App Store Connect API key (`-allowProvisioningUpdates`); Apple holds the distribution certificate (cloud-managed). `xcodebuild -exportArchive` uploads the build to TestFlight. Secrets live in GitHub Actions secrets. If cloud signing fails, the fallback is fastlane with a stored `.p12` certificate. |
 | Testing | Nobody tests on a real iPhone. CI runs the `:shared` tests on the simulator and a start check on iPhone and iPad simulators (newest iOS and iOS 18) that saves crash evidence. From step 2b on, builds are checked on a real iPad through TestFlight internal testing; the planned CI screenshot gallery was dropped in step 8 in favour of those checks. iPhone screen sizes, the notch and haptics (iPads have no haptic motor) stay unchecked on a real device. |
 | Devices | iPhone and iPad. iPad reuses the Android tablet layouts. |
-| Minimum iOS | iOS 18.0 (iPhone XS/XR and newer). The `macos-26` runners only ship iOS 26 simulators, so a separate `macos-15` job runs the same app on an iOS 18 simulator and the oldest supported version is tested. |
+| Minimum iOS | iOS 18.0 (iPhone XS/XR and newer). The `xcode-27` runners only ship iOS 27 simulators, so a separate `macos-15` job runs the same app on an iOS 18 simulator and the oldest supported version is tested. |
 | Framework integration | The Xcode pre-build script runs `./gradlew -Pquietgrid.ios=true :shared:embedAndSignAppleFrameworkForXcode`, so one `xcodebuild` call builds the Kotlin code and the app. |
-| Xcode version | CI selects the newest stable Xcode 27 on its `macos-26` runners (`.github/actions/select-xcode-27`, used by `ios-engine`, `ios-app` and `testflight`). From April 2027, App Store Connect only accepts builds made with the iOS 27 SDK. |
+| Xcode version | `ios-engine`, `ios-app` and `testflight` run on GitHub's `xcode-27` runner label (macOS 27, Apple Silicon), and `.github/actions/select-xcode-27` picks the newest stable Xcode 27 there. The `macos-26` label never gets Xcode 27: GitHub ties each image to one Xcode major version. From April 2027, App Store Connect only accepts builds made with the iOS 27 SDK. |
 | v1 scope | Every non-beta game, Journey, badges, mixes, stats, daily puzzles, and daily puzzle reminders (local notifications, Kotlin in `iosMain`, no Swift). Beta games are hidden on iOS. |
 | Later | Home-screen widgets (WidgetKit, Swift). |
 | Dependency injection | Plain constructor wiring replaces Hilt. Koin was rejected: a missing binding fails at runtime, and without a device runtime failures are found late. |
@@ -103,7 +103,7 @@ iOS targets are only declared when the Gradle property `quietgrid.ios=true` is p
 - `iosApp/project.yml` is the XcodeGen spec of the iOS app (bundle ID `com.quietgrid.app`, iOS
   18.0, iPhone and iPad), with the SwiftUI host in `iosApp/iosApp/`. The `.xcodeproj` and
   `Info.plist` are generated on CI and never committed.
-- CI: the `ios-app` job (`macos-26`) generates the project, builds the app for the simulator,
+- CI: the `ios-app` job (`xcode-27`) generates the project, builds the app for the simulator,
   launches it on an iPhone and an iPad on the newest iOS, fails if the app process is gone 15
   seconds later, and uploads the screenshots of the real app as the artifact `ios-skeleton-screenshots` (the name is kept from the skeleton days). It also
   uploads the built app (`ios-simulator-app`) and runs the `:shared` tests on the simulator. The
