@@ -13,7 +13,21 @@ bundle_id=com.quietgrid.app
 mkdir -p "$out"
 out=$(cd "$out" && pwd)
 
-json=$(xcrun simctl list devices available --json)
+sim() {
+  local attempt status
+  for attempt in 1 2 3 4; do
+    status=0
+    xcrun simctl "$@" || status=$?
+    if [ "$status" -ne 134 ]; then
+      return "$status"
+    fi
+    echo "::warning::simctl $1 aborted (exit 134), retry $attempt of 4 in 10 s" >&2
+    sleep 10
+  done
+  xcrun simctl "$@"
+}
+
+json=$(sim list devices available --json)
 runtimes=$(echo "$json" | jq -r '.devices | keys[] | select(test("\\.iOS-[0-9-]+$"))' | sort -V)
 newest=$(echo "$runtimes" | tail -1)
 ios18=$(echo "$runtimes" | grep '\.iOS-18-' | tail -1 || true)
@@ -71,22 +85,22 @@ shoot() {
   fi
 
   echo "$label: $udid ($runtime)"
-  xcrun simctl boot "$udid"
-  xcrun simctl bootstatus "$udid" -b
-  xcrun simctl install "$udid" "$app"
+  sim boot "$udid"
+  sim bootstatus "$udid" -b
+  sim install "$udid" "$app"
   local launched pid
-  launched=$(xcrun simctl launch --stdout="$out/$label-stdout.log" --stderr="$out/$label-stderr.log" "$udid" "$bundle_id" ${@+"$@"})
+  launched=$(sim launch --stdout="$out/$label-stdout.log" --stderr="$out/$label-stderr.log" "$udid" "$bundle_id" ${@+"$@"})
   pid=${launched##* }
   echo "$label: launched as pid $pid"
   sleep 15
   if ! kill -0 "$pid" 2>/dev/null; then
     echo "::error::$label: app is not running (pid $pid is gone)"
-    xcrun simctl io "$udid" screenshot "$out/$label-not-running.png" || true
+    sim io "$udid" screenshot "$out/$label-not-running.png" || true
     collect_crash_evidence "$label" "$udid"
     exit 1
   fi
-  xcrun simctl io "$udid" screenshot "$out/$label.png"
-  xcrun simctl shutdown "$udid"
+  sim io "$udid" screenshot "$out/$label.png"
+  sim shutdown "$udid"
 }
 
 shoot iphone-newest "$newest" iPhone yes
