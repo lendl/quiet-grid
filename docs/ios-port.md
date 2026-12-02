@@ -164,8 +164,14 @@ iOS targets are only declared when the Gradle property `quietgrid.ios=true` is p
   `tools/store-art/README.md` for how they are made.
   - Check the text with `python .github/scripts/check_app_store_metadata.py fastlane/metadata/ios`.
     It checks Apple's character limits, the exact store name, and the locale folders. It also
-    rejects HTML, other platforms, widgets, permissions and beta games. Its tests are in
+    rejects HTML, other platforms, widgets, permissions and beta games. A locale's
+    `release_notes.txt` ("What's New", needed from the second version on) is optional, and when it
+    is there it gets the same checks with a 4000-character limit. Its tests are in
     `.github/scripts/test_check_app_store_metadata.py`.
+  - Versions: `MARKETING_VERSION` in `iosApp/project.yml` must equal `versionName` in
+    `app/build.gradle.kts`; CI's "Build, Lint & Test" job fails otherwise
+    (`.github/scripts/check-version-match.sh`). The build number comes from the TestFlight run.
+    The release steps for both stores are in the local `docs/RELEASE.md`.
   - The `App Store metadata` workflow (`.github/workflows/app-store-metadata.yml`) runs only when
     started by hand, and only on `main`. It runs that check, then uploads the text, the categories
     and the screenshots with `fastlane deliver` to the version in `MARKETING_VERSION`. It never

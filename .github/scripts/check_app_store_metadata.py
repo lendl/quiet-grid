@@ -16,6 +16,10 @@ LIMITS = {
     "support_url.txt": None,
 }
 
+OPTIONAL_LIMITS = {
+    "release_notes.txt": 4000,
+}
+
 CATEGORY_FILES = [
     "primary_category.txt",
     "primary_first_sub_category.txt",
@@ -35,7 +39,7 @@ def read(path: Path) -> str:
 def check_file(locale: str, name: str, text: str) -> list[str]:
     where = f"{locale}/{name}"
     errors = []
-    limit = LIMITS[name]
+    limit = LIMITS.get(name, OPTIONAL_LIMITS.get(name))
     if not text.strip():
         errors.append(f"{where}: empty")
     if limit is not None and len(text) > limit:
@@ -73,6 +77,10 @@ def check(root: Path) -> list[str]:
                 errors.append(f"{locale}/{name}: missing")
                 continue
             errors.extend(check_file(locale, name, read(path)))
+        for name in OPTIONAL_LIMITS:
+            path = folder / name
+            if path.is_file():
+                errors.extend(check_file(locale, name, read(path)))
     return errors
 
 

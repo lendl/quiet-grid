@@ -16,6 +16,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Check the iOS version matches the Android version
+        run: bash .github/scripts/check-version-match.sh
+
       - uses: actions/setup-java@v6
         with:
           java-version: '17'

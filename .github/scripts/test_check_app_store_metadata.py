@@ -100,6 +100,17 @@ class CheckAppStoreMetadataTest(unittest.TestCase):
         errors = checker.check(self.root)
         self.assertTrue(any(e.startswith("pt-BR/support_url.txt") and "missing" in e for e in errors), errors)
 
+    def test_release_notes_with_android_only_item_fail(self):
+        write_listing(self.root)
+        (self.root / "it" / "release_notes.txt").write_text("- New Quick Play widget\n", encoding="utf-8")
+        errors = checker.check(self.root)
+        self.assertEqual(errors, ["it/release_notes.txt: contains forbidden word 'widget'"])
+
+    def test_release_notes_over_4000_fail(self):
+        write_listing(self.root)
+        (self.root / "en-US" / "release_notes.txt").write_text("x" * 4001 + "\n", encoding="utf-8")
+        self.assertEqual(checker.check(self.root), ["en-US/release_notes.txt: 4001 characters, limit 4000"])
+
     def test_missing_category_fails(self):
         write_listing(self.root)
         (self.root / "primary_category.txt").unlink()
