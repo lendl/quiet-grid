@@ -66,8 +66,7 @@ jobs:
 
       - name: Run the engine tests on the iPhone simulator
         run: |
-          DEVICE=$(xcrun simctl list devices available --json | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
-          echo "Using simulator $DEVICE"
+          DEVICE=$(bash .github/scripts/newest-iphone-simulator.sh)
           ./gradlew -Pquietgrid.ios=true :engine:iosSimulatorArm64Test -PiosSimulatorDevice="$DEVICE"
 
   ios-app:
@@ -123,8 +122,7 @@ jobs:
 
       - name: Run the shared tests on the iPhone simulator
         run: |
-          DEVICE=$(xcrun simctl list devices available --json | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
-          echo "Using simulator $DEVICE"
+          DEVICE=$(bash .github/scripts/newest-iphone-simulator.sh)
           ./gradlew -Pquietgrid.ios=true :shared:iosSimulatorArm64Test -PiosSimulatorDevice="$DEVICE"
 
   ios-app-screenshots:
