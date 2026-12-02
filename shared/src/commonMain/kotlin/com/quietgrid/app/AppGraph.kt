@@ -8,8 +8,8 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.quietgrid.app.core.PLAY_STORE_APP_URL
-import com.quietgrid.app.core.PLAY_STORE_WEB_URL
+import com.quietgrid.app.core.StoreReview
+import com.quietgrid.app.core.playStoreReview
 import com.quietgrid.app.data.BadgeRepository
 import com.quietgrid.app.data.DailyRepository
 import com.quietgrid.app.data.GamePreferencesRepository
@@ -43,7 +43,7 @@ abstract class AppGraph {
     abstract val appForeground: AppForeground
     abstract val crashRecorder: CrashRecorder
     open val betaGamesOffered: Boolean = true
-    open val storeReviewUrls: List<String> = listOf(PLAY_STORE_APP_URL, PLAY_STORE_WEB_URL)
+    open val storeReview: StoreReview? = playStoreReview
 
     val playHistoryDao: PlayHistoryDao by lazy { database.playHistoryDao() }
     val journeyProgressDao: JourneyProgressDao by lazy { database.journeyProgressDao() }

@@ -339,6 +339,7 @@
     <string name="support_show_your_support">Muestra tu apoyo</string>
     <string name="support_show_your_support_subtitle">Ayuda más de lo que crees.</string>
     <string name="support_rate_on_play_store">Valorar en Play Store</string>
+    <string name="support_rate_on_app_store">Valorar en App Store</string>
     <string name="support_star_on_github">Estrella en GitHub</string>
 
     <!-- support info -->

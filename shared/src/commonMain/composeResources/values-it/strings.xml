@@ -405,6 +405,7 @@
     <string name="support_show_your_support">Mostra il tuo sostegno</string>
     <string name="support_show_your_support_subtitle">Aiuta più di quanto pensi.</string>
     <string name="support_rate_on_play_store">Valuta sul Play Store</string>
+    <string name="support_rate_on_app_store">Valuta sull'App Store</string>
     <string name="support_star_on_github">Aggiungi una stella su GitHub</string>
 
     <!-- support info -->

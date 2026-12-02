@@ -167,8 +167,11 @@ iOS targets are only declared when the Gradle property `quietgrid.ios=true` is p
   - If `deliver` rejects a screenshot size, upload the 16 screenshots by hand and add
     `--skip_screenshots true` to the workflow's `deliver` call.
 - Platform differences in the shared UI: `AppGraph.betaGamesOffered` (beta games and the beta
-  toggle) and `AppGraph.storeReviewUrls` (the "Rate on Play Store" button in the account drawer) are
-  off on iOS, because App Review rejects apps that point to another platform's store.
+  toggle) is off on iOS. `AppGraph.storeReview` picks the rate button in the account drawer:
+  "Rate on Play Store" on Android, "Rate on App Store" on iOS (opens
+  `APP_STORE_REVIEW_URL` in `core/SupportLinks.kt`, built from `APP_STORE_ID`, the numeric Apple
+  ID from App Store Connect > App Information). App Review rejects apps that point to another
+  platform's store, so iOS must never show the Play Store link.
 
 ## Owner steps (Apple account)
 

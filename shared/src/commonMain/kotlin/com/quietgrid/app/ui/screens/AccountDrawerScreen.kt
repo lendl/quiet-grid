@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.quietgrid.app.core.StoreReview
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.account_preferences_section
 import com.quietgrid.shared.resources.support_about_section
@@ -33,7 +34,7 @@ fun AccountDrawerContent(
     onOpenSupport: () -> Unit,
     onOpenTrust: () -> Unit,
     onOpenAbout: () -> Unit,
-    storeReviewUrls: List<String>,
+    storeReview: StoreReview?,
 ) {
     Column(
         Modifier
@@ -49,6 +50,6 @@ fun AccountDrawerContent(
 
         HorizontalDivider(Modifier.padding(vertical = 16.dp))
 
-        ShowYourSupportSection(storeReviewUrls)
+        ShowYourSupportSection(storeReview)
     }
 }

@@ -6,6 +6,15 @@ const val ISSUES_URL = "$REPO_URL/issues"
 const val DISCUSSIONS_URL = "$REPO_URL/discussions"
 const val PLAY_STORE_APP_URL = "market://details?id=com.quietgrid.app"
 const val PLAY_STORE_WEB_URL = "https://play.google.com/store/apps/details?id=com.quietgrid.app"
+const val APP_STORE_ID = "6838225931"
+const val APP_STORE_REVIEW_URL = "https://apps.apple.com/app/id$APP_STORE_ID?action=write-review"
+
+enum class ReviewStore { PLAY_STORE, APP_STORE }
+
+data class StoreReview(val store: ReviewStore, val urls: List<String>)
+
+val playStoreReview = StoreReview(ReviewStore.PLAY_STORE, listOf(PLAY_STORE_APP_URL, PLAY_STORE_WEB_URL))
+val appStoreReview = StoreReview(ReviewStore.APP_STORE, listOf(APP_STORE_REVIEW_URL))
 
 private const val HEX_DIGITS = "0123456789ABCDEF"
 

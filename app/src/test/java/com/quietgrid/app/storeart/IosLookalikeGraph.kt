@@ -3,6 +3,8 @@ package com.quietgrid.app.storeart
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import com.quietgrid.app.AppGraph
+import com.quietgrid.app.core.StoreReview
+import com.quietgrid.app.core.appStoreReview
 import com.quietgrid.app.data.QuietGridDatabase
 import com.quietgrid.app.platform.AppInfo
 import com.quietgrid.app.platform.AppLanguage
@@ -23,5 +25,5 @@ class IosLookalikeGraph(base: AppGraph) : AppGraph() {
     override val appForeground: AppForeground = base.appForeground
     override val crashRecorder: CrashRecorder = base.crashRecorder
     override val betaGamesOffered: Boolean = false
-    override val storeReviewUrls: List<String> = emptyList()
+    override val storeReview: StoreReview? = appStoreReview
 }

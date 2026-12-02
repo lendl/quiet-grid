@@ -319,6 +319,7 @@
     <string name="support_show_your_support">Laat je steun zien</string>
     <string name="support_show_your_support_subtitle">Het helpt meer dan je denkt.</string>
     <string name="support_rate_on_play_store">Beoordeel op Play Store</string>
+    <string name="support_rate_on_app_store">Beoordeel in de App Store</string>
     <string name="support_star_on_github">Ster op GitHub</string>
 
     <!-- support info -->

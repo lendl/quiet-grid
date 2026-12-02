@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.Gavel
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Tag
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -49,7 +50,9 @@ import androidx.compose.ui.unit.dp
 import com.quietgrid.app.LocalAppGraph
 import com.quietgrid.app.core.COMMUNITY_ASK
 import com.quietgrid.app.core.REPO_URL
+import com.quietgrid.app.core.ReviewStore
 import com.quietgrid.app.core.SUPPORT_EMAIL
+import com.quietgrid.app.core.StoreReview
 import com.quietgrid.app.core.buildBugReportUrl
 import com.quietgrid.app.core.buildFeatureRequestUrl
 import com.quietgrid.shared.resources.Res
@@ -62,6 +65,7 @@ import com.quietgrid.shared.resources.support_licenses
 import com.quietgrid.shared.resources.support_opens_github
 import com.quietgrid.shared.resources.support_opens_github_issues
 import com.quietgrid.shared.resources.support_privacy
+import com.quietgrid.shared.resources.support_rate_on_app_store
 import com.quietgrid.shared.resources.support_rate_on_play_store
 import com.quietgrid.shared.resources.support_report_bug
 import com.quietgrid.shared.resources.support_request_feature
@@ -161,11 +165,10 @@ fun AboutPageScreen(onOpenInfo: (String) -> Unit) {
 }
 
 @Composable
-fun ShowYourSupportSection(storeReviewUrls: List<String>, modifier: Modifier = Modifier) {
+fun ShowYourSupportSection(storeReview: StoreReview?, modifier: Modifier = Modifier) {
     val uriHandler = LocalUriHandler.current
     fun openUrl(url: String): Boolean =
         uriHandler.tryOpen(url)
-    val onRate = { storeReviewUrls.firstOrNull { openUrl(it) }; Unit }
     val onStar = { openUrl(REPO_URL); Unit }
 
     Column(modifier) {
@@ -177,12 +180,20 @@ fun ShowYourSupportSection(storeReviewUrls: List<String>, modifier: Modifier = M
             modifier = Modifier.padding(bottom = 12.dp, top = 2.dp),
         )
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (storeReviewUrls.isNotEmpty()) {
+            if (storeReview != null) {
                 SupportCallToActionButton(
-                    label = stringResource(Res.string.support_rate_on_play_store),
-                    icon = Icons.Filled.PlayArrow,
+                    label = stringResource(
+                        when (storeReview.store) {
+                            ReviewStore.PLAY_STORE -> Res.string.support_rate_on_play_store
+                            ReviewStore.APP_STORE -> Res.string.support_rate_on_app_store
+                        },
+                    ),
+                    icon = when (storeReview.store) {
+                        ReviewStore.PLAY_STORE -> Icons.Filled.PlayArrow
+                        ReviewStore.APP_STORE -> Icons.Filled.Star
+                    },
                     modifier = Modifier.weight(1f),
-                    onClick = onRate,
+                    onClick = { storeReview.urls.firstOrNull { openUrl(it) } },
                 )
             }
             SupportCallToActionButton(

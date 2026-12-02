@@ -173,7 +173,7 @@ fun AppNavHost(launchRequest: LaunchRequest? = null, onLaunchRequestHandled: () 
                     onOpenSupport = { openFromDrawer(navigator, accountDrawerState, SupportRoute) },
                     onOpenTrust = { openFromDrawer(navigator, accountDrawerState, TrustRoute) },
                     onOpenAbout = { openFromDrawer(navigator, accountDrawerState, AboutRoute) },
-                    storeReviewUrls = graph.storeReviewUrls,
+                    storeReview = graph.storeReview,
                 )
             }
         },

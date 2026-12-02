@@ -2,6 +2,8 @@ package com.quietgrid.app
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import com.quietgrid.app.core.StoreReview
+import com.quietgrid.app.core.appStoreReview
 import com.quietgrid.app.data.QuietGridDatabase
 import com.quietgrid.app.data.quietGridDataStore
 import com.quietgrid.app.data.quietGridDatabase
@@ -30,7 +32,7 @@ class IosAppGraph : AppGraph() {
     override val appInfo: AppInfo by lazy { IosAppInfo() }
     override val shareSheet: ShareSheet by lazy { IosShareSheet() }
     override val betaGamesOffered: Boolean = false
-    override val storeReviewUrls: List<String> = emptyList()
+    override val storeReview: StoreReview? = appStoreReview
     override val appForeground: AppForeground = IosAppForeground()
     val launchRequests: MutableStateFlow<LaunchRequest?> = MutableStateFlow(null)
     val dailyReminderScheduler: IosDailyReminderScheduler by lazy {

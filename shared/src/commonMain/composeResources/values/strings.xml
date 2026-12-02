@@ -414,6 +414,7 @@
     <string name="support_show_your_support">Show your support</string>
     <string name="support_show_your_support_subtitle">It helps more than you'd think.</string>
     <string name="support_rate_on_play_store">Rate on Play Store</string>
+    <string name="support_rate_on_app_store">Rate on App Store</string>
     <string name="support_star_on_github">Star on GitHub</string>
 
     <!-- support info -->
