@@ -111,8 +111,8 @@ iOS targets are only declared when the Gradle property `quietgrid.ios=true` is p
   the skeleton days). It runs on `macos-26` because the CoreSimulator service on the `xcode-27`
   image stalls for minutes (simulator boots and `simctl` calls time out), so the app gets no start
   check on iOS 27 until that image works. The `ios-app-ios18` job (`macos-15`) installs the same
-  app on an iOS 18 iPhone simulator, which is required, and uploads
-  `ios-skeleton-screenshots-ios18`.
+  app on an iOS 18 iPhone simulator only (`IOS18=only`, so it repeats none of the iOS 26 shots),
+  which is required, and uploads `ios-skeleton-screenshots-ios18`.
 - `.github/scripts/ios-simulator-screenshots.sh` gives every `simctl` call a time limit, retries
   calls that abort (exit 134), goes on with the next simulator after a failure and fails at the
   end with the list of failed simulators. Every run saves `simctl list --json` into the screenshot

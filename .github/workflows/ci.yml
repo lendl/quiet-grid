@@ -177,7 +177,7 @@ jobs:
 
       - name: Launch on simulators and take screenshots
         env:
-          IOS18: required
+          IOS18: only
         run: bash .github/scripts/ios-simulator-screenshots.sh build/QuietGrid.app build/ios-screenshots-ios18
 
       - name: Upload screenshots

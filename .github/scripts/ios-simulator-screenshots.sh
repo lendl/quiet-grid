@@ -2,13 +2,17 @@
 set -euo pipefail
 
 if [ $# -ne 2 ]; then
-  echo "usage: IOS18=<required|optional|skip> ios-simulator-screenshots.sh <path to QuietGrid.app> <output dir>" >&2
+  echo "usage: IOS18=<required|optional|skip|only> ios-simulator-screenshots.sh <path to QuietGrid.app> <output dir>" >&2
   exit 2
 fi
 
 app=$1
 out=$2
 ios18_mode=${IOS18:-optional}
+case "$ios18_mode" in
+  required|optional|skip|only) ;;
+  *) echo "::error::unknown IOS18 mode '$ios18_mode'"; exit 2 ;;
+esac
 bundle_id=com.quietgrid.app
 mkdir -p "$out"
 out=$(cd "$out" && pwd)
@@ -161,14 +165,17 @@ run_shot() {
   fi
 }
 
-run_shot iphone-newest "$newest" iPhone yes
-run_shot iphone-newest-fr "$newest" iPhone yes -AppleLanguages "(fr)" -AppleLocale fr_FR
-run_shot ipad-newest "$newest" iPad yes
+if [ "$ios18_mode" = only ]; then
+  echo "newest iOS shots: skipped (IOS18=only)"
+else
+  run_shot iphone-newest "$newest" iPhone yes
+  run_shot iphone-newest-fr "$newest" iPhone yes -AppleLanguages "(fr)" -AppleLocale fr_FR
+  run_shot ipad-newest "$newest" iPad yes
+fi
 case "$ios18_mode" in
-  required) run_shot iphone-ios18 "$ios18" iPhone yes ;;
+  required|only) run_shot iphone-ios18 "$ios18" iPhone yes ;;
   optional) run_shot iphone-ios18 "$ios18" iPhone no ;;
   skip) echo "iphone-ios18: skipped (IOS18=skip)" ;;
-  *) echo "::error::unknown IOS18 mode '$ios18_mode'"; exit 2 ;;
 esac
 
 if [ -n "$failed" ]; then
