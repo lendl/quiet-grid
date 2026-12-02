@@ -14,7 +14,7 @@ mkdir -p "$out"
 out=$(cd "$out" && pwd)
 
 json=$(xcrun simctl list devices available --json)
-runtimes=$(echo "$json" | jq -r '.devices | keys[] | select(contains(".iOS-"))' | sort -V)
+runtimes=$(echo "$json" | jq -r '.devices | keys[] | select(test("\\.iOS-[0-9-]+$"))' | sort -V)
 newest=$(echo "$runtimes" | tail -1)
 ios18=$(echo "$runtimes" | grep '\.iOS-18-' | tail -1 || true)
 
