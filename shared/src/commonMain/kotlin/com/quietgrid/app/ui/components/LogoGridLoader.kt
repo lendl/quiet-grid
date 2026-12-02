@@ -24,30 +24,27 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import com.quietgrid.app.ui.theme.LocalIsPencilTheme
 
 private const val LOADER_LOOP_MS = 2400
 private const val LOADER_STEP_OFFSET_MS = 250
 private const val LOADER_GAP_FRACTION = 4f / 44f
-private val LOGO_LAVENDER_ON_LIGHT = Color(0xFFDAB9FF)
-private val LOGO_LAVENDER_ON_DARK = Color(0xFF7131E3)
+private const val ACCENT_TILT_DEGREES = 10f
+private const val ACCENT_INDEX = 2
+private val LOGO_YELLOW = Color(0xFFFFB84A)
 
 @Composable
-fun logoLavenderColor(): Color = when {
-    LocalIsPencilTheme.current -> MaterialTheme.colorScheme.tertiary
-    MaterialTheme.colorScheme.surface.luminance() < 0.5f -> LOGO_LAVENDER_ON_DARK
-    else -> LOGO_LAVENDER_ON_LIGHT
-}
+fun logoAccentColor(): Color =
+    if (LocalIsPencilTheme.current) MaterialTheme.colorScheme.tertiary else LOGO_YELLOW
 
 @Composable
 fun LogoGridLoader(modifier: Modifier = Modifier, size: Dp = 44.dp) {
     val motionSettings = LocalMotionSettings.current
     val animationsEnabled = remember(motionSettings) { motionSettings.animationsEnabled() }
     val primary = MaterialTheme.colorScheme.primary
-    val lavender = logoLavenderColor()
+    val accent = logoAccentColor()
     val dim = MaterialTheme.colorScheme.surfaceContainerHighest
-    val fills = listOf(primary, primary, primary, lavender)
+    val fills = listOf(primary, primary, accent, primary)
     val progress = if (animationsEnabled) {
         val transition = rememberInfiniteTransition(label = "logo-grid-loader")
         fills.indices.map { index ->
@@ -84,7 +81,11 @@ fun LogoGridLoader(modifier: Modifier = Modifier, size: Dp = 44.dp) {
         Box(
             Modifier
                 .size(squareSize)
-                .graphicsLayer(scaleX = scale, scaleY = scale)
+                .graphicsLayer(
+                    scaleX = scale,
+                    scaleY = scale,
+                    rotationZ = if (index == ACCENT_INDEX) ACCENT_TILT_DEGREES * t else 0f,
+                )
                 .clip(squareShape)
                 .background(lerp(dim, fills[index], t)),
         )
