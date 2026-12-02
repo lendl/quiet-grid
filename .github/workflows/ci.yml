@@ -128,6 +128,7 @@ jobs:
           ./gradlew -Pquietgrid.ios=true :shared:iosSimulatorArm64Test -PiosSimulatorDevice="$DEVICE"
 
       - name: Launch on simulators and take screenshots
+        timeout-minutes: 15
         env:
           IOS18: skip
         run: bash .github/scripts/ios-simulator-screenshots.sh build/ios/Build/Products/Debug-iphonesimulator/QuietGrid.app build/ios-screenshots
