@@ -5,7 +5,7 @@
 - [Android Studio](https://developer.android.com/studio) (or a JDK 17 + Android SDK setup for command-line builds)
 - An Android emulator, or a physical Android device (minSdk 26 / Android 8.0+)
 
-> Android only. iOS and web are not supported.
+> This page covers the Android app. The iOS app builds from the same code on CI: see [`docs/ios.md`](ios.md).
 
 ## Build and run
 
