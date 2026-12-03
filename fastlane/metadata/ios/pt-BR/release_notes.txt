@@ -1,0 +1,4 @@
+Versão 1.16.0
+
+- Os combinados ficaram mais fáceis de montar: toque nos ícones dos jogos para adicioná-los e escolha os quebra-cabeças de cada jogo.
+- Correções de bugs e melhorias de estabilidade

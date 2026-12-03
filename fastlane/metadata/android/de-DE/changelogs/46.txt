@@ -1,0 +1,8 @@
+Version 1.16.0
+
+- Mixe sind leichter einzurichten: Tippe auf Spielsymbole, um sie hinzuzufügen, und wähle dann die Rätsel jedes Spiels.
+- Minesweeper: Mit dem Schalter Aufdecken/Flagge neben dem Raster setzt du Flaggen mit einem Tippen.
+- Reise: Setze dein aktuelles Kapitel direkt im Tab Spiele fort.
+- Community: Sprich mit anderen Spielern, über die Seite Hilfe.
+- Neues App-Symbol.
+- Fehlerbehebungen und Stabilitätsverbesserungen

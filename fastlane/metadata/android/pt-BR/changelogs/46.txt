@@ -1,0 +1,8 @@
+Versão 1.16.0
+
+- Os combinados ficaram mais fáceis de montar: toque nos ícones dos jogos para adicioná-los e escolha os quebra-cabeças de cada jogo.
+- Campo Minado: um seletor Revelar/Bandeira ao lado da grade permite marcar bandeiras com um toque.
+- Jornada: continue seu capítulo atual direto da aba Jogos.
+- Comunidade: converse com outros jogadores pela página Suporte.
+- Novo ícone do app.
+- Correções de bugs e melhorias de estabilidade

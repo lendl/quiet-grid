@@ -1,0 +1,4 @@
+Version 1.16.0
+
+- Les mixes sont plus simples à créer : touche les icônes des jeux pour les ajouter, puis choisis les puzzles de chaque jeu.
+- Corrections et améliorations de stabilité

@@ -1,0 +1,8 @@
+Versione 1.16.0
+
+- I mix sono più facili da creare: tocca le icone dei giochi per aggiungerli, poi scegli i puzzle di ogni gioco.
+- Campo minato: un selettore Scopri/Bandierina accanto alla griglia ti fa mettere bandierine con un tocco.
+- Viaggio: riprendi il capitolo in corso direttamente dalla scheda Giochi.
+- Comunità: parla con altri giocatori dalla pagina Supporto.
+- Nuova icona dell'app.
+- Correzioni e miglioramenti di stabilità

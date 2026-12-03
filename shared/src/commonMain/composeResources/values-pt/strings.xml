@@ -1032,6 +1032,13 @@
     <string name="mix_entry_increase_content_description">Aumentar chance</string>
     <string name="mix_entry_decrease_content_description">Diminuir chance</string>
     <string name="mix_share_percent">%1$d%</string>
+    <string name="mix_in_this_mix">Neste combinado</string>
+    <string name="mix_more_games">+%1$d</string>
+    <string name="mix_pick_games_hint">Toque em um jogo para adicioná-lo a este combinado.</string>
+    <string name="mix_game_share_of_mix">%1$d% deste combinado</string>
+    <string name="mix_sheet_not_in_mix">Ainda não está neste combinado</string>
+    <string name="mix_sheet_hint">Ative os quebra-cabeças que você quiser. Use + e - para que um apareça com mais frequência.</string>
+    <string name="mix_remove_game">Remover do combinado</string>
     <string name="mix_entry_challenger_chip">Desafiante</string>
     <string name="mix_delete_button">Excluir Combinado</string>
     <string name="mix_delete_confirm_title">Excluir este combinado?</string>

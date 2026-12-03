@@ -1,0 +1,8 @@
+Wersja 1.16.0
+
+- Miksy łatwiej ustawić: stuknij ikony gier, aby je dodać, a potem wybierz łamigłówki dla każdej gry.
+- Saper: przełącznik Odkryj/Flaga obok planszy pozwala stawiać flagi jednym stuknięciem.
+- Podróż: kontynuuj bieżący rozdział prosto z karty Gry.
+- Społeczność: rozmawiaj z innymi graczami na stronie Wsparcie.
+- Nowa ikona aplikacji.
+- Poprawki błędów i większa stabilność

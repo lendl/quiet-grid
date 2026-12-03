@@ -1043,6 +1043,13 @@
     <string name="mix_entry_increase_content_description">Zwiększ szansę</string>
     <string name="mix_entry_decrease_content_description">Zmniejsz szansę</string>
     <string name="mix_share_percent">%1$d%</string>
+    <string name="mix_in_this_mix">W tym miksie</string>
+    <string name="mix_more_games">+%1$d</string>
+    <string name="mix_pick_games_hint">Stuknij grę, aby dodać ją do tego miksu.</string>
+    <string name="mix_game_share_of_mix">%1$d% tego miksu</string>
+    <string name="mix_sheet_not_in_mix">Jeszcze nie w tym miksie</string>
+    <string name="mix_sheet_hint">Włącz łamigłówki, które chcesz. Użyj + i -, aby któraś pojawiała się częściej.</string>
+    <string name="mix_remove_game">Usuń z miksu</string>
     <string name="mix_entry_challenger_chip">Pretendent</string>
     <string name="mix_delete_button">Usuń Miks</string>
     <string name="mix_delete_confirm_title">Usunąć ten miks?</string>

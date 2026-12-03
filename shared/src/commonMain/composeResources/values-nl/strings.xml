@@ -1015,6 +1015,13 @@
     <string name="mix_entry_increase_content_description">Kans verhogen</string>
     <string name="mix_entry_decrease_content_description">Kans verlagen</string>
     <string name="mix_share_percent">%1$d%</string>
+    <string name="mix_in_this_mix">In deze mix</string>
+    <string name="mix_more_games">+%1$d</string>
+    <string name="mix_pick_games_hint">Tik op een spel om het aan deze mix toe te voegen.</string>
+    <string name="mix_game_share_of_mix">%1$d% van deze mix</string>
+    <string name="mix_sheet_not_in_mix">Nog niet in deze mix</string>
+    <string name="mix_sheet_hint">Zet de puzzels aan die je wilt. Gebruik + en - om er een vaker te laten komen.</string>
+    <string name="mix_remove_game">Uit mix verwijderen</string>
     <string name="mix_entry_challenger_chip">Challenger</string>
     <string name="mix_delete_button">Mix Verwijderen</string>
     <string name="mix_delete_confirm_title">Deze mix verwijderen?</string>

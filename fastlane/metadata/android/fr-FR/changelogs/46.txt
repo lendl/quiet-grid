@@ -1,0 +1,8 @@
+Version 1.16.0
+
+- Les mixes sont plus simples à créer : touche les icônes des jeux pour les ajouter, puis choisis les puzzles de chaque jeu.
+- Démineur : un interrupteur Révéler/Drapeau à côté de la grille permet de poser un drapeau d'un appui.
+- Voyage : reprends ton chapitre en cours directement depuis l'onglet Jeux.
+- Communauté : discute avec d'autres joueurs depuis la page Aide.
+- Nouvelle icône de l'app.
+- Corrections et améliorations de stabilité

@@ -1010,6 +1010,13 @@
     <string name="mix_entry_increase_content_description">Wahrscheinlichkeit erhöhen</string>
     <string name="mix_entry_decrease_content_description">Wahrscheinlichkeit verringern</string>
     <string name="mix_share_percent">%1$d %</string>
+    <string name="mix_in_this_mix">In diesem Mix</string>
+    <string name="mix_more_games">+%1$d</string>
+    <string name="mix_pick_games_hint">Tippe auf ein Spiel, um es zu diesem Mix hinzuzufügen.</string>
+    <string name="mix_game_share_of_mix">%1$d % dieses Mixes</string>
+    <string name="mix_sheet_not_in_mix">Noch nicht in diesem Mix</string>
+    <string name="mix_sheet_hint">Schalte die Rätsel ein, die du willst. Mit + und - kommt eines öfter dran.</string>
+    <string name="mix_remove_game">Aus dem Mix entfernen</string>
     <string name="mix_entry_challenger_chip">Challenger</string>
     <string name="mix_delete_button">Mix Löschen</string>
     <string name="mix_delete_confirm_title">Diesen Mix löschen?</string>

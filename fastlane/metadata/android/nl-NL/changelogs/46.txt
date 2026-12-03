@@ -1,0 +1,8 @@
+Versie 1.16.0
+
+- Mixen zijn makkelijker in te stellen: tik op spelicoontjes om ze toe te voegen en kies daarna de puzzels per spel.
+- Mijnenveger: met de schakelaar Onthullen/Vlag naast het raster plaats je een vlag met één tik.
+- Reis: ga verder met je huidige hoofdstuk, direct vanaf het tabblad Spellen.
+- Community: praat met andere spelers via de pagina Ondersteuning.
+- Nieuw app-icoon.
+- Bugfixes en stabiliteitsverbeteringen

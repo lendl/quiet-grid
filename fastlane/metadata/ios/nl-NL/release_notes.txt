@@ -1,0 +1,4 @@
+Versie 1.16.0
+
+- Mixen zijn makkelijker in te stellen: tik op spelicoontjes om ze toe te voegen en kies daarna de puzzels per spel.
+- Bugfixes en stabiliteitsverbeteringen

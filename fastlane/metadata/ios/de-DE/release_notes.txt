@@ -1,0 +1,4 @@
+Version 1.16.0
+
+- Mixe sind leichter einzurichten: Tippe auf Spielsymbole, um sie hinzuzufügen, und wähle dann die Rätsel jedes Spiels.
+- Fehlerbehebungen und Stabilitätsverbesserungen

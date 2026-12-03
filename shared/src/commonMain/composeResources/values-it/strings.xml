@@ -1079,6 +1079,13 @@
     <string name="mix_entry_increase_content_description">Aumenta probabilità</string>
     <string name="mix_entry_decrease_content_description">Riduci probabilità</string>
     <string name="mix_share_percent">%1$d%</string>
+    <string name="mix_in_this_mix">In questo mix</string>
+    <string name="mix_more_games">+%1$d</string>
+    <string name="mix_pick_games_hint">Tocca un gioco per aggiungerlo a questo mix.</string>
+    <string name="mix_game_share_of_mix">%1$d% di questo mix</string>
+    <string name="mix_sheet_not_in_mix">Non ancora in questo mix</string>
+    <string name="mix_sheet_hint">Attiva i puzzle che vuoi. Usa + e - per farne uscire uno più spesso.</string>
+    <string name="mix_remove_game">Rimuovi dal mix</string>
     <string name="mix_entry_challenger_chip">Challenger</string>
     <string name="mix_delete_button">Elimina mix</string>
     <string name="mix_delete_confirm_title">Eliminare questo mix?</string>

@@ -1,0 +1,4 @@
+Wersja 1.16.0
+
+- Miksy łatwiej ustawić: stuknij ikony gier, aby je dodać, a potem wybierz łamigłówki dla każdej gry.
+- Poprawki błędów i większa stabilność

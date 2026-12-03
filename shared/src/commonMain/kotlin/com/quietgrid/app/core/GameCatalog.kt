@@ -123,10 +123,10 @@ object GameCatalog {
         GameMeta(GameId.WHODIDIT, Res.string.whodidit_title, Res.string.whodidit_tagline, setOf(GameCategory.LOGIC), beta = true),
         GameMeta(GameId.SEQUENCEMEMORY, Res.string.sequencememory_title, Res.string.sequencememory_tagline, setOf(GameCategory.MEMORY)),
         GameMeta(GameId.HASHI, Res.string.hashi_title, Res.string.hashi_tagline, setOf(GameCategory.LOGIC, GameCategory.SPATIAL), beta = true),
-        GameMeta(GameId.LINKS, Res.string.links_title, Res.string.links_tagline, setOf(GameCategory.LOGIC, GameCategory.SPATIAL), isNew = true),
-        GameMeta(GameId.BLOCKESCAPE, Res.string.blockescape_title, Res.string.blockescape_tagline, setOf(GameCategory.LOGIC, GameCategory.SPATIAL), isNew = true),
-        GameMeta(GameId.WORDSWAP, Res.string.wordswap_title, Res.string.wordswap_tagline, setOf(GameCategory.WORD), isNew = true),
-        GameMeta(GameId.CIRCUIT, Res.string.circuit_title, Res.string.circuit_tagline, setOf(GameCategory.LOGIC, GameCategory.SPATIAL), isNew = true),
+        GameMeta(GameId.LINKS, Res.string.links_title, Res.string.links_tagline, setOf(GameCategory.LOGIC, GameCategory.SPATIAL)),
+        GameMeta(GameId.BLOCKESCAPE, Res.string.blockescape_title, Res.string.blockescape_tagline, setOf(GameCategory.LOGIC, GameCategory.SPATIAL)),
+        GameMeta(GameId.WORDSWAP, Res.string.wordswap_title, Res.string.wordswap_tagline, setOf(GameCategory.WORD)),
+        GameMeta(GameId.CIRCUIT, Res.string.circuit_title, Res.string.circuit_tagline, setOf(GameCategory.LOGIC, GameCategory.SPATIAL)),
         GameMeta(GameId.KILLERSUDOKU, Res.string.killersudoku_title, Res.string.killersudoku_tagline, setOf(GameCategory.LOGIC)),
     )
 
