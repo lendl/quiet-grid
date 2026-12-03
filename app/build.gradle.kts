@@ -82,6 +82,10 @@ android {
         }
     }
 
+    androidResources {
+        noCompress += listOf("cvr", "ttf")
+    }
+
     lint {
         disable += "MissingTranslation"
         checkGeneratedSources = true
