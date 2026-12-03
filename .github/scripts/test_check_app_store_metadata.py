@@ -111,6 +111,30 @@ class CheckAppStoreMetadataTest(unittest.TestCase):
         (self.root / "en-US" / "release_notes.txt").write_text("x" * 4001 + "\n", encoding="utf-8")
         self.assertEqual(checker.check(self.root), ["en-US/release_notes.txt: 4001 characters, limit 4000"])
 
+    def test_submitting_without_release_notes_fails_in_every_locale(self):
+        write_listing(self.root)
+        errors = checker.check(self.root, release_version="1.16.0")
+        self.assertEqual(
+            errors,
+            [f"{locale}/release_notes.txt: missing, needed to submit 1.16.0" for locale in checker.LOCALES],
+        )
+        self.assertEqual(checker.main([str(self.root), "--release-version", "1.16.0"]), 1)
+
+    def test_submitting_with_release_notes_of_an_older_version_fails(self):
+        write_listing(self.root)
+        for locale in checker.LOCALES:
+            (self.root / locale / "release_notes.txt").write_text("Version 1.16.0\n\n- Fixes\n", encoding="utf-8")
+        (self.root / "pl" / "release_notes.txt").write_text("Wersja 1.15.0\n\n- Poprawki\n", encoding="utf-8")
+        errors = checker.check(self.root, release_version="1.16.0")
+        self.assertEqual(errors, ["pl/release_notes.txt: does not mention version 1.16.0"])
+
+    def test_submitting_with_release_notes_for_the_version_passes(self):
+        write_listing(self.root)
+        for locale in checker.LOCALES:
+            (self.root / locale / "release_notes.txt").write_text("Wersja 1.16.0\n\n- Poprawki\n", encoding="utf-8")
+        self.assertEqual(checker.check(self.root, release_version="1.16.0"), [])
+        self.assertEqual(checker.main([str(self.root), "--release-version", "1.16.0"]), 0)
+
     def test_missing_category_fails(self):
         write_listing(self.root)
         (self.root / "primary_category.txt").unlink()

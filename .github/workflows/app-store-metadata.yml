@@ -1,6 +1,13 @@
 name: App Store metadata
 
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      submit:
+        description: Submit the newest build of the version for review, released automatically once approved
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -10,16 +17,14 @@ concurrency: app-store-metadata
 jobs:
   upload:
     name: Upload the App Store listing text and screenshots
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
     runs-on: macos-26
-    timeout-minutes: 30
+    timeout-minutes: ${{ inputs.submit && 120 || 30 }}
     env:
       FASTLANE_VERSION: '2.242.0'
+      SUBMIT: ${{ inputs.submit == true }}
     steps:
       - uses: actions/checkout@v7
-
-      - name: Check the listing text
-        run: python3 .github/scripts/check_app_store_metadata.py fastlane/metadata/ios
 
       - name: Check signing secrets
         env:
@@ -58,6 +63,14 @@ jobs:
           echo "App Store version $version"
           echo "APP_VERSION=$version" >> "$GITHUB_ENV"
 
+      - name: Check the listing text
+        run: |
+          if [ "$SUBMIT" = "true" ]; then
+            python3 .github/scripts/check_app_store_metadata.py fastlane/metadata/ios --release-version "$APP_VERSION"
+          else
+            python3 .github/scripts/check_app_store_metadata.py fastlane/metadata/ios
+          fi
+
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.3'
@@ -67,6 +80,16 @@ jobs:
 
       - name: Upload with deliver
         run: |
+          if [ "$SUBMIT" = "true" ]; then
+            submit_args=(
+              --submit_for_review true
+              --automatic_release true
+              --reject_if_possible true
+              --submission_information '{"export_compliance_uses_encryption":false,"content_rights_contains_third_party_content":true}'
+            )
+          else
+            submit_args=(--submit_for_review false)
+          fi
           fastlane deliver \
             --api_key_path "$ASC_API_KEY_JSON" \
             --app_identifier com.quietgrid.app \
@@ -76,6 +99,6 @@ jobs:
             --screenshots_path fastlane/screenshots/ios \
             --skip_binary_upload true \
             --overwrite_screenshots true \
-            --submit_for_review false \
             --run_precheck_before_submit false \
-            --force true
+            --force true \
+            "${submit_args[@]}"

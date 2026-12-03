@@ -136,9 +136,11 @@ banks reach the APK under `assets/composeResources/com.quietgrid.shared.resource
 
 ## TestFlight
 
-The `TestFlight` workflow (`.github/workflows/testflight.yml`) only runs when started by hand from
-the Actions tab, and only on `main`. It checks that the signing secrets are set, archives the app
-with automatic signing, and uploads it to TestFlight. The build number is
+The `TestFlight` workflow (`.github/workflows/testflight.yml`) runs on every `v*` tag push, and by
+hand from the Actions tab on `main`. It checks that the signing secrets are set, archives the app
+with automatic signing, and uploads it to TestFlight. On a tag it first checks that the tag is
+`v` plus `MARKETING_VERSION`, and afterwards a second job submits the build to the App Store (see
+below); a run started by hand stops after the upload. The build number is
 `<run number>.<run attempt>`, so a re-run still gets a new number. If a step fails, the logs are
 uploaded as the artifact `testflight-logs`. The app icon is
 `iosApp/iosApp/Assets.xcassets/AppIcon.appiconset/AppIcon.png` (1024x1024, no alpha channel: App
@@ -155,16 +157,27 @@ Store Connect rejects transparent icons).
 - Check the text with `python .github/scripts/check_app_store_metadata.py fastlane/metadata/ios`. It
   checks Apple's character limits, the exact store name, and the locale folders. It also rejects
   HTML, other platforms, widgets, permissions and beta games. A locale's `release_notes.txt`
-  ("What's New", needed from the second version on) is optional, and when it is there it gets the
-  same checks with a 4000-character limit. Its tests are in
+  ("What's New") gets the same checks with a 4000-character limit. With
+  `--release-version <x.y.z>` every locale must have one, and it must contain that version number,
+  so old notes are never submitted. Its tests are in
   `.github/scripts/test_check_app_store_metadata.py`.
 - Versions: `MARKETING_VERSION` in `iosApp/project.yml` must equal `versionName` in
   `app/build.gradle.kts`; CI's "Build, Lint & Test" job fails otherwise
   (`.github/scripts/check-version-match.sh`). The build number comes from the TestFlight run.
-- The `App Store metadata` workflow (`.github/workflows/app-store-metadata.yml`) runs only when
-  started by hand, and only on `main`. It runs that check, then uploads the text, the categories
-  and the screenshots with `fastlane deliver` to the version in `MARKETING_VERSION`. It never
-  uploads a build and never submits.
+- The `App Store metadata` workflow (`.github/workflows/app-store-metadata.yml`) runs that check,
+  then uploads the text, the categories and the screenshots with `fastlane deliver` to the version
+  in `MARKETING_VERSION`, creating that version if needed. It never uploads a build.
+  - Started by hand (only on `main`), it never submits.
+  - Called by the `TestFlight` workflow on a tag (`submit: true`), it checks the release notes with
+    `--release-version` and withdraws a review that is still in progress. It waits until Apple has
+    processed the newest build of the version, picks that build and submits it for review with
+    automatic release. The export compliance answer comes from `ITSAppUsesNonExemptEncryption` in
+    the Info.plist; the job also sends it, with the content rights answer, as
+    `--submission_information`. The time limit is 2 hours instead of 30 minutes, for Apple's
+    processing.
+  - `deliver` submits the newest build of the version. If a build of the same version was
+    uploaded by hand before the tag, it may pick that one while the tag's build is still being
+    processed. Both come from the same code, so this does no harm.
 - The repo is the source of truth: text edited by hand in App Store Connect is overwritten on the
   next run.
 - If `deliver` stops with `No data` in `fetch_app_store_review_detail`, the version has no App

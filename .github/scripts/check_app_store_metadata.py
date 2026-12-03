@@ -57,7 +57,20 @@ def check_file(locale: str, name: str, text: str) -> list[str]:
     return errors
 
 
-def check(root: Path) -> list[str]:
+def check_release_notes(root: Path, release_version: str) -> list[str]:
+    errors = []
+    for locale in LOCALES:
+        path = root / locale / "release_notes.txt"
+        if not (root / locale).is_dir():
+            continue
+        if not path.is_file():
+            errors.append(f"{locale}/release_notes.txt: missing, needed to submit {release_version}")
+        elif release_version not in read(path):
+            errors.append(f"{locale}/release_notes.txt: does not mention version {release_version}")
+    return errors
+
+
+def check(root: Path, release_version: str | None = None) -> list[str]:
     errors = []
     for name in CATEGORY_FILES:
         if not (root / name).is_file():
@@ -81,14 +94,20 @@ def check(root: Path) -> list[str]:
             path = folder / name
             if path.is_file():
                 errors.extend(check_file(locale, name, read(path)))
+    if release_version is not None:
+        errors.extend(check_release_notes(root, release_version))
     return errors
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) != 1:
-        print("usage: check_app_store_metadata.py <metadata folder>", file=sys.stderr)
+    if len(argv) == 1:
+        release_version = None
+    elif len(argv) == 3 and argv[1] == "--release-version":
+        release_version = argv[2]
+    else:
+        print("usage: check_app_store_metadata.py <metadata folder> [--release-version <x.y.z>]", file=sys.stderr)
         return 2
-    errors = check(Path(argv[0]))
+    errors = check(Path(argv[0]), release_version)
     for error in errors:
         print(f"error: {error}")
     if errors:
