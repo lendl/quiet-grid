@@ -50,7 +50,7 @@ kotlin {
             implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.7.1")
             api("androidx.room:room-runtime:2.8.5")
             api("androidx.datastore:datastore-preferences-core:1.3.0")
-            api("com.squareup.okio:okio:3.17.0")
+            api("com.squareup.okio:okio:3.18.2")
             implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0")
         }
         androidMain.dependencies {
