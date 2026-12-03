@@ -51,7 +51,11 @@
     <string name="replace_sheet_title">Puzzle en cours</string>
     <string name="replace_sheet_time_played">%1$s de jeu</string>
     <string name="games_active_puzzle_waiting">Votre puzzle vous attend</string>
-    <string name="mix_card_entry_count">%1$d jeux</string>
+    <plurals name="mix_card_game_count">
+        <item quantity="one">%1$d jeu</item>
+        <item quantity="many">%1$d jeux</item>
+        <item quantity="other">%1$d jeux</item>
+    </plurals>
     <string name="mix_play_button">Jouer</string>
     <string name="mix_edit_content_description">Modifier le mix</string>
     <string name="mix_new_content_description">Nouveau mix</string>
@@ -1013,11 +1017,6 @@
     <!-- Puzzle Mix editor -->
     <string name="mix_editor_title_edit">Modifier le Mix</string>
     <string name="mix_name_label">Nom du mix</string>
-    <string name="mix_entries_heading">Jeux dans ce mix</string>
-    <string name="mix_add_mode_chip_format">+ %1$s</string>
-    <string name="mix_available_games_heading">Ajouter un Jeu</string>
-    <string name="mix_available_games_empty">Tous les jeux sont déjà dans ce mix.</string>
-    <string name="mix_entry_remove_content_description">Retirer</string>
     <string name="mix_entry_increase_content_description">Augmenter la probabilité</string>
     <string name="mix_entry_decrease_content_description">Réduire la probabilité</string>
     <string name="mix_share_percent">%1$d %</string>

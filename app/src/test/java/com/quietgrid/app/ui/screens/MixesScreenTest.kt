@@ -74,4 +74,20 @@ class MixesScreenTest {
 
         assertEquals(sampleMix.id, editedId)
     }
+
+    @Test
+    fun `a mix with several difficulties of one game says one game`() {
+        val ladder = Mix(
+            id = "mix-2",
+            name = "Sudoku ladder",
+            entries = listOf("easy", "medium", "hard", "expert").map { difficulty ->
+                MixEntry(gameId = "sudoku", mode = MixEntryMode.PUZZLE, difficulty = difficulty, weight = 1)
+            },
+        )
+        composeRule.setContent {
+            MixesScreen(mixes = listOf(ladder), onPlay = {}, onEdit = {}, onNewMix = {}, onOpenAccount = {})
+        }
+
+        composeRule.onNodeWithText(composeRule.activity.resources.getQuantityString(R.plurals.mix_card_game_count, 1, 1)).assertIsDisplayed()
+    }
 }

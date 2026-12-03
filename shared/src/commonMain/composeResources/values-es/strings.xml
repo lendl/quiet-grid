@@ -50,7 +50,11 @@
     <string name="replace_sheet_title">Puzzle en curso</string>
     <string name="replace_sheet_time_played">%1$s de juego</string>
     <string name="games_active_puzzle_waiting">Tu puzzle te espera</string>
-    <string name="mix_card_entry_count">%1$d juegos</string>
+    <plurals name="mix_card_game_count">
+        <item quantity="one">%1$d juego</item>
+        <item quantity="many">%1$d juegos</item>
+        <item quantity="other">%1$d juegos</item>
+    </plurals>
     <string name="mix_play_button">Jugar</string>
     <string name="mix_edit_content_description">Editar mix</string>
     <string name="mix_empty_state">Aún no tienes mixes. Crea uno con tus juegos y dificultades favoritos.</string>
@@ -1011,11 +1015,6 @@
     <string name="mix_editor_title_edit">Editar Mix</string>
     <string name="mix_name_label">Nombre del mix</string>
     <string name="mix_rename_content_description">Renombrar mix</string>
-    <string name="mix_entries_heading">Juegos en este mix</string>
-    <string name="mix_add_mode_chip_format">+ %1$s</string>
-    <string name="mix_available_games_heading">Añadir Juego</string>
-    <string name="mix_available_games_empty">Todos los juegos ya están en este mix.</string>
-    <string name="mix_entry_remove_content_description">Quitar</string>
     <string name="mix_entry_increase_content_description">Aumentar probabilidad</string>
     <string name="mix_entry_decrease_content_description">Reducir probabilidad</string>
     <string name="mix_share_percent">%1$d %</string>

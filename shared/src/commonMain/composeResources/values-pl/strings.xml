@@ -53,7 +53,12 @@
     <string name="replace_sheet_title">Rozpoczęta łamigłówka</string>
     <string name="replace_sheet_time_played">Czas gry: %1$s</string>
     <string name="games_active_puzzle_waiting">Twoja łamigłówka czeka</string>
-    <string name="mix_card_entry_count">%1$d gier</string>
+    <plurals name="mix_card_game_count">
+        <item quantity="one">%1$d gra</item>
+        <item quantity="few">%1$d gry</item>
+        <item quantity="many">%1$d gier</item>
+        <item quantity="other">%1$d gier</item>
+    </plurals>
     <string name="mix_play_button">Graj</string>
     <string name="mix_edit_content_description">Edytuj miks</string>
     <string name="mix_empty_state">Nie masz jeszcze żadnych miksów. Stwórz jeden z ulubionych gier i poziomów trudności.</string>
@@ -1035,11 +1040,6 @@
     <string name="mix_editor_title_edit">Edytuj Miks</string>
     <string name="mix_name_label">Nazwa miksu</string>
     <string name="mix_rename_content_description">Zmień nazwę miksu</string>
-    <string name="mix_entries_heading">Gry w tym miksie</string>
-    <string name="mix_add_mode_chip_format">+ %1$s</string>
-    <string name="mix_available_games_heading">Dodaj Grę</string>
-    <string name="mix_available_games_empty">Wszystkie gry są już w tym miksie.</string>
-    <string name="mix_entry_remove_content_description">Usuń</string>
     <string name="mix_entry_increase_content_description">Zwiększ szansę</string>
     <string name="mix_entry_decrease_content_description">Zmniejsz szansę</string>
     <string name="mix_share_percent">%1$d%</string>

@@ -40,3 +40,5 @@ fun groupEntriesByKnownGame(entries: List<MixEntry>): List<Pair<GameId, List<Mix
             val gameId = GameId.entries.firstOrNull { it.key == gameIdKey } ?: return@mapNotNull null
             gameId to groupEntries
         }
+
+fun Mix.knownGameIds(): List<GameId> = groupEntriesByKnownGame(entries).map { it.first }

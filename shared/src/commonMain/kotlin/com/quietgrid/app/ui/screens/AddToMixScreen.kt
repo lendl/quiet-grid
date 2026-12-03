@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
@@ -53,24 +54,30 @@ import com.quietgrid.app.core.difficultyColor
 import com.quietgrid.app.core.mix.Mix
 import com.quietgrid.app.core.mix.MixEntry
 import com.quietgrid.app.core.mix.MixEntryMode
+import com.quietgrid.app.core.mix.knownGameIds
 import com.quietgrid.app.core.mix.mixIdsContainingPuzzle
 import com.quietgrid.app.core.mix.newMixId
 import com.quietgrid.app.core.mix.nextMixName
 import com.quietgrid.app.games.gameDifficultyLabelRes
+import com.quietgrid.app.ui.components.GameIcon
 import com.quietgrid.app.ui.components.OutlinedGlowButton
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.add_to_mix_create
 import com.quietgrid.shared.resources.add_to_mix_done
 import com.quietgrid.shared.resources.add_to_mix_new_mix
-import com.quietgrid.shared.resources.mix_card_entry_count
+import com.quietgrid.shared.resources.mix_card_game_count
 import com.quietgrid.shared.resources.mix_default_name
 import com.quietgrid.shared.resources.mix_empty_state
 import com.quietgrid.shared.resources.mix_name_label
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.jetbrains.compose.resources.getString
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.rememberResourceEnvironment
 import org.jetbrains.compose.resources.stringResource
+
+private val MIX_STACK_WIDTH = 72.dp
+private const val MIX_STACK_ICONS = 3
 
 @Composable
 fun AddToMixScreen(gameId: GameId, difficulty: Difficulty, onDone: () -> Unit, onNewMix: () -> Unit) {
@@ -193,38 +200,45 @@ private fun PuzzleSummaryCard(gameId: GameId, difficulty: Difficulty, modifier: 
     Row(
         modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f), RoundedCornerShape(16.dp))
-            .padding(16.dp),
+            .background(MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(18.dp))
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Box(Modifier.size(10.dp).background(accent, CircleShape))
+        GameIcon(gameId, size = 44.dp)
         Text(
             stringResource(GameCatalog.get(gameId).titleRes),
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.weight(1f),
         )
-        Text(
-            stringResource(gameDifficultyLabelRes(gameId, difficulty)),
-            style = MaterialTheme.typography.labelLarge,
-            color = accent,
-        )
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Box(Modifier.size(8.dp).background(accent, CircleShape))
+            Text(
+                stringResource(gameDifficultyLabelRes(gameId, difficulty)),
+                style = MaterialTheme.typography.labelLarge,
+            )
+        }
     }
 }
 
 @Composable
 private fun MixToggleRow(mix: Mix, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+    val gameIds = remember(mix.entries) { mix.knownGameIds() }
     Row(
         Modifier
             .fillMaxWidth()
             .toggleable(value = checked, role = Role.Checkbox, onValueChange = onCheckedChange)
             .padding(vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        Box(Modifier.width(MIX_STACK_WIDTH)) {
+            MixGameIconStack(gameIds.take(MIX_STACK_ICONS), iconSize = 28.dp, ringColor = MaterialTheme.colorScheme.background)
+        }
         Column(Modifier.weight(1f)) {
             Text(mix.name, style = MaterialTheme.typography.bodyLarge)
             Text(
-                stringResource(Res.string.mix_card_entry_count, mix.entries.size),
+                pluralStringResource(Res.plurals.mix_card_game_count, gameIds.size, gameIds.size),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

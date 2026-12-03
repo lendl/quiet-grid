@@ -55,8 +55,12 @@
     <string name="replace_sheet_title">Puzzle in progress</string>
     <string name="replace_sheet_time_played">%1$s played</string>
     <string name="games_active_puzzle_waiting">Your puzzle is waiting</string>
-    <string name="mix_card_entry_count">%1$d games</string>
+    <plurals name="mix_card_game_count">
+        <item quantity="one">%1$d game</item>
+        <item quantity="other">%1$d games</item>
+    </plurals>
     <string name="mix_play_button">Play</string>
+    <string name="mix_more_games">+%1$d</string>
     <string name="mix_edit_content_description">Edit mix</string>
     <string name="mix_empty_state">No mixes yet. Build one from your favorite games and difficulties.</string>
     <string name="mix_new_content_description">New mix</string>
@@ -1096,15 +1100,16 @@
     <string name="mix_editor_title_edit">Edit Mix</string>
     <string name="mix_name_label">Mix name</string>
     <string name="mix_rename_content_description">Rename mix</string>
-    <string name="mix_entries_heading">Games in this mix</string>
-    <string name="mix_add_mode_chip_format">+ %1$s</string>
-    <string name="mix_available_games_heading">Add a Game</string>
-    <string name="mix_available_games_empty">All games are already in this mix.</string>
-    <string name="mix_entry_remove_content_description">Remove</string>
     <string name="mix_entry_increase_content_description">Increase chance</string>
     <string name="mix_entry_decrease_content_description">Decrease chance</string>
     <string name="mix_share_percent">%1$d%</string>
     <string name="mix_entry_challenger_chip">Challenger</string>
+    <string name="mix_in_this_mix">In this mix</string>
+    <string name="mix_pick_games_hint">Tap a game to add it to this mix.</string>
+    <string name="mix_game_share_of_mix">%1$d% of this mix</string>
+    <string name="mix_sheet_not_in_mix">Not in this mix yet</string>
+    <string name="mix_sheet_hint">Turn on the puzzles you want. Use + and - to make one come up more often.</string>
+    <string name="mix_remove_game">Remove from mix</string>
     <string name="mix_delete_button">Delete Mix</string>
     <string name="mix_delete_confirm_title">Delete this mix?</string>
     <string name="mix_delete_confirm_body">This can't be undone.</string>

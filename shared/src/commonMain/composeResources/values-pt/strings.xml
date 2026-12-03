@@ -53,7 +53,11 @@
     <string name="replace_sheet_title">Quebra-cabeça em andamento</string>
     <string name="replace_sheet_time_played">%1$s de jogo</string>
     <string name="games_active_puzzle_waiting">Seu quebra-cabeça está esperando</string>
-    <string name="mix_card_entry_count">%1$d jogos</string>
+    <plurals name="mix_card_game_count">
+        <item quantity="one">%1$d jogo</item>
+        <item quantity="many">%1$d jogos</item>
+        <item quantity="other">%1$d jogos</item>
+    </plurals>
     <string name="mix_play_button">Jogar</string>
     <string name="mix_edit_content_description">Editar combinado</string>
     <string name="mix_empty_state">Você ainda não tem combinados. Crie um com seus jogos e dificuldades favoritos.</string>
@@ -1025,11 +1029,6 @@
     <string name="mix_editor_title_edit">Editar Combinado</string>
     <string name="mix_name_label">Nome do combinado</string>
     <string name="mix_rename_content_description">Renomear combinado</string>
-    <string name="mix_entries_heading">Jogos neste combinado</string>
-    <string name="mix_add_mode_chip_format">+ %1$s</string>
-    <string name="mix_available_games_heading">Adicionar um Jogo</string>
-    <string name="mix_available_games_empty">Todos os jogos já estão neste combinado.</string>
-    <string name="mix_entry_remove_content_description">Remover</string>
     <string name="mix_entry_increase_content_description">Aumentar chance</string>
     <string name="mix_entry_decrease_content_description">Diminuir chance</string>
     <string name="mix_share_percent">%1$d%</string>

@@ -50,7 +50,10 @@
     <string name="replace_sheet_title">Lopende puzzel</string>
     <string name="replace_sheet_time_played">%1$s gespeeld</string>
     <string name="games_active_puzzle_waiting">Je puzzel wacht op je</string>
-    <string name="mix_card_entry_count">%1$d spellen</string>
+    <plurals name="mix_card_game_count">
+        <item quantity="one">%1$d spel</item>
+        <item quantity="other">%1$d spellen</item>
+    </plurals>
     <string name="mix_play_button">Spelen</string>
     <string name="mix_edit_content_description">Mix bewerken</string>
     <string name="mix_empty_state">Nog geen mixen. Maak er een met je favoriete spellen en niveaus.</string>
@@ -1009,11 +1012,6 @@
     <string name="mix_editor_title_edit">Mix Bewerken</string>
     <string name="mix_name_label">Naam van de mix</string>
     <string name="mix_rename_content_description">Mix hernoemen</string>
-    <string name="mix_entries_heading">Spellen in deze mix</string>
-    <string name="mix_add_mode_chip_format">+ %1$s</string>
-    <string name="mix_available_games_heading">Spel Toevoegen</string>
-    <string name="mix_available_games_empty">Alle spellen zitten al in deze mix.</string>
-    <string name="mix_entry_remove_content_description">Verwijderen</string>
     <string name="mix_entry_increase_content_description">Kans verhogen</string>
     <string name="mix_entry_decrease_content_description">Kans verlagen</string>
     <string name="mix_share_percent">%1$d%</string>

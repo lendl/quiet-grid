@@ -53,4 +53,20 @@ class MixModelsTest {
 
         assertEquals(listOf(GameId.SUDOKU), grouped.map { it.first })
     }
+
+    @Test
+    fun `knownGameIds lists a game once even when the mix holds several of its difficulties`() {
+        val mix = Mix(
+            id = "mix-1",
+            name = "Sudoku ladder",
+            entries = listOf(
+                MixEntry(gameId = "sudoku", mode = MixEntryMode.PUZZLE, difficulty = "easy", weight = 1),
+                MixEntry(gameId = "sudoku", mode = MixEntryMode.PUZZLE, difficulty = "hard", weight = 2),
+                MixEntry(gameId = "takuzu", mode = MixEntryMode.PUZZLE, difficulty = "easy", weight = 1),
+                MixEntry(gameId = "sudoku", mode = MixEntryMode.CHALLENGER, weight = 1),
+            ),
+        )
+
+        assertEquals(listOf(GameId.SUDOKU, GameId.TAKUZU), mix.knownGameIds())
+    }
 }
