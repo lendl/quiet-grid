@@ -49,6 +49,26 @@ Store screenshots are rendered from the real app, not drawn by hand.
 
 `captures/`, `out/` and `node_modules/` are gitignored.
 
+## App Store header and search result images
+
+The App Store (iOS 27 and later) shows a product page header and a search result image
+("creative assets"). They are drawn art, not app captures, so they need no Roborazzi step:
+
+```sh
+cd tools/store-art
+node creative.mjs            # out/creative/header.png and search-results.png
+node creative.mjs --guides   # same, with Apple's art safe area drawn as a dashed box
+```
+
+- Header: 3840x1646 (21:9), key art inside the safe area 1646x661 at x 1097, y 493.
+- Search results: 3840x2560 (3:2), key art inside the safe area 2168x1030 at x 836, y 765.
+- Both are PNG without an alpha channel. They carry no text, so one image serves every language.
+
+Copy `out/creative/header.png` and `search-results.png` to `fastlane/creative/ios/`. `deliver` does
+not upload these: add them by hand in App Store Connect, on the version page under Product Page
+Information, Header and Search Results. See Apple's
+[creative assets specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications).
+
 ## Notes
 
 - The App Store shots come from Robolectric, not the iOS simulator: the UI is the same Compose code,
