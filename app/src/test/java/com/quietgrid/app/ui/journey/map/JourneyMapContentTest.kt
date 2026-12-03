@@ -62,7 +62,6 @@ class JourneyMapContentTest {
                     rows = rows,
                     selectedStopId = selected,
                     onSelect = { selected = it },
-                    preview = null,
                     reduceMotion = reduceMotion,
                     onPlay = {},
                     onSkip = {},

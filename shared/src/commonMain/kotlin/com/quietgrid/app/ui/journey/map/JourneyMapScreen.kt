@@ -1,6 +1,5 @@
 package com.quietgrid.app.ui.journey.map
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,7 +27,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -102,11 +100,6 @@ fun JourneyMapScreen(
     val selected = rows.firstOrNull { it.stop.puzzleId == selectedId }
         ?: rows.firstOrNull { it.state == JourneyStopState.CURRENT }
         ?: rows.first()
-    val previewRequest = journeyRequestFor(selected)
-    val preview by produceState<JourneyBoardPreviewData?>(null, gameId, selected.stop.difficulty, previewRequest) {
-        value = null
-        value = viewModel.previewFor(gameId, selected.stop.difficulty, previewRequest.puzzleId, previewRequest.transform)
-    }
     val doneCount = remember(rows) { doneStopCount(rows) }
     val sceneKind = journeySceneFor(LocalResolvedTheme.current)
     val seed = remember(gameId, chapter) { journeySceneSeed(gameId.key, chapter) }
@@ -116,7 +109,6 @@ fun JourneyMapScreen(
         rows = rows,
         selectedStopId = selected.stop.puzzleId,
         onSelect = { selectedId = it },
-        preview = preview,
         reduceMotion = reduceMotion,
         onPlay = { row -> if (activeSession != null) pendingRow = row else play(row) },
         onSkip = { row -> viewModel.skip(gameId, row.stop.puzzleId) },
@@ -132,7 +124,6 @@ fun JourneyMapContent(
     rows: List<JourneyStopRow>,
     selectedStopId: String,
     onSelect: (String) -> Unit,
-    preview: JourneyBoardPreviewData?,
     reduceMotion: Boolean,
     onPlay: (JourneyStopRow) -> Unit,
     onSkip: (JourneyStopRow) -> Unit,
@@ -158,7 +149,6 @@ fun JourneyMapContent(
     @Composable
     fun card(modifier: Modifier) = JourneyStopCard(
         row = selectedRow,
-        preview = preview,
         onPlay = { onPlay(selectedRow) },
         onSkip = { onSkip(selectedRow) },
         modifier = modifier.testTag(JOURNEY_STOP_CARD_TAG),

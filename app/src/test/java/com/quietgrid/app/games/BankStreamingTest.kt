@@ -4,7 +4,7 @@ import android.app.Application
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.quietgrid.app.core.Difficulty
-import com.quietgrid.app.games.arrowescape.decodeArrowEscapePool
+import com.quietgrid.app.games.arrowescape.decodeArrowEscapeIndex
 import com.quietgrid.app.games.wordsearch.decodeWordSearchPool
 import com.quietgrid.app.platform.AndroidBundledFiles
 import com.quietgrid.app.platform.readText
@@ -38,9 +38,9 @@ class BankStreamingTest {
     }
 
     @Test
-    fun `arrow escape stream decode matches whole text decode`() = runBlocking {
+    fun `arrow escape index stream decode matches whole text decode`() = runBlocking {
         val asset = "arrowescape_puzzles_easy.json"
-        val streamed = decodeArrowEscapePool(files.open(asset), Difficulty.EASY).map { it.id }
+        val streamed = decodeArrowEscapeIndex(files.open(asset), Difficulty.EASY).map { it.id }
         val whole = json.decodeFromString<List<ArrowEscapePuzzleEntry>>(files.readText(asset))
             .filter { it.difficulty == Difficulty.EASY.key }
             .map { it.id }

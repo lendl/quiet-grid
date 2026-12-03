@@ -1338,9 +1338,6 @@
     <string name="journey_open_note">Tous les chapitres sont ouverts.</string>
     <string name="journey_chapter_description">Chapitre %1$d, %2$s, %3$d étoiles sur %4$d</string>
     <string name="journey_map_star_count">%1$d/%2$d</string>
-    <string name="journey_stop_meta_arrows">%1$d×%2$d · %3$d flèches</string>
-    <string name="journey_stop_meta_grid">%1$d×%1$d</string>
-    <string name="journey_stop_meta_rect">%1$d×%2$d</string>
     <string name="journey_stop_target">objectif %1$s</string>
     <plurals name="journey_stop_best">
         <item quantity="one">Record %1$s · %2$d étoile</item>

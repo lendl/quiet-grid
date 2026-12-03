@@ -1364,9 +1364,6 @@
     <string name="journey_open_note">Wszystkie rozdziały są otwarte.</string>
     <string name="journey_chapter_description">Rozdział %1$d, %2$s, gwiazdki: %3$d z %4$d</string>
     <string name="journey_map_star_count">%1$d/%2$d</string>
-    <string name="journey_stop_meta_arrows">%1$d×%2$d · strzałki: %3$d</string>
-    <string name="journey_stop_meta_grid">%1$d×%1$d</string>
-    <string name="journey_stop_meta_rect">%1$d×%2$d</string>
     <string name="journey_stop_target">cel %1$s</string>
     <plurals name="journey_stop_best">
         <item quantity="one">Rekord %1$s · %2$d gwiazdka</item>
