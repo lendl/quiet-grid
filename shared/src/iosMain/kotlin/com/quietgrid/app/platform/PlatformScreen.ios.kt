@@ -2,8 +2,10 @@ package com.quietgrid.app.platform
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
+import com.quietgrid.shared.iosAppGraph
 import platform.Foundation.NSDateFormatter
 import platform.Foundation.NSLocale
 import platform.Foundation.NSProcessInfo
@@ -52,7 +54,7 @@ actual fun is24HourClock(): Boolean {
 }
 
 @Composable
-actual fun rememberAppRestart(): () -> Unit = {}
+actual fun rememberAppRestart(): () -> Unit = remember { { iosAppGraph.rebuildUi() } }
 
 actual fun elapsedRealtimeMillis(): Long = (NSProcessInfo.processInfo.systemUptime * MILLIS_PER_SECOND).toLong()
 

@@ -78,7 +78,6 @@
     <string name="settings_theme">Motyw</string>
     <string name="settings_language">Język</string>
     <string name="settings_language_ai_disclaimer">Tłumaczenia zostały wygenerowane przez sztuczną inteligencję i mogą zawierać drobne błędy.</string>
-    <string name="settings_language_device_settings_detail">Zmień to w ustawieniach urządzenia</string>
     <string name="settings_dark">Ciemny</string>
     <string name="settings_dark_detail">Zmienia planszę i menu na ciemniejszą paletę barw.</string>
     <string name="settings_light">Jasny</string>

@@ -22,6 +22,8 @@ import com.quietgrid.app.platform.MotionSettings
 import com.quietgrid.app.platform.ShareSheet
 import com.quietgrid.app.session.AppForeground
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 
 class IosAppGraph : AppGraph() {
     override val dataStore: DataStore<Preferences> by lazy { quietGridDataStore() }
@@ -35,6 +37,11 @@ class IosAppGraph : AppGraph() {
     override val storeReview: StoreReview? = appStoreReview
     override val appForeground: AppForeground = IosAppForeground()
     val launchRequests: MutableStateFlow<LaunchRequest?> = MutableStateFlow(null)
+    private val uiGenerationState = MutableStateFlow(0)
+    val uiGeneration: StateFlow<Int> = uiGenerationState
+    fun rebuildUi() {
+        uiGenerationState.update { it + 1 }
+    }
     val dailyReminderScheduler: IosDailyReminderScheduler by lazy {
         IosDailyReminderScheduler(settingsRepository, dailyRepository, playHistoryRepository, sessionRepository, bundledFiles)
     }

@@ -77,7 +77,6 @@
     <string name="settings_theme">Thème</string>
     <string name="settings_language">Langue</string>
     <string name="settings_language_ai_disclaimer">Les textes de langue ont été générés par IA et peuvent contenir de petites erreurs.</string>
-    <string name="settings_language_device_settings_detail">Change-la dans les réglages de ton appareil</string>
     <string name="settings_dark">Sombre</string>
     <string name="settings_dark_detail">Maintient le plateau et les menus dans une palette sombre.</string>
     <string name="settings_light">Clair</string>

@@ -15,7 +15,8 @@ import platform.Foundation.preferredLanguages
 private const val FALLBACK_LANGUAGE = "en"
 
 actual fun defaultLanguage(): String =
-    (NSBundle.mainBundle.preferredLocalizations.firstOrNull() as? String)?.substringBefore('-') ?: FALLBACK_LANGUAGE
+    (NSBundle.preferredLocalizationsFromArray(NSBundle.mainBundle.localizations, NSLocale.preferredLanguages).firstOrNull() as? String)
+        ?.substringBefore('-') ?: FALLBACK_LANGUAGE
 
 @Composable
 actual fun configurationLocaleTag(): String =

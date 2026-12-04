@@ -96,14 +96,19 @@ downloaded.
 - Orientation: the rotation setting locks the orientation on iPhone. iPadOS ignores orientation
   locks for apps that support multitasking (Split View, Stage Manager), so on iPad the setting has
   no effect. The setting rows stay on both.
-- Language: iOS picks the app language in the Settings app (Settings > Quiet Grid > Language) and
-  restarts the app when it changes; an app cannot restart itself, so the in-app picker cannot work
-  on iOS. The Language row in Settings opens that page instead of a dropdown. iOS only shows the
-  Language option because the bundle has one `<lang>.lproj/InfoPlist.strings` per app language
-  (`iosApp/iosApp/`); add one for every new app language. iOS also only shows it when the device
-  has more than one preferred language (Settings > General > Language & Region), so with only one
-  the page has no Language option and that is not a bug. When the first device language has no
-  translation (for example Frisian, then Dutch), the strings fall back to English, as on Android.
+- Language: the in-app Language dropdown works on iOS as on Android. `IosAppLanguage` writes the
+  pick to `AppleLanguages` in the app's own defaults ("System" removes it), which iOS reads as the
+  app's language. Compose `Locale.current` and `defaultLanguage()` read `NSLocale.preferredLanguages`
+  on each call, so `rememberAppRestart()` rebuilds the UI without a process restart: it bumps
+  `IosAppGraph.uiGeneration`, `IosApp` re-keys the whole tree on it and clears that generation's
+  ViewModel store, and the app opens on its start screen in the new language. Do not read
+  `NSBundle.mainBundle.preferredLocalizations` or `NSLocale.currentLocale` for the language: both are
+  fixed at launch. The same choice also shows in the Settings app (Settings > Quiet Grid > Language)
+  because the bundle has one `<lang>.lproj/InfoPlist.strings` per app language (`iosApp/iosApp/`);
+  add one for every new app language. iOS only shows that Settings option when the device has more
+  than one preferred language, which is why the in-app picker is needed. When the first device
+  language has no translation (for example Frisian, then Dutch), the strings fall back to English,
+  as on Android.
 - Reminders: daily reminders are local notifications planned 7 days ahead, with the text worked out
   when they are planned (iOS has no hook when a notification fires), and planned again whenever the
   app becomes active. Tapping one opens the Daily tab.

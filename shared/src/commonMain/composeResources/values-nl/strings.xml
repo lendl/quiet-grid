@@ -72,7 +72,6 @@
     <string name="settings_theme">Thema</string>
     <string name="settings_language">Taal</string>
     <string name="settings_language_ai_disclaimer">De taalteksten zijn met AI gegenereerd en kunnen kleine fouten bevatten.</string>
-    <string name="settings_language_device_settings_detail">Wijzig dit in de instellingen van je apparaat</string>
     <string name="settings_dark">Donker</string>
     <string name="settings_dark_detail">Houdt bord en menu's in een donker palet.</string>
     <string name="settings_light">Licht</string>
