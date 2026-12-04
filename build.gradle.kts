@@ -1,7 +1,7 @@
 plugins {
-    id("com.android.application") version "9.5.1" apply false
-    id("com.android.test") version "9.5.1" apply false
-    id("com.android.kotlin.multiplatform.library") version "9.5.1" apply false
+    id("com.android.application") version "9.5.3" apply false
+    id("com.android.test") version "9.5.3" apply false
+    id("com.android.kotlin.multiplatform.library") version "9.5.3" apply false
     id("org.jetbrains.compose") version "1.12.2" apply false
     id("org.jetbrains.kotlin.jvm") version "2.4.21" apply false
     id("org.jetbrains.kotlin.multiplatform") version "2.4.21" apply false
@@ -9,8 +9,8 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose") version "2.4.21" apply false
     id("org.jetbrains.kotlin.plugin.power-assert") version "2.4.21" apply false
     id("com.android.compose.screenshot") version "0.0.1-alpha16" apply false
-    id("com.google.devtools.ksp") version "2.3.13" apply false
-    id("io.github.takahirom.roborazzi") version "1.77.0" apply false
+    id("com.google.devtools.ksp") version "2.3.14" apply false
+    id("io.github.takahirom.roborazzi") version "1.79.0" apply false
     id("androidx.baselineprofile") version "1.5.0" apply false
     id("dev.detekt") version "2.0.0-alpha.6" apply false
 }

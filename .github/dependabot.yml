@@ -3,32 +3,30 @@ updates:
   - package-ecosystem: "gradle"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "monday"
-    open-pull-requests-limit: 10
+      interval: "monthly"
+    open-pull-requests-limit: 3
+    cooldown:
+      default-days: 7
+    ignore:
+      # Needs compileSdk 37.1; remove once compileSdk is bumped.
+      - dependency-name: "androidx.compose:compose-bom"
     groups:
-      androidx:
+      toolchain:
         patterns:
-          - "androidx.*"
-      kotlin:
-        patterns:
-          - "org.jetbrains.kotlin*"
+          - "org.jetbrains.kotlin.*"
+          - "org.jetbrains.kotlin:*"
           - "com.google.devtools.ksp*"
-      android-gradle-plugin:
-        patterns:
+          - "org.jetbrains.compose*"
           - "com.android.*"
-      test:
+          - "gradle-wrapper"
+      libraries:
         patterns:
-          - "junit*"
-          - "io.mockk*"
-          - "org.robolectric*"
-          - "io.github.takahirom.roborazzi*"
+          - "*"
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "monthly"
     groups:
       actions:
         patterns:

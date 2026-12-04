@@ -50,14 +50,14 @@ kotlin {
             implementation("org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")
             implementation("org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose:2.11.0")
             implementation("org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-savedstate:2.11.0")
-            implementation("org.jetbrains.androidx.navigation:navigation-compose:2.10.0-rc01")
-            implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.12.0")
-            implementation("org.jetbrains.kotlinx:kotlinx-serialization-json-okio:1.12.0")
-            implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.7.1")
+            implementation("org.jetbrains.androidx.navigation:navigation-compose:2.10.0")
+            implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
+            implementation("org.jetbrains.kotlinx:kotlinx-serialization-json-okio:1.13.0")
+            implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.8.0")
             api("androidx.room:room-runtime:2.8.5")
             api("androidx.datastore:datastore-preferences-core:1.3.0")
-            api("com.squareup.okio:okio:3.17.0")
-            implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0")
+            api("com.squareup.okio:okio:3.18.2")
+            implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
         }
         androidMain.dependencies {
             implementation("androidx.sqlite:sqlite-framework:2.6.2")
@@ -72,7 +72,7 @@ kotlin {
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
-            implementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")
+            implementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
         }
     }
 }
