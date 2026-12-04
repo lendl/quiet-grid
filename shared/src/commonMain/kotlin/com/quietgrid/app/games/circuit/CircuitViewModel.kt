@@ -98,7 +98,7 @@ class CircuitPuzzleAdapter(
     override fun puzzleIdOf(session: CircuitSession): String? = session.puzzle.id
 
     override fun scoreOnWin(session: CircuitSession, difficulty: Difficulty, elapsedSeconds: Int): Int =
-        circuitScore(session.hintsUsed, elapsedSeconds)
+        circuitScore(session.puzzle, session.hintsUsed, elapsedSeconds)
 
     override fun buildResult(session: CircuitSession?, outcome: PuzzleOutcome): CircuitResult = CircuitResult(
         difficulty = outcome.difficulty,

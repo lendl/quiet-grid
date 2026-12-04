@@ -26,18 +26,19 @@ fun analyzeCircuitSolveResult(result: CircuitSolveResult): CircuitSolveProfile {
 fun circuitTeeCount(masks: IntArray): Int = masks.count { circuitArmCount(it) == 3 }
 
 data class CircuitTier(
-    val rows: Int,
-    val cols: Int,
+    val sizes: IntRange,
     val wrap: Boolean,
     val longWhatIfs: IntRange,
     val maxTees: Int = Int.MAX_VALUE,
-)
+) {
+    fun fits(board: CircuitBoard): Boolean = board.rows == board.cols && board.rows in sizes && board.wrap == wrap
+}
 
 val CIRCUIT_TIERS: Map<Difficulty, CircuitTier> = mapOf(
-    Difficulty.EASY to CircuitTier(5, 5, wrap = false, longWhatIfs = 0..0, maxTees = 2),
-    Difficulty.MEDIUM to CircuitTier(7, 7, wrap = false, longWhatIfs = 1..2),
-    Difficulty.HARD to CircuitTier(7, 7, wrap = true, longWhatIfs = 3..9),
-    Difficulty.EXPERT to CircuitTier(8, 8, wrap = true, longWhatIfs = 12..40),
+    Difficulty.EASY to CircuitTier(5..6, wrap = false, longWhatIfs = 0..0, maxTees = 2),
+    Difficulty.MEDIUM to CircuitTier(7..8, wrap = false, longWhatIfs = 1..2),
+    Difficulty.HARD to CircuitTier(7..9, wrap = true, longWhatIfs = 3..9),
+    Difficulty.EXPERT to CircuitTier(8..11, wrap = true, longWhatIfs = 12..40),
 )
 
 fun circuitTierDistance(tier: CircuitTier, profile: CircuitSolveProfile): Int {
@@ -53,7 +54,6 @@ fun classifyCircuitDifficulty(board: CircuitBoard, result: CircuitSolveResult): 
     val profile = analyzeCircuitSolveResult(result)
     val tees = circuitTeeCount(masks)
     return CIRCUIT_TIERS.entries.firstOrNull { (_, tier) ->
-        tier.rows == board.rows && tier.cols == board.cols && tier.wrap == board.wrap &&
-            tees <= tier.maxTees && circuitTierDistance(tier, profile) == 0
+        tier.fits(board) && tees <= tier.maxTees && circuitTierDistance(tier, profile) == 0
     }?.key
 }

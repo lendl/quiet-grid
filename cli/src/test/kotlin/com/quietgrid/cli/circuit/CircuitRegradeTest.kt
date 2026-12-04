@@ -13,7 +13,7 @@ import org.junit.Test
 
 class CircuitRegradeTest {
 
-    private val easy = generateCircuitPuzzle(Difficulty.EASY, Random(1))!!
+    private val easy = generateCircuitPuzzle(Difficulty.EASY, Random(1), size = 5)!!
 
     private fun entryFor(board: CircuitBoard, solution: IntArray, id: String, difficulty: String) = CircuitPuzzleEntry(
         id = id,
@@ -37,7 +37,7 @@ class CircuitRegradeTest {
     @Test
     fun `a six by six wrapped puzzle is untiered and not broken`() {
         val board = CircuitBoard(6, 6, circuitSourceCell(6, 6), wrap = true)
-        val (solution, _) = climbCircuitTree(board, CircuitTier(6, 6, true, 0..1000), Random(1))!!
+        val (solution, _) = climbCircuitTree(board, CircuitTier(6..6, true, 0..1000), Random(1))!!
         val report = regradeCircuitBank(listOf(entryFor(board, solution, "six", "hard")))
         assertEquals(listOf(CircuitUntiered("six", broken = false, solverGap = false)), report.untiered)
         assertTrue(report.kept.isEmpty())

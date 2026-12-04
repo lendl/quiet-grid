@@ -1509,7 +1509,7 @@
     <string name="circuit_rule_3_body">I fili non possono mai formare un anello chiuso.</string>
     <string name="circuit_rule_4_title">Bordi collegati</string>
     <string name="circuit_rule_4_body">In Difficile ed Esperto la griglia ha una cornice tratteggiata: un filo che esce da un bordo rientra dal bordo opposto.</string>
-    <string name="circuit_how_to_play_scoring">Parte da 10.000. Perde 10 punti al secondo. Ogni suggerimento costa 1.000 punti.</string>
+    <string name="circuit_how_to_play_scoring">Parte da 10.000. Perde 10 punti al secondo, meno sulle griglie più grandi. Ogni suggerimento costa 1.000 punti.</string>
     <string name="circuit_tiles_lit">%1$d / %2$d accese</string>
     <string name="circuit_turns">Rotazioni %1$d</string>
     <string name="circuit_hint_show">Mostra un suggerimento</string>

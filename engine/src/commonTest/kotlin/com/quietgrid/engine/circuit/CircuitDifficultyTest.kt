@@ -25,14 +25,42 @@ class CircuitDifficultyTest {
         classifyCircuitDifficulty(board(size, wrap), result(size, longWhatIfs, shortWhatIfs, loops, tees))
 
     @Test
-    fun `hard is seven by seven wrapped`() {
-        val tier = CIRCUIT_TIERS.getValue(Difficulty.HARD)
-        assertEquals(Triple(7, 7, true), Triple(tier.rows, tier.cols, tier.wrap))
+    fun `a six by six wrapped board has no tier`() {
+        assertNull(classify(6, true, 5))
     }
 
     @Test
-    fun `a six by six wrapped board has no tier`() {
-        assertNull(classify(6, true, 5))
+    fun `easy takes flat boards from five to six`() {
+        assertEquals(Difficulty.EASY, classify(6, false, 0))
+        assertNull(classify(4, false, 0))
+        assertNull(classify(7, false, 0))
+    }
+
+    @Test
+    fun `medium takes flat boards from seven to eight`() {
+        assertEquals(Difficulty.MEDIUM, classify(8, false, 1))
+        assertNull(classify(6, false, 1))
+        assertNull(classify(9, false, 1))
+    }
+
+    @Test
+    fun `hard takes wrapped boards from seven to nine`() {
+        assertEquals(Difficulty.HARD, classify(9, true, 3))
+        assertNull(classify(10, true, 3))
+    }
+
+    @Test
+    fun `expert takes wrapped boards from eight to eleven`() {
+        assertEquals(Difficulty.EXPERT, classify(11, true, 12))
+        assertNull(classify(7, true, 12))
+        assertNull(classify(12, true, 12))
+    }
+
+    @Test
+    fun `a board that is not square has no tier`() {
+        val board = CircuitBoard(7, 8, 28, wrap = false)
+        val steps = listOf(CircuitSolveStep(CircuitTechnique.CONTRADICTION, 0, 2, chainLength = 5))
+        assertNull(classifyCircuitDifficulty(board, CircuitSolveResult(true, steps, IntArray(56) { CIRCUIT_UP })))
     }
 
     @Test

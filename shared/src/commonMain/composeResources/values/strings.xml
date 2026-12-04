@@ -1857,7 +1857,7 @@
     <string name="circuit_rule_3_body">Wires can never run in a closed ring.</string>
     <string name="circuit_rule_4_title">Wrapping edges</string>
     <string name="circuit_rule_4_body">On Hard and Expert the grid has a dashed frame: a wire leaving one edge comes back in on the opposite edge.</string>
-    <string name="circuit_how_to_play_scoring">Starts at 10,000. Loses 10 points every second. Each hint costs 1,000 points.</string>
+    <string name="circuit_how_to_play_scoring">Starts at 10,000. Loses 10 points every second, fewer on bigger grids. Each hint costs 1,000 points.</string>
     <string name="circuit_tiles_lit">%1$d / %2$d lit</string>
     <string name="circuit_turns">Turns %1$d</string>
     <string name="circuit_hint_show">Show a hint</string>

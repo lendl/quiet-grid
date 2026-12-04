@@ -108,10 +108,30 @@ class CircuitLogicTest {
         assertNull(resolveCircuitTap(3, 3, -0.1f, 0.5f))
     }
 
+    private fun sized(difficulty: String, size: Int) = puzzle.copy(rows = size, cols = size, difficulty = difficulty)
+
     @Test
     fun `scores lose ten points a second and a thousand per hint`() {
-        assertEquals(10_000, circuitScore(0, 0))
-        assertEquals(7_800, circuitScore(2, 20))
-        assertEquals(0, circuitScore(20, 0))
+        assertEquals(10_000, circuitScore(puzzle, 0, 0))
+        assertEquals(7_800, circuitScore(puzzle, 2, 20))
+        assertEquals(0, circuitScore(puzzle, 20, 0))
+    }
+
+    @Test
+    fun `the smallest grid of a difficulty loses ten points a second`() {
+        assertEquals(9_000, circuitScore(sized("expert", 8), 0, 100))
+    }
+
+    @Test
+    fun `bigger grids of the same difficulty lose fewer points a second`() {
+        assertEquals(7, circuitTimePenaltyPerSecond(sized("easy", 6)))
+        assertEquals(8, circuitTimePenaltyPerSecond(sized("medium", 8)))
+        assertEquals(6, circuitTimePenaltyPerSecond(sized("hard", 9)))
+        assertEquals(5, circuitTimePenaltyPerSecond(sized("expert", 11)))
+    }
+
+    @Test
+    fun `a grid smaller than its difficulty still loses only ten points a second`() {
+        assertEquals(10, circuitTimePenaltyPerSecond(puzzle))
     }
 }

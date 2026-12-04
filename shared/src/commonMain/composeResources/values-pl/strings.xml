@@ -1494,7 +1494,7 @@
     <string name="circuit_rule_3_body">Przewody nigdy nie mogą tworzyć zamkniętego pierścienia.</string>
     <string name="circuit_rule_4_title">Zawijane krawędzie</string>
     <string name="circuit_rule_4_body">Na poziomach Trudny i Ekspert siatka ma przerywaną ramkę: przewód wychodzący przez jedną krawędź wraca przez krawędź przeciwną.</string>
-    <string name="circuit_how_to_play_scoring">Wynik zaczyna się od 10 000. Traci 10 punktów na sekundę. Każda podpowiedź kosztuje 1000 punktów.</string>
+    <string name="circuit_how_to_play_scoring">Wynik zaczyna się od 10 000. Traci 10 punktów na sekundę, mniej na większych siatkach. Każda podpowiedź kosztuje 1000 punktów.</string>
     <string name="circuit_tiles_lit">Świeci %1$d / %2$d</string>
     <string name="circuit_turns">Obroty %1$d</string>
     <string name="circuit_hint_show">Pokaż podpowiedź</string>

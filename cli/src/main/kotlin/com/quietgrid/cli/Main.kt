@@ -53,6 +53,7 @@ data class GenerateCommand(
     val theme: String? = null,
     val shape: String? = null,
     val season: String? = null,
+    val size: Int? = null,
 )
 
 private fun requireFlag(args: Array<String>, flag: String): String {
@@ -68,7 +69,7 @@ private fun optionalFlag(args: Array<String>, flag: String, default: String): St
 
 fun parseArgs(args: Array<String>): GenerateCommand {
     require(args.isNotEmpty() && args[0] == "generate") {
-        "Usage: generate --game <id> --difficulty <d> [--count <n>] [--out <dir>] [--locale <l>] [--fill-to <n>] [--threads <n>] [--theme <id>] [--shape <id|all>] [--season <id>]"
+        "Usage: generate --game <id> --difficulty <d> [--count <n>] [--out <dir>] [--locale <l>] [--fill-to <n>] [--threads <n>] [--theme <id>] [--shape <id|all>] [--season <id>] [--size <n>]"
     }
     return GenerateCommand(
         game = requireFlag(args, "--game"),
@@ -81,6 +82,7 @@ fun parseArgs(args: Array<String>): GenerateCommand {
         theme = optionalFlag(args, "--theme", "").ifEmpty { null },
         shape = optionalFlag(args, "--shape", "").ifEmpty { null },
         season = optionalFlag(args, "--season", "").ifEmpty { null },
+        size = optionalFlag(args, "--size", "").toIntOrNull(),
     )
 }
 
@@ -469,17 +471,26 @@ fun main(args: Array<String>) {
             val existing = readPuzzleEntries(outFile, CircuitPuzzleEntry.serializer())
             val existingIds = existing.map { it.id }.toSet()
             val requested = command.fillTo?.let { target -> maxOf(0, target - existing.count { it.difficulty == difficulty.key }) } ?: command.count
+            val sizes = com.quietgrid.engine.circuit.CIRCUIT_TIERS.getValue(difficulty).sizes
+            command.size?.let { require(it in sizes) { "Circuit $difficulty boards are ${sizes.first} to ${sizes.last} tiles wide, not $it" } }
             val entries = mutableListOf<CircuitPuzzleEntry>()
-            var attempts = 0
-            while (entries.size < requested && attempts < requested * 10) {
-                attempts++
-                val candidate = generateCircuitPuzzle(difficulty) ?: continue
-                if (candidate.id in existingIds || state.hasTried(candidate.id)) continue
-                state.recordTried(candidate.id, "valid")
-                entries += candidate
+            val attempts = java.util.concurrent.atomic.AtomicInteger()
+            val workers = (1..command.threads).map {
+                Thread {
+                    while (synchronized(entries) { entries.size } < requested && attempts.incrementAndGet() <= requested * 10) {
+                        val candidate = generateCircuitPuzzle(difficulty, size = command.size) ?: continue
+                        synchronized(entries) {
+                            if (entries.size >= requested || candidate.id in existingIds || state.hasTried(candidate.id)) return@synchronized
+                            state.recordTried(candidate.id, "valid")
+                            entries += candidate
+                            appendPuzzleEntries(outFile, listOf(candidate), CircuitPuzzleEntry.serializer()) { it.id }
+                            state.save()
+                            println("circuit $difficulty ${candidate.rows}x${candidate.cols}: ${entries.size}/$requested")
+                        }
+                    }
+                }.also { it.start() }
             }
-            state.save()
-            appendPuzzleEntries(outFile, entries, CircuitPuzzleEntry.serializer()) { it.id }
+            workers.forEach { it.join() }
             println("Generated ${entries.size}/$requested circuit puzzles at $difficulty into $outFile")
         }
         "links" -> {

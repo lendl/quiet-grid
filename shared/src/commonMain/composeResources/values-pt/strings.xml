@@ -1508,7 +1508,7 @@
     <string name="circuit_rule_3_body">Os fios nunca podem formar um anel fechado.</string>
     <string name="circuit_rule_4_title">Bordas que dão a volta</string>
     <string name="circuit_rule_4_body">No Difícil e no Especialista a grade tem uma moldura tracejada: um fio que sai por uma borda volta a entrar pela borda oposta.</string>
-    <string name="circuit_how_to_play_scoring">Começa em 10.000. Perde 10 pontos por segundo. Cada dica custa 1.000 pontos.</string>
+    <string name="circuit_how_to_play_scoring">Começa em 10.000. Perde 10 pontos por segundo, menos em grades maiores. Cada dica custa 1.000 pontos.</string>
     <string name="circuit_tiles_lit">%1$d / %2$d acesas</string>
     <string name="circuit_turns">Giros %1$d</string>
     <string name="circuit_hint_show">Mostrar uma dica</string>

@@ -1459,7 +1459,7 @@
     <string name="circuit_rule_3_body">Draden mogen nooit een gesloten ring vormen.</string>
     <string name="circuit_rule_4_title">Doorlopende randen</string>
     <string name="circuit_rule_4_body">Op Moeilijk en Expert heeft het raster een gestippelde rand: een draad die aan de ene kant naar buiten gaat, komt aan de overkant weer binnen.</string>
-    <string name="circuit_how_to_play_scoring">Start op 10.000. Verliest 10 punten per seconde. Elke hint kost 1.000 punten.</string>
+    <string name="circuit_how_to_play_scoring">Start op 10.000. Verliest 10 punten per seconde, minder op grotere rasters. Elke hint kost 1.000 punten.</string>
     <string name="circuit_tiles_lit">%1$d / %2$d aan</string>
     <string name="circuit_turns">Draaiingen %1$d</string>
     <string name="circuit_hint_show">Hint tonen</string>

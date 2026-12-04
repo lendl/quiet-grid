@@ -1453,7 +1453,7 @@
     <string name="circuit_rule_3_body">Drähte dürfen nie einen geschlossenen Ring bilden.</string>
     <string name="circuit_rule_4_title">Umlaufende Ränder</string>
     <string name="circuit_rule_4_body">Auf Schwer und Experte hat das Gitter einen gestrichelten Rahmen: Ein Draht, der einen Rand verlässt, kommt am gegenüberliegenden Rand wieder herein.</string>
-    <string name="circuit_how_to_play_scoring">Startet bei 10.000. Verliert 10 Punkte pro Sekunde. Jeder Hinweis kostet 1.000 Punkte.</string>
+    <string name="circuit_how_to_play_scoring">Startet bei 10.000. Verliert 10 Punkte pro Sekunde, bei größeren Gittern weniger. Jeder Hinweis kostet 1.000 Punkte.</string>
     <string name="circuit_tiles_lit">%1$d / %2$d leuchten</string>
     <string name="circuit_turns">Drehungen %1$d</string>
     <string name="circuit_hint_show">Hinweis zeigen</string>

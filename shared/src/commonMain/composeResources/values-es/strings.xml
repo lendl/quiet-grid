@@ -1465,7 +1465,7 @@
     <string name="circuit_rule_3_body">Los cables nunca pueden formar un anillo cerrado.</string>
     <string name="circuit_rule_4_title">Bordes envolventes</string>
     <string name="circuit_rule_4_body">En Difícil y Experto la cuadrícula tiene un marco discontinuo: un cable que sale por un borde vuelve a entrar por el borde opuesto.</string>
-    <string name="circuit_how_to_play_scoring">Empieza en 10.000. Pierde 10 puntos por segundo. Cada pista cuesta 1.000 puntos.</string>
+    <string name="circuit_how_to_play_scoring">Empieza en 10.000. Pierde 10 puntos por segundo, menos en cuadrículas más grandes. Cada pista cuesta 1.000 puntos.</string>
     <string name="circuit_tiles_lit">%1$d / %2$d iluminadas</string>
     <string name="circuit_turns">Giros %1$d</string>
     <string name="circuit_hint_show">Mostrar una pista</string>

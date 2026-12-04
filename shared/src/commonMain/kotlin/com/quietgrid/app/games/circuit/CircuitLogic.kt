@@ -1,5 +1,7 @@
 package com.quietgrid.app.games.circuit
 
+import com.quietgrid.engine.circuit.CIRCUIT_TIERS
+import com.quietgrid.engine.circuit.CircuitPuzzleEntry
 import com.quietgrid.engine.circuit.circuitLitCells
 import com.quietgrid.engine.circuit.circuitTurnsBetween
 import com.quietgrid.engine.circuit.findCircuitHint
@@ -9,8 +11,16 @@ private const val CIRCUIT_BASE_SCORE = 10_000
 private const val CIRCUIT_HINT_PENALTY = 1_000
 private const val CIRCUIT_TIME_PENALTY_PER_SECOND = 10
 
-fun circuitScore(hintsUsed: Int, elapsedSeconds: Int): Int =
-    maxOf(0, CIRCUIT_BASE_SCORE - hintsUsed * CIRCUIT_HINT_PENALTY - elapsedSeconds * CIRCUIT_TIME_PENALTY_PER_SECOND)
+fun circuitTimePenaltyPerSecond(puzzle: CircuitPuzzleEntry): Int {
+    val smallest = CIRCUIT_TIERS.entries.firstOrNull { (difficulty, _) -> difficulty.key == puzzle.difficulty }?.value?.sizes?.first
+        ?: return CIRCUIT_TIME_PENALTY_PER_SECOND
+    val tiles = puzzle.rows * puzzle.cols
+    val scaled = (2 * CIRCUIT_TIME_PENALTY_PER_SECOND * smallest * smallest + tiles) / (2 * tiles)
+    return scaled.coerceIn(1, CIRCUIT_TIME_PENALTY_PER_SECOND)
+}
+
+fun circuitScore(puzzle: CircuitPuzzleEntry, hintsUsed: Int, elapsedSeconds: Int): Int =
+    maxOf(0, CIRCUIT_BASE_SCORE - hintsUsed * CIRCUIT_HINT_PENALTY - elapsedSeconds * circuitTimePenaltyPerSecond(puzzle))
 
 sealed interface CircuitTapOutcome {
     data class Changed(val session: CircuitSession) : CircuitTapOutcome

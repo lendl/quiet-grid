@@ -136,16 +136,23 @@ fun climbCircuitTree(board: CircuitBoard, tier: CircuitTier, random: Random, max
     return if (current == 0 && result.solved) masks to result else null
 }
 
-fun generateCircuitPuzzle(difficulty: Difficulty, random: Random = Random.Default, maxAttempts: Int = 50): CircuitPuzzleEntry? {
+fun generateCircuitPuzzle(
+    difficulty: Difficulty,
+    random: Random = Random.Default,
+    maxAttempts: Int = 50,
+    size: Int? = null,
+): CircuitPuzzleEntry? {
     val tier = CIRCUIT_TIERS.getValue(difficulty)
-    val board = CircuitBoard(tier.rows, tier.cols, circuitSourceCell(tier.rows, tier.cols), tier.wrap)
+    val side = size ?: tier.sizes.random(random)
+    require(side in tier.sizes) { "Circuit ${difficulty.key} boards are ${tier.sizes.first} to ${tier.sizes.last} tiles wide, not $side" }
+    val board = CircuitBoard(side, side, circuitSourceCell(side, side), tier.wrap)
     repeat(maxAttempts) {
         val (solution, result) = climbCircuitTree(board, tier, random) ?: return@repeat
         if (classifyCircuitDifficulty(board, result) != difficulty) return@repeat
         return CircuitPuzzleEntry(
-            id = "c${tier.rows}x${tier.cols}${if (tier.wrap) "w" else ""}-${shortDigest(solution.joinToString(","))}",
-            rows = tier.rows,
-            cols = tier.cols,
+            id = "c${side}x${side}${if (tier.wrap) "w" else ""}-${shortDigest(solution.joinToString(","))}",
+            rows = side,
+            cols = side,
             difficulty = difficulty.key,
             source = board.source,
             wrap = tier.wrap,

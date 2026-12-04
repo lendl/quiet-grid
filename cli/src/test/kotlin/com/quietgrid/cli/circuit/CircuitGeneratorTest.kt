@@ -12,6 +12,7 @@ import com.quietgrid.engine.circuit.toBoard
 import com.quietgrid.engine.core.Difficulty
 import kotlin.random.Random
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
@@ -97,9 +98,34 @@ class CircuitGeneratorTest {
     fun `seeded puzzles use the wrap setting of their tier`() {
         seeded.forEach { (difficulty, entry) -> assertEquals(CIRCUIT_TIERS.getValue(difficulty).wrap, entry.wrap, "$difficulty") }
     }
+
+    @Test
+    fun `a six by six easy puzzle has one answer and grades as easy`() {
+        val entry = assertNotNull(generateCircuitPuzzle(Difficulty.EASY, Random(1), size = 6))
+        val board = entry.toBoard()
+        val shapes = entry.solution.toIntArray()
+        assertEquals(6 to 6, entry.rows to entry.cols)
+        assertEquals(1, countCircuitSolutions(board, shapes))
+        assertEquals(Difficulty.EASY, classifyCircuitDifficulty(board, solveCircuit(board, shapes)))
+    }
+
+    @Test
+    fun `without a size the board size comes from the tier`() {
+        val entry = assertNotNull(generateCircuitPuzzle(Difficulty.EASY, Random(2)))
+        assertEquals(entry.rows, entry.cols)
+        assertTrue(entry.rows in CIRCUIT_TIERS.getValue(Difficulty.EASY).sizes)
+    }
+
+    @Test
+    fun `a size outside the tier is refused`() {
+        assertFailsWith<IllegalArgumentException> { generateCircuitPuzzle(Difficulty.EASY, Random(1), size = 7) }
+    }
 }
 
 private val seeded by lazy {
-    mapOf(Difficulty.EASY to 1, Difficulty.MEDIUM to 7, Difficulty.HARD to 3, Difficulty.EXPERT to 9)
-        .mapValues { (difficulty, seed) -> assertNotNull(generateCircuitPuzzle(difficulty, Random(seed)), "$difficulty") }
+    mapOf(Difficulty.EASY to (1 to 5), Difficulty.MEDIUM to (7 to 7), Difficulty.HARD to (3 to 7), Difficulty.EXPERT to (9 to 8))
+        .mapValues { (difficulty, seedAndSize) ->
+            val (seed, size) = seedAndSize
+            assertNotNull(generateCircuitPuzzle(difficulty, Random(seed), size = size), "$difficulty")
+        }
 }

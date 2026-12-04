@@ -22,12 +22,21 @@ class CircuitBankVerificationTest {
         .decodeFromString(ListSerializer(CircuitPuzzleEntry.serializer()), File("$ASSETS_DIR/circuit_puzzles.json").readText())
 
     @Test
-    fun `every tier has at least 120 puzzles of its size`() {
+    fun `every tier has at least 120 puzzles of its sizes`() {
         Difficulty.entries.forEach { difficulty ->
             val tier = CIRCUIT_TIERS.getValue(difficulty)
             val puzzles = bank.filter { it.difficulty == difficulty.key }
             assertTrue(puzzles.size >= 120, difficulty.key)
-            assertTrue(puzzles.all { it.rows == tier.rows && it.cols == tier.cols && it.wrap == tier.wrap }, difficulty.key)
+            assertTrue(puzzles.all { tier.fits(it.toBoard()) }, difficulty.key)
+        }
+    }
+
+    @Test
+    fun `every size of every tier has at least 30 puzzles`() {
+        CIRCUIT_TIERS.forEach { (difficulty, tier) ->
+            tier.sizes.forEach { size ->
+                assertTrue(bank.count { it.difficulty == difficulty.key && it.rows == size } >= 30, "${difficulty.key} $size")
+            }
         }
     }
 
