@@ -24,13 +24,45 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
 import com.quietgrid.engine.nonogram.NonogramGrid
 import com.quietgrid.engine.nonogram.isNonogramLineComplete
 import kotlin.math.floor
+
+private const val BASE_CLUE_FONT_SP = 13f
+private const val CLUE_FONT_TO_CELL = 0.75f
+
+private class NonogramBoardLayout(val clueFontSize: TextUnit, val rowClueAreaWidth: Dp, val colClueAreaHeight: Dp, val cellSize: Dp)
+
+private fun clueStyle(fontSize: TextUnit) = TextStyle(fontSize = fontSize, fontWeight = FontWeight.Bold)
+
+private fun nonogramBoardLayout(
+    puzzle: NonogramPuzzle,
+    rowClueStrings: List<String>,
+    colClueDepth: Int,
+    maxWidth: Dp,
+    maxHeight: Dp,
+    density: Density,
+    measure: (String, TextUnit) -> IntSize,
+): NonogramBoardLayout {
+    val colSample = (1..colClueDepth).joinToString("\n") { "0" }
+    fun layoutAt(fontSize: TextUnit): NonogramBoardLayout {
+        val widestPx = rowClueStrings.maxOf { measure(it, fontSize).width }
+        val rowArea = (with(density) { widestPx.toDp() } + 12.dp).coerceAtMost(maxWidth * 0.35f)
+        val colArea = (with(density) { measure(colSample, fontSize).height.toDp() } + 8.dp).coerceAtMost(maxHeight * 0.35f)
+        val cell = min((maxWidth - rowArea) / puzzle.cols, (maxHeight - colArea) / puzzle.rows)
+        return NonogramBoardLayout(fontSize, rowArea, colArea, cell)
+    }
+    val base = layoutAt(BASE_CLUE_FONT_SP.sp)
+    val fitted = with(density) { (base.cellSize * CLUE_FONT_TO_CELL).toSp() }
+    return if (fitted.value >= BASE_CLUE_FONT_SP) base else layoutAt(fitted)
+}
 
 @Composable
 fun NonogramBoard(
@@ -54,27 +86,21 @@ fun NonogramBoard(
         }.toSet()
     }
 
-    val clueFontSize = 13.sp
     val clueColor = MaterialTheme.colorScheme.onSurfaceVariant
-    val rowClueStyle = TextStyle(fontSize = clueFontSize, fontWeight = FontWeight.Bold, color = clueColor, textAlign = TextAlign.End)
-    val colClueStyle = TextStyle(fontSize = clueFontSize, fontWeight = FontWeight.Bold, color = clueColor, textAlign = TextAlign.Center)
     val textMeasurer = rememberTextMeasurer()
     val density = LocalDensity.current
 
     BoxWithConstraints(contentAlignment = Alignment.Center) {
-        val rowClueAreaWidth = remember(rowClueStrings, rowClueStyle, maxWidth) {
-            val widestPx = rowClueStrings.maxOf { textMeasurer.measure(it, rowClueStyle).size.width }
-            (with(density) { widestPx.toDp() } + 12.dp).coerceAtMost(maxWidth * 0.35f)
+        val layout = remember(puzzle, maxWidth, maxHeight, density) {
+            nonogramBoardLayout(puzzle, rowClueStrings, colClueDepth, maxWidth, maxHeight, density) { text, fontSize ->
+                textMeasurer.measure(text, clueStyle(fontSize)).size
+            }
         }
-        val colClueAreaHeight = remember(colClueDepth, colClueStyle, maxHeight) {
-            val sample = (1..colClueDepth).joinToString("\n") { "0" }
-            val heightPx = textMeasurer.measure(sample, colClueStyle).size.height
-            (with(density) { heightPx.toDp() } + 8.dp).coerceAtMost(maxHeight * 0.35f)
-        }
-        val cellSize = min(
-            (maxWidth - rowClueAreaWidth) / puzzle.cols,
-            (maxHeight - colClueAreaHeight) / puzzle.rows,
-        )
+        val rowClueStyle = clueStyle(layout.clueFontSize).copy(color = clueColor, textAlign = TextAlign.End)
+        val colClueStyle = clueStyle(layout.clueFontSize).copy(color = clueColor, textAlign = TextAlign.Center)
+        val rowClueAreaWidth = layout.rowClueAreaWidth
+        val colClueAreaHeight = layout.colClueAreaHeight
+        val cellSize = layout.cellSize
         val gridX = rowClueAreaWidth
         val gridY = colClueAreaHeight
         val fontSize = (cellSize.value * 0.4f).sp

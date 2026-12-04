@@ -13,13 +13,13 @@ fun analyzeNonogramEntry(entry: NonogramPuzzleEntry): NonogramDifficultyMetrics?
 fun nonogramRawScore(entry: NonogramPuzzleEntry): Long {
     val metrics = analyzeNonogramEntry(entry)
     val fine = if (metrics == null) {
-        packRawScore(9_999 to 4)
+        packRawScore(9 to 1, 999 to 3, 999 to 3, 999 to 3, 999 to 3)
     } else {
         packRawScore(
-            computeNonogramScore(metrics) to 4,
-            metrics.hardestLineTier.ordinal to 1,
-            metrics.maxChainDepth to 2,
-            (entry.rows * entry.cols) to 3,
+            metrics.hardestTechnique.ordinal to 1,
+            metrics.hardestTechniqueSteps to 3,
+            metrics.stepsWith(NonogramTechnique.FULL_LINE) to 3,
+            metrics.stepsWith(NonogramTechnique.EDGE_PUSH) to 3,
             metrics.steps to 3,
         )
     }

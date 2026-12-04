@@ -1,8 +1,12 @@
 package com.quietgrid.app.games.nonogram
 
 import com.quietgrid.engine.nonogram.NonogramGrid
+import com.quietgrid.engine.nonogram.NonogramTechnique
+import com.quietgrid.engine.nonogram.buildNonogramClues
+import com.quietgrid.engine.nonogram.findNonogramStep
 import kotlin.random.Random
 import kotlin.test.assertIs
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -37,6 +41,41 @@ class NonogramNextMoveTest {
         val board = listOf(listOf(1))
 
         assertNull(getNonogramNextMoveHint(puzzle, board, listOf(listOf(true))))
+    }
+
+    @Test
+    fun `a board where only a what-if settles a cell gets a contradiction hint that matches the solution`() {
+        val solution = listOf(
+            listOf(false, false, true, true, false),
+            listOf(false, false, true, true, false),
+            listOf(true, true, false, false, false),
+            listOf(true, true, false, false, true),
+            listOf(true, false, true, false, false),
+            listOf(true, true, false, false, false),
+            listOf(false, true, false, true, true),
+            listOf(false, true, false, false, true),
+            listOf(false, false, false, true, true),
+            listOf(true, false, true, false, false),
+        )
+        val puzzle = NonogramPuzzle(
+            id = "p",
+            difficulty = "expert",
+            rows = 10,
+            cols = 5,
+            rowClues = solution.map(::buildNonogramClues),
+            colClues = (0 until 5).map { c -> buildNonogramClues(solution.map { it[c] }) },
+        )
+        var board: NonogramGrid = List(10) { List<Int?>(5) { null } }
+        while (true) {
+            val step = assertNotNull(findNonogramStep(board, puzzle.rowClues, puzzle.colClues))
+            if (step.technique == NonogramTechnique.CONTRADICTION) break
+            board = board.mapIndexed { r, row -> row.mapIndexed { c, v -> step.deductions.firstOrNull { it.row == r && it.col == c }?.value ?: v } }
+        }
+
+        val hint = assertIs<NonogramContradictionHint>(getNonogramNextMoveHint(puzzle, board, solution))
+
+        val target = hint.targetCells.single()
+        assertEquals(if (solution[target.row][target.col]) 1 else 0, target.value)
     }
 
     @Test

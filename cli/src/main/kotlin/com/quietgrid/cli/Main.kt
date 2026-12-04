@@ -104,18 +104,8 @@ fun main(args: Array<String>) {
         val game = requireFlag(args, "--game")
         val path = optionalFlag(args, "--path", "$ASSETS_DIR/${game}_puzzles.json")
         when (game) {
-            "nonogram" -> com.quietgrid.cli.nonogram.inspectNonogramExtremes(path)
+            "nonogram" -> com.quietgrid.cli.nonogram.inspectNonogramBank(path)
             else -> error("Inspect not implemented for game '$game'")
-        }
-        return
-    }
-
-    if (args.getOrNull(0) == "freebie-lines") {
-        val game = requireFlag(args, "--game")
-        val path = optionalFlag(args, "--path", "$ASSETS_DIR/${game}_puzzles.json")
-        when (game) {
-            "nonogram" -> com.quietgrid.cli.nonogram.analyzeFreebieLineRatioDistribution(path)
-            else -> error("Not implemented for game '$game'")
         }
         return
     }
@@ -191,20 +181,8 @@ fun main(args: Array<String>) {
             println("Generated ${entries.size}/${command.count} takuzu puzzles at $difficulty into ${command.outDir}/takuzu_puzzles.json")
         }
         "nonogram" -> {
-            val sizes = com.quietgrid.cli.nonogram.nonogramSizesForDifficulty(difficulty)
             val state = GenerationState("${command.outDir}/.generation-state/nonogram.json")
-            val maxTotalAttempts = command.count * 50
-            val entries = mutableListOf<com.quietgrid.engine.nonogram.NonogramPuzzleEntry>()
-            var attempts = 0
-            while (entries.size < command.count && attempts < maxTotalAttempts) {
-                attempts++
-                val (rows, cols) = sizes.random()
-                val candidate = com.quietgrid.cli.nonogram.generateRandomNonogramPuzzle(rows, cols, difficulty, idPrefix = "n${rows}x$cols", state = state) ?: continue
-                val dedupeKey = candidate.solution.toString()
-                if (state.hasTried(dedupeKey)) continue
-                state.recordTried(dedupeKey, "valid")
-                entries += candidate
-            }
+            val entries = com.quietgrid.cli.nonogram.generateNonogramBatch(difficulty, command.count, command.threads, state)
             state.save()
             appendPuzzleEntries("${command.outDir}/nonogram_puzzles.json", entries, com.quietgrid.engine.nonogram.NonogramPuzzleEntry.serializer()) { it.solution.toString() }
             println("Generated ${entries.size}/${command.count} nonogram puzzles at $difficulty into ${command.outDir}/nonogram_puzzles.json")

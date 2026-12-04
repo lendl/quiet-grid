@@ -23,6 +23,9 @@ import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.nonogram_hint_complete_line_body_one
 import com.quietgrid.shared.resources.nonogram_hint_complete_line_body_other
 import com.quietgrid.shared.resources.nonogram_hint_complete_line_title
+import com.quietgrid.shared.resources.nonogram_hint_contradiction_empty_body
+import com.quietgrid.shared.resources.nonogram_hint_contradiction_fill_body
+import com.quietgrid.shared.resources.nonogram_hint_contradiction_title
 import com.quietgrid.shared.resources.nonogram_hint_forced_empty_body_one
 import com.quietgrid.shared.resources.nonogram_hint_forced_empty_body_other
 import com.quietgrid.shared.resources.nonogram_hint_forced_empty_title
@@ -152,6 +155,12 @@ private fun resolveNonogramHintText(hint: NonogramNextMoveHint): Pair<String, St
                     stringResource(Res.string.nonogram_hint_complete_line_body_other, label, hint.targetCount)
                 }
         }
+
+        is NonogramContradictionHint -> stringResource(Res.string.nonogram_hint_contradiction_title) to
+            stringResource(
+                if (hint.value == 1) Res.string.nonogram_hint_contradiction_fill_body else Res.string.nonogram_hint_contradiction_empty_body,
+                label,
+            )
 
         is NonogramRevealFromSolution -> stringResource(Res.string.nonogram_hint_reveal_title) to
             stringResource(if (hint.value == 1) Res.string.nonogram_hint_reveal_fill_body else Res.string.nonogram_hint_reveal_empty_body)

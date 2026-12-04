@@ -581,6 +581,9 @@
     <string name="nonogram_hint_complete_line_title">Complete line</string>
     <string name="nonogram_hint_complete_line_body_one">Finish %1$s by marking the 1 remaining cell empty.</string>
     <string name="nonogram_hint_complete_line_body_other">Finish %1$s by marking the %2$d remaining cells empty.</string>
+    <string name="nonogram_hint_contradiction_title">What if</string>
+    <string name="nonogram_hint_contradiction_fill_body">If the highlighted cell were empty, %1$s could no longer match its clues. Fill it.</string>
+    <string name="nonogram_hint_contradiction_empty_body">If the highlighted cell were filled, %1$s could no longer match its clues. Mark it empty.</string>
     <string name="nonogram_hint_reveal_title">Next move</string>
     <string name="nonogram_hint_reveal_fill_body">Fill the highlighted cell.</string>
     <string name="nonogram_hint_reveal_empty_body">Mark the highlighted cell empty.</string>

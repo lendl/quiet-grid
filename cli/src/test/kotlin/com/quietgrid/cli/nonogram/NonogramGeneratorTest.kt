@@ -3,10 +3,15 @@ package com.quietgrid.cli.nonogram
 import com.quietgrid.cli.GenerationState
 import com.quietgrid.engine.core.Difficulty
 import com.quietgrid.engine.nonogram.analyzeNonogramEntry
+import com.quietgrid.engine.nonogram.buildNonogramClues
 import com.quietgrid.engine.nonogram.classifyNonogramDifficulty
+import com.quietgrid.engine.nonogram.countNonogramSolutions
+import com.quietgrid.engine.nonogram.isDegenerateNonogramPuzzle
 import kotlin.random.Random
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
-import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -16,37 +21,38 @@ class NonogramGeneratorTest {
     val folder = TemporaryFolder()
 
     private fun assertSeededPuzzle(difficulty: Difficulty, rows: Int, cols: Int, seed: Int) {
-        assertTrue((rows to cols) in nonogramSizesForDifficulty(difficulty), "${rows}x$cols is not a $difficulty size")
+        assertTrue((rows to cols) in nonogramSizesForDifficulty(difficulty))
         val state = GenerationState(folder.root.resolve("state.json").path)
-        val entry = requireNotNull(
-            generateRandomNonogramPuzzle(rows, cols, difficulty, "n", state, maxAttempts = 2000, random = Random(seed)),
-        ) { "seed $seed made no $difficulty ${rows}x$cols puzzle" }
+        val entry = assertNotNull(generateRandomNonogramPuzzle(rows, cols, difficulty, state, maxAttempts = 200, random = Random(seed)))
         assertEquals(rows, entry.rows)
         assertEquals(cols, entry.cols)
-        val metrics = requireNotNull(analyzeNonogramEntry(entry)) {
-            "line logic cannot reach the stored solution, so the clues allow another answer"
-        }
-        assertEquals(difficulty, classifyNonogramDifficulty(rows, cols, metrics))
         assertEquals(difficulty.key, entry.difficulty)
+        assertFalse(hasEmptyLine(entry.solution))
+        val rowClues = entry.solution.map(::buildNonogramClues)
+        val colClues = (0 until cols).map { c -> buildNonogramClues(entry.solution.map { it[c] }) }
+        assertEquals(1, countNonogramSolutions(rowClues, colClues))
+        val metrics = assertNotNull(analyzeNonogramEntry(entry))
+        assertEquals(difficulty, classifyNonogramDifficulty(metrics))
+        assertFalse(isDegenerateNonogramPuzzle(rows, cols, metrics))
     }
 
     @Test
-    fun `seeded easy 10x5 puzzle has one answer by line logic and grades easy`() {
-        assertSeededPuzzle(Difficulty.EASY, 10, 5, seed = 28)
+    fun `seeded easy 10x5 puzzle has one answer and grades easy`() {
+        assertSeededPuzzle(Difficulty.EASY, 10, 5, seed = 1)
     }
 
     @Test
-    fun `seeded medium 10x5 puzzle has one answer by line logic and grades medium`() {
+    fun `seeded medium 10x5 puzzle has one answer and grades medium`() {
         assertSeededPuzzle(Difficulty.MEDIUM, 10, 5, seed = 1)
     }
 
     @Test
-    fun `seeded hard 10x10 puzzle has one answer by line logic and grades hard`() {
+    fun `seeded hard 10x10 puzzle has one answer and grades hard`() {
         assertSeededPuzzle(Difficulty.HARD, 10, 10, seed = 1)
     }
 
     @Test
-    fun `seeded expert 10x10 puzzle has one answer by line logic and grades expert`() {
+    fun `seeded expert 10x10 puzzle has one answer and grades expert`() {
         assertSeededPuzzle(Difficulty.EXPERT, 10, 10, seed = 1)
     }
 }
