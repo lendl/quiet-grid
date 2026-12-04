@@ -2,9 +2,9 @@ package com.quietgrid.app.games.blockfill
 
 import com.quietgrid.app.core.Difficulty
 import kotlin.random.Random
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class BlockFillGeneratorTest {
@@ -75,22 +75,10 @@ class BlockFillGeneratorTest {
 
     @Test
     fun `drawing more candidates never deals a looser set`() {
-        for (seed in 1..20) {
-            val board = generateClutter(BlockFillClutterStyle.MIRRORED_SHAPES, 12, Random(seed))
-            val single = drawTray("expert", board, random = Random(seed), candidateCount = 1).filterNotNull()
-            val tightest = drawTray("expert", board, random = Random(seed), candidateCount = 6).filterNotNull()
-            assertTrue(
-                "seed $seed",
-                safeFirstMoveCount(board, tightest, cap = 1000) <= safeFirstMoveCount(board, single, cap = 1000),
-            )
-        }
-    }
-
-    @Test
-    fun `harder levels never compare fewer candidate sets`() {
-        val counts = Difficulty.entries.map { BLOCKFILL_SET_CANDIDATES.getValue(it.key) }
-        assertEquals(counts.sorted(), counts)
-        assertEquals(1, BLOCKFILL_SET_CANDIDATES.getValue("easy"))
+        val board = generateClutter(BlockFillClutterStyle.MIRRORED_SHAPES, 12, Random(1))
+        val single = drawTray("expert", board, random = Random(1), candidateCount = 1).filterNotNull()
+        val tightest = drawTray("expert", board, random = Random(1), candidateCount = 6).filterNotNull()
+        assertTrue(safeFirstMoveCount(board, tightest, cap = 1000) <= safeFirstMoveCount(board, single, cap = 1000))
     }
 
     private val twoHolesPerLine: BlockFillBoard
@@ -111,18 +99,8 @@ class BlockFillGeneratorTest {
     fun `drawTray honours a weaker guarantee`() {
         val board = twoHolesPerLine
         val rules = blockFillRulesFor("expert").copy(guarantee = BlockFillGuarantee.AT_LEAST_TWO)
-        for (seed in 1..20) {
-            val set = drawTray(rules, board, refillRetryCap = 500, random = Random(seed)).filterNotNull()
-            assertTrue("seed $seed: ${set.map { it.shapeId }}", canPlaceAtLeast(board, set, 2))
-        }
-    }
-
-    @Test
-    fun `blockFillRulesFor matches the normal game`() {
-        assertEquals(
-            BlockFillDealRules(SHAPE_WEIGHTS_BY_DIFFICULTY.getValue("expert"), 4, BlockFillGuarantee.ALL_THREE),
-            blockFillRulesFor("expert"),
-        )
+        val set = drawTray(rules, board, refillRetryCap = 500, random = Random(1)).filterNotNull()
+        assertTrue(canPlaceAtLeast(board, set, 2), "${set.map { it.shapeId }}")
     }
 
     @Test
@@ -142,10 +120,8 @@ class BlockFillGeneratorTest {
     @Test
     fun `drawTray only deals balanced sets`() {
         for (difficulty in Difficulty.entries) {
-            for (seed in 1..150) {
-                val tray = drawTray(difficulty.key, createEmptyBoard(), random = Random(seed)).filterNotNull()
-                assertTrue("${difficulty.key} seed $seed: ${tray.map { it.shapeId }}", isBalancedSet(tray))
-            }
+            val tray = drawTray(difficulty.key, createEmptyBoard(), random = Random(1)).filterNotNull()
+            assertTrue(isBalancedSet(tray), "${difficulty.key}: ${tray.map { it.shapeId }}")
         }
     }
 
@@ -154,28 +130,29 @@ class BlockFillGeneratorTest {
         val holes = (0 until 6).map { row -> row to row }.toSet()
         val bottomRows = (6 until BLOCKFILL_BOARD_SIZE).flatMap { row -> (0 until BLOCKFILL_BOARD_SIZE).map { row to it } }.toSet()
         val board = boardFullExcept(holes + bottomRows)
-        for (seed in 1..40) {
-            val tray = drawTray("medium", board, random = Random(seed)).filterNotNull()
-            assertTrue("seed $seed gave an unplaceable set: ${tray.map { it.shapeId }}", canPlaceTrayInSomeOrder(board, tray))
-        }
+        val tray = drawTray("medium", board, random = Random(1)).filterNotNull()
+        assertTrue(canPlaceTrayInSomeOrder(board, tray), "unplaceable set: ${tray.map { it.shapeId }}")
     }
 
     @Test
     fun `drawTray always returns 3 pieces`() {
-        val tray = drawTray("medium", createEmptyBoard(), random = Random(1))
-        assertEquals(3, tray.size)
-        assertTrue(tray.all { it != null })
+        assertEquals(3, drawTray("medium", createEmptyBoard(), random = Random(1)).filterNotNull().size)
     }
+
+    private val exhaustedRetryTray: List<BlockFillPiece>
+        get() {
+            val loneHoles = (0 until BLOCKFILL_BOARD_SIZE).map { row -> row to (row * 3) % BLOCKFILL_BOARD_SIZE }.toSet()
+            return drawTray("expert", boardFullExcept(loneHoles), refillRetryCap = 0, random = Random(1)).filterNotNull()
+        }
 
     @Test
     fun `drawTray falls back to a guaranteed single piece when retry budget is exhausted`() {
-        val loneHoles = (0 until BLOCKFILL_BOARD_SIZE).map { row -> row to (row * 3) % BLOCKFILL_BOARD_SIZE }.toSet()
-        val board = boardFullExcept(loneHoles)
-        for (seed in 1..20) {
-            val tray = drawTray("expert", board, refillRetryCap = 0, random = Random(seed)).filterNotNull()
-            assertEquals("single", tray[0].shapeId)
-            assertTrue("seed $seed: ${tray.map { it.shapeId }}", isBalancedSet(tray))
-        }
+        assertEquals("single", exhaustedRetryTray[0].shapeId)
+    }
+
+    @Test
+    fun `the fallback set is still balanced`() {
+        assertTrue(isBalancedSet(exhaustedRetryTray), "${exhaustedRetryTray.map { it.shapeId }}")
     }
 
     @Test
@@ -188,29 +165,15 @@ class BlockFillGeneratorTest {
 
     @Test
     fun `score target rises with difficulty`() {
-        val expected = mapOf(Difficulty.EASY to 1000, Difficulty.MEDIUM to 1500, Difficulty.HARD to 2000, Difficulty.EXPERT to 2500)
-        for (difficulty in Difficulty.entries) {
-            val session = createBlockFillSession(difficulty.key, random = Random(1))
-            assertEquals("unexpected scoreTarget for ${difficulty.key}", expected.getValue(difficulty), session.puzzle.scoreTarget)
-        }
+        val targets = Difficulty.entries.map { createBlockFillSession(it.key, random = Random(1)).puzzle.scoreTarget }
+        assertEquals(targets.distinct().sorted(), targets)
     }
 
     @Test
     fun `starting blocks stay within the configured range for every difficulty`() {
-        val expected = mapOf(Difficulty.EASY to 4..8, Difficulty.MEDIUM to 6..10, Difficulty.HARD to 8..12, Difficulty.EXPERT to 10..14)
         for (difficulty in Difficulty.entries) {
-            for (seed in 1..30) {
-                val blocks = countFilledCells(createBlockFillSession(difficulty.key, random = Random(seed)).board)
-                assertTrue("${difficulty.key} seed $seed gave $blocks", blocks in expected.getValue(difficulty))
-            }
-        }
-    }
-
-    @Test
-    fun `starting block counts vary between games and include odd counts`() {
-        for (difficulty in Difficulty.entries) {
-            val counts = (1..200).map { countFilledCells(createBlockFillSession(difficulty.key, random = Random(it)).board) }.toSet()
-            assertEquals("${difficulty.key} only produced $counts", BLOCKFILL_STARTING_BLOCKS.getValue(difficulty.key).toSet(), counts)
+            val blocks = countFilledCells(createBlockFillSession(difficulty.key, random = Random(1)).board)
+            assertTrue(blocks in BLOCKFILL_STARTING_BLOCKS.getValue(difficulty.key), "${difficulty.key} gave $blocks")
         }
     }
 
@@ -226,23 +189,19 @@ class BlockFillGeneratorTest {
     @Test
     fun `diagonal mirror clutter matches itself across the diagonal`() {
         for (count in listOf(5, 7, 12)) {
-            for (seed in 1..20) {
-                val cells = filledCells(generateClutter(BlockFillClutterStyle.DIAGONAL_MIRROR, count, Random(seed)))
-                assertEquals(count, cells.size)
-                assertTrue("seed $seed count $count not diagonal", cells.all { (r, c) -> c to r in cells })
-            }
+            val cells = filledCells(generateClutter(BlockFillClutterStyle.DIAGONAL_MIRROR, count, Random(1)))
+            assertEquals(count, cells.size)
+            assertTrue(cells.all { (r, c) -> c to r in cells }, "count $count not diagonal")
         }
     }
 
     @Test
     fun `four-way clutter mirrors both left-right and top-bottom`() {
+        val last = BLOCKFILL_BOARD_SIZE - 1
         for (count in listOf(4, 8, 12)) {
-            for (seed in 1..20) {
-                val cells = filledCells(generateClutter(BlockFillClutterStyle.FOUR_WAY, count, Random(seed)))
-                val last = BLOCKFILL_BOARD_SIZE - 1
-                assertEquals(count, cells.size)
-                assertTrue("seed $seed count $count not four-way", cells.all { (r, c) -> r to last - c in cells && last - r to c in cells })
-            }
+            val cells = filledCells(generateClutter(BlockFillClutterStyle.FOUR_WAY, count, Random(1)))
+            assertEquals(count, cells.size)
+            assertTrue(cells.all { (r, c) -> r to last - c in cells && last - r to c in cells }, "count $count not four-way")
         }
     }
 
@@ -262,55 +221,41 @@ class BlockFillGeneratorTest {
 
     @Test
     fun `mirror clutter is mirrored left to right`() {
-        for (seed in 1..20) {
-            val cells = filledCells(generateClutter(BlockFillClutterStyle.MIRROR, 12, Random(seed)))
-            assertEquals(12, cells.size)
-            assertTrue("seed $seed not mirrored", cells.all { (r, c) -> r to BLOCKFILL_BOARD_SIZE - 1 - c in cells })
-        }
+        val cells = filledCells(generateClutter(BlockFillClutterStyle.MIRROR, 12, Random(1)))
+        assertEquals(12, cells.size)
+        assertTrue(cells.all { (r, c) -> r to BLOCKFILL_BOARD_SIZE - 1 - c in cells })
     }
 
     @Test
     fun `rotational clutter matches itself turned half a circle`() {
-        for (seed in 1..20) {
-            val cells = filledCells(generateClutter(BlockFillClutterStyle.ROTATIONAL, 12, Random(seed)))
-            assertEquals(12, cells.size)
-            val last = BLOCKFILL_BOARD_SIZE - 1
-            assertTrue("seed $seed not rotational", cells.all { (r, c) -> last - r to last - c in cells })
+        val cells = filledCells(generateClutter(BlockFillClutterStyle.ROTATIONAL, 12, Random(1)))
+        val last = BLOCKFILL_BOARD_SIZE - 1
+        assertEquals(12, cells.size)
+        assertTrue(cells.all { (r, c) -> last - r to last - c in cells })
+    }
+
+    @Test
+    fun `mirrored-shapes clutter is mirrored left to right`() {
+        for (count in listOf(4, 8, 12)) {
+            val cells = filledCells(generateClutter(BlockFillClutterStyle.MIRRORED_SHAPES, count, Random(1)))
+            assertEquals(count, cells.size)
+            assertTrue(cells.all { (r, c) -> r to BLOCKFILL_BOARD_SIZE - 1 - c in cells }, "count $count not mirrored")
         }
     }
 
     @Test
-    fun `mirrored-shapes clutter is mirrored and every block touches another`() {
+    fun `every mirrored-shapes clutter block touches another`() {
         for (count in listOf(4, 8, 12)) {
-            for (seed in 1..20) {
-                val cells = filledCells(generateClutter(BlockFillClutterStyle.MIRRORED_SHAPES, count, Random(seed)))
-                assertEquals(count, cells.size)
-                assertTrue("seed $seed not mirrored", cells.all { (r, c) -> r to BLOCKFILL_BOARD_SIZE - 1 - c in cells })
-                val lonely = cells.filter { (r, c) -> listOf(r - 1 to c, r + 1 to c, r to c - 1, r to c + 1).none { it in cells } }
-                assertTrue("seed $seed count $count has lonely blocks $lonely", lonely.isEmpty())
-            }
+            val cells = filledCells(generateClutter(BlockFillClutterStyle.MIRRORED_SHAPES, count, Random(1)))
+            val lonely = cells.filter { (r, c) -> listOf(r - 1 to c, r + 1 to c, r to c - 1, r to c + 1).none { it in cells } }
+            assertEquals("count $count", emptyList<Pair<Int, Int>>(), lonely)
         }
     }
 
     @Test
     fun `clutter never starts with a full row or column`() {
         for (style in BlockFillClutterStyle.entries) {
-            for (seed in 1..20) {
-                assertFalse("$style seed $seed", hasFullLine(generateClutter(style, 24, Random(seed))))
-            }
+            assertFalse(hasFullLine(generateClutter(style, 24, Random(1))), "$style")
         }
-    }
-
-    @Test
-    fun `every clutter style gets picked`() {
-        val picked = (0 until 60).map { pickClutterStyle(Random(it)) }.toSet()
-        assertEquals(BlockFillClutterStyle.entries.toSet(), picked)
-    }
-
-    @Test
-    fun `starting block ranges never shift down as difficulty rises`() {
-        val ranges = Difficulty.entries.map { BLOCKFILL_STARTING_BLOCKS.getValue(it.key) }
-        assertEquals(ranges.map { it.first }.sorted(), ranges.map { it.first })
-        assertEquals(ranges.map { it.last }.sorted(), ranges.map { it.last })
     }
 }

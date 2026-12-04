@@ -1,7 +1,7 @@
 package com.quietgrid.app.games.blockescape
 
-import com.quietgrid.app.platform.BundledFiles
 import com.quietgrid.app.MainDispatcherRule
+import com.quietgrid.app.platform.BundledFiles
 import com.quietgrid.app.session.AppForeground
 import com.quietgrid.app.testutil.FakeHistoryStore
 import com.quietgrid.app.testutil.FakeStatsStore
@@ -9,9 +9,9 @@ import com.quietgrid.engine.blockescape.BlockEscapeBlock
 import com.quietgrid.engine.blockescape.BlockEscapeMove
 import com.quietgrid.engine.blockescape.BlockEscapePuzzleEntry
 import io.mockk.mockk
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 

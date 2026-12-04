@@ -82,26 +82,34 @@ class EndlessRegionSolverTest {
         assertEquals(0, trace.steps)
     }
 
-    @Test
-    fun `clue pair steps appear only when single clues are not enough`() {
-        var pairsSeen = 0
-        for (seed in 1..200) {
-            val world = fixedPair(EAST, start, 18, 8, Random(seed))
-            val all = solveEndlessSection(world, EAST, EndlessEntry.FromSection(start))
-            val single = solveEndlessSection(world, EAST, EndlessEntry.FromSection(start), setOf(MinesweeperTechnique.CLUE_COUNT))
-            if (all.solved && all.cluePairSteps == 0) assertTrue(single.solved, "seed $seed")
-            if (single.solved) assertTrue(all.solved && all.cluePairSteps == 0, "seed $seed")
-            if (all.cluePairSteps > 0) pairsSeen++
-        }
-        assertTrue(pairsSeen > 0, "no clue pair steps in 200 layouts")
+    private fun traces(seed: Int): Pair<EndlessSolveTrace, EndlessSolveTrace> {
+        val world = fixedPair(EAST, start, 18, 8, Random(seed))
+        val all = solveEndlessSection(world, EAST, EndlessEntry.FromSection(start))
+        val single = solveEndlessSection(world, EAST, EndlessEntry.FromSection(start), setOf(MinesweeperTechnique.CLUE_COUNT))
+        return all to single
     }
 
     @Test
-    fun `bottlenecks never exceed steps`() {
-        for (seed in 1..100) {
-            val trace = solveEndlessSection(fixedPair(EAST, start, 14, 8, Random(seed)), EAST, EndlessEntry.FromSection(start))
-            assertTrue(trace.bottleneckSteps <= trace.steps)
-            assertTrue(trace.cluePairSteps <= trace.steps)
-        }
+    fun `a section single clues cannot finish is solved with clue pair steps`() {
+        val (all, single) = traces(7)
+        assertEquals(Triple(false, true, true), Triple(single.solved, all.solved, all.cluePairSteps > 0))
+    }
+
+    @Test
+    fun `a section single clues finish takes no clue pair steps`() {
+        val (all, single) = traces(6)
+        assertEquals(Triple(true, true, 0), Triple(single.solved, all.solved, all.cluePairSteps))
+    }
+
+    @Test
+    fun `bottleneck steps never exceed all steps`() {
+        val (all, _) = traces(7)
+        assertTrue(all.bottleneckSteps <= all.steps)
+    }
+
+    @Test
+    fun `clue pair steps never exceed all steps`() {
+        val (all, _) = traces(7)
+        assertTrue(all.cluePairSteps <= all.steps)
     }
 }

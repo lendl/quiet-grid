@@ -33,12 +33,12 @@ Quiet Grid is a native Android app (Kotlin, Jetpack Compose). The repo root is t
 
 Follow "Writing tests" in `docs/testing.md` for every new or changed test. The rules that matter most:
 
-- Generators take `random: Random` all the way down. Tests pass `Random(<fixed seed>)`. No unseeded `.random()`/`.shuffled()`/`Random.nextInt`, no `System.nanoTime()` seeds.
+- Generators take `random: Random` all the way down. Tests pass one `Random(<fixed seed>)`, not a sweep of seeds. No unseeded `.random()`/`.shuffled()`/`Random.nextInt`, no `System.nanoTime()` seeds.
 - Every generator has seeded tests, one per difficulty, showing the puzzle is solvable, unique where the game needs it (solution count is exactly 1), and graded into the requested difficulty by `classify*Difficulty`. Checking the `difficulty` string isn't enough.
 - No wall-clock asserts, statistical asserts ("at least 5 of 20 succeed"), `@Test(timeout = ...)` or search loops (`(1..50).firstNotNullOf { }`) in the fast suites. Pick one known input.
 - Anything that reads committed banks, Journey files or word lists goes in `cli/src/bankTest`, never `cli/src/test` or `app/src/test`.
 - Pass dependencies in through constructors and use fakes from `app/src/test/.../testutil/`. No new `mockkObject` on singletons such as `*PuzzleBank`, and no `coVerify` as the only check.
-- One scenario per test, and the name must not promise more than the asserts check. Every `assertTrue`/`assertFalse` gets a message, and `assertNotNull` alone isn't a check.
+- One scenario per test, and the name must not promise more than the asserts check. Use `kotlin.test` assertions: the power-assert plugin prints each part of a failed assert, so a message is only needed inside a loop to name the case. Use the value `assertNotNull`/`assertIs` return instead of `!!`.
 - Don't test constants, config tables or the serialization framework.
 
 ## After making changes

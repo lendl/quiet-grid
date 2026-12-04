@@ -1,50 +1,89 @@
 package com.quietgrid.app.games
 
-import android.app.Application
-import android.content.Context
-import androidx.test.core.app.ApplicationProvider
 import com.quietgrid.app.core.Difficulty
+import com.quietgrid.app.games.arrowescape.ArrowEscapeIndexEntry
+import com.quietgrid.app.games.arrowescape.decodeArrowEscapeEntry
 import com.quietgrid.app.games.arrowescape.decodeArrowEscapeIndex
 import com.quietgrid.app.games.wordsearch.decodeWordSearchPool
-import com.quietgrid.app.platform.AndroidBundledFiles
-import com.quietgrid.app.platform.readText
 import com.quietgrid.engine.arrowescape.ArrowEscapePuzzleEntry
+import com.quietgrid.engine.wordsearch.WSCellRef
+import com.quietgrid.engine.wordsearch.WSHiddenWord
+import com.quietgrid.engine.wordsearch.WSWordEntry
 import com.quietgrid.engine.wordsearch.WordSearchBankEntry
-import kotlinx.coroutines.runBlocking
+import com.quietgrid.engine.wordsearch.WordSearchPuzzleEntry
+import com.quietgrid.engine.wordsearch.toBankEntry
+import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
+import okio.Buffer
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.annotation.Config
 
-@RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class)
+private fun cells(vararg pairs: Pair<Int, Int>) = pairs.map { (row, col) -> WSCellRef(row, col) }
+
+private fun wordSearchBankEntry(id: String, locale: String): WordSearchBankEntry = WordSearchPuzzleEntry(
+    id = id,
+    difficulty = "easy",
+    rows = 3,
+    cols = 3,
+    themeId = "animals",
+    grid = listOf(listOf("C", "A", "T"), listOf("O", "R", "O"), listOf("W", "X", "A")),
+    words = listOf(
+        WSWordEntry("1", "CAT", cells(0 to 0, 0 to 1, 0 to 2)),
+        WSWordEntry("2", "COW", cells(0 to 0, 1 to 0, 2 to 0)),
+        WSWordEntry("3", "ARC", cells(2 to 2, 1 to 1, 0 to 0)),
+    ),
+    hiddenWord = WSHiddenWord("OX", "animals", cells(1 to 2, 2 to 1)),
+    locale = locale,
+).toBankEntry()
+
+private fun wordSearchBank(vararg entries: WordSearchBankEntry): () -> Buffer = {
+    Buffer().writeUtf8(Json.encodeToString(ListSerializer(WordSearchBankEntry.serializer()), entries.toList()))
+}
+
+private fun arrowEscapeEntry(id: String, difficulty: String, rating: Int? = null) =
+    ArrowEscapePuzzleEntry(id = id, difficulty = difficulty, rows = 2, cols = 2, pieces = emptyList(), rating = rating)
+
+private fun arrowEscapeBank(vararg entries: ArrowEscapePuzzleEntry): Buffer =
+    Buffer().writeUtf8(Json.encodeToString(ListSerializer(ArrowEscapePuzzleEntry.serializer()), entries.toList()))
+
 class BankStreamingTest {
-    private val context: Context = ApplicationProvider.getApplicationContext()
-    private val files = AndroidBundledFiles(context)
-    private val json = Json { ignoreUnknownKeys = true }
 
     @Test
-    fun `word search stream decode matches whole text decode`() = runBlocking {
-        val asset = "wordsearch_puzzles_easy.json"
-        val streamed = decodeWordSearchPool({ files.open(asset) }, "en", "easy").map { it.id }
-        val whole = json.decodeFromString<List<WordSearchBankEntry>>(files.readText(asset))
-            .filter { it.locale == "en" }
-            .map { it.id }
-        assertTrue(streamed.isNotEmpty())
-        assertEquals(whole, streamed)
+    fun `word search pool keeps only the requested locale`() {
+        val open = wordSearchBank(wordSearchBankEntry("en-1", "en"), wordSearchBankEntry("nl-1", "nl"), wordSearchBankEntry("nl-2", "nl"))
+
+        assertEquals(listOf("nl-1", "nl-2"), decodeWordSearchPool(open, "nl", "easy").map { it.id })
     }
 
     @Test
-    fun `arrow escape index stream decode matches whole text decode`() = runBlocking {
-        val asset = "arrowescape_puzzles_easy.json"
-        val streamed = decodeArrowEscapeIndex(files.open(asset), Difficulty.EASY).map { it.id }
-        val whole = json.decodeFromString<List<ArrowEscapePuzzleEntry>>(files.readText(asset))
-            .filter { it.difficulty == Difficulty.EASY.key }
-            .map { it.id }
-        assertTrue(streamed.isNotEmpty())
-        assertEquals(whole, streamed)
+    fun `word search pool falls back to english when the locale has no puzzles`() {
+        val open = wordSearchBank(wordSearchBankEntry("en-1", "en"), wordSearchBankEntry("nl-1", "nl"))
+
+        assertEquals(listOf("en-1"), decodeWordSearchPool(open, "fr", "easy").map { it.id })
+    }
+
+    @Test
+    fun `word search pool falls back to every puzzle when neither the locale nor english exists`() {
+        val open = wordSearchBank(wordSearchBankEntry("nl-1", "nl"), wordSearchBankEntry("de-1", "de"))
+
+        assertEquals(listOf("nl-1", "de-1"), decodeWordSearchPool(open, "fr", "easy").map { it.id })
+    }
+
+    @Test
+    fun `arrow escape index lists only the requested tier with its ratings`() {
+        val bank = arrowEscapeBank(arrowEscapeEntry("a", "easy", 10), arrowEscapeEntry("b", "hard", 30), arrowEscapeEntry("c", "easy"))
+
+        assertEquals(
+            listOf(ArrowEscapeIndexEntry("a", "easy", 10), ArrowEscapeIndexEntry("c", "easy", null)),
+            decodeArrowEscapeIndex(bank, Difficulty.EASY),
+        )
+    }
+
+    @Test
+    fun `arrow escape entry lookup needs both the id and the tier to match`() {
+        val wanted = arrowEscapeEntry("a", "hard")
+        val bank = arrowEscapeBank(arrowEscapeEntry("a", "easy"), wanted)
+
+        assertEquals(wanted, decodeArrowEscapeEntry(bank, Difficulty.HARD, "a"))
     }
 }

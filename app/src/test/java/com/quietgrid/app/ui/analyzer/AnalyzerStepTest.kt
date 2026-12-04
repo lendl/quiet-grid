@@ -1,7 +1,7 @@
 package com.quietgrid.app.ui.analyzer
 
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AnalyzerStepTest {

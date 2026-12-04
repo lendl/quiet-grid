@@ -1,4 +1,3 @@
-// app/src/test/java/com/quietgrid/app/games/animaldoku/AnimalDokuChallengerLogicTest.kt
 package com.quietgrid.app.games.animaldoku
 
 import com.quietgrid.app.core.ChallengerPuzzleSolve
@@ -6,8 +5,8 @@ import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.session.challengerTierAfterSolve
 import com.quietgrid.app.session.tick
 import com.quietgrid.engine.animaldoku.AnimalDokuPuzzleEntry
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 private fun testPuzzle(id: String, difficulty: String) = AnimalDokuPuzzleEntry(

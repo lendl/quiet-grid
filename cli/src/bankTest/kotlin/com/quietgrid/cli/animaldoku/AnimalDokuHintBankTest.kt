@@ -9,14 +9,14 @@ import com.quietgrid.engine.animaldoku.AnimalDokuTechnique
 import com.quietgrid.engine.animaldoku.candidatesIn
 import com.quietgrid.engine.animaldoku.cells
 import com.quietgrid.engine.animaldoku.findAnimalDokuHint
+import java.io.File
+import kotlin.random.Random
+import kotlin.test.assertTrue
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
-import kotlin.random.Random
 
 class AnimalDokuHintBankTest {
     private val bank: List<AnimalDokuPuzzleEntry> =
@@ -75,22 +75,22 @@ class AnimalDokuHintBankTest {
         excluded: Set<Pair<Int, Int>>,
     ) {
         val regions = entry.regions
-        assertTrue(entry.id, hint.openCells.isNotEmpty())
+        assertTrue(hint.openCells.isNotEmpty(), entry.id)
         when (val step = hint.step) {
             is AnimalDokuStep.Placement -> {
                 assertEquals(entry.id, entry.solution[step.row], step.col)
                 assertEquals(entry.id, setOf(step.row to step.col), hint.openCells)
-                assertTrue(entry.id, (step.row to step.col) in step.unit.cells(regions))
+                assertTrue((step.row to step.col) in step.unit.cells(regions), entry.id)
             }
             is AnimalDokuStep.Elimination -> {
-                assertTrue(entry.id, step.cells.isNotEmpty())
+                assertTrue(step.cells.isNotEmpty(), entry.id)
                 step.cells.forEach { (row, col) -> assertNotEquals(entry.id, entry.solution[row], col) }
                 val sourceCells = step.sources.flatMap { it.cells(regions) }.toSet()
-                assertTrue(entry.id, sourceCells.containsAll(hint.openCells))
+                assertTrue(sourceCells.containsAll(hint.openCells), entry.id)
                 if (step.technique == AnimalDokuTechnique.CHAIN) {
                     assertEquals(entry.id, 1, step.sources.size)
                     assertEquals(entry.id, 1, step.cells.size)
-                    assertTrue(entry.id, step.cells.none { it in sourceCells })
+                    assertTrue(step.cells.none { it in sourceCells }, entry.id)
                     assertEquals(entry.id, 1 + step.forced.size, step.chainDepth)
                     assertEquals(entry.id, hint.openCells, hint.chainOpenCells.filter { it in sourceCells }.toSet())
                     val hypothesis = AnimalDokuSolverState(entry.size, regions)
@@ -99,16 +99,16 @@ class AnimalDokuHintBankTest {
                     val (triedRow, triedCol) = step.cells.single()
                     hypothesis.place(triedRow, triedCol)
                     step.forced.forEach { link ->
-                        assertTrue(entry.id, (link.row to link.col) in hint.chainOpenCells)
+                        assertTrue((link.row to link.col) in hint.chainOpenCells, entry.id)
                         assertEquals(entry.id, listOf(link.row to link.col), hypothesis.candidatesIn(link.unit))
                         hypothesis.place(link.row, link.col)
                     }
-                    assertTrue(entry.id, hypothesis.candidatesIn(step.sources.single()).isEmpty())
+                    assertTrue(hypothesis.candidatesIn(step.sources.single()).isEmpty(), entry.id)
                 } else {
                     val targetCells = step.targets.flatMap { it.cells(regions) }.toSet()
-                    assertTrue(entry.id, targetCells.containsAll(hint.openCells))
-                    assertTrue(entry.id, targetCells.containsAll(step.cells))
-                    assertTrue(entry.id, step.cells.none { it in hint.openCells })
+                    assertTrue(targetCells.containsAll(hint.openCells), entry.id)
+                    assertTrue(targetCells.containsAll(step.cells), entry.id)
+                    assertTrue(step.cells.none { it in hint.openCells }, entry.id)
                 }
             }
         }

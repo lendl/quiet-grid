@@ -1,7 +1,7 @@
 package com.quietgrid.app.session
 
+import kotlin.test.assertNull
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Test
 
 class LossReasonTest {

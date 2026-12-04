@@ -10,9 +10,9 @@ import androidx.compose.ui.unit.dp
 import com.quietgrid.app.R
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.completion_try_another_game
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith

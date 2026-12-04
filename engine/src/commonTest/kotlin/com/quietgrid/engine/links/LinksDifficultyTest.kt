@@ -2,6 +2,8 @@ package com.quietgrid.engine.links
 
 import com.quietgrid.engine.core.Difficulty
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.test.Test
@@ -35,7 +37,7 @@ class LinksDifficultyTest {
     fun `a stranded cell between two different pipes is infeasible`() {
         val state = LinksSolverState.of(3, endpoints)
         state.apply(LinksMove(0, 1, 5))
-        assertTrue(!state.isFeasible())
+        assertFalse(state.isFeasible())
     }
 
     @Test
@@ -65,22 +67,10 @@ class LinksDifficultyTest {
     }
 
     @Test
-    fun `solved generated puzzles end in a valid full board`() {
-        val random = Random(5)
-        var checked = 0
-        while (checked < 10) {
-            val solution = generateLinksSolution(6, 5, random) ?: continue
-            val ends = linksEndpointsOf(solution)
-            if (countLinksSolutions(6, ends).solutions != 1) continue
-            val state = LinksSolverState.of(6, ends)
-            while (!state.isSolved()) {
-                val deduction = nextLinksDeduction(state) ?: break
-                state.apply(deduction.move)
-            }
-            if (state.isSolved()) {
-                solution.forEachIndexed { color, path -> path.forEach { assertEquals(color, state.ownerOf(it)) } }
-            }
-            checked++
-        }
+    fun `deductions alone walk a unique generated board to its solution`() {
+        val solution = assertNotNull(generateLinksSolution(6, 5, Random(1)))
+        val state = LinksSolverState.of(6, linksEndpointsOf(solution))
+        while (!state.isSolved()) state.apply(assertNotNull(nextLinksDeduction(state), "solver stalled").move)
+        solution.forEachIndexed { color, path -> path.forEach { assertEquals(color, state.ownerOf(it), "cell $it") } }
     }
 }

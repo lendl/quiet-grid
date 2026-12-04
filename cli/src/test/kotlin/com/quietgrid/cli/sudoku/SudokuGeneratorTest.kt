@@ -2,21 +2,20 @@ package com.quietgrid.cli.sudoku
 
 import com.quietgrid.engine.core.Difficulty
 import com.quietgrid.engine.sudoku.gradeSudoku
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertTrue
-import org.junit.Test
 import kotlin.random.Random
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
+import org.junit.Assert.assertEquals
+import org.junit.Test
 
 class SudokuGeneratorTest {
     private fun assertGeneratedAs(difficulty: Difficulty, seed: Int, givenRange: IntRange) {
-        val entry = generateSudokuPuzzle(difficulty, "s9", Random(seed))
-        assertNotNull(entry)
-        assertEquals(difficulty.key, entry!!.difficulty)
+        val entry = assertNotNull(generateSudokuPuzzle(difficulty, "s9", Random(seed)))
+        assertEquals(difficulty.key, entry.difficulty)
         assertEquals(difficulty, gradeSudoku(entry.givens)?.difficulty)
         assertEquals(1, countSudokuSolutions(entry.givens, limit = 2))
         val givenCount = entry.givens.sumOf { row -> row.count { it != null } }
-        assertTrue("$givenCount givens", givenCount in givenRange)
+        assertTrue(givenCount in givenRange, "$givenCount givens")
     }
 
     @Test

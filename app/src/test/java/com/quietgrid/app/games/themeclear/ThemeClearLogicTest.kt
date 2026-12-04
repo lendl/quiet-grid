@@ -1,11 +1,11 @@
 package com.quietgrid.app.games.themeclear
 
 import com.quietgrid.engine.themeclear.ThemeClearPuzzleEntry
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
-import org.junit.Test
 import kotlin.random.Random
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+import org.junit.Assert.assertEquals
+import org.junit.Test
 
 class ThemeClearLogicTest {
     private val puzzle = ThemeClearPuzzleEntry(

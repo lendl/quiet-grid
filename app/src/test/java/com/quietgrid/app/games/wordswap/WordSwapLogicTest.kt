@@ -8,11 +8,11 @@ import com.quietgrid.engine.wordswap.WordSwapTechnique
 import com.quietgrid.engine.wordswap.findWordSwapSwapHint
 import com.quietgrid.engine.wordswap.wordSwapLineSlots
 import com.quietgrid.engine.wordswap.wordSwapMinSwaps
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class WordSwapLogicTest {

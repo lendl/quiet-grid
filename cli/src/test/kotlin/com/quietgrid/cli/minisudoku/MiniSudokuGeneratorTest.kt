@@ -4,11 +4,11 @@ import com.quietgrid.cli.sudoku.countSudokuSolutions
 import com.quietgrid.engine.core.Difficulty
 import com.quietgrid.engine.sudoku.MINI_SUDOKU_SIZE_BY_DIFFICULTY
 import com.quietgrid.engine.sudoku.classifyMiniSudoku
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertTrue
-import org.junit.Test
 import kotlin.random.Random
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
+import org.junit.Assert.assertEquals
+import org.junit.Test
 
 class MiniSudokuGeneratorTest {
     @Test
@@ -23,9 +23,8 @@ class MiniSudokuGeneratorTest {
     fun `generateMiniSudokuPuzzle hits every tier with a unique solution`() {
         val random = Random(11)
         for (difficulty in Difficulty.entries) {
-            val entry = generateMiniSudokuPuzzle(difficulty, random)
-            assertNotNull(difficulty.key, entry)
-            assertEquals(difficulty.key, entry!!.difficulty)
+            val entry = assertNotNull(generateMiniSudokuPuzzle(difficulty, random), difficulty.key)
+            assertEquals(difficulty.key, entry.difficulty)
             assertEquals(MINI_SUDOKU_SIZE_BY_DIFFICULTY.getValue(difficulty), entry.givens.size)
             assertEquals(1, countSudokuSolutions(entry.givens, limit = 2))
             assertEquals(difficulty, classifyMiniSudoku(entry.givens))

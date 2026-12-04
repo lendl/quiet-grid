@@ -51,9 +51,8 @@ class KillerSudokuSolverTest {
 
     @Test
     fun `the hint for an empty board places a correct digit`() {
-        val hint = findKillerHint(dominoLayout(), IntArray(81))
-        assertNotNull(hint)
-        assertEquals(SOLVED_GRID[hint!!.cell], hint.digit)
+        val hint = assertNotNull(findKillerHint(dominoLayout(), IntArray(81)))
+        assertEquals(SOLVED_GRID[hint.cell], hint.digit)
         assertTrue(hint.path.last().isPlacement)
     }
 

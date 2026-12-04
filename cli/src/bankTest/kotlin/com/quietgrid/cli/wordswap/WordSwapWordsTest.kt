@@ -6,8 +6,8 @@ import com.quietgrid.cli.wordguess.loadWordGuessBlocklist
 import com.quietgrid.engine.core.Difficulty
 import com.quietgrid.engine.wordswap.WordSwapPuzzleEntry
 import com.quietgrid.engine.wordswap.words
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class WordSwapWordsTest {
@@ -18,8 +18,8 @@ class WordSwapWordsTest {
     fun everyLocaleHasEnoughPlainWords() {
         WORDSWAP_LOCALES.forEach { locale ->
             val words = loadWordSwapRankedWords(locale)
-            assertTrue("$locale has ${words.size}", words.size >= 10_000)
-            assertTrue(locale, words.all { plainWord.matches(it) })
+            assertTrue(words.size >= 10_000, "$locale has ${words.size}")
+            assertTrue(words.all { plainWord.matches(it) }, locale)
             assertEquals(locale, words.size, words.toSet().size)
         }
     }
@@ -29,7 +29,7 @@ class WordSwapWordsTest {
         val vowel = Regex("[aeiouy]")
         WORDSWAP_LOCALES.forEach { locale ->
             val bare = loadWordSwapRankedWords(locale).filterNot { vowel.containsMatchIn(it) }
-            assertTrue("$locale: ${bare.take(20)}", bare.isEmpty())
+            assertTrue(bare.isEmpty(), "$locale: ${bare.take(20)}")
         }
     }
 
@@ -37,7 +37,7 @@ class WordSwapWordsTest {
     fun noLocaleListsABlockedWord() {
         WORDSWAP_LOCALES.forEach { locale ->
             val blocked = loadWordGuessBlocklist(locale) + loadWordSwapBlocklist(locale)
-            assertTrue(locale, loadWordSwapRankedWords(locale).none { it in blocked })
+            assertTrue(loadWordSwapRankedWords(locale).none { it in blocked }, locale)
         }
     }
 
@@ -47,7 +47,7 @@ class WordSwapWordsTest {
         readPuzzleEntries("$ASSETS_DIR/wordswap_puzzles.json", WordSwapPuzzleEntry.serializer()).forEach { puzzle ->
             val vocabulary = WORDSWAP_TIERS.getValue(Difficulty.entries.first { it.key == puzzle.difficulty }).vocabulary
             val allowed = ranked.take(vocabulary).toSet()
-            puzzle.words().forEach { word -> assertTrue("${puzzle.id}: $word", word in allowed) }
+            puzzle.words().forEach { word -> assertTrue(word in allowed, "${puzzle.id}: $word") }
         }
     }
 }

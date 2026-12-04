@@ -1,9 +1,9 @@
 package com.quietgrid.app.platform
 
 import androidx.test.core.app.ApplicationProvider
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -44,7 +44,7 @@ class AndroidCrashRecorderTest {
         recorder.recordCrash(IllegalStateException("boom"))
 
         val report = recorder.pendingCrash()
-        assertTrue("report was ${report?.text}", report?.text?.contains("Screen: PlayRoute") == true && report.text.contains("App version: 9.9.9"))
+        assertTrue(report?.text?.contains("Screen: PlayRoute") == true && report.text.contains("App version: 9.9.9"), "report was ${report?.text}")
         assertEquals(true, report?.inPuzzle)
     }
 

@@ -5,9 +5,9 @@ import android.content.Intent
 import androidx.test.core.app.ApplicationProvider
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner

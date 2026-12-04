@@ -24,11 +24,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.quietgrid.engine.whodidit.WhoDidItPuzzleEntry
 import com.quietgrid.engine.whodidit.WhoDidItRef
-import kotlinx.serialization.builtins.ListSerializer
-import kotlinx.serialization.json.Json
+import kotlin.test.assertTrue
 import org.jetbrains.compose.resources.getSystemResourceEnvironment
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -46,11 +44,6 @@ class WhoDidItGridTest {
 
     private fun textFor(puzzle: WhoDidItPuzzleEntry) =
         WhoDidItText(getSystemResourceEnvironment(), puzzle)
-
-    private fun samplePuzzles(): List<WhoDidItPuzzleEntry> {
-        val raw = javaClass.classLoader!!.getResource("whodidit_sample_puzzles.json")!!.readText()
-        return Json { ignoreUnknownKeys = true }.decodeFromString(ListSerializer(WhoDidItPuzzleEntry.serializer()), raw)
-    }
 
     private fun render(
         puzzle: WhoDidItPuzzleEntry,
@@ -103,26 +96,26 @@ class WhoDidItGridTest {
         cells.forEach { node ->
             val tag = node.config[SemanticsProperties.TestTag]
             val bounds = node.unclippedBounds()
-            assertTrue("$tag width ${bounds.width}", bounds.width > 0f)
-            assertTrue("$tag height ${bounds.height}", bounds.height > 0f)
+            assertTrue(bounds.width > 0f, "$tag width ${bounds.width}")
+            assertTrue(bounds.height > 0f, "$tag height ${bounds.height}")
             assertTrue(
-                "$tag $bounds outside $slot",
                 bounds.left >= slot.left - 0.5f && bounds.top >= slot.top - 0.5f &&
                     bounds.right <= slot.right + 0.5f && bounds.bottom <= slot.bottom + 0.5f,
+                "$tag $bounds outside $slot",
             )
         }
     }
 
     @Test
     fun `easy 3x3 renders block count times size squared cells`() {
-        val puzzle = loadWhoDidItBankForTest().first { it.difficulty == "easy" }
+        val puzzle = whoDidItSample("easy")
         render(puzzle)
         assertEquals(27, cellCount())
     }
 
     @Test
     fun `expert 5x4 renders six blocks of 25 cells`() {
-        val puzzle = loadWhoDidItBankForTest().first { it.difficulty == "expert" }
+        val puzzle = whoDidItSample("expert")
         render(puzzle)
         assertEquals(150, cellCount())
     }
@@ -130,28 +123,28 @@ class WhoDidItGridTest {
     @Test
     @Config(qualifiers = "w360dp-h780dp")
     fun `expert 5x4 fits entirely inside a phone sized board slot`() {
-        renderInSlot(samplePuzzles().first { it.difficulty == "expert" }, 312.dp, 300.dp)
+        renderInSlot(whoDidItSample("expert"), 312.dp, 300.dp)
         assertEveryCellFitsTheSlot(150)
     }
 
     @Test
     @Config(qualifiers = "w360dp-h780dp")
     fun `easy 3x3 fits entirely inside a short board slot`() {
-        renderInSlot(samplePuzzles().first { it.difficulty == "easy" }, 312.dp, 200.dp)
+        renderInSlot(whoDidItSample("easy"), 312.dp, 200.dp)
         assertEveryCellFitsTheSlot(27)
     }
 
     @Test
     fun `clicking a cell reports block row and col`() {
         val taps = mutableListOf<Triple<Int, Int, Int>>()
-        render(loadWhoDidItBankForTest().first { it.difficulty == "easy" }, taps)
+        render(whoDidItSample("easy"), taps)
         composeRule.onNodeWithTag("whodidit-cell-0-0-0").performClick()
         assertEquals(listOf(Triple(0, 0, 0)), taps)
     }
 
     @Test
     fun `clicking a label shows its trait card`() {
-        val puzzle = loadWhoDidItBankForTest().first { it.difficulty == "easy" }
+        val puzzle = whoDidItSample("easy")
         render(puzzle)
         val line = textFor(puzzle).cardLines(WhoDidItRef(0, 0)).first()
         composeRule.onNodeWithTag("whodidit-label-0-0").performClick()
@@ -160,7 +153,7 @@ class WhoDidItGridTest {
 
     @Test
     fun `hinted cells preview the intended mark`() {
-        val puzzle = samplePuzzles().first { it.difficulty == "easy" }
+        val puzzle = whoDidItSample("easy")
         render(
             puzzle,
             hintCells = mapOf(Triple(0, 0, 0) to WhoDidItCellMark.O, Triple(0, 1, 2) to WhoDidItCellMark.X),
@@ -179,7 +172,7 @@ class WhoDidItGridTest {
 
     @Test
     fun `a hinted cell that already holds a mark shows no preview`() {
-        val puzzle = samplePuzzles().first { it.difficulty == "easy" }
+        val puzzle = whoDidItSample("easy")
         val blocks = createWhoDidItSession(puzzle).blocks.mapIndexed { b, block ->
             block.mapIndexed { r, row ->
                 row.mapIndexed { c, mark -> if (b == 0 && r == 1 && c == 2) WhoDidItCellMark.X else mark }

@@ -3,9 +3,9 @@ package com.quietgrid.app.games.wordswap
 import androidx.compose.ui.graphics.Color
 import com.quietgrid.app.ui.theme.ResolvedTheme
 import com.quietgrid.app.ui.theme.colorSchemeFor
-import org.junit.Assert.assertTrue
-import org.junit.Test
 import kotlin.math.sqrt
+import kotlin.test.assertTrue
+import org.junit.Test
 
 class WordSwapColorsTest {
 
@@ -18,7 +18,7 @@ class WordSwapColorsTest {
 
     private fun assertApart(theme: ResolvedTheme, label: String, a: Color, b: Color, minimum: Float) {
         val d = distance(a, b)
-        assertTrue("$theme $label distance $d < $minimum", d >= minimum)
+        assertTrue(d >= minimum, "$theme $label distance $d < $minimum")
     }
 
     @Test

@@ -3,8 +3,8 @@ package com.quietgrid.app.ui.journey
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.data.PlayRecord
 import com.quietgrid.app.data.gameKeysByJourneyRecency
+import kotlin.test.assertNull
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Test
 
 class ActiveJourneyTest {

@@ -2,10 +2,10 @@ package com.quietgrid.app.games.nonogram
 
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.engine.nonogram.NonogramPuzzleEntry
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 private val entry = NonogramPuzzleEntry(

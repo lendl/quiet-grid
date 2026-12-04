@@ -4,7 +4,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import com.quietgrid.app.ui.setContentWithGraph
-import org.junit.Assert.assertTrue
+import kotlin.test.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -26,7 +26,7 @@ class QuietGridAppTest {
             composeRule.onAllNodesWithText(games).fetchSemanticsNodes().isNotEmpty()
         }
 
-        assertTrue("Games tab label missing", composeRule.onAllNodesWithText(games).fetchSemanticsNodes().isNotEmpty())
-        assertTrue("Daily tab label missing", composeRule.onAllNodesWithText(daily).fetchSemanticsNodes().isNotEmpty())
+        assertTrue(composeRule.onAllNodesWithText(games).fetchSemanticsNodes().isNotEmpty(), "Games tab label missing")
+        assertTrue(composeRule.onAllNodesWithText(daily).fetchSemanticsNodes().isNotEmpty(), "Daily tab label missing")
     }
 }

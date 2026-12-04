@@ -1,9 +1,9 @@
 package com.quietgrid.cli.whodidit
 
 import com.quietgrid.engine.core.Difficulty
+import com.quietgrid.engine.whodidit.WHODIDIT_EASY_MIN_CLUES
 import com.quietgrid.engine.whodidit.WHODIDIT_SHAPES
 import com.quietgrid.engine.whodidit.WHODIDIT_THEMES
-import com.quietgrid.engine.whodidit.WHODIDIT_EASY_MIN_CLUES
 import com.quietgrid.engine.whodidit.WhoDidItCategory
 import com.quietgrid.engine.whodidit.WhoDidItClue
 import com.quietgrid.engine.whodidit.WhoDidItClueType
@@ -21,11 +21,11 @@ import com.quietgrid.engine.whodidit.solveWhoDidIt
 import com.quietgrid.engine.whodidit.toSpec
 import com.quietgrid.engine.whodidit.whoDidItAllowedClueTypes
 import kotlin.random.Random
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class WhoDidItGeneratorTest {
@@ -86,7 +86,7 @@ class WhoDidItGeneratorTest {
     @Test
     fun `seeded medium puzzle lists its clues out of enumeration order`() {
         val entry = requireNotNull(generateWhoDidItPuzzle(Difficulty.MEDIUM, themeId = null, random = Random(1))) { "seed 1 made no medium puzzle" }
-        assertFalse("clues are still in enumeration order", entry.inEnumerationOrder(Difficulty.MEDIUM))
+        assertFalse(entry.inEnumerationOrder(Difficulty.MEDIUM), "clues are still in enumeration order")
     }
 
     private fun hardSetup(seed: Int) =
@@ -143,14 +143,18 @@ class WhoDidItGeneratorTest {
         }
     }
 
+    private val easySetup by lazy { assertNotNull(pickWhoDidItSetup(WHODIDIT_THEMES.first(), WHODIDIT_SHAPES.getValue(Difficulty.EASY), Random(2))) }
+    private val easyClues by lazy { enumerateTrueWhoDidItClues(easySetup, whoDidItAllowedClueTypes(Difficulty.EASY)) }
+    private val easyReduced by lazy { reduceWhoDidItClues(easySetup, easyClues, emptyList(), Difficulty.EASY, Random(2)) }
+
     @Test
-    fun `easy reduction keeps the minimum clue count and stays unique`() {
-        val setup = pickWhoDidItSetup(WHODIDIT_THEMES.first(), WHODIDIT_SHAPES.getValue(Difficulty.EASY), Random(2))!!
-        val all = enumerateTrueWhoDidItClues(setup, whoDidItAllowedClueTypes(Difficulty.EASY))
-        val reduced = reduceWhoDidItClues(setup, all, emptyList(), Difficulty.EASY, Random(2))
-        assertTrue(reduced.size >= WHODIDIT_EASY_MIN_CLUES)
-        assertTrue(reduced.size < all.size)
-        assertEquals(1, countWhoDidItSolutions(setup.toSpec(reduced, emptyList())))
+    fun `easy reduction drops clues but keeps the minimum clue count`() {
+        assertTrue(easyReduced.size in WHODIDIT_EASY_MIN_CLUES until easyClues.size)
+    }
+
+    @Test
+    fun `easy reduction keeps one solution`() {
+        assertEquals(1, countWhoDidItSolutions(easySetup.toSpec(easyReduced, emptyList())))
     }
 
     @Test
@@ -176,13 +180,34 @@ class WhoDidItGeneratorTest {
         assertFalse(WhoDidItTechnique.LIAR_HYPOTHESIS in techniques)
     }
 
+    private val bakeryEasy by lazy { assertNotNull(generateWhoDidItPuzzle(Difficulty.EASY, "bakery", Random(1)), "seed 1 made no easy puzzle") }
+
     @Test
-    fun `entry id has the expected shape and is deterministic`() {
-        val entry = requireNotNull(generateWhoDidItPuzzle(Difficulty.EASY, "bakery", Random(1))) { "seed 1 made no easy puzzle" }
-        assertTrue("id ${entry.id} has the wrong shape", Regex("whodidit-easy-[0-9a-f]+").matches(entry.id))
-        assertEquals(entry.id, whoDidItEntryId(Difficulty.EASY, entry))
-        assertEquals(whoDidItEntryId(Difficulty.EASY, entry), whoDidItEntryId(Difficulty.EASY, entry.copy(id = "other")))
-        val changed = entry.copy(clues = entry.clues.drop(1))
-        assertNotEquals(entry.id, whoDidItEntryId(Difficulty.EASY, changed))
+    fun `entry id names the tier and ends in a hash`() {
+        assertTrue(Regex("whodidit-easy-[0-9a-f]+").matches(bakeryEasy.id), bakeryEasy.id)
+    }
+
+    @Test
+    fun `entry id comes from the content, not the stored id`() {
+        assertEquals(bakeryEasy.id, whoDidItEntryId(Difficulty.EASY, bakeryEasy.copy(id = "other")))
+    }
+
+    @Test
+    fun `changing the clues changes the entry id`() {
+        assertNotEquals(bakeryEasy.id, whoDidItEntryId(Difficulty.EASY, bakeryEasy.copy(clues = bakeryEasy.clues.drop(1))))
+    }
+
+    @Test
+    fun `seeded hard puzzle has one solution and classifies HARD`() {
+        val spec = assertNotNull(generateWhoDidItPuzzle(Difficulty.HARD, themeId = null, random = Random(0)), "seed 0 made no hard puzzle").toSpec()
+        assertEquals(1, countWhoDidItSolutions(spec))
+        assertEquals(Difficulty.HARD, classifyWhoDidIt(spec, solveWhoDidIt(spec), countWhoDidItExtraClues(spec)))
+    }
+
+    @Test
+    fun `seeded expert puzzle has one solution and classifies EXPERT`() {
+        val spec = assertNotNull(generateWhoDidItPuzzle(Difficulty.EXPERT, themeId = null, random = Random(0)), "seed 0 made no expert puzzle").toSpec()
+        assertEquals(1, countWhoDidItSolutions(spec))
+        assertEquals(Difficulty.EXPERT, classifyWhoDidIt(spec, solveWhoDidIt(spec), countWhoDidItExtraClues(spec)))
     }
 }

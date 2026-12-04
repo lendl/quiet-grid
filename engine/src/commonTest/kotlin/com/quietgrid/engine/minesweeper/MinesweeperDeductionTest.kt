@@ -83,29 +83,23 @@ class MinesweeperDeductionTest {
     }
 
     @Test
-    fun `every reachable position of a no-guess board still has a safe deduction`() {
-        val random = Random(17)
-        var boardsChecked = 0
-        repeat(300) {
-            val start = random.nextInt(11 * 18)
-            val board = randomLayout(18, 11, 42, start, random)
-            if (!isMinesweeperSolvableWithoutGuessing(board.rows, board.cols, board.mines, start)) return@repeat
-            boardsChecked++
-            val view = board.hiddenView()
-            board.reveal(view, start)
-            while (!board.isCleared(view)) {
-                val deduction = deduce(board, view)
-                assertNotNull(deduction, "board $boardsChecked ran out of deductions")
-                for (cell in deduction!!.safe) {
-                    assertFalse(board.mines[cell], "board $boardsChecked deduced a mine as safe")
-                    board.reveal(view, cell)
-                }
-                if (random.nextInt(4) == 0) {
-                    val hiddenSafe = (0 until board.size).filter { !board.mines[it] && view[it] == MINESWEEPER_HIDDEN }
-                    if (hiddenSafe.isNotEmpty()) board.reveal(view, hiddenSafe.random(random))
-                }
+    fun `a no-guess board has a safe deduction at every step of a play-through`() {
+        val random = Random(1)
+        val start = random.nextInt(11 * 18)
+        val board = randomLayout(18, 11, 42, start, random)
+        assertTrue(isMinesweeperSolvableWithoutGuessing(board.rows, board.cols, board.mines, start), "seed 1 board needs a guess")
+        val view = board.hiddenView()
+        board.reveal(view, start)
+        while (!board.isCleared(view)) {
+            val deduction = assertNotNull(deduce(board, view), "ran out of deductions")
+            for (cell in deduction.safe) {
+                assertFalse(board.mines[cell], "deduced the mine at $cell as safe")
+                board.reveal(view, cell)
+            }
+            if (random.nextInt(4) == 0) {
+                val hiddenSafe = (0 until board.size).filter { !board.mines[it] && view[it] == MINESWEEPER_HIDDEN }
+                if (hiddenSafe.isNotEmpty()) board.reveal(view, hiddenSafe.random(random))
             }
         }
-        assertTrue(boardsChecked >= 20, "only $boardsChecked no-guess boards found")
     }
 }

@@ -8,12 +8,12 @@ import com.quietgrid.engine.hashi.countHashiSolutions
 import com.quietgrid.engine.hashi.isHashiSolved
 import com.quietgrid.engine.hashi.solveHashi
 import com.quietgrid.engine.hashi.toBoard
+import java.io.File
+import kotlin.test.assertTrue
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
 
 class HashiBankVerificationTest {
     private val bank: List<HashiPuzzleEntry> = Json { ignoreUnknownKeys = true }
@@ -22,7 +22,7 @@ class HashiBankVerificationTest {
     @Test
     fun `every tier has at least 100 puzzles`() {
         Difficulty.entries.forEach { difficulty ->
-            assertTrue(difficulty.key, bank.count { it.difficulty == difficulty.key } >= 100)
+            assertTrue(bank.count { it.difficulty == difficulty.key } >= 100, difficulty.key)
         }
     }
 
@@ -36,7 +36,7 @@ class HashiBankVerificationTest {
     fun `every puzzle has one answer, matches its stored solution and its tier`() {
         bank.forEach { entry ->
             val board = entry.toBoard()
-            assertTrue(entry.id, isHashiSolved(board, board.countsFromBridges(entry.solution)))
+            assertTrue(isHashiSolved(board, board.countsFromBridges(entry.solution)), entry.id)
             assertEquals(entry.id, 1, countHashiSolutions(board))
             assertEquals(entry.id, entry.difficulty, classifyHashiDifficulty(solveHashi(board))?.key)
         }

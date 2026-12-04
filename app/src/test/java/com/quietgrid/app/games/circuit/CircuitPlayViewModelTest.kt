@@ -1,12 +1,12 @@
 package com.quietgrid.app.games.circuit
 
-import com.quietgrid.app.platform.BundledFiles
-import com.quietgrid.app.platform.MotionSettings
-import com.quietgrid.app.session.AppForeground
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.data.ActiveSessionEnvelope
+import com.quietgrid.app.platform.BundledFiles
+import com.quietgrid.app.platform.MotionSettings
+import com.quietgrid.app.session.AppForeground
 import com.quietgrid.app.testutil.FakeBadgeStore
 import com.quietgrid.app.testutil.FakeHistoryStore
 import com.quietgrid.app.testutil.FakeJourneyStore
@@ -19,14 +19,14 @@ import com.quietgrid.engine.circuit.CIRCUIT_UP
 import com.quietgrid.engine.circuit.CircuitPuzzleEntry
 import com.quietgrid.engine.circuit.rotateCircuitMask
 import io.mockk.mockk
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 

@@ -2,9 +2,9 @@ package com.quietgrid.app.ui.screens
 
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
@@ -20,8 +20,8 @@ import com.quietgrid.shared.resources.difficulty_easy
 import com.quietgrid.shared.resources.difficulty_expert
 import com.quietgrid.shared.resources.difficulty_hard
 import com.quietgrid.shared.resources.difficulty_medium
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -112,10 +112,10 @@ class StatsTableWordBreakTest {
             node.config[SemanticsActions.GetTextLayoutResult].action?.invoke(results)
             val layout = results.single()
             val text = layout.layoutInput.text.text
-            assertFalse("'$text' has lines cut off", layout.didOverflowHeight)
+            assertFalse(layout.didOverflowHeight, "'$text' has lines cut off")
             for (line in 0 until layout.lineCount - 1) {
                 val end = layout.getLineEnd(line)
-                assertTrue("'$text' breaks mid-word after '${text.substring(0, end)}'", text[end - 1].isWhitespace())
+                assertTrue(text[end - 1].isWhitespace(), "'$text' breaks mid-word after '${text.substring(0, end)}'")
             }
         }
     }

@@ -3,8 +3,8 @@ package com.quietgrid.app.games.wordguess
 import com.quietgrid.app.core.ChallengerPuzzleSolve
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.engine.wordguess.WordGuessPuzzleEntry
+import kotlin.test.assertNull
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Test
 
 private fun testPuzzle(id: String) = WordGuessPuzzleEntry(

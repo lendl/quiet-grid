@@ -1,4 +1,3 @@
-// engine/src/commonTest/kotlin/com/quietgrid/engine/animaldoku/AnimalDokuSolverStateTest.kt
 package com.quietgrid.engine.animaldoku
 
 import kotlin.test.assertEquals

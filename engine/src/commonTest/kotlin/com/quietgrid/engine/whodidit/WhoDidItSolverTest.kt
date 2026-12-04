@@ -155,9 +155,8 @@ class WhoDidItSolverTest {
         val base = easyFixture()
         val spec = base.copy(clues = listOf(WhoDidItClue.Crime(WhoDidItRef(0, 2))) + base.clues.dropLast(1))
         val state = WhoDidItGridState(3, 3)
-        val first = nextWhoDidItStep(spec, state)
-        assertNotNull(first)
-        assertTrue(first!!.changes.isEmpty())
+        val first = assertNotNull(nextWhoDidItStep(spec, state))
+        assertTrue(first.changes.isEmpty())
         assertEquals(setOf(0, 1), first.culpritRemovals)
         assertEquals(
             WhoDidItStep(
@@ -194,9 +193,8 @@ class WhoDidItSolverTest {
         val spec = expertSizedFixture()
         val solution = expertSizedSolution()
         for (suspects in listOf(emptySet(), setOf(0), setOf(1, 3), setOf(0, 2, 4))) {
-            val step = nextWhoDidItCellStep(spec, boardState(spec, solution, suspects))
-            assertNotNull(step, suspects.toString())
-            assertTrue(step!!.changes.isNotEmpty())
+            val step = assertNotNull(nextWhoDidItCellStep(spec, boardState(spec, solution, suspects)), suspects.toString())
+            assertTrue(step.changes.isNotEmpty())
             assertAgrees(solution, listOf(step))
         }
     }
@@ -240,9 +238,8 @@ class WhoDidItSolverTest {
         val path = nextWhoDidItHintPath(spec, state)
         assertEquals(steps[liarIndex], path.prelude.first())
         assertTrue(path.prelude.all { it.changes.isEmpty() }, path.prelude.toString())
-        val step = path.step
-        assertNotNull(step)
-        assertTrue(step!!.changes.isNotEmpty())
+        val step = assertNotNull(path.step)
+        assertTrue(step.changes.isNotEmpty())
         assertEquals(nextWhoDidItCellStep(spec, state), step)
         assertAgrees(expertSizedSolution(), path.prelude + step)
         assertEquals(before, snapshot(spec, state))

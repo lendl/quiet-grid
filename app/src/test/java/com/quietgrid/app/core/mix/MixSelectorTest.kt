@@ -2,11 +2,10 @@ package com.quietgrid.app.core.mix
 
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
-import org.junit.Test
 import kotlin.random.Random
+import kotlin.test.assertNull
+import org.junit.Assert.assertEquals
+import org.junit.Test
 
 class MixSelectorTest {
 
@@ -26,23 +25,15 @@ class MixSelectorTest {
     @Test
     fun `drawWeighted never returns a zero-weight candidate when a positive-weight one exists`() {
         val zeroWeight = sudokuHard.copy(weight = 0)
-        repeat(50) { seed ->
-            assertEquals(wordGuessChallenger, drawWeighted(listOf(zeroWeight, wordGuessChallenger), Random(seed)))
-        }
+        assertEquals(wordGuessChallenger, drawWeighted(listOf(zeroWeight, wordGuessChallenger), Random(0)))
     }
 
     @Test
-    fun `drawWeighted distribution roughly matches relative weights over many draws`() {
+    fun `drawWeighted picks by cumulative weight`() {
         val heavy = sudokuHard.copy(weight = 9)
         val light = wordGuessChallenger.copy(weight = 1)
-        val draws = 2000
-        var heavyCount = 0
-        val random = Random(42)
-        repeat(draws) {
-            if (drawWeighted(listOf(heavy, light), random) == heavy) heavyCount++
-        }
-        val heavyFraction = heavyCount.toDouble() / draws
-        assertTrue("expected heavyFraction near 0.9 but was $heavyFraction", heavyFraction in 0.85..0.95)
+        val rolls = (0 until 10).map { roll -> drawWeighted(listOf(heavy, light), FixedRoll(roll)) }
+        assertEquals(List(9) { heavy } + light, rolls)
     }
 
     @Test
@@ -97,4 +88,10 @@ class MixSelectorTest {
         )
         assertEquals(emptyList<MixCandidate>(), mix.resolvedCandidates())
     }
+}
+
+private class FixedRoll(private val roll: Int) : Random() {
+    override fun nextBits(bitCount: Int): Int = error("unused")
+    override fun nextInt(until: Int): Int = roll
+    override fun nextInt(from: Int, until: Int): Int = from + roll
 }

@@ -14,12 +14,12 @@ import com.quietgrid.engine.whodidit.classifyWhoDidIt
 import com.quietgrid.engine.whodidit.countWhoDidItExtraClues
 import com.quietgrid.engine.whodidit.countWhoDidItSolutions
 import com.quietgrid.engine.whodidit.findWhoDidItSolution
-import com.quietgrid.engine.whodidit.solveWhoDidIt
 import com.quietgrid.engine.whodidit.solutionValue
+import com.quietgrid.engine.whodidit.solveWhoDidIt
 import com.quietgrid.engine.whodidit.toSpec
 import com.quietgrid.engine.whodidit.whoDidItAllowedClueTypes
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class WhoDidItBankTest {
@@ -93,20 +93,20 @@ class WhoDidItBankTest {
     fun `bank has at least 50 puzzles per tier`() {
         Difficulty.entries.forEach { difficulty ->
             val count = bank.count { it.difficulty == difficulty.key }
-            assertTrue("${difficulty.key} has $count puzzles", count >= 50)
+            assertTrue(count >= 50, "${difficulty.key} has $count puzzles")
         }
     }
 
     @Test
     fun `bank ids are unique`() {
         val duplicates = bank.groupBy { it.id }.filterValues { it.size > 1 }.keys
-        assertTrue("duplicate ids $duplicates", duplicates.isEmpty())
+        assertTrue(duplicates.isEmpty(), "duplicate ids $duplicates")
     }
 
     @Test
     fun `every bank puzzle references a known theme, a valid case and valid pool indexes`() {
         val failures = bank.mapNotNull { entry -> structuralErrors(entry).takeIf { it.isNotEmpty() }?.let { "${entry.id}: $it" } }
-        assertTrue(failures.joinToString("\n"), failures.isEmpty())
+        assertTrue(failures.isEmpty(), failures.joinToString("\n"))
     }
 
     @Test(timeout = 120_000)
@@ -121,7 +121,7 @@ class WhoDidItBankTest {
                 else -> null
             }
         }
-        assertTrue(failures.joinToString("\n"), failures.isEmpty())
+        assertTrue(failures.isEmpty(), failures.joinToString("\n"))
     }
 
     @Test(timeout = 120_000)
@@ -133,7 +133,7 @@ class WhoDidItBankTest {
             val classified = classifyWhoDidIt(spec, result, countWhoDidItExtraClues(spec))
             if (classified?.key != entry.difficulty) "${entry.id}: classified $classified, stored ${entry.difficulty}" else null
         }
-        assertTrue(failures.joinToString("\n"), failures.isEmpty())
+        assertTrue(failures.isEmpty(), failures.joinToString("\n"))
     }
 
     @Test
@@ -146,7 +146,7 @@ class WhoDidItBankTest {
                 if (wellFormed) null else "${entry.id}: $clue"
             }
         }
-        assertTrue(failures.joinToString("\n"), failures.isEmpty())
+        assertTrue(failures.isEmpty(), failures.joinToString("\n"))
     }
 
     @Test
@@ -161,7 +161,7 @@ class WhoDidItBankTest {
                 if (allowed) null else "${entry.id}: speaker ${statement.s} says ${statement.clue}"
             }
         }
-        assertTrue(failures.joinToString("\n"), failures.isEmpty())
+        assertTrue(failures.isEmpty(), failures.joinToString("\n"))
     }
 
     @Test

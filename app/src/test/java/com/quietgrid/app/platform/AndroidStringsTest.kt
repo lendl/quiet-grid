@@ -10,8 +10,8 @@ import com.quietgrid.shared.resources.allStringResources
 import com.quietgrid.shared.resources.daily_title
 import com.quietgrid.shared.resources.journey_hints
 import com.quietgrid.shared.resources.links_filled
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -35,7 +35,7 @@ class AndroidStringsTest {
     @Test
     fun `every shared string key has an Android string`() {
         val stringKeys = Res.allStringResources.keys
-        assertTrue("expected over 1000 shared string keys, found ${stringKeys.size}", stringKeys.size > 1000)
+        assertTrue(stringKeys.size > 1000, "expected over 1000 shared string keys, found ${stringKeys.size}")
         val missingStrings = stringKeys.filter { context.resources.getIdentifier(it, "string", context.packageName) == 0 }
         assertEquals(emptyList<String>(), missingStrings)
         val missingPlurals = Res.allPluralStringResources.keys.filter { context.resources.getIdentifier(it, "plurals", context.packageName) == 0 }

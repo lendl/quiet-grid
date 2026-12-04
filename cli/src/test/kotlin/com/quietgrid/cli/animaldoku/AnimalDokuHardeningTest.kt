@@ -5,12 +5,12 @@ import com.quietgrid.engine.animaldoku.AnimalDokuSolveStep
 import com.quietgrid.engine.animaldoku.AnimalDokuTechnique
 import com.quietgrid.engine.animaldoku.classifyAnimalDokuDifficulty
 import com.quietgrid.engine.core.Difficulty
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotEquals
-import org.junit.Assert.assertTrue
-import org.junit.Test
 import kotlin.random.Random
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
+import org.junit.Test
 
 private class SeededRepair(val size: Int, val solution: IntArray, val repaired: AnimalDokuRepairedPuzzle, val random: Random)
 
@@ -136,8 +136,8 @@ class AnimalDokuHardeningTest {
         )
 
         val hardenedKey = hardnessKeyOf(hardened.solveResult)
-        assertTrue("hardened $hardenedKey is easier than the start $initialKey", hardenedKey >= initialKey)
-        assertTrue("hardened layout does not solve", hardened.solveResult.solved)
+        assertTrue(hardenedKey >= initialKey, "hardened $hardenedKey is easier than the start $initialKey")
+        assertTrue(hardened.solveResult.solved, "hardened layout does not solve")
     }
 
     @Test

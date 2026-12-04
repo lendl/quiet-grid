@@ -1,10 +1,10 @@
 package com.quietgrid.cli.starbattle
 
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
-import org.junit.Test
 import kotlin.math.abs
 import kotlin.random.Random
+import kotlin.test.assertTrue
+import org.junit.Assert.assertEquals
+import org.junit.Test
 
 class StarBattleK2SolutionGeneratorTest {
     private val solution = requireNotNull(generateStarBattleSolution(8, 2, random = Random(1))) { "seed 1 made no 8x8 k=2 solution" }
@@ -14,7 +14,7 @@ class StarBattleK2SolutionGeneratorTest {
         solution.forEachIndexed { row, cols ->
             assertEquals("stars in row $row", 2, cols.size)
             val (left, right) = cols.sorted()
-            assertTrue("row $row stars at $left and $right touch", right - left >= 2)
+            assertTrue(right - left >= 2, "row $row stars at $left and $right touch")
         }
     }
 
@@ -22,7 +22,7 @@ class StarBattleK2SolutionGeneratorTest {
     fun `seeded k=2 solution has no stars touching across rows`() {
         solution.zipWithNext().forEachIndexed { row, (above, below) ->
             for (a in above) for (b in below) {
-                assertTrue("star at ($row,$a) touches star at (${row + 1},$b)", abs(a - b) >= 2)
+                assertTrue(abs(a - b) >= 2, "star at ($row,$a) touches star at (${row + 1},$b)")
             }
         }
     }

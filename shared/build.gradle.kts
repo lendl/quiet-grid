@@ -8,6 +8,12 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
     id("org.jetbrains.kotlin.plugin.serialization")
     id("com.google.devtools.ksp")
+    id("org.jetbrains.kotlin.plugin.power-assert")
+}
+
+@OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
+powerAssert {
+    functions.set(rootProject.extra["powerAssertFunctions"] as List<String>)
 }
 
 val iosTargetsEnabled = providers.gradleProperty("quietgrid.ios").orNull == "true"

@@ -11,11 +11,11 @@ import com.quietgrid.engine.sudoku.SudokuSolveTrace
 import com.quietgrid.engine.sudoku.classifyMiniSudoku
 import com.quietgrid.engine.sudoku.traceHumanSolve
 import com.quietgrid.engine.sudoku.traceStrictSolve
+import java.io.File
+import kotlin.test.assertTrue
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
 
 class MiniSudokuBankVerificationTest {
     private val bank: List<SudokuPuzzleEntry> =
@@ -37,8 +37,8 @@ class MiniSudokuBankVerificationTest {
     fun `every tier has at least 200 puzzles at its grid size`() {
         for (tier in Difficulty.entries) {
             val entries = bank.filter { it.difficulty == tier.key }
-            assertTrue("${tier.key} has ${entries.size}", entries.size >= 200)
-            assertTrue(tier.key, entries.all { it.givens.size == MINI_SUDOKU_SIZE_BY_DIFFICULTY.getValue(tier) })
+            assertTrue(entries.size >= 200, "${tier.key} has ${entries.size}")
+            assertTrue(entries.all { it.givens.size == MINI_SUDOKU_SIZE_BY_DIFFICULTY.getValue(tier) }, tier.key)
         }
     }
 
@@ -48,19 +48,19 @@ class MiniSudokuBankVerificationTest {
             countSudokuSolutions(entry.givens, limit = 2) == 1 &&
                 entry.givens.indices.all { r -> entry.givens[r].indices.all { c -> entry.givens[r][c].let { it == null || it == entry.solution[r][c] } } }
         }.map { it.id }
-        assertTrue("$failing", failing.isEmpty())
+        assertTrue(failing.isEmpty(), "$failing")
     }
 
     @Test
     fun `every puzzle solves by logic to the stored solution`() {
         val failing = bank.filterNot { traceHumanSolve(it.givens).agreesWith(it.solution) && traceStrictSolve(it.givens).agreesWith(it.solution) }
             .map { it.id }
-        assertTrue("$failing", failing.isEmpty())
+        assertTrue(failing.isEmpty(), "$failing")
     }
 
     @Test
     fun `every stored label matches the grader`() {
         val mismatched = bank.filter { classifyMiniSudoku(it.givens)?.key != it.difficulty }.map { it.id }
-        assertTrue("$mismatched", mismatched.isEmpty())
+        assertTrue(mismatched.isEmpty(), "$mismatched")
     }
 }

@@ -6,23 +6,23 @@ import com.quietgrid.engine.arrowescape.ArrowEscapePuzzleEntry
 import com.quietgrid.engine.killersudoku.KillerSudokuPuzzleEntry
 import com.quietgrid.engine.starbattle.StarBattlePuzzleEntry
 import com.quietgrid.engine.sudoku.SudokuPuzzleEntry
+import java.io.File
+import kotlin.test.assertTrue
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
-import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
 
 class JourneyBankFieldsTest {
     private val assets = ASSETS_DIR
 
     private fun assertKnownFields(file: String, serializer: KSerializer<*>) {
         val known = (0 until serializer.descriptor.elementsCount).map { serializer.descriptor.getElementName(it) }.toSet()
-        assertTrue(serializer.descriptor.serialName, "rating" in known)
+        assertTrue("rating" in known, serializer.descriptor.serialName)
         Json.parseToJsonElement(File("$assets/$file").readText()).jsonArray.forEach { element ->
             val unknown = element.jsonObject.keys - known
-            assertTrue("$file has unknown fields $unknown", unknown.isEmpty())
+            assertTrue(unknown.isEmpty(), "$file has unknown fields $unknown")
         }
     }
 

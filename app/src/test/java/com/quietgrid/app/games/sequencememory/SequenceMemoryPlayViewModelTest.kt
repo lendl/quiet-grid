@@ -1,10 +1,10 @@
 package com.quietgrid.app.games.sequencememory
 
-import com.quietgrid.app.platform.MotionSettings
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.data.ActiveSessionEnvelope
+import com.quietgrid.app.platform.MotionSettings
 import com.quietgrid.app.session.AppForeground
 import com.quietgrid.app.session.LossReason
 import com.quietgrid.app.testutil.FakeBadgeStore
@@ -12,13 +12,13 @@ import com.quietgrid.app.testutil.FakeHistoryStore
 import com.quietgrid.app.testutil.FakeSessionStore
 import com.quietgrid.app.testutil.FakeStatsStore
 import com.quietgrid.engine.sequencememory.SEQUENCE_MEMORY_POINTS_PER_ROUND
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 

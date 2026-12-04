@@ -1,7 +1,7 @@
 package com.quietgrid.app.games.blockfill
 
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class BlockFillEndlessLevelsTest {
@@ -12,8 +12,8 @@ class BlockFillEndlessLevelsTest {
         for (index in 1 until levels.size) {
             val previous = levels[index - 1].rules
             val current = levels[index].rules
-            assertTrue("candidates drop at x${index + 1}", current.candidateCount >= previous.candidateCount)
-            assertTrue("guarantee loosens at x${index + 1}", current.guarantee.placeableCount <= previous.guarantee.placeableCount)
+            assertTrue(current.candidateCount >= previous.candidateCount, "candidates drop at x${index + 1}")
+            assertTrue(current.guarantee.placeableCount <= previous.guarantee.placeableCount, "guarantee loosens at x${index + 1}")
         }
     }
 
@@ -27,7 +27,7 @@ class BlockFillEndlessLevelsTest {
             val differs = current.weights != previous.weights ||
                 current.candidateCount != previous.candidateCount ||
                 current.guarantee != previous.guarantee
-            assertTrue("x${index + 1} plays the same as x$index", differs)
+            assertTrue(differs, "x${index + 1} plays the same as x$index")
         }
     }
 

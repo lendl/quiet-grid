@@ -1,4 +1,3 @@
-// engine/src/commonTest/kotlin/com/quietgrid/engine/takuzu/TakuzuImpossibleCombinationTest.kt
 package com.quietgrid.engine.takuzu
 
 import kotlin.test.assertEquals
@@ -29,12 +28,11 @@ class TakuzuImpossibleCombinationTest {
             listOf(0, 0, 1, 0, 1, 1),
             listOf(1, 1, 0, null, 0, 0),
         )
-        val move = findImpossibleCombinationMove(board)
-        assertNotNull(move)
-        assertEquals(TakuzuTechnique.ELIMINATE_IMPOSSIBLE_COMBINATIONS, move!!.technique)
-        assertEquals(0, move!!.row)
-        assertEquals(2, move!!.col)
-        assertEquals(1, move!!.value)
+        val move = assertNotNull(findImpossibleCombinationMove(board))
+        assertEquals(TakuzuTechnique.ELIMINATE_IMPOSSIBLE_COMBINATIONS, move.technique)
+        assertEquals(0, move.row)
+        assertEquals(2, move.col)
+        assertEquals(1, move.value)
     }
 
     @Test

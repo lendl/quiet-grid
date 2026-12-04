@@ -6,14 +6,14 @@ import com.quietgrid.cli.writePuzzleEntries
 import com.quietgrid.engine.animaldoku.AnimalDokuPuzzleEntry
 import com.quietgrid.engine.core.Difficulty
 import com.quietgrid.engine.journey.JourneyFile
+import java.io.File
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
-import java.io.File
 
 class JourneyCommandBankTest {
     @get:Rule
@@ -40,11 +40,11 @@ class JourneyCommandBankTest {
         seed()
         runJourney("animaldoku", dir.path, scalesPath)
         val bank = readBank()
-        bank.forEach { assertTrue("${it.id} rating ${it.rating}", it.rating in 100..1000) }
-        assertTrue("no scale points written", readJourneyScales(scalesPath).getValue("animaldoku").points.isNotEmpty())
+        bank.forEach { assertTrue(it.rating in 100..1000, "${it.id} rating ${it.rating}") }
+        assertTrue(readJourneyScales(scalesPath).getValue("animaldoku").points.isNotEmpty(), "no scale points written")
         val journey = readJourney()
         validateJourney(journey, bank.map { it.id }.toSet())
-        assertTrue("${journey.chapters.size} chapters", journey.chapters.size in 1..4)
+        assertTrue(journey.chapters.size in 1..4, "${journey.chapters.size} chapters")
         assertEquals((1..journey.chapters.size).toList(), journey.chapters.map { it.index })
     }
 
@@ -67,8 +67,13 @@ class JourneyCommandBankTest {
         val target = bank.first { it.id !in stopIds }
         writePuzzleEntries(bankPath, bank.map { if (it.id == target.id) it.copy(rating = null) else it }, AnimalDokuPuzzleEntry.serializer())
         runJourney("animaldoku", dir.path, scalesPath)
-        assertNotNull(readBank().first { it.id == target.id }.rating)
+        assertTrue(assertNotNull(readBank().first { it.id == target.id }.rating) in 100..1000)
         val stopsAfter = readJourney().chapters.map { chapter -> chapter.stops.map { it.puzzleId } }
         stopsBefore.forEachIndexed { index, ids -> assertEquals(ids, stopsAfter[index].filter { it in ids.toSet() }) }
+    }
+
+    @Test
+    fun `committed scales file lists the journey games`() {
+        assertEquals(JOURNEY_GAMES.toSet(), readJourneyScales("cli/src/main/resources/journey_rating_scales.json").keys)
     }
 }

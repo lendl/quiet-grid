@@ -4,10 +4,9 @@ import android.app.Application
 import android.content.Context
 import android.provider.Settings
 import androidx.test.core.app.ApplicationProvider
-import kotlinx.coroutines.runBlocking
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -19,16 +18,21 @@ class AndroidPlatformTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
 
     @Test
-    fun `bundled files read a packaged bank`() = runBlocking {
-        assertTrue(AndroidBundledFiles(context).readText("sudoku_puzzles.json").trimStart().startsWith("["))
+    fun `a chosen app language reads back as its tag`() {
+        val language = AndroidAppLanguage(context)
+
+        language.setLanguage("fr")
+
+        assertEquals("fr", language.currentTag())
     }
 
     @Test
-    fun `app language round trips a tag`() {
+    fun `clearing the app language reads back as the system default`() {
         val language = AndroidAppLanguage(context)
         language.setLanguage("fr")
-        assertEquals("fr", language.currentTag())
+
         language.setLanguage("")
+
         assertEquals("", language.currentTag())
     }
 

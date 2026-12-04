@@ -10,45 +10,76 @@ import kotlin.test.assertTrue
 import kotlin.test.Test
 import kotlin.random.Random
 
-class EndlessSimulationTest {
+private const val CLEARS_PER_RUN = 40
 
-    private val runs = 1..8
-    private val clearsPerRun = 40
+private val simulated by lazy { simulateEndlessRun(CLEARS_PER_RUN, Random(1)) }
+
+class EndlessSimulationTest {
+    private val world get() = simulated.world
 
     @Test
-    fun `seeded runs never need a guess`() {
-        for (seed in runs) {
-            val result = simulateEndlessRun(clearsPerRun, Random(seed))
-            val world = result.world
+    fun `a seeded run never gets stuck`() {
+        assertFalse(simulated.stuck)
+    }
 
-            assertFalse(result.stuck, "seed $seed got stuck")
-            assertFalse(result.hitMine, "seed $seed hit a mine")
-            assertEquals(0, result.stats.lastPathHits, "seed $seed hit the last path")
-            assertEquals(0, result.strandedSections, "seed $seed stranded a section")
-            assertTrue(result.sectionsCleared >= clearsPerRun, "seed $seed cleared ${result.sectionsCleared}")
-            assertTrue(endlessStalledSections(world).isEmpty(), "seed $seed stalled")
-            assertTrue(result.largestOpening <= ENDLESS_OPENING_CAP, "seed $seed largest opening ${result.largestOpening}")
-            for (section in world.sections.values) {
-                if (section.state == SectionState.UNBUILT) {
-                    assertTrue(section.pos.cells().none { world.cellStateAt(it) == EndlessCellState.REVEALED })
-                }
-                if (section.state == SectionState.OPEN) {
-                    assertTrue(section.pos.sideNeighbors().all { world.stateOf(it) != SectionState.UNBUILT })
-                }
-                if (section.state == SectionState.BUILT) {
-                    val wayIn = section.pos.sideNeighbors().any { neighbor ->
-                        world.stateOf(neighbor).let { it == SectionState.OPEN || it == SectionState.BUILT } &&
-                            solveEndlessSection(world, section.pos, EndlessEntry.FromSection(neighbor)).solved
-                    }
-                    assertTrue(wayIn, "seed $seed ${section.pos} has no way in")
-                }
+    @Test
+    fun `a seeded run never hits a mine`() {
+        assertFalse(simulated.hitMine)
+    }
+
+    @Test
+    fun `a seeded run never needs the last path`() {
+        assertEquals(0, simulated.stats.lastPathHits)
+    }
+
+    @Test
+    fun `a seeded run strands no section`() {
+        assertEquals(0, simulated.strandedSections)
+    }
+
+    @Test
+    fun `a seeded run clears the sections it was asked to`() {
+        assertTrue(simulated.sectionsCleared >= CLEARS_PER_RUN, "cleared ${simulated.sectionsCleared}")
+    }
+
+    @Test
+    fun `a seeded run ends with no stalled section`() {
+        assertEquals(emptySet(), endlessStalledSections(world))
+    }
+
+    @Test
+    fun `a seeded run keeps every opening within the cap`() {
+        assertTrue(simulated.largestOpening <= ENDLESS_OPENING_CAP, "largest opening ${simulated.largestOpening}")
+    }
+
+    @Test
+    fun `unbuilt sections of a seeded run have nothing revealed`() {
+        val leaked = world.sections.values.filter { it.state == SectionState.UNBUILT }
+            .filter { section -> section.pos.cells().any { world.cellStateAt(it) == EndlessCellState.REVEALED } }
+        assertEquals(emptyList(), leaked.map { it.pos })
+    }
+
+    @Test
+    fun `open sections of a seeded run have built neighbours`() {
+        val exposed = world.sections.values.filter { it.state == SectionState.OPEN }
+            .filter { section -> section.pos.sideNeighbors().any { world.stateOf(it) == SectionState.UNBUILT } }
+        assertEquals(emptyList(), exposed.map { it.pos })
+    }
+
+    @Test
+    fun `built sections of a seeded run can be solved from a neighbour`() {
+        val sealed = world.sections.values.filter { it.state == SectionState.BUILT }.filterNot { section ->
+            section.pos.sideNeighbors().any { neighbor ->
+                world.stateOf(neighbor).let { it == SectionState.OPEN || it == SectionState.BUILT } &&
+                    solveEndlessSection(world, section.pos, EndlessEntry.FromSection(neighbor)).solved
             }
         }
+        assertEquals(emptyList(), sealed.map { it.pos })
     }
 
     @Test
     fun `a long run saves in about a hundred characters per section`() {
-        val world = simulateEndlessRun(clearsPerRun, Random(11)).world
+        val world = simulateEndlessRun(CLEARS_PER_RUN, Random(11)).world
 
         val json = Json.encodeToString(ListSerializer(String.serializer()), encodeEndlessSections(world))
 

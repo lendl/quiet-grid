@@ -27,8 +27,8 @@ import com.quietgrid.app.ui.journey.journeyRows
 import com.quietgrid.engine.journey.JourneyChapter
 import com.quietgrid.engine.journey.JourneyFile
 import com.quietgrid.engine.journey.JourneyStop
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -82,10 +82,10 @@ class JourneyMapContentTest {
         val stop = stopNode(number).fetchSemanticsNode().boundsInRoot
         val card = composeRule.onNodeWithTag(JOURNEY_STOP_CARD_TAG).fetchSemanticsNode().boundsInRoot
         val density = composeRule.density.density
-        assertTrue("stop $stop height", stop.height >= 46 * density)
-        assertTrue("stop $stop in $viewport", viewport.containsRect(stop))
-        assertTrue("card $card in $root", root.containsRect(card))
-        assertTrue("card $card overlaps stop $stop", !card.overlaps(stop))
+        assertTrue(stop.height >= 46 * density, "stop $stop height")
+        assertTrue(viewport.containsRect(stop), "stop $stop in $viewport")
+        assertTrue(root.containsRect(card), "card $card in $root")
+        assertTrue(!card.overlaps(stop), "card $card overlaps stop $stop")
     }
 
     private fun Rect.containsRect(other: Rect) =

@@ -8,7 +8,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
-import com.quietgrid.app.ui.setContentWithGraph
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -17,10 +16,11 @@ import com.quietgrid.app.core.GameId
 import com.quietgrid.app.ui.play.GamePlayScaffold
 import com.quietgrid.app.ui.play.PLAY_BOARD_TAG
 import com.quietgrid.app.ui.play.PlayHintAction
+import com.quietgrid.app.ui.setContentWithGraph
 import com.quietgrid.engine.blockescape.BlockEscapeBlock
 import com.quietgrid.engine.blockescape.BlockEscapeMove
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -91,6 +91,6 @@ class BlockEscapeLayoutTest {
 
         val root = composeRule.onRoot().getBoundsInRoot()
         val undo = composeRule.onNodeWithText(composeRule.activity.getString(R.string.blockescape_undo), useUnmergedTree = true).getUnclippedBoundsInRoot()
-        assertTrue("undo $undo outside root $root", undo.left >= root.left && undo.top >= root.top && undo.right <= root.right && undo.bottom <= root.bottom)
+        assertTrue(undo.left >= root.left && undo.top >= root.top && undo.right <= root.right && undo.bottom <= root.bottom, "undo $undo outside root $root")
     }
 }

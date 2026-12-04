@@ -9,12 +9,12 @@ import com.quietgrid.engine.sudoku.SudokuSolveTrace
 import com.quietgrid.engine.sudoku.gradeSudoku
 import com.quietgrid.engine.sudoku.traceHumanSolve
 import com.quietgrid.engine.sudoku.traceStrictSolve
+import java.io.File
+import kotlin.test.assertTrue
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
 
 class SudokuBankVerificationTest {
     private val bank: List<SudokuPuzzleEntry> = Json { ignoreUnknownKeys = true }
@@ -35,26 +35,26 @@ class SudokuBankVerificationTest {
     @Test
     fun `every puzzle solves by logic to the stored solution`() {
         val failing = bank.filterNot { traceHumanSolve(it.givens).agreesWith(it.solution) }.map { it.id }
-        assertTrue("$failing", failing.isEmpty())
+        assertTrue(failing.isEmpty(), "$failing")
     }
 
     @Test
     fun `every strict solve step agrees with the stored solution`() {
         val failing = bank.filterNot { traceStrictSolve(it.givens).agreesWith(it.solution) }.map { it.id }
-        assertTrue("$failing", failing.isEmpty())
+        assertTrue(failing.isEmpty(), "$failing")
     }
 
     @Test
     fun `every stored label matches the grader`() {
         val mismatched = bank.filter { gradeSudoku(it.givens)?.difficulty?.key != it.difficulty }.map { it.id }
-        assertTrue("$mismatched", mismatched.isEmpty())
+        assertTrue(mismatched.isEmpty(), "$mismatched")
     }
 
     @Test
     fun `every tier has at least 200 puzzles`() {
         for (tier in Difficulty.entries) {
             val count = bank.count { it.difficulty == tier.key }
-            assertTrue("${tier.key} has $count", count >= 200)
+            assertTrue(count >= 200, "${tier.key} has $count")
         }
     }
 }

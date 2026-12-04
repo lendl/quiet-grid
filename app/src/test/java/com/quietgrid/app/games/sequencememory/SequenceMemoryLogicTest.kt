@@ -1,13 +1,13 @@
 package com.quietgrid.app.games.sequencememory
 
 import com.quietgrid.app.core.Difficulty
+import kotlin.random.Random
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
-import kotlin.random.Random
 
 class SequenceMemoryLogicTest {
     private fun inputSession(difficulty: Difficulty, sequence: List<Int>, inputIndex: Int = 0) = SequenceMemorySession(

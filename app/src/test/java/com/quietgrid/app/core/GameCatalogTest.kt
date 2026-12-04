@@ -1,8 +1,8 @@
 package com.quietgrid.app.core
 
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GameCatalogTest {
@@ -18,8 +18,8 @@ class GameCatalogTest {
     fun everyGameHasAtLeastOneCategory() {
         GameCatalog.games.forEach { meta ->
             assertTrue(
-                "${meta.id} has no categories assigned",
                 meta.categories.isNotEmpty(),
+                "${meta.id} has no categories assigned",
             )
         }
     }

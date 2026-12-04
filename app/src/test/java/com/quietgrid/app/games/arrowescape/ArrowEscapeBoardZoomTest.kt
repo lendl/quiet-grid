@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.dp
 import com.quietgrid.app.ui.components.PuzzleBoardContainer
 import com.quietgrid.engine.arrowescape.ArrowEscapePieceData
 import com.quietgrid.engine.arrowescape.ArrowEscapePuzzleEntry
-import org.junit.Assert.assertTrue
+import kotlin.test.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -88,6 +88,6 @@ class ArrowEscapeBoardZoomTest {
         composeRule.waitForIdle()
 
         val after = bounds.lastOrNull()
-        assertTrue("boardWidth=$boardWidth after=$after", after != null && after.width < boardWidth / 1.5f)
+        assertTrue(after != null && after.width < boardWidth / 1.5f, "boardWidth=$boardWidth after=$after")
     }
 }

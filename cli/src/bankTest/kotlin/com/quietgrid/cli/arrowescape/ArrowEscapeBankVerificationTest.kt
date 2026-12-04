@@ -12,13 +12,13 @@ import com.quietgrid.engine.arrowescape.profileArrowEscapePuzzle
 import com.quietgrid.engine.arrowescape.solveArrowEscape
 import com.quietgrid.engine.arrowescape.toPiece
 import com.quietgrid.engine.core.Difficulty
+import java.io.File
+import kotlin.math.ceil
+import kotlin.test.assertTrue
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
-import kotlin.math.ceil
 
 private fun readBank(path: String): List<ArrowEscapePuzzleEntry> = Json { ignoreUnknownKeys = true }
     .decodeFromString(ListSerializer(ArrowEscapePuzzleEntry.serializer()), File(path).readText())
@@ -33,7 +33,7 @@ class ArrowEscapeBankVerificationTest {
     @Test
     fun `every tier has at least 55 puzzles`() {
         tierBanks.forEach { (difficulty, entries) ->
-            assertTrue(difficulty.key, entries.size >= 55)
+            assertTrue(entries.size >= 55, difficulty.key)
         }
     }
 
@@ -47,7 +47,7 @@ class ArrowEscapeBankVerificationTest {
     @Test
     fun `the halloween bank has a halloween shape for every tier and the main bank has none`() {
         Difficulty.entries.forEach { difficulty ->
-            assertTrue(difficulty.key, halloweenBank.any { it.difficulty == difficulty.key })
+            assertTrue(halloweenBank.any { it.difficulty == difficulty.key }, difficulty.key)
         }
         halloweenBank.forEach { assertEquals(it.id, "halloween", seasonByShape[it.shape]) }
         mainBank.forEach { assertEquals(it.id, null, seasonByShape[it.shape]) }
@@ -56,14 +56,14 @@ class ArrowEscapeBankVerificationTest {
     @Test
     fun `every hard puzzle has at least the hard arrow minimum`() {
         bank.filter { it.difficulty == Difficulty.HARD.key }.forEach { entry ->
-            assertTrue("${entry.id} has ${entry.pieces.size} arrows", entry.pieces.size >= ARROW_ESCAPE_SILHOUETTE_HARD_MIN_PIECES)
+            assertTrue(entry.pieces.size >= ARROW_ESCAPE_SILHOUETTE_HARD_MIN_PIECES, "${entry.id} has ${entry.pieces.size} arrows")
         }
     }
 
     @Test
     fun `every expert puzzle has at least the expert arrow minimum`() {
         bank.filter { it.difficulty == Difficulty.EXPERT.key }.forEach { entry ->
-            assertTrue("${entry.id} has ${entry.pieces.size} arrows", entry.pieces.size >= ARROW_ESCAPE_SILHOUETTE_EXPERT_MIN_PIECES)
+            assertTrue(entry.pieces.size >= ARROW_ESCAPE_SILHOUETTE_EXPERT_MIN_PIECES, "${entry.id} has ${entry.pieces.size} arrows")
         }
     }
 
@@ -80,9 +80,9 @@ class ArrowEscapeBankVerificationTest {
             val tier = Difficulty.entries.first { it.key == entry.difficulty }
             if (entry.mask == null) {
                 assertEquals(entry.id, entry.rows, entry.cols)
-                assertTrue(entry.id, entry.rows in ARROW_ESCAPE_SIZE_RANGE_BY_DIFFICULTY.getValue(tier))
+                assertTrue(entry.rows in ARROW_ESCAPE_SIZE_RANGE_BY_DIFFICULTY.getValue(tier), entry.id)
             }
-            assertTrue(entry.id, solveArrowEscape(pieces, entry.rows, entry.cols).solvable)
+            assertTrue(solveArrowEscape(pieces, entry.rows, entry.cols).solvable, entry.id)
             assertEquals(entry.id, entry.difficulty, classifyArrowEscapeDifficulty(profileArrowEscapePuzzle(pieces, entry.rows, entry.cols)).key)
         }
     }
@@ -91,10 +91,10 @@ class ArrowEscapeBankVerificationTest {
     fun `shaped puzzles name a bundled silhouette and keep every arrow inside the mask`() {
         val shapeIds = loadArrowEscapeSilhouettes().map { it.id }.toSet()
         bank.filter { it.mask != null }.forEach { entry ->
-            assertTrue(entry.id, entry.shape in shapeIds)
+            assertTrue(entry.shape in shapeIds, entry.id)
             assertEquals(entry.id, entry.rows, entry.mask!!.size)
-            assertTrue(entry.id, entry.mask!!.all { it.length == entry.cols })
-            assertTrue(entry.id, entry.pieces.all { piece -> piece.cells.all { (row, col) -> entry.isActiveCell(row, col) } })
+            assertTrue(entry.mask!!.all { it.length == entry.cols }, entry.id)
+            assertTrue(entry.pieces.all { piece -> piece.cells.all { (row, col) -> entry.isActiveCell(row, col) } }, entry.id)
         }
     }
 
@@ -104,7 +104,7 @@ class ArrowEscapeBankVerificationTest {
             entry.pieces.map { it.toPiece() }.forEachIndexed { index, piece ->
                 val head = piece.cells.last()
                 val corridor = computeCorridor(head.row, head.col, piece.headDirection, entry.rows, entry.cols)
-                assertTrue("${entry.id} piece $index", corridor.none { it in piece.cells })
+                assertTrue(corridor.none { it in piece.cells }, "${entry.id} piece $index")
             }
         }
     }
@@ -120,7 +120,7 @@ class ArrowEscapeBankVerificationTest {
             }
             val cellCount = entry.mask?.sumOf { row -> row.count { it == ARROW_ESCAPE_MASK_ACTIVE } } ?: (entry.rows * entry.cols)
             val covered = pieces.sumOf { it.cells.size }
-            assertTrue(entry.id, covered >= cellCount - ceil(cellCount * ARROW_ESCAPE_EMPTY_CELL_TOLERANCE).toInt())
+            assertTrue(covered >= cellCount - ceil(cellCount * ARROW_ESCAPE_EMPTY_CELL_TOLERANCE).toInt(), entry.id)
         }
     }
 }

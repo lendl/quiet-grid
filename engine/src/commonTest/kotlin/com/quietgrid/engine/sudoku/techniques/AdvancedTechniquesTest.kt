@@ -60,8 +60,7 @@ class AdvancedTechniquesTest {
         state.setCandidates(3, 7, 5)
         state.setCandidates(5, 2, 5)
 
-        val move = XWingTechnique.findMove(state)
-        assertNotNull(move)
+        val move = assertNotNull(XWingTechnique.findMove(state))
         val elimination = move as SudokuCandidateEliminationMove
         assertEquals(SudokuTechnique.X_WING, elimination.technique)
         assertEquals(listOf(Triple(5, 2, 5)), elimination.eliminations)
@@ -82,8 +81,7 @@ class AdvancedTechniquesTest {
         state.setCandidates(2, 7, 7)
         state.setCandidates(5, 1, 7)
 
-        val move = SwordfishTechnique.findMove(state)
-        assertNotNull(move)
+        val move = assertNotNull(SwordfishTechnique.findMove(state))
         val elimination = move as SudokuCandidateEliminationMove
         assertEquals(SudokuTechnique.SWORDFISH, elimination.technique)
         assertEquals(listOf(Triple(5, 1, 7)), elimination.eliminations)
@@ -97,8 +95,7 @@ class AdvancedTechniquesTest {
         state.setCandidates(5, 0, 2, 3)
         state.setCandidates(5, 5, 3)
 
-        val move = XyWingTechnique.findMove(state)
-        assertNotNull(move)
+        val move = assertNotNull(XyWingTechnique.findMove(state))
         val elimination = move as SudokuCandidateEliminationMove
         assertEquals(SudokuTechnique.XY_WING, elimination.technique)
         assertEquals(listOf(Triple(5, 5, 3)), elimination.eliminations)
@@ -116,8 +113,7 @@ class AdvancedTechniquesTest {
         state.setCandidates(1, 0, 2, 3)
         state.setCandidates(2, 2, 3)
 
-        val move = XyzWingTechnique.findMove(state)
-        assertNotNull(move)
+        val move = assertNotNull(XyzWingTechnique.findMove(state))
         val elimination = move as SudokuCandidateEliminationMove
         assertEquals(SudokuTechnique.XYZ_WING, elimination.technique)
         assertEquals(listOf(Triple(2, 2, 3)), elimination.eliminations)
@@ -130,8 +126,7 @@ class AdvancedTechniquesTest {
         state.setCandidates(0, 1, 4)
         state.setCandidates(2, 1, 4)
 
-        val move = ColoringTechnique.findMove(state)
-        assertNotNull(move)
+        val move = assertNotNull(ColoringTechnique.findMove(state))
         val elimination = move as SudokuCandidateEliminationMove
         assertEquals(SudokuTechnique.COLORING, elimination.technique)
         assertEquals(listOf(Triple(0, 0, 4), Triple(2, 1, 4)), elimination.eliminations)
@@ -146,8 +141,7 @@ class AdvancedTechniquesTest {
         state.setCandidates(5, 7, 4, 1)
         state.setCandidates(5, 0, 1)
 
-        val move = ChainsTechnique.findMove(state)
-        assertNotNull(move)
+        val move = assertNotNull(ChainsTechnique.findMove(state))
         val elimination = move as SudokuCandidateEliminationMove
         assertEquals(SudokuTechnique.CHAINS, elimination.technique)
         assertEquals(listOf(Triple(5, 0, 1)), elimination.eliminations)

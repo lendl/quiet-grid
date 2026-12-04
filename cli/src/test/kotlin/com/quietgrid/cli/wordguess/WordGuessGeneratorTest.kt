@@ -2,10 +2,10 @@ package com.quietgrid.cli.wordguess
 
 import com.quietgrid.cli.GenerationState
 import com.quietgrid.engine.core.Difficulty
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
-import org.junit.Test
 import java.nio.file.Files
+import kotlin.test.assertTrue
+import org.junit.Assert.assertEquals
+import org.junit.Test
 
 class WordGuessGeneratorTest {
     private fun tiers(common: List<String>, full: List<String>) =

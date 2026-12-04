@@ -11,6 +11,10 @@ import com.quietgrid.app.R
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.allStringResources
 import com.quietgrid.shared.resources.daily_title
+import java.io.File
+import java.util.Locale
+import javax.xml.parsers.DocumentBuilderFactory
+import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
@@ -19,16 +23,12 @@ import org.jetbrains.compose.resources.stringResource
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import java.io.File
-import java.util.Locale
-import javax.xml.parsers.DocumentBuilderFactory
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class)
@@ -73,14 +73,14 @@ class ComposeResourcesOnAndroidTest {
     @Test
     fun `every shared string is generated`() {
         val declared = stringNames(File(sharedValues, "strings.xml")).toSet()
-        assertTrue("expected over 1000 shared strings, found ${declared.size}", declared.size > 1000)
+        assertTrue(declared.size > 1000, "expected over 1000 shared strings, found ${declared.size}")
         assertEquals(declared, Res.allStringResources.keys)
     }
 
     @Test
     fun `bundled files read the generated theme counts from the shared resources`() = runBlocking {
         val text = AndroidBundledFiles(context).readText("theme_counts.json")
-        assertTrue("theme_counts.json should hold a JSON object, starts with ${text.take(20)}", text.startsWith("{"))
+        assertTrue(text.startsWith("{"), "theme_counts.json should hold a JSON object, starts with ${text.take(20)}")
     }
 
     @Test

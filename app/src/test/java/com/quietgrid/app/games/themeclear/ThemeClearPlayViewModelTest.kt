@@ -1,13 +1,13 @@
 package com.quietgrid.app.games.themeclear
 
-import com.quietgrid.app.platform.BundledFiles
-import com.quietgrid.app.platform.MotionSettings
-import com.quietgrid.app.session.AppForeground
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.data.AppSettings
 import com.quietgrid.app.data.SettingsRepository
 import com.quietgrid.app.data.ThemePreferencesRepository
+import com.quietgrid.app.platform.BundledFiles
+import com.quietgrid.app.platform.MotionSettings
+import com.quietgrid.app.session.AppForeground
 import com.quietgrid.app.testutil.FakeBadgeStore
 import com.quietgrid.app.testutil.FakeHistoryStore
 import com.quietgrid.app.testutil.FakeSessionStore
@@ -17,17 +17,17 @@ import com.quietgrid.engine.themeclear.ThemeClearPuzzleEntry
 import com.quietgrid.engine.themeclear.ThemeClearSelectionState
 import io.mockk.every
 import io.mockk.mockk
+import kotlin.random.Random
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
-import kotlin.random.Random
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class ThemeClearPlayViewModelTest {

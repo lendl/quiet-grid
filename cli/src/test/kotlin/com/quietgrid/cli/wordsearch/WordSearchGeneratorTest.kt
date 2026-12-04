@@ -3,10 +3,10 @@ package com.quietgrid.cli.wordsearch
 import com.quietgrid.engine.core.Difficulty
 import com.quietgrid.engine.wordsearch.WordSearchPuzzleEntry
 import com.quietgrid.engine.wordsearch.wordSearchAllowedSizes
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
-import org.junit.Test
 import kotlin.random.Random
+import kotlin.test.assertTrue
+import org.junit.Assert.assertEquals
+import org.junit.Test
 
 class WordSearchGeneratorTest {
     private val animalWords = TEST_ANIMALS.words.map { it.uppercase() }.toSet()
@@ -18,14 +18,14 @@ class WordSearchGeneratorTest {
 
     @Test
     fun `seeded hard 13x13 puzzle places every word where its cells say`() {
-        assertTrue("13x13 is not a hard size", (13 to 13) in wordSearchAllowedSizes(Difficulty.HARD))
+        assertTrue((13 to 13) in wordSearchAllowedSizes(Difficulty.HARD), "13x13 is not a hard size")
         val entry = generate(13, 13, Difficulty.HARD, seed = 1)
         entry.words.forEach { word ->
             assertEquals("cells of ${word.word}", word.word, word.positions.joinToString("") { entry.grid[it.row][it.col] })
             val steps = word.positions.zipWithNext { a, b -> (b.row - a.row) to (b.col - a.col) }.toSet()
             assertEquals("${word.word} is not one straight line", 1, steps.size)
             val (dRow, dCol) = steps.single()
-            assertTrue("${word.word} skips cells", dRow in -1..1 && dCol in -1..1)
+            assertTrue(dRow in -1..1 && dCol in -1..1, "${word.word} skips cells")
         }
     }
 
@@ -34,7 +34,7 @@ class WordSearchGeneratorTest {
         val entry = generate(8, 8, Difficulty.EASY, seed = 5)
         val gaps = entry.grid.flatten().count { it.isEmpty() || it == "#" }
         assertEquals("empty or reserved cells left in the grid", 0, gaps)
-        assertTrue("id ${entry.id} lacks the ws- prefix", entry.id.startsWith("ws-"))
+        assertTrue(entry.id.startsWith("ws-"), "id ${entry.id} lacks the ws- prefix")
     }
 
     @Test
@@ -42,7 +42,7 @@ class WordSearchGeneratorTest {
         val entry = generate(8, 8, Difficulty.EASY, seed = 5)
         assertEquals("animals", entry.themeId)
         assertEquals(entry.themeId, entry.hiddenWord.clue)
-        assertTrue("hidden word ${entry.hiddenWord.word} is not an animal", entry.hiddenWord.word in animalWords)
+        assertTrue(entry.hiddenWord.word in animalWords, "hidden word ${entry.hiddenWord.word} is not an animal")
         val strangers = entry.words.map { it.word }.filter { it !in animalWords }
         assertEquals("words from outside the theme", emptyList<String>(), strangers)
     }

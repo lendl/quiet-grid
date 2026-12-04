@@ -49,7 +49,7 @@ interface ArrowEscapePuzzles {
     suspend fun halloweenPuzzle(files: BundledFiles, difficulty: Difficulty, playedIds: Set<String>): ArrowEscapePuzzleEntry?
 }
 
-object ArrowEscapePuzzleBank : ArrowEscapePuzzles {
+open class ArrowEscapeBankReader : ArrowEscapePuzzles {
     private val indexes = HashMap<String, List<ArrowEscapeIndexEntry>>()
     private val recent = ArrayDeque<Pair<String, ArrowEscapePuzzleEntry>>()
     private val cacheLock = Mutex()
@@ -94,3 +94,5 @@ object ArrowEscapePuzzleBank : ArrowEscapePuzzles {
         index(files, HALLOWEEN_BANK_ASSET, difficulty).firstOrNull { it.id !in playedIds }
             ?.let { entry(files, HALLOWEEN_BANK_ASSET, difficulty, it.id) }
 }
+
+object ArrowEscapePuzzleBank : ArrowEscapeBankReader()

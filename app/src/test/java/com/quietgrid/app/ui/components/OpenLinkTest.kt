@@ -1,8 +1,8 @@
 package com.quietgrid.app.ui.components
 
 import androidx.compose.ui.platform.UriHandler
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import org.junit.Test
 
 class OpenLinkTest {

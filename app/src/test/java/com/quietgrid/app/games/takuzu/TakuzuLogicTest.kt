@@ -4,10 +4,10 @@ import com.quietgrid.app.core.Difficulty
 import com.quietgrid.engine.takuzu.TakuzuPuzzleEntry
 import com.quietgrid.engine.takuzu.gridToHex
 import com.quietgrid.engine.takuzu.maskToHex
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 private val solutionGrid = listOf(

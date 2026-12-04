@@ -16,22 +16,23 @@ import com.quietgrid.app.data.SESSION_MODE_ENDLESS
 import com.quietgrid.app.data.SessionStore
 import com.quietgrid.app.data.StatsStore
 import com.quietgrid.app.testutil.FakeBadgeStore
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
-import org.junit.Test
-import kotlinx.coroutines.flow.first
-import org.junit.Assert.assertFalse
 import kotlinx.datetime.LocalDate
+import org.junit.Assert.assertEquals
+import org.junit.Test
 
 private data class TestSession(val value: Int, val meaningful: Boolean = true)
 
@@ -683,27 +684,33 @@ class PuzzleSessionControllerTest {
     }
 
     @Test
-    fun `endPuzzle announces an abandoned finish and a rule failure announces a loss`() = runTest {
-        val abandoned = PuzzleSessionController(
+    fun `endPuzzle announces an abandoned finish`() = runTest {
+        val controller = PuzzleSessionController(
             backgroundScope, FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), FakePuzzleAdapter(),
             animationsEnabled = { true },
             isAppForeground = { false },
         )
-        val failed = PuzzleSessionController(
-            backgroundScope, FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), FakePuzzleAdapter(),
-            animationsEnabled = { true },
-            isAppForeground = { false },
-        )
-        abandoned.start(Difficulty.EASY, resume = false)
-        failed.start(Difficulty.EASY, resume = false)
+        controller.start(Difficulty.EASY, resume = false)
         runCurrent()
 
-        assertNull(abandoned.finishing.value)
-        abandoned.endPuzzle()
-        failed.finishAsLoss(LossReason.RULE_FAILURE)
+        controller.endPuzzle()
 
-        assertEquals(FinishKind.Abandoned, abandoned.finishing.value)
-        assertEquals(FinishKind.Loss, failed.finishing.value)
+        assertEquals(FinishKind.Abandoned, controller.finishing.value)
+    }
+
+    @Test
+    fun `a rule failure announces a loss`() = runTest {
+        val controller = PuzzleSessionController(
+            backgroundScope, FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), FakePuzzleAdapter(),
+            animationsEnabled = { true },
+            isAppForeground = { false },
+        )
+        controller.start(Difficulty.EASY, resume = false)
+        runCurrent()
+
+        controller.finishAsLoss(LossReason.RULE_FAILURE)
+
+        assertEquals(FinishKind.Loss, controller.finishing.value)
     }
 
     @Test
@@ -859,40 +866,52 @@ class PuzzleSessionControllerTest {
         assertEquals(listOf(FakeJourneyStore.Win("s1", signals, 5, 95)), journeyStore.wins)
     }
 
+    private fun TestScope.journeyController(history: FakeHistoryStore, journeyStore: FakeJourneyStore) = PuzzleSessionController(
+        backgroundScope, FakeSessionStore(), FakeStatsStore(), history, FakePuzzleAdapter(),
+        journeyStore = journeyStore,
+        isAppForeground = { false },
+        animationsEnabled = { false },
+    )
+
     @Test
-    fun `journey loss records a loss and abandoning records an abandon`() = runTest {
+    fun `a journey loss records the stop as lost after its history entry`() = runTest {
         val history = FakeHistoryStore()
         val journeyStore = FakeJourneyStore(history)
-        val lost = PuzzleSessionController(
-            backgroundScope, FakeSessionStore(), FakeStatsStore(), history, FakePuzzleAdapter(),
-            journeyStore = journeyStore,
-            isAppForeground = { false },
-            animationsEnabled = { false },
-        )
-        lost.start(Difficulty.HARD, resume = false, journey = journeyRequest)
-        runCurrent()
-        lost.finishAsLoss(LossReason.RULE_FAILURE)
+        val controller = journeyController(history, journeyStore)
+        controller.start(Difficulty.HARD, resume = false, journey = journeyRequest)
         runCurrent()
 
-        assertEquals(listOf("s1"), journeyStore.losses)
-        assertEquals(listOf(1), journeyStore.historySizeAtLoss)
-
-        val abandoned = PuzzleSessionController(
-            backgroundScope, FakeSessionStore(), FakeStatsStore(), history, FakePuzzleAdapter(),
-            journeyStore = journeyStore,
-            isAppForeground = { false },
-            animationsEnabled = { false },
-        )
-        abandoned.start(Difficulty.HARD, resume = false, journey = journeyRequest)
-        runCurrent()
-        abandoned.endPuzzle()
+        controller.finishAsLoss(LossReason.RULE_FAILURE)
         runCurrent()
 
-        assertEquals(listOf("s1"), journeyStore.losses)
-        assertEquals(listOf("s1"), journeyStore.abandons)
-        assertTrue(journeyStore.wins.isEmpty())
-        assertEquals(listOf("s1", "s1"), history.appended.map { it.journeyStop })
-        assertEquals(listOf(null, null), history.appended.map { it.journeyStars })
+        assertEquals(listOf("s1") to listOf(1), journeyStore.losses to journeyStore.historySizeAtLoss)
+    }
+
+    @Test
+    fun `abandoning a journey stop records an abandon, not a loss or win`() = runTest {
+        val history = FakeHistoryStore()
+        val journeyStore = FakeJourneyStore(history)
+        val controller = journeyController(history, journeyStore)
+        controller.start(Difficulty.HARD, resume = false, journey = journeyRequest)
+        runCurrent()
+
+        controller.endPuzzle()
+        runCurrent()
+
+        assertEquals(Triple(listOf("s1"), emptyList<String>(), emptyList<FakeJourneyStore.Win>()), Triple(journeyStore.abandons, journeyStore.losses, journeyStore.wins))
+    }
+
+    @Test
+    fun `a lost journey stop goes into history without stars`() = runTest {
+        val history = FakeHistoryStore()
+        val controller = journeyController(history, FakeJourneyStore(history))
+        controller.start(Difficulty.HARD, resume = false, journey = journeyRequest)
+        runCurrent()
+
+        controller.finishAsLoss(LossReason.RULE_FAILURE)
+        runCurrent()
+
+        assertEquals(listOf("s1" to null), history.appended.map { it.journeyStop to it.journeyStars })
     }
 
     @Test

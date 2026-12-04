@@ -6,8 +6,8 @@ import com.quietgrid.shared.resources.blockfill_endless_label
 import com.quietgrid.shared.resources.blockfill_multiplier_value
 import com.quietgrid.shared.resources.minesweeper_endless_label
 import com.quietgrid.shared.resources.minesweeper_endless_stats_best_ring
+import kotlin.test.assertNull
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Test
 
 class EndlessModeCopyTest {

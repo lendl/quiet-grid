@@ -1,8 +1,8 @@
 package com.quietgrid.app.games.whodidit
 
 import androidx.compose.ui.unit.dp
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class WhoDidItLayoutTest {
@@ -17,10 +17,10 @@ class WhoDidItLayoutTest {
                     for (height in 40..1400 step 41) {
                         val m = whoDidItGridMetrics(width, height, density, size, groups, groups)
                         val label = "size=$size groups=$groups density=$density ${width}x$height -> $m"
-                        assertTrue(label, m.cell >= 0)
-                        assertTrue(label, m.rowLabelWidth + groups * (m.gap + size * m.cell) <= width)
-                        assertTrue(label, m.columnLabelHeight + groups * (m.gap + size * m.cell) <= height)
-                        if (width >= 300 && height >= 160) assertTrue(label, m.cell > 0)
+                        assertTrue(m.cell >= 0, label)
+                        assertTrue(m.rowLabelWidth + groups * (m.gap + size * m.cell) <= width, label)
+                        assertTrue(m.columnLabelHeight + groups * (m.gap + size * m.cell) <= height, label)
+                        if (width >= 300 && height >= 160) assertTrue(m.cell > 0, label)
                     }
                 }
             }
@@ -46,9 +46,9 @@ class WhoDidItLayoutTest {
         for (available in 60..1200 step 7) {
             val total = available.dp
             val panel = whoDidItPanelHeight(total)
-            assertTrue("$total -> $panel", panel <= 190.dp)
-            assertTrue("$total -> $panel", panel <= total * 0.45f)
-            if (total >= 267.dp) assertTrue("$total -> $panel", panel >= 120.dp)
+            assertTrue(panel <= 190.dp, "$total -> $panel")
+            assertTrue(panel <= total * 0.45f, "$total -> $panel")
+            if (total >= 267.dp) assertTrue(panel >= 120.dp, "$total -> $panel")
         }
         assertEquals(190.dp, whoDidItPanelHeight(700.dp))
     }

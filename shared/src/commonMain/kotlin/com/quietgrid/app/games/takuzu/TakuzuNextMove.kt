@@ -10,6 +10,7 @@ import com.quietgrid.engine.takuzu.findEliminateFilledLinesRowMove
 import com.quietgrid.engine.takuzu.findPairMoveInLine
 import com.quietgrid.engine.takuzu.getColumn
 import com.quietgrid.engine.takuzu.otherValue
+import kotlin.random.Random
 
 enum class TakuzuLineKind { ROW, COLUMN }
 
@@ -363,13 +364,13 @@ private fun buildEliminateFilledLinesHint(
 private fun getTakuzuProgressHint(board: TakuzuGrid): TakuzuNextMoveHint? =
     findPairs(board) ?: avoidTrios(board) ?: completeLines(board) ?: eliminateFilledLines(board)
 
-private fun revealFromSolution(board: TakuzuGrid, solution: TakuzuGrid): TakuzuNextMoveHint.RevealFromSolution? {
+private fun revealFromSolution(board: TakuzuGrid, solution: TakuzuGrid, random: Random): TakuzuNextMoveHint.RevealFromSolution? {
     val emptyCells = board.indices.flatMap { row -> board[row].indices.filter { col -> board[row][col] == null }.map { col -> row to col } }
     if (emptyCells.isEmpty()) return null
-    val (row, col) = emptyCells.random()
+    val (row, col) = emptyCells.random(random)
     val value = solution[row][col]!!
     return TakuzuNextMoveHint.RevealFromSolution(row, col, value, listOf(Triple(row, col, value)), listOf(row), listOf(col))
 }
 
-fun getTakuzuNextMoveHint(board: TakuzuGrid, solution: TakuzuGrid): TakuzuNextMoveHint =
-    getTakuzuRecoveryHint(board) ?: getTakuzuProgressHint(board) ?: revealFromSolution(board, solution) ?: TakuzuNextMoveHint.Paused
+fun getTakuzuNextMoveHint(board: TakuzuGrid, solution: TakuzuGrid, random: Random = Random.Default): TakuzuNextMoveHint =
+    getTakuzuRecoveryHint(board) ?: getTakuzuProgressHint(board) ?: revealFromSolution(board, solution, random) ?: TakuzuNextMoveHint.Paused

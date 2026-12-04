@@ -25,9 +25,8 @@ class NonogramDifficultyTest {
         )
         val rowClues = solution.map { buildNonogramClues(it) }
         val colClues = (0 until 5).map { c -> buildNonogramClues(solution.map { it[c] }) }
-        val metrics = analyzeNonogramDifficulty(rowClues, colClues, solution)
-        assertNotNull(metrics)
-        assertEquals(15, metrics!!.filledCells)
+        val metrics = assertNotNull(analyzeNonogramDifficulty(rowClues, colClues, solution))
+        assertEquals(15, metrics.filledCells)
     }
 
     @Test
@@ -95,10 +94,6 @@ class NonogramDifficultyTest {
         assertEquals(Difficulty.EASY, classifyNonogramDifficulty(10, 10, metricsWith(NonogramLineTier.FREEBIE, chainDepth = 0, signatures = 0)))
     }
 
-    // Chain depth/signature thresholds now scale with board size (chainDepthUnit/signatureUnit
-    // in NonogramDifficulty.kt) instead of being flat constants. 5x5 gives the simplest whole
-    // numbers to test boundaries with: depthUnit=max(1,25/10)=2, sigUnit=max(2,10/5)=2.
-
     @Test
     fun `shallow chain depth within one board-scaled unit is easy with few technique signatures medium with more variety`() {
         assertEquals(Difficulty.EASY, classifyNonogramDifficulty(5, 5, metricsWith(NonogramLineTier.DEPENDENT, chainDepth = 2, signatures = 1)))
@@ -114,9 +109,7 @@ class NonogramDifficultyTest {
 
     @Test
     fun `very deep chain beyond two board-scaled units is hard on a narrow board and expert on a wide enough one`() {
-        // 10x5: depthUnit=5, hardDepthCeiling=10, shortSide=5 (<10) so it can never reach expert via depth alone.
         assertEquals(Difficulty.HARD, classifyNonogramDifficulty(10, 5, metricsWith(NonogramLineTier.DEPENDENT, chainDepth = 25, signatures = 10)))
-        // 10x10: depthUnit=10, hardDepthCeiling=20, shortSide=10 (>=10) so a sufficiently deep chain reaches expert.
         assertEquals(Difficulty.EXPERT, classifyNonogramDifficulty(10, 10, metricsWith(NonogramLineTier.DEPENDENT, chainDepth = 25, signatures = 10)))
     }
 
@@ -141,9 +134,8 @@ class NonogramDifficultyTest {
         )
         val rowClues = solution.map { buildNonogramClues(it) }
         val colClues = (0 until 5).map { c -> buildNonogramClues(solution.map { it[c] }) }
-        val metrics = analyzeNonogramDifficulty(rowClues, colClues, solution)
-        assertNotNull(metrics)
-        assertEquals(NonogramLineTier.PROBING, metrics!!.hardestLineTier)
+        val metrics = assertNotNull(analyzeNonogramDifficulty(rowClues, colClues, solution))
+        assertEquals(NonogramLineTier.PROBING, metrics.hardestLineTier)
         assertEquals(1, metrics.hardestTierRepeats)
         assertEquals(Difficulty.EXPERT, classifyNonogramDifficulty(10, 5, metrics))
     }
@@ -223,24 +215,14 @@ class NonogramDifficultyTest {
 
     @Test
     fun `two solid rectangles are junk by duplicate-trick-ratio even though the trace does chain a little`() {
-        // The exact 10x10 shape traced by hand during the difficulty redesign investigation:
-        // two solid rectangles, each edge solved via the identical "flanking zero-clue lines
-        // already eliminated the rest" deduction, repeated 18 times under the old repeat-count
-        // metric. The corrected trace does find a real (if narrow) cross-axis chain - one column
-        // needs several rows resolved first, and those rows in turn get finished off using that
-        // column - reaching depth 4. But distinctTechniqueSignatures stays tiny (a handful of
-        // distinct clues) against a much larger real-step count, so duplicateTrickRatio still
-        // correctly flags this as junk: whatever the exact chain depth, it's the same few tricks
-        // copy-pasted across a symmetric shape, not genuine variety.
         val blockA = listOf(false, true, true, true, false, false, false, false, false, false)
         val blockB = listOf(false, false, false, false, false, true, true, true, true, false)
         val blank = List(10) { false }
         val solution = listOf(blockA, blockA, blockA, blank, blockB, blockB, blockB, blockB, blockB, blank)
         val rowClues = solution.map { buildNonogramClues(it) }
         val colClues = (0 until 10).map { c -> buildNonogramClues(solution.map { it[c] }) }
-        val metrics = analyzeNonogramDifficulty(rowClues, colClues, solution)
-        assertNotNull(metrics)
-        assertTrue(metrics.maxChainDepth <= 4, "expected a shallow chain, got depth ${metrics!!.maxChainDepth}")
+        val metrics = assertNotNull(analyzeNonogramDifficulty(rowClues, colClues, solution))
+        assertTrue(metrics.maxChainDepth <= 4, "expected a shallow chain, got depth ${metrics.maxChainDepth}")
         assertTrue(metrics.duplicateTrickRatio > 0.5, "expected high duplication, got ${metrics.duplicateTrickRatio}")
         val difficulty = classifyNonogramDifficulty(10, 10, metrics)
         assertEquals(true, isDegenerateNonogramPuzzle(10, 10, difficulty, metrics))

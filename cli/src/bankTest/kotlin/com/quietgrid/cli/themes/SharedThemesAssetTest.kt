@@ -1,7 +1,7 @@
 package com.quietgrid.cli.themes
 
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SharedThemesAssetTest {
@@ -31,7 +31,7 @@ class SharedThemesAssetTest {
         themes.forEach { (locale, list) ->
             list.forEach { theme ->
                 theme.words.forEach { word ->
-                    assertTrue("$locale/${theme.themeId}: '$word'", pattern.matches(word))
+                    assertTrue(pattern.matches(word), "$locale/${theme.themeId}: '$word'")
                 }
             }
         }
@@ -51,7 +51,7 @@ class SharedThemesAssetTest {
     fun `every theme has at least 80 words`() {
         themes.forEach { (locale, list) ->
             list.forEach { theme ->
-                assertTrue("$locale/${theme.themeId} has only ${theme.words.size}", theme.words.size >= 80)
+                assertTrue(theme.words.size >= 80, "$locale/${theme.themeId} has only ${theme.words.size}")
             }
         }
     }

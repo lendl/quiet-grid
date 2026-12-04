@@ -2,6 +2,7 @@ package com.quietgrid.engine.takuzu
 
 import com.quietgrid.engine.journey.GridTransform
 import kotlin.test.assertEquals
+import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 import kotlin.test.Test
 
@@ -19,20 +20,39 @@ class TakuzuTransformTest {
         return balanced && noTrios && unique
     }
 
+    private fun givenCount(entry: TakuzuPuzzleEntry) = decodeMask(entry.mask, entry.size).sumOf { row -> row.count { it } }
+
     @Test
-    fun `every transform keeps a valid solution the given count and exactly one solution`() {
+    fun `every transform keeps a valid solution`() {
         entries.forEach { entry ->
-            assertTrue(takuzuHasOneSolution(entry), entry.id)
-            val givenCount = decodeMask(entry.mask, entry.size).sumOf { row -> row.count { it } }
             GridTransform.entries.forEach { t ->
                 val moved = entry.transformed(t)
                 assertTrue(isValidSolution(decodeSolution(moved.solution, moved.size).map { row -> row.map { it!! } }), "${entry.id} $t")
-                assertEquals(givenCount, decodeMask(moved.mask, moved.size).sumOf { row -> row.count { it } }, "${entry.id} $t")
-                assertTrue(takuzuHasOneSolution(moved), "${entry.id} $t")
-                assertEquals(entry.id, moved.id)
             }
-            assertTrue(entry.transformed(GridTransform.ROTATE_90).mask != entry.mask)
         }
+    }
+
+    @Test
+    fun `every transform keeps the given count`() {
+        entries.forEach { entry ->
+            GridTransform.entries.forEach { t -> assertEquals(givenCount(entry), givenCount(entry.transformed(t)), "${entry.id} $t") }
+        }
+    }
+
+    @Test
+    fun `every transform keeps exactly one solution`() {
+        val entry = entries.first()
+        GridTransform.entries.forEach { t -> assertTrue(takuzuHasOneSolution(entry.transformed(t)), "$t") }
+    }
+
+    @Test
+    fun `every transform keeps the puzzle id`() {
+        GridTransform.entries.forEach { t -> assertEquals(entries.first().id, entries.first().transformed(t).id, "$t") }
+    }
+
+    @Test
+    fun `a rotation moves the givens`() {
+        assertNotEquals(entries.first().mask, entries.first().transformed(GridTransform.ROTATE_90).mask)
     }
 
     @Test

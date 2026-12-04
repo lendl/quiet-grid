@@ -1,8 +1,9 @@
 package com.quietgrid.app.games.blockfill
 
 import kotlin.random.Random
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
+import org.junit.Assert.assertNotEquals
 import org.junit.Test
 
 class BlockFillEndlessDealerTest {
@@ -16,13 +17,7 @@ class BlockFillEndlessDealerTest {
 
     @Test
     fun `no steering inside the calm window`() {
-        for (seed in 1..10) {
-            assertEquals(
-                "seed $seed",
-                drawTray(endlessLevelFor(1).rules, stack, random = Random(seed)),
-                drawEndlessTray(stack, 1, 10, Random(seed)),
-            )
-        }
+        assertEquals(drawTray(endlessLevelFor(1).rules, stack, random = Random(1)), drawEndlessTray(stack, 1, 10, Random(1)))
     }
 
     @Test
@@ -35,34 +30,40 @@ class BlockFillEndlessDealerTest {
                 clearFullLines(placePieceAt(board, piece.cells, row, col, piece.family)).second > 0
             }
         }
-        assertTrue(completesLine)
-        assertEquals(3, dealt.size)
+        assertTrue(completesLine, "${dealt.map { it.shapeId }}")
     }
 
     @Test
-    fun `steering only hands out a single when it finishes a line`() {
-        for (seed in 1..20) {
-            val dealt = drawEndlessTray(stack, 1, Random(seed), steer = true).filterNotNull()
-            assertTrue("seed $seed dealt ${dealt.map { it.shapeId }}", dealt.none { it.family == BlockFillShapeFamily.SINGLE })
-        }
+    fun `steering deals a full set of three`() {
+        var board = createEmptyBoard()
+        for (col in 0 until BLOCKFILL_BOARD_SIZE - 1) board = placePieceAt(board, listOf(0 to 0), 0, col, BlockFillShapeFamily.STONE)
+        assertEquals(3, drawEndlessTray(board, 1, Random(1), steer = true).filterNotNull().size)
+    }
+
+    @Test
+    fun `steering hands out no single when no line is one cell short`() {
+        val dealt = drawEndlessTray(stack, 1, Random(1), steer = true).filterNotNull()
+        assertTrue(dealt.none { it.family == BlockFillShapeFamily.SINGLE }, "dealt ${dealt.map { it.shapeId }}")
+    }
+
+    @Test
+    fun `steering hands out a single when it finishes a line`() {
         var gap = createEmptyBoard()
         for (col in 0 until BLOCKFILL_BOARD_SIZE - 1) gap = placePieceAt(gap, listOf(0 to 0), 0, col, BlockFillShapeFamily.STONE)
         val dealt = drawEndlessTray(gap, 1, Random(1), steer = true).filterNotNull()
-        assertTrue("first helper should finish the row: ${dealt.map { it.shapeId }}", dealt.any { it.family == BlockFillShapeFamily.SINGLE })
+        assertTrue(dealt.any { it.family == BlockFillShapeFamily.SINGLE }, "first helper should finish the row: ${dealt.map { it.shapeId }}")
     }
 
     @Test
-    fun `steered sets are not always the same`() {
-        val sets = (1..20).map { seed -> drawEndlessTray(stack, 1, Random(seed), steer = true).filterNotNull().map { it.shapeId }.sorted() }.toSet()
-        assertTrue("only ${sets.size} distinct steered sets", sets.size > 1)
+    fun `steered sets follow the random draw`() {
+        fun steered(seed: Int) = drawEndlessTray(stack, 1, Random(seed), steer = true).filterNotNull().map { it.shapeId }.sorted()
+        assertNotEquals(steered(1), steered(2))
     }
 
     @Test
     fun `steered sets respect the level guarantee`() {
-        for (seed in 1..10) {
-            val board = generateClutter(BlockFillClutterStyle.MIRROR, 16, Random(seed))
-            val dealt = drawEndlessTray(board, 9, Random(seed), steer = true).filterNotNull()
-            assertTrue("seed $seed", canPlaceAtLeast(board, dealt, 1))
-        }
+        val board = generateClutter(BlockFillClutterStyle.MIRROR, 16, Random(1))
+        val dealt = drawEndlessTray(board, 9, Random(1), steer = true).filterNotNull()
+        assertTrue(canPlaceAtLeast(board, dealt, 1), "${dealt.map { it.shapeId }}")
     }
 }

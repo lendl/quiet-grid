@@ -3,9 +3,9 @@ package com.quietgrid.app.games.circuit
 import androidx.compose.ui.graphics.Color
 import com.quietgrid.app.ui.theme.ResolvedTheme
 import com.quietgrid.app.ui.theme.colorSchemeFor
-import org.junit.Assert.assertTrue
-import org.junit.Test
 import kotlin.math.sqrt
+import kotlin.test.assertTrue
+import org.junit.Test
 
 class CircuitPaletteTest {
 
@@ -30,6 +30,6 @@ class CircuitPaletteTest {
             check(theme, "locked/tile", palette.lockedTile, palette.tile, 0.07f)
             check(theme, "hint/litWire", palette.hintTile, palette.litWire, 0.3f)
         }
-        assertTrue(failures.joinToString("\n"), failures.isEmpty())
+        assertTrue(failures.isEmpty(), failures.joinToString("\n"))
     }
 }

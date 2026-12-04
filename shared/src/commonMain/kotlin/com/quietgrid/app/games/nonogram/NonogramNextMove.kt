@@ -5,6 +5,7 @@ import com.quietgrid.engine.nonogram.NonogramGrid
 import com.quietgrid.engine.nonogram.NonogramLineAnalysis
 import com.quietgrid.engine.nonogram.analyzeLine
 import com.quietgrid.engine.nonogram.isNonogramLineComplete
+import kotlin.random.Random
 
 private data class LineCheck(
     val orientation: String,
@@ -90,15 +91,20 @@ private fun buildHintFromLine(line: LineCheck): NonogramNextMoveHint? {
     return null
 }
 
-private fun revealFromSolution(board: NonogramGrid, solution: List<List<Boolean>>): NonogramRevealFromSolution? {
+private fun revealFromSolution(board: NonogramGrid, solution: List<List<Boolean>>, random: Random): NonogramRevealFromSolution? {
     val openCells = board.indices.flatMap { row -> board[row].indices.filter { col -> board[row][col] == null }.map { col -> row to col } }
     if (openCells.isEmpty()) return null
-    val (row, col) = openCells.random()
+    val (row, col) = openCells.random(random)
     val value = if (solution[row][col]) 1 else 0
     return NonogramRevealFromSolution(row, col, value, listOf(NonogramNextMoveTarget(row, col, value)), "row", row)
 }
 
-fun getNonogramNextMoveHint(puzzle: NonogramPuzzle, board: NonogramGrid, solution: List<List<Boolean>>): NonogramNextMoveHint? {
+fun getNonogramNextMoveHint(
+    puzzle: NonogramPuzzle,
+    board: NonogramGrid,
+    solution: List<List<Boolean>>,
+    random: Random = Random.Default,
+): NonogramNextMoveHint? {
     val rows = puzzle.rowClues.mapIndexed { rowIndex, clues -> buildLineCheck(board, clues, "row", rowIndex) }
     val cols = puzzle.colClues.mapIndexed { colIndex, clues -> buildLineCheck(board, clues, "col", colIndex) }
     val invalidLine = (rows + cols).firstOrNull { it.analysis == null }
@@ -111,5 +117,5 @@ fun getNonogramNextMoveHint(puzzle: NonogramPuzzle, board: NonogramGrid, solutio
         val hint = buildHintFromLine(line)
         if (hint != null) return hint
     }
-    return revealFromSolution(board, solution)
+    return revealFromSolution(board, solution, random)
 }

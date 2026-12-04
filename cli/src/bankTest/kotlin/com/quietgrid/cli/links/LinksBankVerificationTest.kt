@@ -6,12 +6,12 @@ import com.quietgrid.engine.links.LINKS_SIZE_BY_DIFFICULTY
 import com.quietgrid.engine.links.LinksPuzzleEntry
 import com.quietgrid.engine.links.countLinksSolutions
 import com.quietgrid.engine.links.isValidLinksSolution
+import java.io.File
+import kotlin.test.assertTrue
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
 
 class LinksBankVerificationTest {
     private val bank: List<LinksPuzzleEntry> = Json { ignoreUnknownKeys = true }
@@ -21,8 +21,8 @@ class LinksBankVerificationTest {
     fun `every tier has at least 100 puzzles at its grid size`() {
         Difficulty.entries.forEach { difficulty ->
             val tier = bank.filter { it.difficulty == difficulty.key }
-            assertTrue(difficulty.key, tier.size >= 100)
-            assertTrue(difficulty.key, tier.all { it.size == LINKS_SIZE_BY_DIFFICULTY.getValue(difficulty) })
+            assertTrue(tier.size >= 100, difficulty.key)
+            assertTrue(tier.all { it.size == LINKS_SIZE_BY_DIFFICULTY.getValue(difficulty) }, difficulty.key)
         }
     }
 
@@ -34,15 +34,15 @@ class LinksBankVerificationTest {
 
     @Test
     fun `every puzzle solves by logic at its own tier`() {
-        bank.forEach { entry -> assertTrue(entry.id, isLinksEntryAtTier(entry)) }
+        bank.forEach { entry -> assertTrue(isLinksEntryAtTier(entry), entry.id) }
     }
 
     @Test
     fun `every puzzle has one answer that matches its stored solution`() {
         bank.forEach { entry ->
-            assertTrue(entry.id, isValidLinksSolution(entry.size, entry.endpoints, entry.solution))
+            assertTrue(isValidLinksSolution(entry.size, entry.endpoints, entry.solution), entry.id)
             val count = countLinksSolutions(entry.size, entry.endpoints)
-            assertTrue(entry.id, count.exhausted)
+            assertTrue(count.exhausted, entry.id)
             assertEquals(entry.id, 1, count.solutions)
         }
     }

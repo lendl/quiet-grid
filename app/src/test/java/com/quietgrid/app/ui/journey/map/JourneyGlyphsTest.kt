@@ -4,9 +4,9 @@ import androidx.compose.ui.graphics.Color
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.ui.components.GlyphPaint
 import com.quietgrid.app.ui.components.flatGlyphColor
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class JourneyGlyphsTest {
@@ -29,7 +29,7 @@ class JourneyGlyphsTest {
         listOf(1, 2, 3, 99).forEach { seed ->
             val glyphs = journeyGlyphs(layout, seed)
             assertFalse(glyphs.any { it.gameId == GameId.SUDOKU })
-            glyphs.zipWithNext().forEach { (a, b) -> assertTrue("seed $seed", a.gameId != b.gameId) }
+            glyphs.zipWithNext().forEach { (a, b) -> assertTrue(a.gameId != b.gameId, "seed $seed") }
             assertTrue(glyphs.map { it.gameId }.toSet().size > 4)
         }
     }
@@ -41,7 +41,7 @@ class JourneyGlyphsTest {
             journeyGlyphs(wide, 5).forEach { glyph ->
                 val half = glyph.size / 2
                 val bounds = SceneBounds(glyph.x - half, glyph.y - half, glyph.x + half, glyph.y + half)
-                assertTrue("width $width $glyph", wide.distanceToRoad(bounds) >= JOURNEY_SCENE_ROAD_CLEARANCE)
+                assertTrue(wide.distanceToRoad(bounds) >= JOURNEY_SCENE_ROAD_CLEARANCE, "width $width $glyph")
             }
         }
     }
@@ -59,7 +59,7 @@ class JourneyGlyphsTest {
         GlyphPaint.entries.filter { it != GlyphPaint.CUTOUT }.forEach { paint ->
             val colour = flatGlyphColor(paint, ink)!!
             assertEquals(paint.name, ink.copy(alpha = 1f), colour.copy(alpha = 1f))
-            assertTrue(paint.name, colour.alpha <= ink.alpha)
+            assertTrue(colour.alpha <= ink.alpha, paint.name)
         }
     }
 }

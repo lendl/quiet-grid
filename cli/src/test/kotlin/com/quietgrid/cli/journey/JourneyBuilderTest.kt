@@ -4,12 +4,12 @@ import com.quietgrid.engine.journey.GridTransform
 import com.quietgrid.engine.journey.JourneyChapter
 import com.quietgrid.engine.journey.JourneyFile
 import com.quietgrid.engine.journey.JourneyStop
+import kotlin.test.assertTrue
+import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertThrows
-import org.junit.Assert.assertTrue
 import org.junit.Test
-import kotlinx.serialization.json.Json
 
 class JourneyBuilderTest {
     private val target = JourneyTargetSeconds(100, 1000)

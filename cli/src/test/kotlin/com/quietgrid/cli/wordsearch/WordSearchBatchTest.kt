@@ -4,10 +4,10 @@ import com.quietgrid.engine.core.Difficulty
 import com.quietgrid.engine.wordsearch.WSCellRef
 import com.quietgrid.engine.wordsearch.WSHiddenWord
 import com.quietgrid.engine.wordsearch.WordSearchPuzzleEntry
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
-import org.junit.Test
 import kotlin.random.Random
+import kotlin.test.assertTrue
+import org.junit.Assert.assertEquals
+import org.junit.Test
 
 class WordSearchBatchTest {
     private fun entry(id: String, locale: String, themeId: String) = WordSearchPuzzleEntry(
@@ -40,7 +40,7 @@ class WordSearchBatchTest {
             Difficulty.EASY, "en", mapOf("animals" to 2, "food" to 1), threads = 1, maxAttempts = 300, themes = TEST_THEMES, random = Random(1),
         )
         assertEquals(mapOf("animals" to 2, "food" to 1), entries.groupingBy { it.themeId }.eachCount())
-        assertTrue("entries outside en easy", entries.all { it.locale == "en" && it.difficulty == Difficulty.EASY.key })
+        assertTrue(entries.all { it.locale == "en" && it.difficulty == Difficulty.EASY.key }, "entries outside en easy")
     }
 
     @Test
@@ -57,6 +57,6 @@ class WordSearchBatchTest {
             }
         }
         assertEquals(2, entries.size)
-        assertTrue("a rejected entry was kept", entries.none { it.id in rejected })
+        assertTrue(entries.none { it.id in rejected }, "a rejected entry was kept")
     }
 }

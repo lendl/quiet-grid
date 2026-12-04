@@ -2,11 +2,11 @@ package com.quietgrid.app.ui.theme
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
-import org.junit.Test
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.test.assertTrue
+import org.junit.Assert.assertEquals
+import org.junit.Test
 
 class CelebrationGoldTest {
     private fun contrast(a: Color, b: Color): Float {
@@ -25,7 +25,7 @@ class CelebrationGoldTest {
         ResolvedTheme.entries.forEach { theme ->
             val gold = goldFor(theme)
             val ratio = contrast(gold.gold, gold.onGold)
-            assertTrue("$theme contrast $ratio", ratio >= 4.5f)
+            assertTrue(ratio >= 4.5f, "$theme contrast $ratio")
         }
     }
 

@@ -3,11 +3,11 @@ package com.quietgrid.cli.sudoku
 import com.quietgrid.cli.readPuzzleEntries
 import com.quietgrid.cli.writePuzzleEntries
 import com.quietgrid.engine.sudoku.SudokuPuzzleEntry
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
-import org.junit.Test
 import java.io.File
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import org.junit.Assert.assertEquals
+import org.junit.Test
 
 class SudokuRegradeTest {
     private val nakedSinglesOnly = ".64..8..98.127.64...24635.818659....295....614....1.5.5289.71...13.2.4..7..3162.5"

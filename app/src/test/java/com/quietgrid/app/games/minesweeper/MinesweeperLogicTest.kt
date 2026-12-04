@@ -1,9 +1,9 @@
 package com.quietgrid.app.games.minesweeper
 
 import com.quietgrid.app.core.Difficulty
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MinesweeperLogicTest {
@@ -72,26 +72,26 @@ class MinesweeperLogicTest {
 
     @Test
     fun `in reveal mode a tap on a hidden cell reveals it`() {
-        assertFalse("tap should reveal", minesweeperPressFlags(MinesweeperInputMode.REVEAL, longPress = false, revealed = false))
+        assertFalse(minesweeperPressFlags(MinesweeperInputMode.REVEAL, longPress = false, revealed = false), "tap should reveal")
     }
 
     @Test
     fun `in reveal mode a long press on a hidden cell flags it`() {
-        assertTrue("long press should flag", minesweeperPressFlags(MinesweeperInputMode.REVEAL, longPress = true, revealed = false))
+        assertTrue(minesweeperPressFlags(MinesweeperInputMode.REVEAL, longPress = true, revealed = false), "long press should flag")
     }
 
     @Test
     fun `in flag mode a tap on a hidden cell flags it`() {
-        assertTrue("tap should flag", minesweeperPressFlags(MinesweeperInputMode.FLAG, longPress = false, revealed = false))
+        assertTrue(minesweeperPressFlags(MinesweeperInputMode.FLAG, longPress = false, revealed = false), "tap should flag")
     }
 
     @Test
     fun `in flag mode a long press on a hidden cell reveals it`() {
-        assertFalse("long press should reveal", minesweeperPressFlags(MinesweeperInputMode.FLAG, longPress = true, revealed = false))
+        assertFalse(minesweeperPressFlags(MinesweeperInputMode.FLAG, longPress = true, revealed = false), "long press should reveal")
     }
 
     @Test
     fun `in flag mode a tap on a revealed number goes to the reveal path so it can chord`() {
-        assertFalse("tap on a revealed number should chord", minesweeperPressFlags(MinesweeperInputMode.FLAG, longPress = false, revealed = true))
+        assertFalse(minesweeperPressFlags(MinesweeperInputMode.FLAG, longPress = false, revealed = true), "tap on a revealed number should chord")
     }
 }

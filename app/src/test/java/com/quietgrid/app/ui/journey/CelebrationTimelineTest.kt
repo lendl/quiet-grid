@@ -1,17 +1,25 @@
 package com.quietgrid.app.ui.journey
 
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class CelebrationTimelineTest {
     private val timeline = CelebrationTimeline(chapterLightMs(12))
 
     @Test
-    fun `the light run takes a short step per stop within fixed bounds`() {
-        assertEquals(1800L, chapterLightMs(12))
+    fun `a chapter with more stops takes longer to light`() {
+        assertTrue(chapterLightMs(12) > chapterLightMs(6))
+    }
+
+    @Test
+    fun `a short chapter lights for the minimum time`() {
         assertEquals(CELEBRATION_MIN_LIGHT_MS, chapterLightMs(3))
+    }
+
+    @Test
+    fun `a long chapter lights for the maximum time`() {
         assertEquals(CELEBRATION_MAX_LIGHT_MS, chapterLightMs(60))
     }
 

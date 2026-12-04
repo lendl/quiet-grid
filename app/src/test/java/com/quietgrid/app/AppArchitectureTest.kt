@@ -3,8 +3,8 @@ package com.quietgrid.app
 import com.lemonappdev.konsist.api.Konsist
 import com.lemonappdev.konsist.api.container.KoScope
 import com.lemonappdev.konsist.api.declaration.KoFileDeclaration
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AppArchitectureTest {
@@ -95,8 +95,8 @@ class AppArchitectureTest {
     fun `movable code uses no Android-only API beyond the known list`() {
         val sharedCommonFiles = sharedCommonScope.files
         assertTrue(
-            "Expected the moved app code in shared/src/commonMain: at least $minSharedCommonFiles files, found ${sharedCommonFiles.size}",
             sharedCommonFiles.size >= minSharedCommonFiles,
+            "Expected the moved app code in shared/src/commonMain: at least $minSharedCommonFiles files, found ${sharedCommonFiles.size}",
         )
         val expected = javaClass.getResourceAsStream("/movable-code-offenders.txt")!!
             .bufferedReader().readLines().filter { it.isNotBlank() }.toSet()

@@ -1,9 +1,8 @@
-// app/src/test/java/com/quietgrid/app/games/animaldoku/AnimalDokuModelsTest.kt
 package com.quietgrid.app.games.animaldoku
 
 import com.quietgrid.engine.animaldoku.AnimalDokuPuzzleEntry
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 private val TEST_PUZZLE = AnimalDokuPuzzleEntry(

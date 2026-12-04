@@ -1,15 +1,15 @@
 package com.quietgrid.app.data
 
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import kotlinx.datetime.LocalTime
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
-import kotlinx.datetime.LocalTime
 
 class SettingsRepositoryTest {
 
@@ -77,7 +77,7 @@ class SettingsRepositoryTest {
         GameToggle.entries.forEach { repository.setPlayDefault(it, false) }
 
         val settings = repository.settings.first()
-        GameToggle.entries.forEach { assertFalse(it.name, settings.toggleDefault(it)) }
+        GameToggle.entries.forEach { assertFalse(settings.toggleDefault(it), it.name) }
     }
 
     @Test
@@ -108,7 +108,7 @@ class SettingsRepositoryTest {
 
         val settings = SettingsRepository(dataStore, betaGamesOffered = false).settings.first()
 
-        assertFalse("beta games must read off when the platform does not offer them", settings.betaGamesEnabled)
+        assertFalse(settings.betaGamesEnabled, "beta games must read off when the platform does not offer them")
     }
 
     @Test

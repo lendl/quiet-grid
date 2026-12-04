@@ -17,17 +17,17 @@ import com.quietgrid.engine.whodidit.WhoDidItStatement
 import com.quietgrid.engine.whodidit.WhoDidItStep
 import com.quietgrid.engine.whodidit.WhoDidItTechnique
 import com.quietgrid.engine.whodidit.WhoDidItTrait
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.json.Json
 import org.jetbrains.compose.resources.StringArrayResource
 import org.jetbrains.compose.resources.getStringArray
 import org.jetbrains.compose.resources.getSystemResourceEnvironment
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
-import kotlinx.serialization.builtins.ListSerializer
-import kotlinx.serialization.json.Json
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -78,10 +78,10 @@ class WhoDidItTextTest {
     }
 
     private fun assertSentence(text: String) {
-        assertFalse(text, text.contains('%'))
+        assertFalse(text.contains('%'), text)
         assertTrue(text.isNotBlank())
-        assertTrue(text, text.first().isUpperCase())
-        assertTrue(text, text.endsWith("."))
+        assertTrue(text.first().isUpperCase(), text)
+        assertTrue(text.endsWith("."), text)
     }
 
     @Test
@@ -91,7 +91,7 @@ class WhoDidItTextTest {
             listOf(r.suspects, r.places, r.placePreps, r.items, r.motives).forEach {
                 assertEquals(theme.id, WHODIDIT_POOL_SIZE, array(it).size)
             }
-            array(r.placePreps).forEach { assertTrue("${theme.id}: $it", it in setOf("in", "on", "at")) }
+            array(r.placePreps).forEach { assertTrue(it in setOf("in", "on", "at"), "${theme.id}: $it") }
             assertEquals(theme.caseCount, r.cases.size)
         }
     }
@@ -101,7 +101,7 @@ class WhoDidItTextTest {
         WHODIDIT_THEMES.forEach { theme ->
             val r = WHODIDIT_THEME_RES.getValue(theme.id)
             listOf(r.suspects, r.places, r.items, r.motives).forEach { array ->
-                array(array).forEach { assertTrue("${theme.id}: $it", it.length <= 10) }
+                array(array).forEach { assertTrue(it.length <= 10, "${theme.id}: $it") }
             }
         }
     }
@@ -122,9 +122,9 @@ class WhoDidItTextTest {
             p.clues.indices.forEach { assertSentence(text.clue(it)) }
             p.statements.indices.forEach {
                 val s = text.statement(it)
-                assertFalse(s, s.contains('%'))
-                assertTrue(s, s.endsWith(".\""))
-                assertTrue(s, s.contains(": \""))
+                assertFalse(s.contains('%'), s)
+                assertTrue(s.endsWith(".\""), s)
+                assertTrue(s.contains(": \""), s)
             }
         }
     }
@@ -189,8 +189,8 @@ class WhoDidItTextTest {
             )
             assertTrue(text.hintTitle(step).isNotBlank())
             val body = text.hintBody(step)
-            assertFalse(body, body.contains('%'))
-            assertTrue(body, body.contains("2, 5"))
+            assertFalse(body.contains('%'), body)
+            assertTrue(body.contains("2, 5"), body)
             val bare = text.hintBody(WhoDidItStep(technique, emptyList(), listOf(change)))
             assertEquals(res.getString(R.string.whodidit_hint_body_grid), bare)
         }
@@ -324,9 +324,9 @@ class WhoDidItTextTest {
                 p.statements.indices.forEach { add(text.statement(it)) }
             }
             rendered.forEach {
-                assertFalse("${p.id}: $it", it.contains('%'))
-                assertTrue("${p.id}: $it", it.isNotBlank())
-                assertTrue("${p.id}: $it", it.first().isUpperCase())
+                assertFalse(it.contains('%'), "${p.id}: $it")
+                assertTrue(it.isNotBlank(), "${p.id}: $it")
+                assertTrue(it.first().isUpperCase(), "${p.id}: $it")
             }
         }
     }

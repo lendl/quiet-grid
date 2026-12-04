@@ -1,8 +1,8 @@
 package com.quietgrid.app.games.guessbynumbers
 
 import androidx.compose.ui.unit.dp
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GuessByNumbersGridSizingTest {
@@ -20,7 +20,7 @@ class GuessByNumbersGridSizingTest {
         )
         val gridHeight = (tileSize + labelHeight) * GUESS_BY_NUMBERS_MAX_GUESSES +
             6.dp * (GUESS_BY_NUMBERS_MAX_GUESSES - 1)
-        assertTrue("grid $gridHeight exceeds $maxHeight", gridHeight <= maxHeight)
+        assertTrue(gridHeight <= maxHeight, "grid $gridHeight exceeds $maxHeight")
     }
 
     @Test

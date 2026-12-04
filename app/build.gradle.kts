@@ -2,10 +2,17 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.serialization")
     id("org.jetbrains.kotlin.plugin.compose")
+    id("org.jetbrains.kotlin.plugin.power-assert")
     id("com.android.compose.screenshot")
     id("jacoco")
     id("io.github.takahirom.roborazzi")
     id("androidx.baselineprofile")
+}
+
+@OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
+powerAssert {
+    functions.set(rootProject.extra["powerAssertFunctions"] as List<String>)
+    includedSourceSets.set(listOf("debugUnitTest"))
 }
 
 android {
@@ -266,6 +273,8 @@ dependencies {
     implementation("androidx.glance:glance-material3:1.2.0")
 
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.jetbrains.kotlin:kotlin-test-junit:2.4.21")
+    testImplementation("org.jetbrains.kotlin:kotlin-power-assert-runtime:2.4.21")
     testImplementation("androidx.glance:glance-appwidget-testing:1.2.0")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
     testImplementation("io.mockk:mockk:1.14.11")

@@ -3,9 +3,9 @@ package com.quietgrid.app.games.arrowescape
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.engine.arrowescape.ArrowEscapePieceData
 import com.quietgrid.engine.arrowescape.ArrowEscapePuzzleEntry
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 private fun twoPiecePuzzle() = ArrowEscapePuzzleEntry(

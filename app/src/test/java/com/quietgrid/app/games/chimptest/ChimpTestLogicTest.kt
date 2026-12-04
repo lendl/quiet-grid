@@ -1,9 +1,9 @@
 package com.quietgrid.app.games.chimptest
 
 import com.quietgrid.app.core.Difficulty
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 private fun cell(number: Int, row: Int, col: Int, hidden: Boolean = false) = ChimpTestCell(number, row, col, hidden)

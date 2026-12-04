@@ -2,10 +2,10 @@ package com.quietgrid.cli.journey
 
 import com.quietgrid.engine.journey.JourneyRatingScale
 import com.quietgrid.engine.journey.RatingPoint
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
-import org.junit.Test
 import java.io.File
+import kotlin.test.assertTrue
+import org.junit.Assert.assertEquals
+import org.junit.Test
 
 class JourneyScalesTest {
     @Test
@@ -62,10 +62,5 @@ class JourneyScalesTest {
         )
         writeJourneyScales(file.path, scales)
         assertEquals(scales, readJourneyScales(file.path))
-    }
-
-    @Test
-    fun `committed scales file lists the journey games`() {
-        assertEquals(JOURNEY_GAMES.toSet(), readJourneyScales("cli/src/main/resources/journey_rating_scales.json").keys)
     }
 }

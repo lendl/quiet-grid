@@ -4,19 +4,19 @@ import com.quietgrid.cli.GenerationState
 import com.quietgrid.engine.core.Difficulty
 import com.quietgrid.engine.nonogram.analyzeNonogramEntry
 import com.quietgrid.engine.nonogram.classifyNonogramDifficulty
+import kotlin.random.Random
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
-import kotlin.random.Random
 
 class NonogramGeneratorTest {
     @get:Rule
     val folder = TemporaryFolder()
 
     private fun assertSeededPuzzle(difficulty: Difficulty, rows: Int, cols: Int, seed: Int) {
-        assertTrue("${rows}x$cols is not a $difficulty size", (rows to cols) in nonogramSizesForDifficulty(difficulty))
+        assertTrue((rows to cols) in nonogramSizesForDifficulty(difficulty), "${rows}x$cols is not a $difficulty size")
         val state = GenerationState(folder.root.resolve("state.json").path)
         val entry = requireNotNull(
             generateRandomNonogramPuzzle(rows, cols, difficulty, "n", state, maxAttempts = 2000, random = Random(seed)),

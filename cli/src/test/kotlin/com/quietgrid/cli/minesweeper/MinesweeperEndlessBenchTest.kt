@@ -1,7 +1,7 @@
 package com.quietgrid.cli.minesweeper
 
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MinesweeperEndlessBenchTest {
@@ -11,7 +11,7 @@ class MinesweeperEndlessBenchTest {
         val report = runMinesweeperEndlessBench(sections = 40, runLength = 20, threads = 1, seed = 1)
 
         assertEquals(2, report.runs)
-        assertTrue("only ${report.sectionsCleared} sections cleared", report.sectionsCleared >= 40)
+        assertTrue(report.sectionsCleared >= 40, "only ${report.sectionsCleared} sections cleared")
     }
 
     @Test
@@ -44,6 +44,6 @@ class MinesweeperEndlessBenchTest {
             "levels 1-10",
             "levels 11-20: pass rate 0.250, last path 1",
             "p99",
-        ).forEach { line -> assertTrue("report lacks '$line':\n$text", text.contains(line)) }
+        ).forEach { line -> assertTrue(text.contains(line), "report lacks '$line':\n$text") }
     }
 }

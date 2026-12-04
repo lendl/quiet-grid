@@ -1,10 +1,10 @@
 package com.quietgrid.app.games.starbattle
 
 import com.quietgrid.engine.starbattle.StarBattlePuzzleEntry
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 private val TEST_PUZZLE_K1 = StarBattlePuzzleEntry(

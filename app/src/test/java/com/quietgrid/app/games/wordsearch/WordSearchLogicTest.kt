@@ -5,10 +5,10 @@ import com.quietgrid.engine.wordsearch.WSCellRef
 import com.quietgrid.engine.wordsearch.WSHiddenWord
 import com.quietgrid.engine.wordsearch.WSWordEntry
 import com.quietgrid.engine.wordsearch.WordSearchPuzzleEntry
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 private val puzzle = WordSearchPuzzleEntry(

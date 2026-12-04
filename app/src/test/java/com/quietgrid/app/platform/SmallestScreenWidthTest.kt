@@ -3,9 +3,9 @@ package com.quietgrid.app.platform
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import com.quietgrid.app.ui.play.isPhoneDevice
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -30,7 +30,7 @@ class SmallestScreenWidthTest {
     fun `an upright phone is a phone`() {
         val width = measuredWidth()
         assertEquals(411, width)
-        assertTrue("a ${width}dp smallest width should count as a phone", isPhoneDevice(width))
+        assertTrue(isPhoneDevice(width), "a ${width}dp smallest width should count as a phone")
     }
 
     @Test
@@ -38,6 +38,6 @@ class SmallestScreenWidthTest {
     fun `a landscape tablet is not a phone`() {
         val width = measuredWidth()
         assertEquals(800, width)
-        assertFalse("a ${width}dp smallest width should not count as a phone", isPhoneDevice(width))
+        assertFalse(isPhoneDevice(width), "a ${width}dp smallest width should not count as a phone")
     }
 }

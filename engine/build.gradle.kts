@@ -5,7 +5,13 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTargetWithSimulatorTes
 plugins {
     id("org.jetbrains.kotlin.multiplatform")
     id("org.jetbrains.kotlin.plugin.serialization")
+    id("org.jetbrains.kotlin.plugin.power-assert")
     id("jacoco")
+}
+
+@OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
+powerAssert {
+    functions.set(rootProject.extra["powerAssertFunctions"] as List<String>)
 }
 
 val iosTargetsEnabled = providers.gradleProperty("quietgrid.ios").orNull == "true"

@@ -7,17 +7,17 @@ import com.quietgrid.app.data.GamePreferenceOverrides
 import com.quietgrid.app.data.GameToggle
 import com.quietgrid.app.data.PlayRecord
 import com.quietgrid.app.data.ScreenRotation
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
-import org.junit.Test
+import kotlin.test.assertNull
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.minus
-import kotlinx.datetime.plus
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.minus
+import kotlinx.datetime.plus
 import kotlinx.datetime.toInstant
+import org.junit.Assert.assertEquals
+import org.junit.Test
 
 class QuietTipsTest {
 

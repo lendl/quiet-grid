@@ -3,7 +3,6 @@ package com.quietgrid.engine.sudoku
 import com.quietgrid.engine.journey.GridTransform
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
-import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import kotlin.test.Test
 
@@ -61,7 +60,7 @@ class SudokuTransformTest {
             val moved = classic.transformed(t)
             assertTrue(isValid(moved.solution), t.name)
             moved.givens.forEachIndexed { r, row -> row.forEachIndexed { c, v -> if (v != null) assertEquals(moved.solution[r][c], v, t.name) } }
-            assertNotNull(gradeSudoku(moved.givens), t.name)
+            assertEquals(gradeSudoku(classic.givens), gradeSudoku(moved.givens), t.name)
             assertEquals(classic.id, moved.id)
         }
     }

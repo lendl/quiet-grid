@@ -1,9 +1,9 @@
 package com.quietgrid.app.games.arrowescape
 
 import com.quietgrid.app.core.Difficulty
+import kotlin.test.assertNull
 import okio.Buffer
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Test
 
 private const val BANK = """[

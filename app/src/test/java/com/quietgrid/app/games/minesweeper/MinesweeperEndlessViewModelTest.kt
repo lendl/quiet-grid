@@ -21,6 +21,11 @@ import com.quietgrid.engine.minesweeper.endless.revealEndlessCell
 import com.quietgrid.engine.minesweeper.endless.section
 import com.quietgrid.engine.minesweeper.endless.sideNeighbors
 import com.quietgrid.engine.minesweeper.endless.startEndlessRun
+import kotlin.random.Random
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -30,13 +35,8 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
-import kotlin.random.Random
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class MinesweeperEndlessViewModelTest {
@@ -83,73 +83,50 @@ class MinesweeperEndlessViewModelTest {
     }
 
     private fun worldWithOpenMine(): Pair<EndlessWorld, WorldCell> {
-        var seed = 1
-        while (true) {
-            val world = startEndlessRun(WorldCell(4, 4), Random(seed)).world
-            val mine = world.sections.values.filter { it.state == SectionState.OPEN }
-                .flatMap { it.pos.cells() }
-                .firstOrNull { world.mineAt(it) == true && world.cellStateAt(it) == EndlessCellState.HIDDEN }
-            if (mine != null) return world to mine
-            seed++
-        }
+        val world = startEndlessRun(WorldCell(4, 4), Random(1)).world
+        val mine = world.sections.values.filter { it.state == SectionState.OPEN }
+            .flatMap { it.pos.cells() }
+            .first { world.mineAt(it) == true && world.cellStateAt(it) == EndlessCellState.HIDDEN }
+        return world to mine
     }
 
     private data class WrongChord(val world: EndlessWorld, val number: WorldCell, val wrongFlags: List<WorldCell>, val mines: List<WorldCell>)
 
     private fun worldWithWrongChord(): WrongChord {
-        for (seed in 1..200) {
-            val world = startEndlessRun(WorldCell(4, 4), Random(seed)).world
-            for (open in world.sections.values.filter { it.state == SectionState.OPEN }) {
-                for (cell in open.pos.cells()) {
-                    if (world.cellStateAt(cell) != EndlessCellState.REVEALED) continue
-                    val number = world.numberAt(cell)
-                    val hidden = cell.neighbors().filter {
-                        world.cellStateAt(it) == EndlessCellState.HIDDEN && world.stateOf(it.section) != SectionState.UNBUILT
-                    }
-                    val mines = hidden.filter { world.mineAt(it) == true }
-                    val flaggable = hidden.filter { world.mineAt(it) == false && world.stateOf(it.section) == SectionState.OPEN }
-                    if (mines.size >= 2 && mines.size == number && flaggable.size >= number) {
-                        return WrongChord(world, cell, flaggable.take(number), mines)
-                    }
-                }
+        val world = startEndlessRun(WorldCell(4, 4), Random(1)).world
+        val revealed = world.sections.values.filter { it.state == SectionState.OPEN }
+            .flatMap { it.pos.cells() }
+            .filter { world.cellStateAt(it) == EndlessCellState.REVEALED }
+        return revealed.firstNotNullOf { cell ->
+            val number = world.numberAt(cell)
+            val hidden = cell.neighbors().filter {
+                world.cellStateAt(it) == EndlessCellState.HIDDEN && world.stateOf(it.section) != SectionState.UNBUILT
             }
+            val mines = hidden.filter { world.mineAt(it) == true }
+            val flaggable = hidden.filter { world.mineAt(it) == false && world.stateOf(it.section) == SectionState.OPEN }
+            WrongChord(world, cell, flaggable.take(number), mines).takeIf { mines.size >= 2 && mines.size == number && flaggable.size >= number }
         }
-        error("no seed in 1..200 has a number with two covered mines and room for wrong flags")
     }
 
     private fun worldOneCellFromClearing(): Pair<EndlessWorld, WorldCell> {
-        var seed = 1
-        while (true) {
-            var world = startEndlessRun(WorldCell(4, 4), Random(seed)).world
-            seed++
-            if (world.stateOf(start) != SectionState.OPEN) continue
-            while (true) {
-                val hidden = start.cells().filter { world.mineAt(it) == false && world.cellStateAt(it) == EndlessCellState.HIDDEN }
-                if (hidden.size <= 1) {
-                    if (hidden.size == 1) return world to hidden.single()
-                    break
-                }
-                world = revealEndlessCell(world, hidden.first()).world
-            }
-        }
+        var world = startEndlessRun(WorldCell(4, 4), Random(1)).world
+        fun hiddenSafe() = start.cells().filter { world.mineAt(it) == false && world.cellStateAt(it) == EndlessCellState.HIDDEN }
+        while (hiddenSafe().size > 1) world = revealEndlessCell(world, hiddenSafe().first()).world
+        return world to hiddenSafe().single()
     }
 
     private fun worldWithStalledOpening(): EndlessWorld {
-        for (seed in 1..50) {
-            val world = startEndlessRun(WorldCell(4, 4), Random(seed)).world
-            for (open in world.sections.values.filter { it.state == SectionState.OPEN }) {
-                for (neighbor in open.pos.sideNeighbors()) {
-                    val section = world.sections[neighbor] ?: continue
-                    if (section.state == SectionState.UNBUILT) continue
-                    val touches = open.pos.cells().any { cell ->
-                        world.cellStateAt(cell) == EndlessCellState.REVEALED && world.numberAt(cell) == 0 &&
-                            cell.neighbors().any { it.section == neighbor }
-                    }
-                    if (touches) return world.withSection(section.copy(state = SectionState.UNBUILT, cells = "-".repeat(81)))
-                }
+        val world = startEndlessRun(WorldCell(4, 4), Random(12)).world
+        val borders = world.sections.values.filter { it.state == SectionState.OPEN }.flatMap { open ->
+            open.pos.sideNeighbors().mapNotNull { world.sections[it] }.filter { it.state != SectionState.UNBUILT }.map { open to it }
+        }
+        val (_, section) = borders.first { (open, neighbor) ->
+            open.pos.cells().any { cell ->
+                world.cellStateAt(cell) == EndlessCellState.REVEALED && world.numberAt(cell) == 0 &&
+                    cell.neighbors().any { it.section == neighbor.pos }
             }
         }
-        error("no seed in 1..50 has an opening across a section border")
+        return world.withSection(section.copy(state = SectionState.UNBUILT, cells = "-".repeat(81)))
     }
 
     private fun everyOpenSectionHasBuiltNeighbours(world: EndlessWorld): Boolean =
@@ -456,8 +433,7 @@ class MinesweeperEndlessViewModelTest {
         viewModel.onCameraChanged(camera)
 
         assertEquals(camera, viewModel.session!!.camera)
-        assertNotNull(savedPayload(store))
-        assertEquals(camera, savedPayload(store)!!.camera)
+        assertEquals(camera, assertNotNull(savedPayload(store)).camera)
     }
 
     @Test

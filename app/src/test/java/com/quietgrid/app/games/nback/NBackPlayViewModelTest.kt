@@ -1,18 +1,18 @@
 package com.quietgrid.app.games.nback
 
-import com.quietgrid.app.platform.MotionSettings
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.Difficulty
+import com.quietgrid.app.platform.MotionSettings
 import com.quietgrid.app.session.AppForeground
 import com.quietgrid.app.session.LossReason
 import com.quietgrid.app.testutil.FakeHistoryStore
 import com.quietgrid.app.testutil.FakeSessionStore
 import com.quietgrid.app.testutil.FakeStatsStore
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -27,7 +27,6 @@ class NBackPlayViewModelTest {
         mainDispatcherRule.dispatcher.scheduler.advanceTimeBy(NBACK_START_DELAY_MS)
         mainDispatcherRule.dispatcher.scheduler.runCurrent()
 
-        assertNotNull(viewModel.session)
         assertEquals(NBACK_TOTAL_TRIALS, viewModel.session?.trials?.size)
         assertEquals(0, viewModel.session?.currentIndex)
     }
@@ -43,7 +42,7 @@ class NBackPlayViewModelTest {
 
         val trial = viewModel.session!!.trials[currentIndex]
         assertTrue(trial.responded)
-        assertNotNull(trial.reactionTimeMs)
+        assertTrue(assertNotNull(trial.reactionTimeMs) >= 0)
     }
 
     @Test

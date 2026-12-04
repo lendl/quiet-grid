@@ -3,9 +3,9 @@ package com.quietgrid.app.games.hashi
 import com.quietgrid.engine.hashi.HashiBridge
 import com.quietgrid.engine.hashi.HashiIsland
 import com.quietgrid.engine.hashi.HashiPuzzleEntry
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class HashiLogicTest {

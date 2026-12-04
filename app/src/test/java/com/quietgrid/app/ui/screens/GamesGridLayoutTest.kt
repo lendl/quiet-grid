@@ -1,9 +1,9 @@
 package com.quietgrid.app.ui.screens
 
 import androidx.compose.ui.unit.dp
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GamesGridLayoutTest {
@@ -15,7 +15,7 @@ class GamesGridLayoutTest {
         listOf(280, 320).forEach { width ->
             val layout = forScreen(width)
             assertEquals("$width", 2, layout.columns)
-            assertTrue("$width", layout.maxIconSize > 76.dp)
+            assertTrue(layout.maxIconSize > 76.dp, "$width")
         }
     }
 
@@ -25,7 +25,7 @@ class GamesGridLayoutTest {
             val layout = forScreen(width)
             assertEquals("$width", 3, layout.columns)
             assertEquals("$width", 76.dp, layout.maxIconSize)
-            assertFalse("$width", layout.largeLabels)
+            assertFalse(layout.largeLabels, "$width")
         }
     }
 

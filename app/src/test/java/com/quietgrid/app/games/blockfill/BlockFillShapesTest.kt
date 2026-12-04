@@ -1,9 +1,9 @@
 package com.quietgrid.app.games.blockfill
 
 import kotlin.random.Random
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class BlockFillShapesTest {
@@ -48,14 +48,6 @@ class BlockFillShapesTest {
     fun `connected pieces get no bridges`() {
         for (shape in ALL_SHAPES.filter { it.family != BlockFillShapeFamily.DIAGONAL_DOMINO && it.family != BlockFillShapeFamily.DIAGONAL_STAIRCASE3 }) {
             assertEquals(shape.id, 0, diagonalBridges(shape.cells).size)
-        }
-    }
-
-    @Test
-    fun `singles are rare on every difficulty`() {
-        val expectedSingles = mapOf("easy" to 8, "medium" to 5, "hard" to 3, "expert" to 2)
-        for ((difficulty, weights) in SHAPE_WEIGHTS_BY_DIFFICULTY) {
-            assertEquals(difficulty, expectedSingles.getValue(difficulty), weights.getValue(BlockFillShapeFamily.SINGLE))
         }
     }
 

@@ -8,15 +8,15 @@ import com.quietgrid.app.data.PlayRecord
 import com.quietgrid.engine.journey.JourneyChapter
 import com.quietgrid.engine.journey.JourneyFile
 import com.quietgrid.engine.journey.JourneyStop
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
-import org.junit.Test
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.minus
 import kotlinx.datetime.plus
+import org.junit.Assert.assertEquals
+import org.junit.Test
 
 private val TODAY = LocalDate(2026, 11, 14)
 private val NO_JOURNEYS = JourneySnapshot(emptyMap(), emptyMap(), emptyMap())

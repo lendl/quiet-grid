@@ -2,6 +2,7 @@ package com.quietgrid.engine.minesweeper.endless
 
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import kotlin.test.Test
 import kotlin.random.Random
@@ -40,71 +41,57 @@ class EndlessBuilderTest {
         return before to builds
     }
 
+    private val aroundNorth by lazy { buildAroundNorth(1) }
+    private val builtWorld by lazy { aroundNorth.second.last().second.world }
+
+    @Test
+    fun `sections built around an open section never need the last path`() {
+        assertEquals(emptyList(), aroundNorth.second.filter { it.second.stats.lastPathHits > 0 }.map { it.first })
+    }
+
     @Test
     fun `a built section passes all its checks`() {
-        var checked = 0
-        for (seed in 1..20) {
-            val (_, builds) = buildAroundNorth(seed)
-            for ((pos, result) in builds) {
-                if (result.stats.lastPathHits > 0) continue
-                val gradeEntry = EndlessEntry.FromSection(pos.sideNeighbors().first { result.world.stateOf(it) == SectionState.OPEN })
-                assertTrue(
-                    passesEndlessChecks(result.world, pos, endlessTargetsFor(2), gradeEntry, Random(0), lookAhead = false),
-                    "seed $seed section $pos",
-                )
-                checked++
-            }
+        for ((pos, result) in aroundNorth.second) {
+            val gradeEntry = EndlessEntry.FromSection(pos.sideNeighbors().first { result.world.stateOf(it) == SectionState.OPEN })
+            assertTrue(passesEndlessChecks(result.world, pos, endlessTargetsFor(2), gradeEntry, Random(0), lookAhead = false), "section $pos")
         }
-        assertTrue(checked > 0)
     }
 
     @Test
     fun `the opening cap rejects an all-safe section`() {
         val world = allSafeWorld(3, mapOf(start to SectionState.OPEN))
-        val targets = endlessTargetsFor(1)
-        val entry = EndlessEntry.FromSection(start)
+        assertFalse(passesEndlessChecks(world, EAST, endlessTargetsFor(1), EndlessEntry.FromSection(start), Random(0), lookAhead = false, grade = false))
+    }
 
-        assertFalse(passesEndlessChecks(world, EAST, targets, entry, Random(0), lookAhead = false, grade = false))
-        assertTrue(passesEndlessChecks(world, EAST, targets, entry, Random(0), lookAhead = false, grade = false, openingCap = null))
+    @Test
+    fun `without the opening cap an all-safe section passes`() {
+        val world = allSafeWorld(3, mapOf(start to SectionState.OPEN))
+        assertTrue(
+            passesEndlessChecks(world, EAST, endlessTargetsFor(1), EndlessEntry.FromSection(start), Random(0), lookAhead = false, grade = false, openingCap = null),
+        )
     }
 
     @Test
     fun `built sections respect the opening cap`() {
-        var checked = 0
-        for (seed in 1..20) {
-            val (_, builds) = buildAroundNorth(seed)
-            for ((pos, result) in builds) {
-                if (result.stats.lastPathHits > 0) continue
-                val largest = largestEndlessOpeningThrough(result.world, pos)
-                assertTrue(largest <= ENDLESS_OPENING_CAP, "seed $seed section $pos opening $largest")
-                checked++
-            }
+        for ((pos, result) in aroundNorth.second) {
+            val largest = largestEndlessOpeningThrough(result.world, pos)
+            assertTrue(largest <= ENDLESS_OPENING_CAP, "section $pos opening $largest")
         }
-        assertTrue(checked > 0)
     }
 
     @Test
     fun `halo mines never crowd an unbuilt section`() {
-        for (seed in 1..200) {
-            val random = Random(seed)
-            val tap = WorldCell(random.nextInt(ENDLESS_SECTION_SIZE), random.nextInt(ENDLESS_SECTION_SIZE))
-            val protectedCells = (tap.neighbors() + tap).toSet()
-            val world = rollEndlessSection(EndlessWorld.EMPTY, start, 1, 9, 9.0 / 81, random, protectedCells)
-            for (section in world.sections.values) {
-                if (section.state != SectionState.UNBUILT) continue
-                assertTrue(section.layout.count { it == '*' } <= 3, "seed $seed ${section.pos}")
-            }
+        val tap = WorldCell(4, 4)
+        val world = rollEndlessSection(EndlessWorld.EMPTY, start, 1, 9, 9.0 / 81, Random(1), (tap.neighbors() + tap).toSet())
+        for (section in world.sections.values.filter { it.state == SectionState.UNBUILT }) {
+            assertTrue(section.layout.count { it == '*' } <= 3, "${section.pos}")
         }
     }
 
     @Test
     fun `the first opening is at most thirty cells`() {
-        for (seed in 1..10) {
-            val started = startEndlessRun(WorldCell(4, 4), Random(seed))
-            if (started.stats.lastPathHits > 0) continue
-            val largest = largestEndlessOpeningThrough(started.world, ENDLESS_START_SECTION)
-            assertTrue(largest <= 30, "seed $seed opening $largest")
-        }
+        val started = startEndlessRun(WorldCell(4, 4), Random(1))
+        assertTrue(largestEndlessOpeningThrough(started.world, ENDLESS_START_SECTION) <= 30)
     }
 
     @Test
@@ -159,41 +146,25 @@ class EndlessBuilderTest {
 
     @Test
     fun `a built section and its halo are fully fixed`() {
-        for (seed in 1..10) {
-            val (_, builds) = buildAroundNorth(seed)
-            val world = builds.lastOrNull()?.second?.world ?: continue
-            for (section in world.sections.values) {
-                if (section.state == SectionState.UNBUILT) continue
-                assertTrue((section.pos.cells() + section.pos.halo()).all { world.mineAt(it) != null })
-            }
+        for (section in builtWorld.sections.values.filter { it.state != SectionState.UNBUILT }) {
+            assertTrue((section.pos.cells() + section.pos.halo()).all { builtWorld.mineAt(it) != null }, "${section.pos}")
         }
     }
 
     @Test
     fun `seen cells never change`() {
-        for (seed in 1..10) {
-            val (before, builds) = buildAroundNorth(seed)
-            val after = builds.lastOrNull()?.second?.world ?: continue
-            for (cell in seenCells(before)) assertEquals(before.mineAt(cell), after.mineAt(cell), "seed $seed $cell")
-        }
+        val before = aroundNorth.first
+        for (cell in seenCells(before)) assertEquals(before.mineAt(cell), builtWorld.mineAt(cell), "$cell")
     }
 
     @Test
     fun `only rebuildable cells change when a section is rebuilt`() {
-        var rebuilt = 0
-        for (seed in 1..20) {
-            val (_, builds) = buildAroundNorth(seed)
-            val world = builds.lastOrNull()?.second?.world ?: continue
-            val candidate = world.sections.values.firstOrNull { it.state == SectionState.BUILT && !world.isSeen(it.pos) } ?: continue
-            val allowed = rebuildableCells(world, candidate.pos)
-            val result = rebuildEndlessSection(world, candidate.pos, Random(seed)) ?: continue
-            rebuilt++
-            for (section in world.sections.values) for (cell in section.pos.cells()) {
-                val old = world.mineAt(cell) ?: continue
-                if (result.mineAt(cell) != old) assertTrue(cell in allowed, "seed $seed $cell")
-            }
-        }
-        assertTrue(rebuilt > 0)
+        val candidate = assertNotNull(builtWorld.sections.values.firstOrNull { it.state == SectionState.BUILT && !builtWorld.isSeen(it.pos) })
+        val allowed = rebuildableCells(builtWorld, candidate.pos)
+        val result = assertNotNull(rebuildEndlessSection(builtWorld, candidate.pos, Random(1)))
+        val changed = builtWorld.sections.values.flatMap { it.pos.cells() }
+            .filter { cell -> builtWorld.mineAt(cell)?.let { it != result.mineAt(cell) } == true }
+        assertEquals(emptyList(), changed.filter { it !in allowed })
     }
 
     @Test
@@ -243,11 +214,14 @@ class EndlessBuilderTest {
 
     @Test
     fun `protected first-tap cells stay safe`() {
-        for (seed in 1..10) {
-            val tap = WorldCell(8, 0)
-            val world = startEndlessRun(tap, Random(seed)).world
-            for (cell in tap.neighbors() + tap) assertFalse(world.mineAt(cell)!!, "seed $seed $cell")
-            assertEquals(EndlessCellState.REVEALED, world.cellStateAt(tap))
-        }
+        val tap = WorldCell(8, 0)
+        val world = startEndlessRun(tap, Random(1)).world
+        assertEquals(emptyList(), (tap.neighbors() + tap).filter { world.mineAt(it) != false })
+    }
+
+    @Test
+    fun `the first tap is revealed`() {
+        val tap = WorldCell(8, 0)
+        assertEquals(EndlessCellState.REVEALED, startEndlessRun(tap, Random(1)).world.cellStateAt(tap))
     }
 }

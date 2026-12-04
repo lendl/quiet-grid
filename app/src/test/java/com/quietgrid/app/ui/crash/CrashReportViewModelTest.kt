@@ -7,10 +7,10 @@ import com.quietgrid.app.platform.CrashRecorder
 import com.quietgrid.app.platform.CrashReport
 import com.quietgrid.app.platform.ShareSheet
 import com.quietgrid.app.testutil.FakeSessionStore
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -49,7 +49,7 @@ class CrashReportViewModelTest {
     fun `no pending crash shows no prompt`() {
         val viewModel = viewModel(FakeCrashRecorder())
 
-        assertTrue("the check should finish", viewModel.checked)
+        assertTrue(viewModel.checked, "the check should finish")
         assertNull(viewModel.prompt)
     }
 
@@ -96,7 +96,7 @@ class CrashReportViewModelTest {
 
         viewModel.startFresh()
 
-        assertTrue("the saved puzzle should be cleared", store.cleared)
+        assertTrue(store.cleared, "the saved puzzle should be cleared")
         assertNull(recorder.pending)
     }
 
@@ -107,9 +107,9 @@ class CrashReportViewModelTest {
 
         viewModel.onAppShown()
         mainDispatcherRule.dispatcher.scheduler.advanceTimeBy(STARTUP_GRACE_MS - 1)
-        assertFalse("startup should not be finished yet", recorder.startupFinished)
+        assertFalse(recorder.startupFinished, "startup should not be finished yet")
         mainDispatcherRule.dispatcher.scheduler.advanceTimeBy(2)
 
-        assertTrue("startup should be finished", recorder.startupFinished)
+        assertTrue(recorder.startupFinished, "startup should be finished")
     }
 }

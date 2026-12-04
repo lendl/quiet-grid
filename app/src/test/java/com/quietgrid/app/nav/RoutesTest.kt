@@ -5,11 +5,11 @@ import com.quietgrid.app.core.GameId
 import com.quietgrid.app.core.journey.JourneyRequest
 import com.quietgrid.app.data.ActiveSessionEnvelope
 import com.quietgrid.app.data.ActiveSessionSummary
-import com.quietgrid.app.data.toSummary
 import com.quietgrid.app.data.SESSION_MODE_ENDLESS
+import com.quietgrid.app.data.toSummary
+import kotlin.test.assertNull
 import kotlinx.datetime.LocalDate
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Test
 
 class RoutesTest {
@@ -35,8 +35,6 @@ class RoutesTest {
     fun `resume route for an unknown game is null`() {
         assertNull(resumeRoute(ActiveSessionSummary("flowfree", null)))
     }
-
-
 
     @Test
     fun `resume route for a minesweeper endless session`() {
@@ -78,6 +76,5 @@ class RoutesTest {
     fun `envelope without journey fields has no journey`() {
         assertNull(ActiveSessionEnvelope("sudoku", 1.0, "p").toSummary().journey)
     }
-
 
 }

@@ -6,16 +6,16 @@ import com.quietgrid.cli.wordguess.hunspellParadigmsContaining
 import com.quietgrid.cli.wordguess.loadWordGuessBlocklist
 import com.quietgrid.engine.wordswap.WordSwapHint
 import com.quietgrid.engine.wordswap.WordSwapPuzzleEntry
-import com.quietgrid.engine.wordswap.findWordSwapHint
 import com.quietgrid.engine.wordswap.countWordSwapArrangements
+import com.quietgrid.engine.wordswap.findWordSwapHint
 import com.quietgrid.engine.wordswap.gradeWordSwapPuzzle
 import com.quietgrid.engine.wordswap.isValidWordSwapBoard
 import com.quietgrid.engine.wordswap.read
 import com.quietgrid.engine.wordswap.wordSwapCoversAllTiles
 import com.quietgrid.engine.wordswap.wordSwapMinSwaps
 import com.quietgrid.engine.wordswap.words
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class WordSwapBankVerificationTest {
@@ -31,7 +31,7 @@ class WordSwapBankVerificationTest {
         banks.forEach { (locale, bank) ->
             val counts = bank.groupingBy { it.difficulty }.eachCount()
             listOf("easy", "medium", "hard", "expert").forEach { tier ->
-                assertTrue("$locale $tier has ${counts[tier]} puzzles", (counts[tier] ?: 0) >= 120)
+                assertTrue((counts[tier] ?: 0) >= 120, "$locale $tier has ${counts[tier]} puzzles")
             }
             assertEquals(locale, bank.size, bank.map { it.id }.toSet().size)
         }
@@ -53,8 +53,8 @@ class WordSwapBankVerificationTest {
     @Test
     fun everyPuzzleIsWellFormedAndHasOneAnswer() {
         banks.values.flatten().forEach { puzzle ->
-            assertTrue(puzzle.id, isValidWordSwapBoard(puzzle, puzzle.start))
-            assertTrue(puzzle.id, wordSwapCoversAllTiles(puzzle.solution, puzzle.cols, puzzle.slots))
+            assertTrue(isValidWordSwapBoard(puzzle, puzzle.start), puzzle.id)
+            assertTrue(wordSwapCoversAllTiles(puzzle.solution, puzzle.cols, puzzle.slots), puzzle.id)
             val words = puzzle.words()
             assertEquals(puzzle.id, words.size, words.toSet().size)
             assertEquals(puzzle.id, 1, countWordSwapArrangements(puzzle.solution, puzzle.cols, puzzle.slots, words))
@@ -65,7 +65,7 @@ class WordSwapBankVerificationTest {
     fun storedFewestSwapsIsExactAndNoWordStartsInPlace() {
         banks.values.flatten().forEach { puzzle ->
             assertEquals(puzzle.id, wordSwapMinSwaps(puzzle.start, puzzle.solution), puzzle.minSwaps)
-            assertTrue(puzzle.id, puzzle.slots.none { it.read(puzzle.start, puzzle.cols) == it.read(puzzle.solution, puzzle.cols) })
+            assertTrue(puzzle.slots.none { it.read(puzzle.start, puzzle.cols) == it.read(puzzle.solution, puzzle.cols) }, puzzle.id)
         }
     }
 
@@ -74,7 +74,7 @@ class WordSwapBankVerificationTest {
         banks.forEach { (locale, bank) ->
             val blocked = loadWordGuessBlocklist(locale) + loadWordSwapBlocklist(locale)
             bank.forEach { puzzle ->
-                puzzle.words().forEach { word -> assertTrue("${puzzle.id}: $word", word !in blocked) }
+                puzzle.words().forEach { word -> assertTrue(word !in blocked, "${puzzle.id}: $word") }
             }
         }
     }
@@ -84,7 +84,7 @@ class WordSwapBankVerificationTest {
         banks.forEach { (locale, bank) ->
             val blockedForms = hunspellParadigmsContaining(locale, loadWordGuessBlocklist(locale) + loadWordSwapBlocklist(locale))
             bank.forEach { puzzle ->
-                puzzle.words().forEach { word -> assertTrue("${puzzle.id}: $word", word !in blockedForms) }
+                puzzle.words().forEach { word -> assertTrue(word !in blockedForms, "${puzzle.id}: $word") }
             }
         }
     }
@@ -98,8 +98,8 @@ class WordSwapBankVerificationTest {
                 Regex("ws-$locale-(easy|medium|hard|expert)-[0-9a-f]+")
             }
             bank.forEach { puzzle ->
-                assertTrue(puzzle.id, prefix.matches(puzzle.id))
-                assertTrue(puzzle.id, puzzle.words().all { plainWord.matches(it) })
+                assertTrue(prefix.matches(puzzle.id), puzzle.id)
+                assertTrue(puzzle.words().all { plainWord.matches(it) }, puzzle.id)
             }
         }
     }

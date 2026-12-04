@@ -6,12 +6,12 @@ import com.quietgrid.engine.animaldoku.isValidAnimalDokuRegionGrid
 import com.quietgrid.engine.animaldoku.solveAnimalDoku
 import com.quietgrid.engine.core.Difficulty
 import com.quietgrid.engine.starbattle.countStarBattleSolutions
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
-import org.junit.Test
 import kotlin.math.abs
 import kotlin.random.Random
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+import org.junit.Assert.assertEquals
+import org.junit.Test
 
 private val QUADRANT_REGIONS = listOf(
     listOf(0, 0, 1, 1),
@@ -41,9 +41,9 @@ class AnimalDokuGeneratorTest {
             "seed $seed made no $difficulty size-$size puzzle"
         }
         assertEquals(size, puzzle.size)
-        assertTrue("regions are not a valid grid", isValidAnimalDokuRegionGrid(size, puzzle.regions))
+        assertTrue(isValidAnimalDokuRegionGrid(size, puzzle.regions), "regions are not a valid grid")
         val solve = solveAnimalDoku(size, puzzle.regions)
-        assertTrue("technique solver cannot finish the puzzle", solve.solved)
+        assertTrue(solve.solved, "technique solver cannot finish the puzzle")
         assertEquals(1, countStarBattleSolutions(size, 1, puzzle.regions))
         assertEquals(difficulty, classifyAnimalDokuPuzzle(size, puzzle.regions, solve))
         return puzzle
@@ -73,7 +73,7 @@ class AnimalDokuGeneratorTest {
     fun `seeded easy puzzle includes a single-cell freebie region`() {
         val puzzle = assertSeededPuzzle(5, Difficulty.EASY, seed = 1)
         val sizes = regionSizesOf(5, puzzle.regions)
-        assertTrue("expected a size-1 region among ${sizes.toList()}", sizes.any { it == 1 })
+        assertTrue(sizes.any { it == 1 }, "expected a size-1 region among ${sizes.toList()}")
     }
 
     @Test
@@ -81,7 +81,7 @@ class AnimalDokuGeneratorTest {
         val perm = requireNotNull(generateSolutionPermutation(6, random = Random(1)))
         assertEquals((0..5).toSet(), perm.toSet())
         for (row in 0 until perm.size - 1) {
-            assertTrue("rows $row and ${row + 1} sit in columns ${perm[row]} and ${perm[row + 1]}", abs(perm[row] - perm[row + 1]) >= 2)
+            assertTrue(abs(perm[row] - perm[row + 1]) >= 2, "rows $row and ${row + 1} sit in columns ${perm[row]} and ${perm[row + 1]}")
         }
     }
 
@@ -90,7 +90,7 @@ class AnimalDokuGeneratorTest {
         val random = Random(1)
         val solution = requireNotNull(generateSolutionPermutation(6, random = random))
         val regions = requireNotNull(growRegions(6, solution, random = random))
-        assertTrue("regions are not a valid grid", isValidAnimalDokuRegionGrid(6, regions))
+        assertTrue(isValidAnimalDokuRegionGrid(6, regions), "regions are not a valid grid")
         for (row in 0 until 6) {
             assertEquals(row, regions[row][solution[row]])
         }
@@ -101,7 +101,7 @@ class AnimalDokuGeneratorTest {
         val random = Random(1)
         val solution = requireNotNull(generateSolutionPermutation(9, random = random))
         val regions = requireNotNull(growRegions(9, solution, dominantRegion = 0, dominantTurnsPerRound = 4, random = random))
-        assertTrue("regions are not a valid grid", isValidAnimalDokuRegionGrid(9, regions))
+        assertTrue(isValidAnimalDokuRegionGrid(9, regions), "regions are not a valid grid")
         for (row in 0 until 9) {
             assertEquals(row, regions[row][solution[row]])
         }
@@ -119,11 +119,11 @@ class AnimalDokuGeneratorTest {
 
     @Test
     fun `repairRegionsTowardUniqueSolution repairs an ambiguous stuck layout into a solved one`() {
-        assertFalse("quadrant layout already solves", solveAnimalDoku(4, QUADRANT_REGIONS).solved)
+        assertFalse(solveAnimalDoku(4, QUADRANT_REGIONS).solved, "quadrant layout already solves")
 
         val repaired = requireNotNull(repairRegionsTowardUniqueSolution(4, QUADRANT_SOLUTION, QUADRANT_REGIONS, random = Random(1)))
-        assertTrue("repaired layout does not solve", repaired.solveResult.solved)
-        assertTrue("repaired regions are not a valid grid", isValidAnimalDokuRegionGrid(4, repaired.regions))
+        assertTrue(repaired.solveResult.solved, "repaired layout does not solve")
+        assertTrue(isValidAnimalDokuRegionGrid(4, repaired.regions), "repaired regions are not a valid grid")
         assertEquals(
             (0..3).toSet(),
             (0..3).map { row -> repaired.regions[row][QUADRANT_SOLUTION[row]] }.toSet(),
@@ -141,7 +141,7 @@ class AnimalDokuGeneratorTest {
                 .filter { (r, c) -> mutated[r][c] != regions[r][c] }
             assertEquals(1, changed.size)
             val (changedRow, changedCol) = changed.single()
-            assertTrue("solution cell ($changedRow,$changedCol) changed region", changedCol != QUADRANT_SOLUTION[changedRow])
+            assertTrue(changedCol != QUADRANT_SOLUTION[changedRow], "solution cell ($changedRow,$changedCol) changed region")
             regions = mutated
             for (row in 0..3) {
                 assertEquals(originalSolutionRegions[row], regions[row][QUADRANT_SOLUTION[row]])
@@ -158,9 +158,9 @@ class AnimalDokuGeneratorTest {
         assertTrue(biased.isNotEmpty())
         for ((row, col, _) in biased) {
             assertTrue(
+                sizes[LOPSIDED_REGIONS[row][col]] >= MIN_DONOR_REGION_SIZE_TO_PREFER,
                 "candidate ($row,$col) donates from region ${LOPSIDED_REGIONS[row][col]} of size " +
                     "${sizes[LOPSIDED_REGIONS[row][col]]}",
-                sizes[LOPSIDED_REGIONS[row][col]] >= MIN_DONOR_REGION_SIZE_TO_PREFER,
             )
         }
 
@@ -175,7 +175,7 @@ class AnimalDokuGeneratorTest {
         repeat(200) {
             val mutated = requireNotNull(mutateOneBoundaryCell(4, QUADRANT_SOLUTION, LOPSIDED_REGIONS, random = random))
             val sizes = regionSizesOf(4, mutated).toList()
-            assertTrue("a region shrank to one cell: $sizes", sizes.none { it == 1 })
+            assertTrue(sizes.none { it == 1 }, "a region shrank to one cell: $sizes")
         }
     }
 
@@ -192,11 +192,11 @@ class AnimalDokuGeneratorTest {
     @Test
     fun `forceOneSingleCellRegion shrinks the smallest region down to just its solution cell`() {
         val shrunk = requireNotNull(forceOneSingleCellRegion(4, QUADRANT_SOLUTION, QUADRANT_REGIONS, Random(1)))
-        assertTrue("regions are not a valid grid", isValidAnimalDokuRegionGrid(4, shrunk))
+        assertTrue(isValidAnimalDokuRegionGrid(4, shrunk), "regions are not a valid grid")
 
         val sizes = regionSizesOf(4, shrunk)
         assertEquals(1, sizes[0])
-        assertTrue("expected every other region to still hold more than one cell: ${sizes.toList()}", sizes.drop(1).all { it > 1 })
+        assertTrue(sizes.drop(1).all { it > 1 }, "expected every other region to still hold more than one cell: ${sizes.toList()}")
 
         for (row in 0..3) {
             assertEquals(row, shrunk[row][QUADRANT_SOLUTION[row]])

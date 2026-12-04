@@ -4,8 +4,8 @@ import com.quietgrid.app.core.journey.JourneyStopProgress
 import com.quietgrid.app.ui.journey.JourneyStopRow
 import com.quietgrid.app.ui.journey.JourneyStopState
 import com.quietgrid.engine.journey.JourneyStop
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class JourneyRoadTest {
@@ -25,7 +25,7 @@ class JourneyRoadTest {
         listOf(200f, 300f, 360f, 390f, 480f, 800f).forEach { width ->
             val layout = journeyRoadLayout(stopCount = 30, width = width)
             layout.stops.forEach { stop ->
-                assertTrue("width $width x ${stop.x}", stop.x - 30f >= 0f && stop.x + 30f <= width)
+                assertTrue(stop.x - 30f >= 0f && stop.x + 30f <= width, "width $width x ${stop.x}")
             }
         }
     }
@@ -54,9 +54,9 @@ class JourneyRoadTest {
     fun `smooth path starts at the first point and has one curve per segment`() {
         val points = listOf(RoadPoint(10f, 100f), RoadPoint(50f, 60f), RoadPoint(20f, 20f), RoadPoint(40f, 0f))
         val path = smoothRoadPath(points)
-        assertTrue(path, path.startsWith("M10.0 100.0"))
+        assertTrue(path.startsWith("M10.0 100.0"), path)
         assertEquals(3, path.count { it == 'C' })
-        assertTrue(path, path.endsWith("40.0 0.0"))
+        assertTrue(path.endsWith("40.0 0.0"), path)
         assertEquals(2, smoothRoadPath(points, segments = 2).count { it == 'C' })
         assertTrue(smoothRoadPath(points).startsWith(smoothRoadPath(points, segments = 2)))
     }

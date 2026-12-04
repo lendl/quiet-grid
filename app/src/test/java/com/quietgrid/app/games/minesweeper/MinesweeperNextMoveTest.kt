@@ -3,9 +3,10 @@ package com.quietgrid.app.games.minesweeper
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.engine.minesweeper.MinesweeperDeduction
 import com.quietgrid.engine.minesweeper.MinesweeperTechnique
+import kotlin.random.Random
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 private fun cell(adjacentMines: Int = 0, state: MinesweeperCellState = MinesweeperCellState.HIDDEN) =
@@ -148,12 +149,12 @@ class MinesweeperNextMoveTest {
 
     @Test
     fun `hints never ask for a guess while playing a freshly dealt board`() {
-        for (difficulty in listOf(Difficulty.EASY, Difficulty.MEDIUM, Difficulty.HARD, Difficulty.EXPERT)) repeat(2) {
+        for (difficulty in Difficulty.entries) {
             val puzzle = createMinesweeperPuzzle(difficulty)
-            var board = revealMinesweeperCell(createMinesweeperBoard(puzzle), puzzle, puzzle.rows / 2, puzzle.cols / 2)
+            var board = revealMinesweeperCell(createMinesweeperBoard(puzzle), puzzle, puzzle.rows / 2, puzzle.cols / 2, Random(difficulty.ordinal + 1))
             while (board.status == MinesweeperStatus.PLAYING) {
                 val hint = getMinesweeperNextMoveHint(board)
-                assertTrue("$difficulty hint asked for a guess", hint is MinesweeperPatternHint)
+                assertTrue(hint is MinesweeperPatternHint, "$difficulty hint asked for a guess")
                 for ((row, col) in hint.targetCells) board = revealMinesweeperCell(board, puzzle, row, col)
                 assertNotEquals("$difficulty hint led onto a mine", MinesweeperStatus.LOST, board.status)
             }

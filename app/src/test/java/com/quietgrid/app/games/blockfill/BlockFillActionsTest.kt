@@ -1,10 +1,10 @@
 package com.quietgrid.app.games.blockfill
 
 import kotlin.random.Random
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class BlockFillActionsTest {
@@ -37,9 +37,8 @@ class BlockFillActionsTest {
     @Test
     fun `applyBlockFillPlacement scores nothing for a bare placement`() {
         val session = freshSession()
-        val result = applyBlockFillPlacement(session, pieceIndex = 0, anchorRow = 0, anchorCol = 0, random = Random(1))
-        assertNotNull(result)
-        assertEquals(0, result!!.score)
+        val result = assertNotNull(applyBlockFillPlacement(session, pieceIndex = 0, anchorRow = 0, anchorCol = 0, random = Random(1)))
+        assertEquals(0, result.score)
         assertEquals(BlockFillStatus.PLAYING, result.status)
     }
 
@@ -85,9 +84,8 @@ class BlockFillActionsTest {
             comboStreak = 0,
             status = BlockFillStatus.PLAYING,
         )
-        val result = applyBlockFillPlacement(session, pieceIndex = 0, anchorRow = 0, anchorCol = 0, random = Random(1))
-        assertNotNull(result)
-        assertEquals(BlockFillStatus.LOST, result!!.status)
+        val result = assertNotNull(applyBlockFillPlacement(session, pieceIndex = 0, anchorRow = 0, anchorCol = 0, random = Random(1)))
+        assertEquals(BlockFillStatus.LOST, result.status)
     }
 
     @Test
@@ -115,7 +113,7 @@ class BlockFillActionsTest {
         assertEquals(2, afterSecond.comboStreak)
         val secondGain = afterSecond.score - afterFirst.score
 
-        assertTrue("second clear's combo bonus ($secondGain) should exceed the first's ($firstGain)", secondGain > firstGain)
+        assertTrue(secondGain > firstGain, "second clear's combo bonus ($secondGain) should exceed the first's ($firstGain)")
     }
 
     private fun sessionWithTopRowMissingLastCell(extraBlock: Pair<Int, Int>?, multiplier: Int): BlockFillSession {

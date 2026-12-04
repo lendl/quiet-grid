@@ -7,38 +7,38 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
-import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.onRoot
-import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.DpRect
 import androidx.compose.ui.unit.dp
 import com.quietgrid.app.R
-import com.quietgrid.app.ui.setContentWithGraph
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.data.GamePlayPreferences
 import com.quietgrid.app.data.ScreenRotation
 import com.quietgrid.app.ui.components.QuickStartContent
+import com.quietgrid.app.ui.setContentWithGraph
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.minesweeper_quickstart_bullet_1
 import com.quietgrid.shared.resources.minesweeper_quickstart_goal
 import com.quietgrid.shared.resources.minesweeper_quickstart_hook
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -167,8 +167,8 @@ class GamePlayScaffoldTest {
         val board = composeRule.onNodeWithTag(PLAY_BOARD_TAG).getBoundsInRoot()
         val strip = composeRule.onNodeWithText("12 mines left").getBoundsInRoot()
         val hint = composeRule.onNodeWithTag(PLAY_HINT_TAG).getBoundsInRoot()
-        assertTrue("strip $strip not beside board $board", strip.left >= board.right)
-        assertTrue("hint $hint not under strip $strip", hint.top >= strip.bottom)
+        assertTrue(strip.left >= board.right, "strip $strip not beside board $board")
+        assertTrue(hint.top >= strip.bottom, "hint $hint not under strip $strip")
         assertEquals(strip.left.value, hint.left.value, 1f)
     }
 
@@ -209,8 +209,8 @@ class GamePlayScaffoldTest {
 
         assertEquals((root.top + 8.dp).value, board.top.value, 1f)
         assertEquals((root.bottom - 8.dp).value, board.bottom.value, 1f)
-        assertTrue("strip $strip not beside board $board", strip.left >= board.right)
-        assertTrue("board $board", board.right >= root.right - phoneLandscapePanelWidth(844.dp) - 16.dp - 1.dp)
+        assertTrue(strip.left >= board.right, "strip $strip not beside board $board")
+        assertTrue(board.right >= root.right - phoneLandscapePanelWidth(844.dp) - 16.dp - 1.dp, "board $board")
     }
 
     @Test
@@ -312,13 +312,13 @@ class GamePlayScaffoldTest {
         }
         val collapsed = composeRule.onNodeWithTag(PLAY_HINT_TAG).getBoundsInRoot()
         val titleBounds = composeRule.onNodeWithText(title, useUnmergedTree = true).getUnclippedBoundsInRoot()
-        assertTrue("title $titleBounds is cut by the card $collapsed", titleBounds.bottom <= collapsed.bottom + 1.dp)
-        assertTrue("collapsed hint still shows the body", composeRule.onAllNodesWithText(body, useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
+        assertTrue(titleBounds.bottom <= collapsed.bottom + 1.dp, "title $titleBounds is cut by the card $collapsed")
+        assertTrue(composeRule.onAllNodesWithText(body, useUnmergedTree = true).fetchSemanticsNodes().isEmpty(), "collapsed hint still shows the body")
 
         composeRule.onNodeWithTag(PLAY_HINT_TAG).performClick()
 
         val expanded = composeRule.onNodeWithTag(PLAY_HINT_TAG).getBoundsInRoot()
-        assertTrue("hint did not expand: $collapsed -> $expanded", expanded.bottom > collapsed.bottom)
+        assertTrue(expanded.bottom > collapsed.bottom, "hint did not expand: $collapsed -> $expanded")
         composeRule.onNodeWithText(body, useUnmergedTree = true).assertExists()
     }
 
@@ -345,12 +345,12 @@ class GamePlayScaffoldTest {
         val card = composeRule.onNodeWithTag(PLAY_HINT_TAG).getBoundsInRoot()
         val titleNode = composeRule.onNodeWithText(title, useUnmergedTree = true)
         val titleBounds = titleNode.getUnclippedBoundsInRoot()
-        assertTrue("title $titleBounds is cut by the card $card", titleBounds.bottom <= card.bottom + 1.dp)
+        assertTrue(titleBounds.bottom <= card.bottom + 1.dp, "title $titleBounds is cut by the card $card")
         val layouts = mutableListOf<TextLayoutResult>()
         titleNode.fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
         val titleLayout = layouts.single()
-        assertTrue("title did not wrap", titleLayout.lineCount >= 2)
-        assertFalse("title was ellipsized", titleLayout.isLineEllipsized(titleLayout.lineCount - 1))
+        assertTrue(titleLayout.lineCount >= 2, "title did not wrap")
+        assertFalse(titleLayout.isLineEllipsized(titleLayout.lineCount - 1), "title was ellipsized")
     }
 
     @Test
@@ -519,7 +519,7 @@ class GamePlayScaffoldTest {
         val back = composeRule.onNodeWithContentDescription(activity.getString(R.string.common_back)).getBoundsInRoot()
         val board = composeRule.onNodeWithTag(PLAY_BOARD_TAG).getBoundsInRoot()
 
-        assertTrue("back button should sit right of the board", back.left >= board.right)
+        assertTrue(back.left >= board.right, "back button should sit right of the board")
     }
 
     private fun assertHintLeavesBoardAlone(hintBesideBoard: Boolean) {
@@ -549,11 +549,11 @@ class GamePlayScaffoldTest {
         val boardAfter = composeRule.onNodeWithTag(PLAY_BOARD_TAG).getBoundsInRoot()
         val hint = composeRule.onNodeWithTag(PLAY_HINT_TAG).getBoundsInRoot()
         assertEquals(boardBefore, boardAfter)
-        assertFalse("hint $hint overlaps board $boardAfter", overlaps(boardAfter, hint))
+        assertFalse(overlaps(boardAfter, hint), "hint $hint overlaps board $boardAfter")
         if (hintBesideBoard) {
-            assertTrue("hint $hint not beside board $boardAfter", hint.left >= boardAfter.right)
+            assertTrue(hint.left >= boardAfter.right, "hint $hint not beside board $boardAfter")
         } else {
-            assertTrue("hint $hint not above board $boardAfter", hint.bottom <= boardAfter.top)
+            assertTrue(hint.bottom <= boardAfter.top, "hint $hint not above board $boardAfter")
         }
     }
 

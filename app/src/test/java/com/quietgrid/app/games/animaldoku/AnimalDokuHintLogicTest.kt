@@ -28,9 +28,9 @@ import com.quietgrid.shared.resources.animaldoku_technique_group
 import com.quietgrid.shared.resources.animaldoku_technique_last_spot
 import com.quietgrid.shared.resources.animaldoku_technique_pairing
 import com.quietgrid.shared.resources.animaldoku_technique_triple
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 private val HINT_PUZZLE = AnimalDokuPuzzleEntry(

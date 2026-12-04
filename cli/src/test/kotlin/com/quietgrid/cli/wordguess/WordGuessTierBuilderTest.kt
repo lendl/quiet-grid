@@ -1,8 +1,7 @@
-// cli/src/test/kotlin/com/quietgrid/cli/wordguess/WordGuessTierBuilderTest.kt
 package com.quietgrid.cli.wordguess
 
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class WordGuessTierBuilderTest {
@@ -83,7 +82,7 @@ class WordGuessTierBuilderTest {
         val words = (1..50).map { "w${it}zzzz" }
         val sorted = sortWordGuessByRarity(words, locale = "en")
         assertEquals(words.toSet(), sorted.toSet())
-        assertTrue("tie-break should shuffle rather than keep alphabetical/input order", sorted != words)
+        assertTrue(sorted != words, "tie-break should shuffle rather than keep alphabetical/input order")
     }
 
     @Test

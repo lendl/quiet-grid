@@ -8,9 +8,9 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import com.quietgrid.app.LaunchRequest
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
+import kotlin.test.assertNull
 import kotlinx.coroutines.CompletableDeferred
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith

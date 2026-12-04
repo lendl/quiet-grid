@@ -1,27 +1,26 @@
 package com.quietgrid.app.games.minesweeper
 
-import com.quietgrid.app.platform.MotionSettings
-import com.quietgrid.app.session.AppForeground
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.data.ActiveSessionEnvelope
+import com.quietgrid.app.platform.MotionSettings
+import com.quietgrid.app.session.AppForeground
 import com.quietgrid.app.session.LossReason
 import com.quietgrid.app.testutil.FakeBadgeStore
 import com.quietgrid.app.testutil.FakeHistoryStore
 import com.quietgrid.app.testutil.FakeSessionStore
 import com.quietgrid.app.testutil.FakeStatsStore
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -84,7 +83,6 @@ class MinesweeperPlayViewModelTest {
     fun `starting fresh creates an ungenerated playable session with zero elapsed seconds`() {
         val viewModel = MinesweeperPlayViewModel(FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), FakeBadgeStore(), AppForeground { false }, MotionSettings { false }, Difficulty.EASY, resume = false)
 
-        assertNotNull(viewModel.session)
         assertEquals(MinesweeperStatus.PLAYING, viewModel.session?.board?.status)
         assertFalse(viewModel.session!!.board.generated)
         assertEquals(0.0, viewModel.elapsedSeconds, 0.0)

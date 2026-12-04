@@ -1,19 +1,18 @@
 package com.quietgrid.app.games.blockfill
 
-import com.quietgrid.app.platform.MotionSettings
-import com.quietgrid.app.session.AppForeground
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.Difficulty
+import com.quietgrid.app.platform.MotionSettings
+import com.quietgrid.app.session.AppForeground
 import com.quietgrid.app.session.LossReason
 import com.quietgrid.app.testutil.FakeBadgeStore
 import com.quietgrid.app.testutil.FakeHistoryStore
 import com.quietgrid.app.testutil.FakeSessionStore
 import com.quietgrid.app.testutil.FakeStatsStore
+import kotlin.test.assertTrue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -26,7 +25,6 @@ class BlockFillPlayViewModelTest {
     fun `starting fresh creates a playable session with zero elapsed seconds`() {
         val viewModel = BlockFillPlayViewModel(FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), FakeBadgeStore(), AppForeground { false }, MotionSettings { false }, Difficulty.EASY, resume = false)
 
-        assertNotNull(viewModel.session)
         assertEquals(BlockFillStatus.PLAYING, viewModel.session?.status)
         assertEquals(0.0, viewModel.elapsedSeconds, 0.0)
     }

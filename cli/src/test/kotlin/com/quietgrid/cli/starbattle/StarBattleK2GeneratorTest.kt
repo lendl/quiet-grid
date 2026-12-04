@@ -2,10 +2,10 @@ package com.quietgrid.cli.starbattle
 
 import com.quietgrid.engine.starbattle.countStarBattleSolutions
 import com.quietgrid.engine.starbattle.isValidStarBattleRegionGrid
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
-import org.junit.Test
 import kotlin.random.Random
+import kotlin.test.assertTrue
+import org.junit.Assert.assertEquals
+import org.junit.Test
 
 class StarBattleK2GeneratorTest {
     @Test
@@ -13,7 +13,7 @@ class StarBattleK2GeneratorTest {
         val random = Random(1)
         val solution = requireNotNull(generateStarBattleSolution(8, 2, random = random))
         val regions = requireNotNull(growStarBattleRegions(8, solution, random))
-        assertTrue("regions are not a valid grid", isValidStarBattleRegionGrid(8, 2, regions))
+        assertTrue(isValidStarBattleRegionGrid(8, 2, regions), "regions are not a valid grid")
     }
 
     @Test
@@ -24,7 +24,7 @@ class StarBattleK2GeneratorTest {
         val repaired = requireNotNull(repairStarBattleRegionsTowardUniqueSolution(8, 2, solution, initialRegions, random = random)) {
             "seed 1 did not repair"
         }
-        assertTrue("technique solver cannot finish the repaired layout", repaired.solveResult.solved)
+        assertTrue(repaired.solveResult.solved, "technique solver cannot finish the repaired layout")
         assertEquals(1, countStarBattleSolutions(8, 2, repaired.regions))
     }
 }

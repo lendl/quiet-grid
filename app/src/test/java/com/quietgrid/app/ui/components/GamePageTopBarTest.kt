@@ -16,8 +16,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.width
 import com.quietgrid.app.R
 import com.quietgrid.app.core.GameId
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -70,8 +70,8 @@ class GamePageTopBarTest {
         val star = composeRule.onNodeWithContentDescription(favoriteLabel).assertIsDisplayed()
         val bounds = star.getUnclippedBoundsInRoot()
 
-        assertTrue("star right edge ${bounds.right} beyond screen width $rootWidth", bounds.right <= rootWidth)
-        assertTrue("star top ${bounds.top} below the top bar's first row", bounds.top <= 16.dp)
+        assertTrue(bounds.right <= rootWidth, "star right edge ${bounds.right} beyond screen width $rootWidth")
+        assertTrue(bounds.top <= 16.dp, "star top ${bounds.top} below the top bar's first row")
         star.performClick()
         assertEquals(true, changedTo)
     }

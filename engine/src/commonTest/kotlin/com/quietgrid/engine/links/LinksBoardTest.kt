@@ -2,6 +2,7 @@ package com.quietgrid.engine.links
 
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.test.Test
@@ -105,13 +106,22 @@ class LinksBoardTest {
     }
 
     @Test
+    fun `a stroke that has not moved yet is unmoved`() {
+        val start = draw(emptyLinksPaths(puzzle), 3, 6, 7, 8)
+        assertTrue(isLinksStrokeUnmoved(assertNotNull(startLinksStroke(puzzle, start, 7))))
+    }
+
+    @Test
+    fun `a stroke that moved off its start is not unmoved`() {
+        val start = draw(emptyLinksPaths(puzzle), 3, 6, 7, 8)
+        val stroke = assertNotNull(startLinksStroke(puzzle, start, 7))
+        assertFalse(isLinksStrokeUnmoved(extendLinksStroke(puzzle, stroke, 8)))
+    }
+
+    @Test
     fun `a stroke that ends where it began is unmoved`() {
         val start = draw(emptyLinksPaths(puzzle), 3, 6, 7, 8)
-        var stroke = startLinksStroke(puzzle, start, 7)!!
-        assertTrue(isLinksStrokeUnmoved(stroke))
-        stroke = extendLinksStroke(puzzle, stroke, 8)
-        assertFalse(isLinksStrokeUnmoved(stroke))
-        stroke = extendLinksStroke(puzzle, stroke, 7)
-        assertTrue(isLinksStrokeUnmoved(stroke))
+        val stroke = assertNotNull(startLinksStroke(puzzle, start, 7))
+        assertTrue(isLinksStrokeUnmoved(extendLinksStroke(puzzle, extendLinksStroke(puzzle, stroke, 8), 7)))
     }
 }

@@ -32,9 +32,8 @@ class BlockEscapeSolverTest {
 
     @Test
     fun `the shortest solution counts each slide as one move`() {
-        val solution = solveBlockEscape(fiveMoveBoard)
-        assertNotNull(solution)
-        assertEquals(5, solution!!.size)
+        val solution = assertNotNull(solveBlockEscape(fiveMoveBoard))
+        assertEquals(5, solution.size)
         val finished = solution.fold(fiveMoveBoard) { blocks, move -> applyBlockEscapeMove(blocks, move)!! }
         assertTrue(isBlockEscapeSolved(finished))
     }
@@ -102,13 +101,21 @@ class BlockEscapeSolverTest {
     }
 
     @Test
-    fun `generated puzzles land in their tier`() {
-        val random = Random(7)
-        listOf(Difficulty.EASY, Difficulty.MEDIUM).forEach { difficulty ->
-            val (blocks, minMoves) = generateBlockEscapePuzzle(difficulty, random)!!
-            assertTrue(isValidBlockEscapeLayout(blocks))
-            assertEquals(minMoves, blockEscapeMinMoves(blocks))
-            assertEquals(difficulty, gradeBlockEscape(blocks))
-        }
+    fun `seeded easy and hard puzzles have a valid layout`() {
+        seeded.forEach { (difficulty, puzzle) -> assertTrue(isValidBlockEscapeLayout(puzzle.first), "$difficulty") }
     }
+
+    @Test
+    fun `seeded easy and hard puzzles are solvable in their stated move count`() {
+        seeded.forEach { (difficulty, puzzle) -> assertEquals(puzzle.second, blockEscapeMinMoves(puzzle.first), "$difficulty") }
+    }
+
+    @Test
+    fun `seeded easy and hard puzzles grade into their tier`() {
+        seeded.forEach { (difficulty, puzzle) -> assertEquals(difficulty, gradeBlockEscape(puzzle.first)) }
+    }
+}
+
+private val seeded by lazy {
+    listOf(Difficulty.EASY, Difficulty.HARD).associateWith { assertNotNull(generateBlockEscapePuzzle(it, Random(0)), "$it") }
 }

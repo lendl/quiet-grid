@@ -1,8 +1,8 @@
 package com.quietgrid.app.games.wordguess
 
 import com.quietgrid.engine.wordguess.LetterState
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class WordGuessLogicTest {

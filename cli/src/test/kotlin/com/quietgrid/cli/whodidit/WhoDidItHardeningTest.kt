@@ -15,8 +15,8 @@ import com.quietgrid.engine.whodidit.solveWhoDidIt
 import com.quietgrid.engine.whodidit.toSpec
 import com.quietgrid.engine.whodidit.whoDidItAllowedClueTypes
 import kotlin.random.Random
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class WhoDidItHardeningTest {
@@ -65,7 +65,7 @@ class WhoDidItHardeningTest {
     fun `seeded hardening returns clues the technique solver solves to one answer`() {
         val result = hardened(seed = 5)
         val spec = result.setup.toSpec(result.clues, emptyList())
-        assertTrue("technique solver cannot finish the hardened clues", solveWhoDidIt(spec).solved)
+        assertTrue(solveWhoDidIt(spec).solved, "technique solver cannot finish the hardened clues")
         assertEquals(1, countWhoDidItSolutions(spec))
     }
 
@@ -88,7 +88,7 @@ class WhoDidItHardeningTest {
         val entry = requireNotNull(generateWhoDidItPuzzle(Difficulty.HARD, null, Random(1))) { "seed 1 made no hard puzzle" }
         val spec = entry.toSpec()
         assertEquals("hard", entry.difficulty)
-        assertTrue("hard puzzles carry no statements", entry.statements.isEmpty())
+        assertTrue(entry.statements.isEmpty(), "hard puzzles carry no statements")
         assertEquals(1, countWhoDidItSolutions(spec))
         assertEquals(Difficulty.HARD, classifyWhoDidIt(spec, solveWhoDidIt(spec), countWhoDidItExtraClues(spec)))
         assertEquals(entry.id, whoDidItEntryId(Difficulty.HARD, entry))
@@ -104,9 +104,9 @@ class WhoDidItHardeningTest {
         assertEquals(1, countWhoDidItSolutions(spec))
         assertEquals(Difficulty.EXPERT, classifyWhoDidIt(spec, result, countWhoDidItExtraClues(spec)))
         val liars = result.steps.filter { it.technique == WhoDidItTechnique.LIAR_HYPOTHESIS }
-        assertTrue("solve needs no liar hypothesis", liars.isNotEmpty())
-        assertTrue("a liar hypothesis has depth 0", liars.all { it.depth >= 1 })
+        assertTrue(liars.isNotEmpty(), "solve needs no liar hypothesis")
+        assertTrue(liars.all { it.depth >= 1 }, "a liar hypothesis has depth 0")
         val same = entry.clues.count { it is WhoDidItClue.Same }
-        assertTrue("$same direct same clues, more than $WHODIDIT_EXPERT_MAX_DIRECT_SAME", same <= WHODIDIT_EXPERT_MAX_DIRECT_SAME)
+        assertTrue(same <= WHODIDIT_EXPERT_MAX_DIRECT_SAME, "$same direct same clues, more than $WHODIDIT_EXPERT_MAX_DIRECT_SAME")
     }
 }

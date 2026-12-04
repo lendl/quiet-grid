@@ -1,10 +1,10 @@
 package com.quietgrid.app.ui.analyzer
 
 import com.quietgrid.app.MainDispatcherRule
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlinx.coroutines.test.StandardTestDispatcher
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 

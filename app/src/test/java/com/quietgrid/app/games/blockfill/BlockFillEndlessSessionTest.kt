@@ -1,9 +1,9 @@
 package com.quietgrid.app.games.blockfill
 
 import kotlin.random.Random
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class BlockFillEndlessSessionTest {
@@ -29,24 +29,29 @@ class BlockFillEndlessSessionTest {
         return board
     }
 
+    private val freshRun by lazy { createBlockFillEndlessSession(bestAtStart = 0, random = Random(1)) }
+
     @Test
-    fun `a fresh run starts on an easy pattern`() {
-        for (seed in 1..20) {
-            val run = createBlockFillEndlessSession(bestAtStart = 0, random = Random(seed))
-            val blocks = run.board.flatten().filterNotNull()
-            assertTrue("seed $seed has ${blocks.size} blocks", blocks.size in 8..12)
-            assertTrue(blocks.all { it == BlockFillShapeFamily.STONE })
-            assertEquals(1, run.multiplier)
-            assertTrue(canPlaceTrayInSomeOrder(run.board, run.tray.filterNotNull()))
-        }
+    fun `a fresh run starts with a light stone pattern`() {
+        val blocks = freshRun.board.flatten().filterNotNull()
+        assertEquals(true to setOf(BlockFillShapeFamily.STONE), (blocks.size in 8..12) to blocks.toSet())
+    }
+
+    @Test
+    fun `a fresh run starts on the first level`() {
+        assertEquals(1, freshRun.multiplier)
+    }
+
+    @Test
+    fun `a fresh run deals a tray that fits`() {
+        assertTrue(canPlaceTrayInSomeOrder(freshRun.board, freshRun.tray.filterNotNull()))
     }
 
     @Test
     fun `a full clear raises the level and leaves the board empty`() {
         val start = session(topRowMissingLastCell(), listOf(piece("single"), piece("single"), piece("single")))
-        val next = applyBlockFillEndlessPlacement(start, 0, 0, BLOCKFILL_BOARD_SIZE - 1, Random(1))
-        assertNotNull(next)
-        assertEquals(2, next!!.multiplier)
+        val next = assertNotNull(applyBlockFillEndlessPlacement(start, 0, 0, BLOCKFILL_BOARD_SIZE - 1, Random(1)))
+        assertEquals(2, next.multiplier)
         assertEquals(0, countFilledCells(next.board))
         assertEquals(0, next.movesSinceClear)
         assertEquals(80 + 300, next.score)

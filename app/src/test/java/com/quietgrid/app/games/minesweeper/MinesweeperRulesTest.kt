@@ -2,8 +2,9 @@ package com.quietgrid.app.games.minesweeper
 
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.engine.minesweeper.isMinesweeperSolvableWithoutGuessing
+import kotlin.random.Random
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 private fun cell(isMine: Boolean = false, adjacentMines: Int = 0, state: MinesweeperCellState = MinesweeperCellState.HIDDEN) =
@@ -189,9 +190,9 @@ class MinesweeperRulesTest {
         val dealt = createMinesweeperPuzzle(Difficulty.EASY)
         val flagged = toggleMinesweeperFlag(createMinesweeperBoard(dealt), row = 0, col = 0)
 
-        val board = revealMinesweeperCell(flagged, dealt, row = dealt.rows / 2, col = dealt.cols / 2)
+        val board = revealMinesweeperCell(flagged, dealt, row = dealt.rows / 2, col = dealt.cols / 2, random = Random(1))
 
-        assertTrue("board should be dealt", board.generated)
+        assertTrue(board.generated, "board should be dealt")
         assertEquals(MinesweeperCellState.FLAGGED, board.cells[0][0].state)
     }
 
@@ -206,19 +207,13 @@ class MinesweeperRulesTest {
     }
 
     @Test
-    fun `the first reveal deals a board that can be finished without guessing`() {
-        for (difficulty in listOf(Difficulty.EASY, Difficulty.MEDIUM, Difficulty.HARD, Difficulty.EXPERT)) {
+    fun `the first reveal in a corner deals a board that can be finished without guessing`() {
+        for (difficulty in Difficulty.entries) {
             val dealt = createMinesweeperPuzzle(difficulty)
-            val starts = listOf(0 to 0, dealt.rows / 2 to dealt.cols / 2, dealt.rows - 1 to dealt.cols - 1)
-            for ((row, col) in starts) repeat(4) {
-                val board = revealMinesweeperCell(createMinesweeperBoard(dealt), dealt, row, col)
-                val mines = BooleanArray(board.rows * board.cols) { board.cells[it / board.cols][it % board.cols].isMine }
+            val board = revealMinesweeperCell(createMinesweeperBoard(dealt), dealt, row = 0, col = 0, random = Random(difficulty.ordinal + 1))
+            val mines = BooleanArray(board.rows * board.cols) { board.cells[it / board.cols][it % board.cols].isMine }
 
-                assertTrue(
-                    "$difficulty starting at ($row,$col)",
-                    isMinesweeperSolvableWithoutGuessing(board.rows, board.cols, mines, row * board.cols + col),
-                )
-            }
+            assertTrue(isMinesweeperSolvableWithoutGuessing(board.rows, board.cols, mines, start = 0), "$difficulty")
         }
     }
 

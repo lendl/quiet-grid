@@ -1,12 +1,12 @@
 package com.quietgrid.app.games.whodidit
 
-import com.quietgrid.app.platform.BundledFiles
-import com.quietgrid.app.platform.MotionSettings
-import com.quietgrid.app.session.AppForeground
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.data.ActiveSessionEnvelope
+import com.quietgrid.app.platform.BundledFiles
+import com.quietgrid.app.platform.MotionSettings
+import com.quietgrid.app.session.AppForeground
 import com.quietgrid.app.testutil.FakeHistoryStore
 import com.quietgrid.app.testutil.FakeSessionStore
 import com.quietgrid.app.testutil.FakeStatsStore
@@ -15,12 +15,11 @@ import com.quietgrid.engine.whodidit.WhoDidItRef
 import com.quietgrid.engine.whodidit.paired
 import com.quietgrid.engine.whodidit.whoDidItCategoryPairs
 import io.mockk.mockk
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -29,7 +28,7 @@ class WhoDidItPlayViewModelTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    private val easyPuzzle = loadWhoDidItBankForTest().first { it.difficulty == "easy" }
+    private val easyPuzzle = whoDidItSample("easy")
 
     private val puzzles = FakeWhoDidItPuzzles(random = listOf(easyPuzzle))
 
@@ -70,41 +69,55 @@ class WhoDidItPlayViewModelTest {
         return fresh.copy(blocks = blocks)
     }
 
-    @Test
-    fun `no-op and rejected taps keep the hint while a real change clears it`() {
-        val viewModel = newViewModel()
-        val puzzle = easyPuzzle
-        val match = pairedColumn(puzzle, 0, 0)
-        val autoCrossed = (0 until puzzle.size).first { it != match }
-        val wrongForRowOne = (0 until puzzle.size).first { it != match && it != pairedColumn(puzzle, 0, 1) }
-        viewModel.onCellTap(0, 0, match)
-        viewModel.onCellTap(0, 0, match)
-        viewModel.onCellTap(0, 1, wrongForRowOne)
-        assertEquals(WhoDidItCellMark.AUTO_X, viewModel.session!!.blocks[0][0][autoCrossed])
-        assertEquals(WhoDidItCellMark.X, viewModel.session!!.blocks[0][1][wrongForRowOne])
+    private val match = pairedColumn(easyPuzzle, 0, 0)
+    private val wrongForRowOne = (0 until easyPuzzle.size).first { it != match && it != pairedColumn(easyPuzzle, 0, 1) }
 
-        viewModel.showHint()
-        assertNotNull(viewModel.hint)
+    private fun viewModelWithHintAfterMarks(): WhoDidItPlayViewModel = newViewModel().apply {
+        onCellTap(0, 0, match)
+        onCellTap(0, 0, match)
+        onCellTap(0, 1, wrongForRowOne)
+        showHint()
+    }
+
+    private fun WhoDidItPlayViewModel.blocks() = assertNotNull(session).blocks
+
+    @Test
+    fun `tapping an auto-crossed cell keeps the hint`() {
+        val viewModel = viewModelWithHintAfterMarks()
+        val autoCrossed = (0 until easyPuzzle.size).first { it != match }
+        val before = assertNotNull(viewModel.hint)
 
         viewModel.onCellTap(0, 0, autoCrossed)
-        assertNotNull(viewModel.hint)
 
-        viewModel.onCellTap(0, 1, wrongForRowOne)
-        assertNotNull(viewModel.wrongPickEvent)
-        assertNotNull(viewModel.hint)
-        assertEquals(WhoDidItCellMark.X, viewModel.session!!.blocks[0][1][wrongForRowOne])
-
-        val empty = (0 until puzzle.size).first { viewModel.session!!.blocks[1][0][it] == WhoDidItCellMark.EMPTY }
-        viewModel.onCellTap(1, 0, empty)
-        assertNull(viewModel.hint)
+        assertEquals(WhoDidItCellMark.AUTO_X, viewModel.blocks()[0][0][autoCrossed])
+        assertEquals(before, viewModel.hint)
     }
 
     @Test
-    fun `not quite is recomputed after restore and after undo`() {
-        val puzzle = loadWhoDidItBankForTest().first { it.difficulty == "hard" }
+    fun `a rejected wrong pick keeps the hint and the mark`() {
+        val viewModel = viewModelWithHintAfterMarks()
+        val before = assertNotNull(viewModel.hint)
+
+        viewModel.onCellTap(0, 1, wrongForRowOne)
+
+        assertEquals(WhoDidItCellMark.X, viewModel.blocks()[0][1][wrongForRowOne])
+        assertTrue(viewModel.wrongPickEvent != null, "wrong pick event")
+        assertEquals(before, viewModel.hint)
+    }
+
+    @Test
+    fun `marking an empty cell clears the hint`() {
+        val viewModel = viewModelWithHintAfterMarks()
+        val empty = viewModel.blocks()[1][0].indexOf(WhoDidItCellMark.EMPTY)
+
+        viewModel.onCellTap(1, 0, empty)
+
+        assertNull(viewModel.hint)
+    }
+
+    private fun restoredCompleteWrongBoard(): WhoDidItPlayViewModel {
+        val puzzle = whoDidItSample("hard")
         val wrong = completeWrongSession(puzzle)
-        assertTrue(isWhoDidItBoardComplete(wrong))
-        assertFalse(isWhoDidItSolved(wrong))
         val payload = Json.encodeToString(
             WhoDidItPersistedSession.serializer(),
             WhoDidItPersistedSession(puzzle, encodeWhoDidItMarks(wrong.blocks), WhoDidItStatus.PLAYING.name),
@@ -112,16 +125,21 @@ class WhoDidItPlayViewModelTest {
         val sessionStore = FakeSessionStore().apply {
             preload(ActiveSessionEnvelope(gameId = GameId.WHODIDIT.key, elapsedSeconds = 12.0, payload = payload))
         }
+        return newViewModel(difficulty = Difficulty.HARD, resume = true, sessionStore = sessionStore)
+    }
 
-        val viewModel = newViewModel(difficulty = Difficulty.HARD, resume = true, sessionStore = sessionStore)
-        assertEquals(puzzle.id, viewModel.session?.puzzle?.id)
-        assertTrue(viewModel.showNotQuite)
+    @Test
+    fun `a restored complete wrong board shows not quite`() {
+        assertTrue(restoredCompleteWrongBoard().showNotQuite)
+    }
 
-        val oColumn = viewModel.session!!.blocks[0][0].indexOf(WhoDidItCellMark.O)
-        viewModel.onCellTap(0, 0, oColumn)
-        assertFalse(viewModel.showNotQuite)
+    @Test
+    fun `undoing a change on a complete wrong board shows not quite again`() {
+        val viewModel = restoredCompleteWrongBoard()
+        viewModel.onCellTap(0, 0, viewModel.blocks()[0][0].indexOf(WhoDidItCellMark.O))
 
         viewModel.onUndo()
+
         assertTrue(viewModel.showNotQuite)
     }
 }

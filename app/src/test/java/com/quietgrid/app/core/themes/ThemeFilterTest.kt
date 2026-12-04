@@ -1,8 +1,8 @@
 package com.quietgrid.app.core.themes
 
 import com.quietgrid.app.core.Difficulty
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ThemeFilterTest {

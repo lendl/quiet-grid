@@ -1,4 +1,3 @@
-// cli/src/test/kotlin/com/quietgrid/cli/JsonPuzzleWriterTest.kt
 package com.quietgrid.cli
 
 import kotlinx.serialization.Serializable

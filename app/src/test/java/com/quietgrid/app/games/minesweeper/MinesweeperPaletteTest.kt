@@ -2,9 +2,9 @@ package com.quietgrid.app.games.minesweeper
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MinesweeperPaletteTest {
@@ -29,7 +29,7 @@ class MinesweeperPaletteTest {
             assertEquals(8, palette.numbers.size)
             palette.numbers.forEachIndexed { index, color ->
                 val ratio = contrast(color, palette.opened)
-                assertTrue("number ${index + 1} contrast $ratio", ratio >= 4.0f)
+                assertTrue(ratio >= 4.0f, "number ${index + 1} contrast $ratio")
             }
         }
     }

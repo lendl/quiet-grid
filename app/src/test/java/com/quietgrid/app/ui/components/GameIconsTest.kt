@@ -3,8 +3,8 @@ package com.quietgrid.app.ui.components
 import androidx.compose.ui.graphics.Color
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.games.GameRegistry
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GameIconsTest {
@@ -12,7 +12,7 @@ class GameIconsTest {
     @Test
     fun `every game has a glyph`() {
         GameId.entries.forEach { id ->
-            assertTrue("$id glyph", GameRegistry.of(id).iconGlyph.isNotEmpty())
+            assertTrue(GameRegistry.of(id).iconGlyph.isNotEmpty(), "$id glyph")
         }
     }
 
@@ -29,7 +29,7 @@ class GameIconsTest {
         val ink = Color(0xFF1A1A1A)
         GlyphPaint.entries.forEach { paint ->
             val color = glyphPaintColor(paint, tile = tile, ink = ink, isPencilTheme = true)
-            assertTrue("$paint $color", color.red == color.green && color.green == color.blue)
+            assertTrue(color.red == color.green && color.green == color.blue, "$paint $color")
         }
     }
 

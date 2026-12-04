@@ -2,9 +2,9 @@ package com.quietgrid.app.games.whodidit
 
 import com.quietgrid.engine.whodidit.WhoDidItCategory
 import com.quietgrid.engine.whodidit.WhoDidItPuzzleEntry
+import kotlin.test.assertTrue
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 internal val WHODIDIT_TEST_PUZZLE = WhoDidItPuzzleEntry(

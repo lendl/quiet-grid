@@ -37,8 +37,7 @@ class TakuzuSolverTest {
 
     @Test
     fun `generateSolvedGrid produces a valid fully-filled uniquely-lined 6x6 grid`() {
-        val grid = generateSolvedGrid(6, Random(1))
-        assertNotNull(grid, "seed 1 made no grid")
+        val grid = assertNotNull(generateSolvedGrid(6, Random(1)), "seed 1 made no grid")
         val filled = grid.map { row -> row.filterNotNull() }
         assertTrue(filled.all { it.size == 6 }, "grid has empty cells")
         assertTrue(hasUniqueLines(filled), "grid repeats a row or column")

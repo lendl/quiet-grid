@@ -7,12 +7,12 @@ import com.quietgrid.engine.core.Difficulty
 import com.quietgrid.engine.journey.GridTransform
 import com.quietgrid.engine.journey.JourneyFile
 import com.quietgrid.engine.journey.gridTransformById
-import kotlinx.serialization.json.Json
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
-import org.junit.Test
 import java.io.File
 import kotlin.math.abs
+import kotlin.test.assertTrue
+import kotlinx.serialization.json.Json
+import org.junit.Assert.assertEquals
+import org.junit.Test
 
 class JourneyAssetsTest {
     private val assets = ASSETS_DIR
@@ -50,7 +50,7 @@ class JourneyAssetsTest {
     @Test
     fun `every journey bank entry has a rating in range`() {
         JOURNEY_TRACKS.forEach { game ->
-            bankRows(game).forEach { assertTrue("$game ${it.id} rated ${it.rating}", it.rating in 100..1000) }
+            bankRows(game).forEach { assertTrue(it.rating in 100..1000, "$game ${it.id} rated ${it.rating}") }
         }
     }
 
@@ -59,7 +59,7 @@ class JourneyAssetsTest {
         JOURNEY_TRACKS.forEach { game ->
             val byTier = bankRows(game).groupBy { it.difficulty }
             val medians = Difficulty.entries.mapNotNull { tier -> byTier[tier.key]?.let { rows -> median(rows.map { it.rating!! }) } }
-            medians.zipWithNext().forEach { (lower, higher) -> assertTrue("$game medians $medians", lower < higher) }
+            medians.zipWithNext().forEach { (lower, higher) -> assertTrue(lower < higher, "$game medians $medians") }
         }
     }
 
@@ -71,8 +71,8 @@ class JourneyAssetsTest {
             validateJourney(file, bankRows(game).map { it.id }.toSet())
             assertEquals((1..file.chapters.size).toList(), file.chapters.map { it.index })
             file.chapters.forEach { chapter ->
-                assertTrue("$game chapter ${chapter.index} is empty", chapter.stops.isNotEmpty())
-                chapter.stops.forEach { assertTrue("$game ${it.puzzleId}", it.rating in chapter.minRating..chapter.maxRating) }
+                assertTrue(chapter.stops.isNotEmpty(), "$game chapter ${chapter.index} is empty")
+                chapter.stops.forEach { assertTrue(it.rating in chapter.minRating..chapter.maxRating, "$game ${it.puzzleId}") }
             }
         }
     }
@@ -92,7 +92,7 @@ class JourneyAssetsTest {
         val halloween = readPuzzleEntries("$assets/arrowescape_halloween_puzzles.json", ArrowEscapePuzzleEntry.serializer())
         val stops = journey("arrowescape").chapters.flatMap { chapter -> chapter.stops.map { it.puzzleId } }.toSet()
         halloween.forEach {
-            assertTrue(it.id, it.id !in stops)
+            assertTrue(it.id !in stops, it.id)
             assertEquals(it.id, null, it.rating)
         }
     }
@@ -107,8 +107,8 @@ class JourneyAssetsTest {
                 val ownRating = check(stop.puzzleId, GridTransform.IDENTITY)!!
                 stop.replayTransforms.forEach { id ->
                     val rating = check(stop.puzzleId, gridTransformById(id))
-                    assertTrue("$game ${stop.puzzleId} transform $id unsolvable", rating != null)
-                    assertTrue("$game ${stop.puzzleId} transform $id rated $rating vs $ownRating", abs(rating!! - ownRating) <= ownRating * 0.05)
+                    assertTrue(rating != null, "$game ${stop.puzzleId} transform $id unsolvable")
+                    assertTrue(abs(rating!! - ownRating) <= ownRating * 0.05, "$game ${stop.puzzleId} transform $id rated $rating vs $ownRating")
                 }
             }
         }
@@ -123,7 +123,7 @@ class JourneyAssetsTest {
     fun `most animal doku stops have a replay transform`() {
         val stops = journey("animaldoku").chapters.flatMap { it.stops }
         val withTransforms = stops.count { it.replayTransforms.isNotEmpty() }
-        assertTrue("$withTransforms of ${stops.size}", withTransforms >= stops.size * 0.9)
-        stops.forEach { stop -> assertTrue(stop.puzzleId, 0 !in stop.replayTransforms) }
+        assertTrue(withTransforms >= stops.size * 0.9, "$withTransforms of ${stops.size}")
+        stops.forEach { stop -> assertTrue(0 !in stop.replayTransforms, stop.puzzleId) }
     }
 }

@@ -35,8 +35,7 @@ class BasicTechniquesTest {
     fun `NakedSingleTechnique finds the single forced digit`() {
         val board = fullBoard.mapIndexed { r, row -> row.mapIndexed { c, v -> if (r == 0 && c == 0) null else v } }
         val state = createBitmaskStateFromBoard(board)
-        val move = NakedSingleTechnique.findMove(state)
-        assertNotNull(move)
+        val move = assertNotNull(NakedSingleTechnique.findMove(state))
         val placement = move as SudokuPlacementMove
         assertEquals(0, placement.targetRow)
         assertEquals(0, placement.targetCol)
@@ -56,8 +55,7 @@ class BasicTechniquesTest {
             Triple(3, 1, 5), Triple(6, 2, 5),
         )
         val state = createBitmaskStateFromBoard(board)
-        val move = HiddenSingleTechnique.findMove(state)
-        assertNotNull(move)
+        val move = assertNotNull(HiddenSingleTechnique.findMove(state))
         val placement = move as SudokuPlacementMove
         assertEquals(0, placement.targetRow)
         assertEquals(0, placement.targetCol)
@@ -76,8 +74,7 @@ class BasicTechniquesTest {
             Triple(0, 5, 1),
         )
         val state = createBitmaskStateFromBoard(board)
-        val move = NakedPairTechnique.findMove(state)
-        assertNotNull(move)
+        val move = assertNotNull(NakedPairTechnique.findMove(state))
         val elimination = move as SudokuCandidateEliminationMove
         assertEquals(3, elimination.complexity)
         assertEquals(listOf(SudokuHouseRef("box", 0)), elimination.houses)
@@ -98,8 +95,7 @@ class BasicTechniquesTest {
             Triple(3, 2, 3), Triple(4, 2, 9),
         )
         val state = createBitmaskStateFromBoard(board)
-        val move = HiddenPairTechnique.findMove(state)
-        assertNotNull(move)
+        val move = assertNotNull(HiddenPairTechnique.findMove(state))
         val elimination = move as SudokuCandidateEliminationMove
         assertEquals(4, elimination.complexity)
         assertEquals(listOf(SudokuHouseRef("row", 0)), elimination.houses)
@@ -121,8 +117,7 @@ class BasicTechniquesTest {
             Triple(2, 0, 5), Triple(2, 1, 6), Triple(2, 2, 8),
         )
         val state = createBitmaskStateFromBoard(board)
-        val move = PointingPairTripleTechnique.findMove(state)
-        assertNotNull(move)
+        val move = assertNotNull(PointingPairTripleTechnique.findMove(state))
         val elimination = move as SudokuCandidateEliminationMove
         assertEquals(2, elimination.complexity)
         assertEquals(listOf(SudokuHouseRef("box", 0), SudokuHouseRef("row", 0)), elimination.houses)
@@ -145,8 +140,7 @@ class BasicTechniquesTest {
             Triple(0, 2, 1), Triple(0, 3, 2), Triple(0, 4, 3), Triple(0, 5, 4), Triple(0, 6, 5), Triple(0, 7, 6), Triple(0, 8, 8),
         )
         val state = createBitmaskStateFromBoard(board)
-        val move = BoxLineReductionTechnique.findMove(state)
-        assertNotNull(move)
+        val move = assertNotNull(BoxLineReductionTechnique.findMove(state))
         val elimination = move as SudokuCandidateEliminationMove
         assertEquals(2, elimination.complexity)
         assertEquals(listOf(SudokuHouseRef("row", 0), SudokuHouseRef("box", 0)), elimination.houses)

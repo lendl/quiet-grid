@@ -5,8 +5,8 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.work.WorkerParameters
 import com.quietgrid.app.appGraph
 import io.mockk.mockk
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner

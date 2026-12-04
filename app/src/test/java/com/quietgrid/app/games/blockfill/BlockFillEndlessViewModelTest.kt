@@ -6,6 +6,9 @@ import com.quietgrid.app.data.ActiveSessionEnvelope
 import com.quietgrid.app.data.SESSION_MODE_ENDLESS
 import com.quietgrid.app.testutil.FakeSessionStore
 import com.quietgrid.app.testutil.FakeStatsStore
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -13,9 +16,6 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -83,9 +83,8 @@ class BlockFillEndlessViewModelTest {
 
         assertTrue(viewModel.onPlacePiece(pieceIndex, anchor.first, anchor.second))
 
-        val envelope = runBlocking { sessionStore.activeSession.first() }
-        assertNotNull(envelope)
-        assertEquals(SESSION_MODE_ENDLESS, envelope!!.mode)
+        val envelope = assertNotNull(runBlocking { sessionStore.activeSession.first() })
+        assertEquals(SESSION_MODE_ENDLESS, envelope.mode)
         assertEquals(viewModel.session, Json.decodeFromString(BlockFillEndlessSession.serializer(), envelope.payload))
     }
 

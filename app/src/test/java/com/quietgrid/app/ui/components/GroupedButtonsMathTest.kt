@@ -1,7 +1,7 @@
 package com.quietgrid.app.ui.components
 
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GroupedButtonsMathTest {
@@ -18,7 +18,7 @@ class GroupedButtonsMathTest {
         val spans = groupedButtonSpans(width = 400f, gap = 4f, count = 4, expandSelected = true, position = 2f)
         val widths = spans.map { it.end - it.start }
 
-        assertTrue("option 2 should be widest, widths were $widths", widths.withIndex().all { (index, width) -> index == 2 || width < widths[2] })
+        assertTrue(widths.withIndex().all { (index, width) -> index == 2 || width < widths[2] }, "option 2 should be widest, widths were $widths")
     }
 
     @Test

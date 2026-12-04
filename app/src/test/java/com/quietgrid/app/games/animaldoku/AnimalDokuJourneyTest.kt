@@ -1,12 +1,12 @@
 package com.quietgrid.app.games.animaldoku
 
-import com.quietgrid.app.platform.BundledFiles
-import com.quietgrid.app.platform.MotionSettings
-import com.quietgrid.app.session.AppForeground
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.journey.JourneyRequest
 import com.quietgrid.app.core.journey.JourneySignals
+import com.quietgrid.app.platform.BundledFiles
+import com.quietgrid.app.platform.MotionSettings
+import com.quietgrid.app.session.AppForeground
 import com.quietgrid.app.testutil.FakeBadgeStore
 import com.quietgrid.app.testutil.FakeHistoryStore
 import com.quietgrid.app.testutil.FakeJourneyStore
@@ -17,8 +17,8 @@ import com.quietgrid.engine.animaldoku.findAnimalDokuHint
 import com.quietgrid.engine.animaldoku.transformed
 import com.quietgrid.engine.journey.GridTransform
 import io.mockk.mockk
+import kotlin.test.assertNotNull
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Rule
 import org.junit.Test
 

@@ -3,9 +3,9 @@ package com.quietgrid.app.ui.journey.map
 import androidx.compose.ui.graphics.toArgb
 import com.quietgrid.app.ui.theme.ResolvedTheme
 import com.quietgrid.app.ui.theme.colorSchemeFor
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class JourneySceneTest {
@@ -34,7 +34,7 @@ class JourneySceneTest {
                 (1..3).forEach { chapter ->
                     journeyScene(kind, wide, journeySceneSeed("arrowescape", chapter)).filterNot { it.wash }.forEach { item ->
                         val distance = wide.distanceToRoad(item.bounds)
-                        assertTrue("$kind width $width ${item.bounds} at $distance", distance >= JOURNEY_SCENE_ROAD_CLEARANCE)
+                        assertTrue(distance >= JOURNEY_SCENE_ROAD_CLEARANCE, "$kind width $width ${item.bounds} at $distance")
                     }
                 }
             }
@@ -49,10 +49,10 @@ class JourneySceneTest {
             var top = 0f
             while (top < layout.height) {
                 val bandTop = top
-                assertTrue("$kind band $bandTop", items.any { it.bounds.bottom > bandTop && it.bounds.top < bandTop + pageHeight })
+                assertTrue(items.any { it.bounds.bottom > bandTop && it.bounds.top < bandTop + pageHeight }, "$kind band $bandTop")
                 top += pageHeight
             }
-            assertTrue(kind.name, items.all { it.bounds.bottom > 0f && it.bounds.top < layout.height })
+            assertTrue(items.all { it.bounds.bottom > 0f && it.bounds.top < layout.height }, kind.name)
         }
     }
 
@@ -77,7 +77,7 @@ class JourneySceneTest {
         val palette = scenePalette(JourneySceneKind.SKETCH, colorSchemeFor(ResolvedTheme.PENCIL))
         ScenePaint.entries.forEach { paint ->
             val colour = palette.colorFor(paint)
-            assertTrue("$paint $colour", colour.red == colour.green && colour.green == colour.blue)
+            assertTrue(colour.red == colour.green && colour.green == colour.blue, "$paint $colour")
         }
     }
 
@@ -93,7 +93,7 @@ class JourneySceneTest {
     fun `every scene has a road style with a done stroke`() {
         JourneySceneKind.entries.forEach { kind ->
             val style = journeyRoadStyle(kind)
-            assertTrue(kind.name, style.any { it.done } && style.any { !it.done })
+            assertTrue(style.any { it.done } && style.any { !it.done }, kind.name)
         }
     }
 }

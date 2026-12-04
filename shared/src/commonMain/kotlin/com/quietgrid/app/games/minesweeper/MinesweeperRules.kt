@@ -7,6 +7,7 @@ import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.round
+import kotlin.random.Random
 
 data class MinesweeperSizeProfile(val id: String, val rows: Int, val cols: Int)
 
@@ -212,10 +213,10 @@ private fun getProtectedIndexes(rows: Int, cols: Int, targetRow: Int, targetCol:
     return protectedIndexes
 }
 
-private fun getRandomMineIndexes(rows: Int, cols: Int, mineCount: Int, protectedIndexes: Set<Int>): Set<Int> {
+private fun getRandomMineIndexes(rows: Int, cols: Int, mineCount: Int, protectedIndexes: Set<Int>, random: Random): Set<Int> {
     val positions = (0 until rows * cols).filter { it !in protectedIndexes }.toMutableList()
     for (i in positions.size - 1 downTo 1) {
-        val j = (0..i).random()
+        val j = (0..i).random(random)
         val tmp = positions[i]; positions[i] = positions[j]; positions[j] = tmp
     }
     return positions.take(mineCount).toSet()
@@ -309,7 +310,7 @@ private fun WorkingBoard.keepFlagsFrom(previous: WorkingBoard): WorkingBoard {
     return this
 }
 
-private fun finalizeGeneratedBoard(board: WorkingBoard, puzzle: MinesweeperPuzzle, row: Int, col: Int): WorkingBoard {
+private fun finalizeGeneratedBoard(board: WorkingBoard, puzzle: MinesweeperPuzzle, row: Int, col: Int, random: Random): WorkingBoard {
     if (board.generated) return board
 
     val difficulty = Difficulty.fromKey(puzzle.difficulty)
@@ -318,7 +319,7 @@ private fun finalizeGeneratedBoard(board: WorkingBoard, puzzle: MinesweeperPuzzl
     val protectedIndexes = getProtectedIndexes(board.rows, board.cols, row, col)
 
     repeat(config.retryLimit) {
-        val mineIndexes = getRandomMineIndexes(board.rows, board.cols, mineCount, protectedIndexes)
+        val mineIndexes = getRandomMineIndexes(board.rows, board.cols, mineCount, protectedIndexes, random)
         val candidate = createResolvedBoard(config, mineIndexes, mineCount)
 
         if (!meetsDistributionRules(candidate, config, mineCount)) return@repeat
@@ -332,12 +333,18 @@ private fun finalizeGeneratedBoard(board: WorkingBoard, puzzle: MinesweeperPuzzl
     error("Unable to generate ${puzzle.difficulty} Minesweeper board within retry limit.")
 }
 
-fun revealMinesweeperCell(board: MinesweeperBoard, puzzle: MinesweeperPuzzle, row: Int, col: Int): MinesweeperBoard {
+fun revealMinesweeperCell(
+    board: MinesweeperBoard,
+    puzzle: MinesweeperPuzzle,
+    row: Int,
+    col: Int,
+    random: Random = Random.Default,
+): MinesweeperBoard {
     if (!(row in 0 until board.rows && col in 0 until board.cols) || board.status != MinesweeperStatus.PLAYING) return board
     if (board.cells[row][col].state == MinesweeperCellState.FLAGGED) return board
 
     var working = board.toWorking()
-    if (!working.generated) working = finalizeGeneratedBoard(working, puzzle, row, col)
+    if (!working.generated) working = finalizeGeneratedBoard(working, puzzle, row, col, random)
 
     val currentCell = working.cells[row][col]
     if (currentCell.state == MinesweeperCellState.REVEALED) return chordMinesweeperCell(board, row, col)

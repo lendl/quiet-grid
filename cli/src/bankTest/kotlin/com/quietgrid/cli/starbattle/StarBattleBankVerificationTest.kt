@@ -4,13 +4,13 @@ import com.quietgrid.cli.ASSETS_DIR
 import com.quietgrid.engine.core.Difficulty
 import com.quietgrid.engine.starbattle.StarBattlePuzzleEntry
 import com.quietgrid.engine.starbattle.countStarBattleSolutions
+import java.io.File
+import kotlin.math.abs
+import kotlin.test.assertTrue
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
-import kotlin.math.abs
 
 private val bank: List<StarBattlePuzzleEntry> by lazy {
     Json { ignoreUnknownKeys = true }
@@ -39,7 +39,7 @@ class StarBattleBankVerificationTest {
     @Test
     fun `every tier has puzzles`() {
         Difficulty.entries.forEach { difficulty ->
-            assertTrue("no ${difficulty.key} puzzles", bank.any { it.difficulty == difficulty.key })
+            assertTrue(bank.any { it.difficulty == difficulty.key }, "no ${difficulty.key} puzzles")
         }
     }
 

@@ -2,8 +2,8 @@ package com.quietgrid.app.core.mix
 
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MixEntryOptionsTest {

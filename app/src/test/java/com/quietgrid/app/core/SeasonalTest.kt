@@ -1,9 +1,9 @@
 package com.quietgrid.app.core
 
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
-import org.junit.Test
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import kotlinx.datetime.LocalDate
+import org.junit.Test
 
 class SeasonalTest {
 

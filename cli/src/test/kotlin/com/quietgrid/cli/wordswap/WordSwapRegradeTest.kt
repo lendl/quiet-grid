@@ -1,8 +1,8 @@
 package com.quietgrid.cli.wordswap
 
 import com.quietgrid.engine.wordswap.gradeWordSwapPuzzle
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class WordSwapRegradeTest {

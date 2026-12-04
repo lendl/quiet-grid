@@ -1,24 +1,34 @@
 package com.quietgrid.cli.journey
 
+import kotlin.test.assertContains
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class JourneyCommandTest {
     @Test
     fun `arrowescape bank never reads the halloween file`() {
-        val files = journeyBank("arrowescape").files
-        assertTrue("halloween file in $files", files.none { "halloween" in it })
+        assertTrue(journeyBank("arrowescape").files.none { "halloween" in it })
     }
 
     @Test
-    fun `wordswap language tracks read their own bank and share the wordswap scale`() {
-        val bank = journeyBank("wordswap_nl")
-        assertEquals("wordswap_nl", bank.game)
-        assertEquals("wordswap", bank.scale)
-        assertEquals(listOf("wordswap_puzzles_nl.json"), bank.files)
-        assertEquals("wordswap", journeyBank("wordswap").scale)
-        assertTrue("wordswap_pt is not a track", "wordswap_pt" in JOURNEY_TRACKS)
-        assertTrue("wordswap_en is a track", "wordswap_en" !in JOURNEY_TRACKS)
+    fun `a wordswap language track reads only its own bank`() {
+        assertEquals(listOf("wordswap_puzzles_nl.json"), journeyBank("wordswap_nl").files)
+    }
+
+    @Test
+    fun `a wordswap language track rates on the shared wordswap scale`() {
+        assertEquals("wordswap", journeyBank("wordswap_nl").scale)
+    }
+
+    @Test
+    fun `non-english wordswap languages are journey tracks`() {
+        assertContains(JOURNEY_TRACKS, "wordswap_pt")
+    }
+
+    @Test
+    fun `english wordswap is the base track, not a language track`() {
+        assertFalse("wordswap_en" in JOURNEY_TRACKS)
     }
 }

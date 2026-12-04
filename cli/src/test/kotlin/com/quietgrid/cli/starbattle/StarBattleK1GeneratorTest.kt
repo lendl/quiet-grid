@@ -5,10 +5,10 @@ import com.quietgrid.engine.animaldoku.solveAnimalDoku
 import com.quietgrid.engine.core.Difficulty
 import com.quietgrid.engine.starbattle.countStarBattleSolutions
 import com.quietgrid.engine.starbattle.isValidStarBattleRegionGrid
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
-import org.junit.Test
 import kotlin.random.Random
+import kotlin.test.assertTrue
+import org.junit.Assert.assertEquals
+import org.junit.Test
 
 class StarBattleK1GeneratorTest {
     @Test
@@ -18,7 +18,7 @@ class StarBattleK1GeneratorTest {
         ) { "seed 1 made no k=1 entry" }
         assertEquals(1, entry.k)
         assertEquals("easy", entry.difficulty)
-        assertTrue("regions are not a valid grid", isValidStarBattleRegionGrid(5, 1, entry.regions))
+        assertTrue(isValidStarBattleRegionGrid(5, 1, entry.regions), "regions are not a valid grid")
         assertEquals(1, countStarBattleSolutions(5, 1, entry.regions))
         assertEquals(Difficulty.MEDIUM, classifyAnimalDokuPuzzle(5, entry.regions, solveAnimalDoku(5, entry.regions)))
     }

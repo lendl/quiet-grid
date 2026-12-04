@@ -1,8 +1,15 @@
 plugins {
     id("org.jetbrains.kotlin.jvm")
     id("org.jetbrains.kotlin.plugin.serialization")
+    id("org.jetbrains.kotlin.plugin.power-assert")
     id("application")
     id("jacoco")
+}
+
+@OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
+powerAssert {
+    functions.set(rootProject.extra["powerAssertFunctions"] as List<String>)
+    includedSourceSets.set(listOf("test", "bankTest"))
 }
 
 java {
@@ -65,6 +72,7 @@ dependencies {
     implementation("org.apache.lucene:lucene-analysis-common:10.6.0")
 
     testImplementation("junit:junit:4.13.2")
+    testImplementation(kotlin("test-junit"))
 }
 
 tasks.named("jacocoTestReport") {

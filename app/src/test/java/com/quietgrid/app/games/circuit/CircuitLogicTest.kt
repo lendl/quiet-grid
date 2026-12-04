@@ -17,10 +17,10 @@ import com.quietgrid.shared.resources.circuit_hint_body_no_loop
 import com.quietgrid.shared.resources.circuit_hint_body_what_if
 import com.quietgrid.shared.resources.circuit_hint_title_mistake
 import com.quietgrid.shared.resources.circuit_hint_title_turn
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class CircuitLogicTest {

@@ -32,7 +32,7 @@ Every new or changed test follows these rules. Code review checks them; nothing 
 - **One scenario per test, and the name says which.** If a name needs "and", or the body checks three unrelated rules, split it. The name must not promise more than the asserts check. A test named "is unique" asserts the solution count is 1, not just `solved`.
 - **Arrange, Act, Assert.** Short setup, one action, then the checks. Move big fixtures into a `*TestFixtures.kt` file next to the test.
 - **Cover edges.** Empty input, the smallest and largest supported sizes, board corners and edges, invalid moves, and every `Difficulty`, not just one.
-- **Fail clearly.** Every `assertTrue`/`assertFalse` gets a message saying what was expected (`assertTrue("region $r is disconnected", ...)` in JUnit, `assertTrue(cond, "...")` in `kotlin.test`). `assertNotNull(x)` alone is not a check of `x`; assert its value.
+- **Fail clearly.** Use the `kotlin.test` assertions (`assertTrue(cond)`, `assertEquals(expected, actual)`, `assertNotNull(x)`, `assertIs<T>(x)`). The Kotlin power-assert plugin is on for every test source set, so a failing assert prints the expression with the value of each part, and a plain `assertTrue(board.isSolved())` already says what went wrong. Inside a loop over cases (difficulties, a small table), add a message that names the case (`assertTrue(cond, "$difficulty")`), because the diagram doesn't show which pass failed. Prefer `assertEquals(emptyList(), items.filter { bad })` over `assertTrue(items.none { bad })`: the failure lists the bad items. `assertNotNull(x)` alone is not a check of `x`; use the value it returns (`val entry = assertNotNull(generate(...))`), and `assertIs<T>(x)` the same way, instead of `!!` afterwards.
 - **Plain code.** No search loops in tests. `(1..50).firstNotNullOf { ... }` and `for` loops with a `succeeded` flag hide which input failed, and pass even when most inputs are broken. Pick one known input and assert on it. Iterating over `Difficulty.entries` or a small table of cases is fine.
 - **No comments.** The no-comments rule for Kotlin applies to tests too. A test that needs explaining needs a better name or smaller fixture.
 
@@ -47,17 +47,18 @@ Every new or changed test follows these rules. Code review checks them; nothing 
 
 - Every generator, and every helper it calls, takes `random: Random` (production can default it to `Random.Default`). Never call `Random.nextInt`, `.random()` or `.shuffled()` without an argument in generator code, and never seed from `System.nanoTime()`.
 - Tests always pass `Random(<fixed seed>)`. If a seed stops producing a puzzle after a generator change, pick a new one; don't add retries.
+- One seed, not a sweep. `for (seed in 1..20)` and `repeat(200) { ... ?: return@repeat }` are search loops too: the skip hides inputs that no longer work, and the sweep is slow. When a test needs an input with some property (a board that needs a guess, a tree with several answers), find a seed once with a throwaway script and write that seed in the test.
 - Work split across threads gets one `Random(random.nextLong())` per task, created on the submitting thread.
 
 ### Generators
 
-Each generator (`cli/` or `engine/`) has seeded tests, one per `Difficulty` it supports. Each test shows:
+Each generator (`cli/` or `engine/`) has seeded tests for every `Difficulty` it supports (one test per check, each iterating `Difficulty.entries` over a lazily generated map is fine). Each shows:
 
 1. **Solvable.** The game's own solver, or the technique solver the grader uses, finishes the puzzle.
 2. **Unique,** for games that need it. The solution count (`countSolutions`, `countStarBattleSolutions`, ...) is exactly 1.
 3. **In the right band.** The grader (`classify*Difficulty`) returns the requested difficulty. Checking the entry's `difficulty` string is not enough.
 
-A new game's generator doesn't merge without these tests.
+A new game's generator doesn't merge without these tests. A tier that takes more than about a second to generate (Block Escape Medium and Expert) is tested in `cli/src/bankTest` instead, in a `*GenerationSlowTest` class.
 
 ### Committed data
 
@@ -67,7 +68,7 @@ Anything that reads the committed banks, Journey files or word lists in `shared/
 
 - Pass collaborators in through the constructor, with a production default where that keeps `appViewModel { ... }` call sites unchanged, and use a fake in tests. Shared fakes live in `app/src/test/java/com/quietgrid/app/testutil/`; a game's own fake (`FakeCircuitPuzzles`, ...) sits next to its tests in `app/src/test/java/com/quietgrid/app/games/<id>/`, usually built on `testutil/FakePuzzleSource`.
 - Don't add `mockkObject(...)` calls on singletons such as `*PuzzleBank`. Each game's ViewModel takes a small per-game interface that the bank object implements (for example `interface CircuitPuzzles { suspend fun randomPuzzle(...) }` with `object CircuitPuzzleBank : CircuitPuzzles`), and tests pass a fake of it.
-- Don't fake `BundledFiles` with bank JSON to feed a real `*PuzzleBank`: the bank objects cache what they read, so one test's fixture leaks into the next.
+- Don't fake `BundledFiles` with bank JSON to feed the shared `*PuzzleBank` object: it caches what it reads, so one test's fixture leaks into the next. Where the bank reader itself is under test, give it a class (`open class ArrowEscapeBankReader`, with `object ArrowEscapePuzzleBank : ArrowEscapeBankReader()`) and build a fresh instance per test with a `BundledFiles` fake that encodes fixture entries (`ArrowEscapeBankLookupTest`).
 - `mockk<BundledFiles>(relaxed = true)` is fine where `BundledFiles` is passed through but never read.
 
 ## Current coverage
@@ -173,9 +174,9 @@ Anything that reads the committed banks, Journey files or word lists in `shared/
     history and daily keys. If one of these breaks, users' saved data would decode differently.
   - **Small checks.**
     - `TodayTest`: `today()` across time zones.
-    - `BankStreamingTest`: streamed banks match whole-file reads.
+    - `BankStreamingTest`: the streaming bank decoders (Word Search locale fallback, Arrow Escape tier index and entry lookup) on small encoded fixtures.
     - `SupportLinksTest`: `encodeUrlComponent` and the support link URLs.
-    - `AndroidPlatformTest`: the Android platform implementations.
+    - `AndroidPlatformTest`: the Android platform implementations. `ComposeResourcesOnAndroidTest` checks that the packaged Compose resources open on Android.
 
 - **Store screenshots** — `StoreArtCaptureTest`
   (`app/src/test/java/com/quietgrid/app/storeart/StoreArtCaptureTest.kt`) is a Roborazzi capture

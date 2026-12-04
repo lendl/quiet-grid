@@ -8,12 +8,12 @@ import com.quietgrid.engine.themeclear.ThemeClearPuzzleEntry
 import com.quietgrid.engine.themeclear.ThemeClearSolver
 import com.quietgrid.engine.themeclear.themeClearMeetsTier
 import com.quietgrid.engine.themeclear.toPuzzleEntry
+import java.io.File
+import kotlin.test.assertTrue
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
 
 class ThemeClearBankVerificationTest {
     private val bankJson = Json { ignoreUnknownKeys = true }
@@ -30,7 +30,7 @@ class ThemeClearBankVerificationTest {
     fun `every tier has at least 50 puzzles per locale`() {
         bank.groupBy { it.locale }.forEach { (_, entries) ->
             Difficulty.entries.forEach { difficulty ->
-                assertTrue("${difficulty.key}", entries.count { it.difficulty == difficulty.key } >= 50)
+                assertTrue(entries.count { it.difficulty == difficulty.key } >= 50, "${difficulty.key}")
             }
         }
     }
@@ -42,14 +42,14 @@ class ThemeClearBankVerificationTest {
             themesByLocale.flatMap { (locale, themes) -> themes.keys.map { themeId -> Triple(difficulty.key, locale, themeId) } }
         }
         val short = buckets.filter { (counts[it] ?: 0) < 30 }.map { "$it=${counts[it] ?: 0}" }
-        assertTrue("${short.size} of ${buckets.size} buckets have fewer than 30 puzzles: ${short.take(20)}", short.isEmpty())
+        assertTrue(short.isEmpty(), "${short.size} of ${buckets.size} buckets have fewer than 30 puzzles: ${short.take(20)}")
     }
 
     @Test
     fun `no theme exceeds the puzzle cap per difficulty and locale`() {
         val over = bank.groupingBy { Triple(it.difficulty, it.locale, it.themeId) }.eachCount()
             .filterValues { it > THEMECLEAR_MAX_PUZZLES_PER_THEME }
-        assertTrue("${over.size} groups exceed the cap: ${over.entries.take(20)}", over.isEmpty())
+        assertTrue(over.isEmpty(), "${over.size} groups exceed the cap: ${over.entries.take(20)}")
     }
 
     @Test
@@ -61,8 +61,8 @@ class ThemeClearBankVerificationTest {
     fun `grid shape and letters match the intended words exactly`() {
         bank.forEach { entry ->
             assertEquals(entry.id, entry.rows, entry.grid.size)
-            assertTrue(entry.id, entry.grid.all { it.length == entry.cols })
-            assertTrue(entry.id, entry.cols <= 7)
+            assertTrue(entry.grid.all { it.length == entry.cols }, entry.id)
+            assertTrue(entry.cols <= 7, entry.id)
             assertEquals(entry.id, entry.words.joinToString("").toList().sorted(), entry.grid.joinToString("").toList().sorted())
         }
     }
@@ -71,7 +71,7 @@ class ThemeClearBankVerificationTest {
     fun `intended words all belong to the puzzle's theme`() {
         bank.forEach { entry ->
             val words = themesByLocale.getValue(entry.locale).getValue(entry.themeId)
-            entry.words.forEach { assertTrue("${entry.id}: $it", it in words) }
+            entry.words.forEach { assertTrue(it in words, "${entry.id}: $it") }
         }
     }
 
@@ -85,6 +85,6 @@ class ThemeClearBankVerificationTest {
             val difficulty = Difficulty.entries.first { it.key == entry.difficulty }
             themeClearMeetsTier(difficulty, entry.grid.joinToString(""), solver)
         }
-        assertTrue("${failing.size} puzzles miss their tier: ${failing.take(20).map { it.id }}", failing.isEmpty())
+        assertTrue(failing.isEmpty(), "${failing.size} puzzles miss their tier: ${failing.take(20).map { it.id }}")
     }
 }

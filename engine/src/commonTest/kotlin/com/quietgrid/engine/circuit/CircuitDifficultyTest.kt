@@ -5,7 +5,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.test.Test
-import kotlin.random.Random
 
 class CircuitDifficultyTest {
 
@@ -120,22 +119,15 @@ class CircuitDifficultyTest {
         assertTrue(circuitWhatIfChainLength(state, deduction) < CIRCUIT_LONG_WHAT_IF_CHAIN)
     }
 
+    private val wrappedSteps by lazy { solveCircuit(CircuitBoard(5, 5, 12, wrap = true), LOGIC_COMPLETE_WRAPPED_TREE).steps }
+
     @Test
-    fun `the solver records a chain length on every what-if and only there`() {
-        val random = Random(3)
-        val wrapped = CircuitBoard(5, 5, 12, wrap = true)
-        var longWhatIfs = 0
-        repeat(15) {
-            val tree = generateLogicCompleteTree(wrapped, random)
-            solveCircuit(wrapped, tree).steps.forEach { step ->
-                if (step.technique == CircuitTechnique.CONTRADICTION) {
-                    assertTrue(step.chainLength >= 0)
-                    if (step.chainLength >= CIRCUIT_LONG_WHAT_IF_CHAIN) longWhatIfs++
-                } else {
-                    assertEquals(0, step.chainLength)
-                }
-            }
-        }
-        assertTrue(longWhatIfs > 0)
+    fun `the solver records a long chain on a what-if that needs one`() {
+        assertTrue(wrappedSteps.any { it.technique == CircuitTechnique.CONTRADICTION && it.chainLength >= CIRCUIT_LONG_WHAT_IF_CHAIN })
+    }
+
+    @Test
+    fun `steps other than what-ifs record no chain`() {
+        assertEquals(emptyList(), wrappedSteps.filter { it.technique != CircuitTechnique.CONTRADICTION && it.chainLength != 0 })
     }
 }

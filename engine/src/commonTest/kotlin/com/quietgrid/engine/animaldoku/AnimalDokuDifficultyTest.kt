@@ -1,4 +1,3 @@
-// engine/src/commonTest/kotlin/com/quietgrid/engine/animaldoku/AnimalDokuDifficultyTest.kt
 package com.quietgrid.engine.animaldoku
 
 import com.quietgrid.engine.core.Difficulty

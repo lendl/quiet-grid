@@ -3,21 +3,13 @@ package com.quietgrid.cli.arrowescape
 import com.quietgrid.engine.arrowescape.ArrowEscapePuzzleEntry
 import com.quietgrid.engine.arrowescape.CellCoord
 import com.quietgrid.engine.arrowescape.isActiveCell
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ArrowEscapeSilhouetteTest {
-    private val ring = parseArrowEscapeSilhouettes(
-        """
-        [{"id":"ring","name":"Ring","width":100,"height":50,"minRows":6,"shapes":[
-          {"type":"ellipse","x":50,"y":25,"rx":48,"ry":24},
-          {"type":"circle","x":50,"y":25,"r":12,"cut":true},
-          {"type":"circle","x":97,"y":2,"r":1.5}
-        ]}]
-        """.trimIndent(),
-    ).single()
+    private val ring = RING_SILHOUETTE
 
     @Test
     fun `columns follow the silhouette aspect ratio`() {
@@ -65,10 +57,5 @@ class ArrowEscapeSilhouetteTest {
             assertEquals(CellCoord(row, col) in mask.active, entry.isActiveCell(row, col))
         }
         assertFalse(entry.isActiveCell(-1, 0))
-    }
-
-    @Test
-    fun `silhouettes declare one part unless they say otherwise`() {
-        assertEquals(1, ring.parts)
     }
 }

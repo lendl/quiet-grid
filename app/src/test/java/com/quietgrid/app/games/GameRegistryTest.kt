@@ -5,8 +5,8 @@ import com.quietgrid.app.core.GameCatalog
 import com.quietgrid.app.core.GameId
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.allStringResources
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GameRegistryTest {
@@ -25,7 +25,7 @@ class GameRegistryTest {
         GameRegistry.all.forEach { definition ->
             assert(definition.iconGlyph.isNotEmpty()) { "${definition.id} glyph" }
             Difficulty.entries.forEach { difficulty ->
-                assertTrue("${definition.id} $difficulty label", definition.difficultyLabelRes(difficulty).key in Res.allStringResources)
+                assertTrue(definition.difficultyLabelRes(difficulty).key in Res.allStringResources, "${definition.id} $difficulty label")
             }
         }
     }

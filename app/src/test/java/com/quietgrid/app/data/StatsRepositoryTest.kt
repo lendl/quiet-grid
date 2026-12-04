@@ -15,8 +15,6 @@ class StatsRepositoryTest {
     @get:Rule
     val tempFolder = TemporaryFolder()
 
-    // Non-beta games: statsFor/challengerStatsFor derive from PlayHistoryStore, recordResult/recordChallengerResult are no-ops.
-
     @Test
     fun `statsFor derives played, solved, bestScore and streak from history for a non-beta game`() = runTest {
         val history = newHistoryStore(backgroundScope)
@@ -116,8 +114,6 @@ class StatsRepositoryTest {
         assertEquals(10, combined[GameId.SUDOKU]?.forDifficulty(Difficulty.EASY)?.bestScore)
         assertEquals(20, combined[GameId.TAKUZU]?.forDifficulty(Difficulty.EASY)?.bestScore)
     }
-
-    // Beta games: statsFor/challengerStatsFor still read/write their own DataStore aggregate, unaffected by history.
 
     @Test
     fun `statsFor returns an empty GameStats when nothing was recorded for a beta game`() = runTest {

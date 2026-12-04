@@ -1,10 +1,10 @@
 package com.quietgrid.app.games.takuzu
 
+import com.quietgrid.app.MainDispatcherRule
+import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.platform.BundledFiles
 import com.quietgrid.app.platform.MotionSettings
 import com.quietgrid.app.session.AppForeground
-import com.quietgrid.app.MainDispatcherRule
-import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.session.LossReason
 import com.quietgrid.app.testutil.FakeBadgeStore
 import com.quietgrid.app.testutil.FakeHistoryStore
@@ -15,6 +15,10 @@ import com.quietgrid.engine.takuzu.TakuzuPuzzleEntry
 import com.quietgrid.engine.takuzu.gridToHex
 import com.quietgrid.engine.takuzu.maskToHex
 import io.mockk.mockk
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -22,10 +26,6 @@ import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -111,9 +111,8 @@ class TakuzuPlayViewModelTest {
         mainDispatcherRule.dispatcher.scheduler.advanceTimeBy(1300)
         mainDispatcherRule.dispatcher.scheduler.runCurrent()
 
-        val snapshot = results.single().analyzerSnapshot
-        assertNotNull(snapshot)
-        val decoded = Json { ignoreUnknownKeys = true }.decodeFromString<TakuzuPersistedSession>(snapshot!!)
+        val snapshot = assertNotNull(results.single().analyzerSnapshot)
+        val decoded = Json { ignoreUnknownKeys = true }.decodeFromString<TakuzuPersistedSession>(snapshot)
         assertEquals("test-takuzu", decoded.puzzle.id)
         assertEquals(listOf(null, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1), decoded.board)
         collectJob.cancel()
@@ -130,9 +129,8 @@ class TakuzuPlayViewModelTest {
         mainDispatcherRule.dispatcher.scheduler.advanceTimeBy(500)
         mainDispatcherRule.dispatcher.scheduler.runCurrent()
 
-        val snapshot = results.single().analyzerSnapshot
-        assertNotNull(snapshot)
-        val decoded = Json { ignoreUnknownKeys = true }.decodeFromString<TakuzuPersistedSession>(snapshot!!)
+        val snapshot = assertNotNull(results.single().analyzerSnapshot)
+        val decoded = Json { ignoreUnknownKeys = true }.decodeFromString<TakuzuPersistedSession>(snapshot)
         assertEquals(listOf(null, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1), decoded.board)
         collectJob.cancel()
     }

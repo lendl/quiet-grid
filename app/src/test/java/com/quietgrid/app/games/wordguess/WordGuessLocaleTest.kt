@@ -1,6 +1,6 @@
 package com.quietgrid.app.games.wordguess
 
-import org.junit.Assert.assertTrue
+import kotlin.test.assertTrue
 import org.junit.Test
 
 class WordGuessLocaleTest {

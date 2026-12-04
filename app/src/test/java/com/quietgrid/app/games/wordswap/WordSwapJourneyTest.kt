@@ -1,16 +1,16 @@
 package com.quietgrid.app.games.wordswap
 
-import com.quietgrid.app.platform.BundledFiles
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.journey.JourneySignals
+import com.quietgrid.app.platform.BundledFiles
 import com.quietgrid.app.testutil.FakeHistoryStore
 import com.quietgrid.engine.wordswap.WordSwapPuzzleEntry
 import com.quietgrid.engine.wordswap.wordSwapLineSlots
 import com.quietgrid.engine.wordswap.wordSwapMinSwaps
 import io.mockk.mockk
+import kotlin.test.assertNull
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Test
 
 private const val SOLUTION = "bat" + "a.o" + "dog"

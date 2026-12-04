@@ -17,8 +17,8 @@ import com.quietgrid.app.core.mix.MixEntry
 import com.quietgrid.app.core.mix.MixEntryMode
 import com.quietgrid.app.data.ActiveSessionSummary
 import com.quietgrid.app.data.PlayRecord
+import kotlin.test.assertNull
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Test
 
 class QuickPlayStateTest {

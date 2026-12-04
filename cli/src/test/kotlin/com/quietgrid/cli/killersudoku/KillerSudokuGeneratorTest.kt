@@ -6,18 +6,17 @@ import com.quietgrid.engine.killersudoku.classifyKillerDifficulty
 import com.quietgrid.engine.killersudoku.collectKillerMetrics
 import com.quietgrid.engine.killersudoku.searchKillerSolutions
 import com.quietgrid.engine.killersudoku.traceKillerSolve
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertTrue
-import org.junit.Test
 import kotlin.random.Random
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
+import org.junit.Assert.assertEquals
+import org.junit.Test
 
 class KillerSudokuGeneratorTest {
     @Test
     fun `generateKillerSudokuPuzzle produces an easy puzzle with sound cages and a unique solution`() {
-        val result = generateKillerSudokuPuzzle(Difficulty.EASY, Random(7))
-        assertNotNull(result)
-        val entry = result!!.entry
+        val result = assertNotNull(generateKillerSudokuPuzzle(Difficulty.EASY, Random(7)))
+        val entry = result.entry
         assertEquals("easy", entry.difficulty)
         val solution = entry.solution.flatten()
         entry.cages.forEach { cage ->

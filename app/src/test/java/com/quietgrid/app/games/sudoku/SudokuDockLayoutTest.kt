@@ -11,7 +11,6 @@ import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
-import com.quietgrid.app.ui.setContentWithGraph
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -19,7 +18,8 @@ import com.quietgrid.app.R
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.ui.play.GamePlayScaffold
 import com.quietgrid.app.ui.play.PLAY_BOARD_TAG
-import org.junit.Assert.assertTrue
+import com.quietgrid.app.ui.setContentWithGraph
+import kotlin.test.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -100,7 +100,7 @@ class SudokuDockLayoutTest {
         ).forEach { node ->
             assertNotClipped(node)
             val bounds = node.getBoundsInRoot()
-            assertTrue("pad item $bounds overlaps board $board", bounds.top >= board.bottom || bounds.left >= board.right)
+            assertTrue(bounds.top >= board.bottom || bounds.left >= board.right, "pad item $bounds overlaps board $board")
         }
     }
 
@@ -112,6 +112,6 @@ class SudokuDockLayoutTest {
         val full = node.getUnclippedBoundsInRoot()
         val lostWidth = (full.right - full.left) - (clipped.right - clipped.left)
         val lostHeight = (full.bottom - full.top) - (clipped.bottom - clipped.top)
-        assertTrue("$full is clipped to $clipped", lostWidth.value <= 1f && lostHeight.value <= 1f)
+        assertTrue(lostWidth.value <= 1f && lostHeight.value <= 1f, "$full is clipped to $clipped")
     }
 }

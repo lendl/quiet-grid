@@ -4,10 +4,10 @@ import com.quietgrid.engine.whodidit.WhoDidItMark
 import com.quietgrid.engine.whodidit.WhoDidItRef
 import com.quietgrid.engine.whodidit.paired
 import com.quietgrid.engine.whodidit.whoDidItCategoryPairs
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 private val PUZZLE = WHODIDIT_TEST_PUZZLE

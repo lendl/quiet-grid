@@ -7,12 +7,12 @@ import com.quietgrid.engine.killersudoku.KillerSudokuPuzzleEntry
 import com.quietgrid.engine.killersudoku.classifyKillerDifficulty
 import com.quietgrid.engine.killersudoku.collectKillerMetrics
 import com.quietgrid.engine.killersudoku.traceKillerSolve
+import java.io.File
+import kotlin.test.assertTrue
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
 
 class KillerSudokuBankVerificationTest {
     private val bank: List<KillerSudokuPuzzleEntry> = Json { ignoreUnknownKeys = true }
@@ -21,7 +21,7 @@ class KillerSudokuBankVerificationTest {
     @Test
     fun `every tier has at least 100 puzzles`() {
         Difficulty.entries.forEach { difficulty ->
-            assertTrue(difficulty.key, bank.count { it.difficulty == difficulty.key } >= 100)
+            assertTrue(bank.count { it.difficulty == difficulty.key } >= 100, difficulty.key)
         }
     }
 
@@ -54,6 +54,6 @@ class KillerSudokuBankVerificationTest {
                 trace.moves.all { move -> move.eliminations.none { (cell, digit) -> solution[cell] == digit } } &&
                 classifyKillerDifficulty(collectKillerMetrics(trace)).key == entry.difficulty
         }.map { it.id }
-        assertTrue("$failing", failing.isEmpty())
+        assertTrue(failing.isEmpty(), "$failing")
     }
 }

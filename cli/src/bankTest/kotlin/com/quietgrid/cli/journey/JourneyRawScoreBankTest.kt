@@ -19,13 +19,13 @@ import com.quietgrid.engine.sudoku.SudokuPuzzleEntry
 import com.quietgrid.engine.sudoku.sudokuRawScore
 import com.quietgrid.engine.wordswap.WordSwapPuzzleEntry
 import com.quietgrid.engine.wordswap.wordSwapRawScore
+import java.io.File
+import kotlin.test.assertTrue
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
 
 private val json = Json { ignoreUnknownKeys = true }
 
@@ -78,7 +78,7 @@ class JourneyRawScoreBankTest {
         val hard = starBattle.filter { it.difficulty == "hard" }
         val oneStar = hard.filter { it.k == 1 }.maxOf { starBattleRawScore(it) }
         val twoStar = hard.filter { it.k == 2 }.minOf { starBattleRawScore(it) }
-        assertTrue("best one-star $oneStar is not below worst two-star $twoStar", oneStar < twoStar)
+        assertTrue(oneStar < twoStar, "best one-star $oneStar is not below worst two-star $twoStar")
     }
 
     @Test
@@ -106,7 +106,7 @@ class JourneyRawScoreBankTest {
         val medium = blockEscape.filter { it.difficulty == "medium" }
         val shortest = medium.filter { it.minMoves == medium.minOf { m -> m.minMoves } }.maxOf { blockEscapeRawScore(it) }
         val longest = medium.filter { it.minMoves == medium.maxOf { m -> m.minMoves } }.minOf { blockEscapeRawScore(it) }
-        assertTrue("fewest-move score $shortest is not below most-move score $longest", shortest < longest)
+        assertTrue(shortest < longest, "fewest-move score $shortest is not below most-move score $longest")
     }
 
     @Test
@@ -114,6 +114,6 @@ class JourneyRawScoreBankTest {
         val hard = wordSwap.filter { it.difficulty == "hard" }
         val fewest = hard.filter { it.minSwaps == hard.minOf { h -> h.minSwaps } }.maxOf { wordSwapRawScore(it) }
         val most = hard.filter { it.minSwaps == hard.maxOf { h -> h.minSwaps } }.minOf { wordSwapRawScore(it) }
-        assertTrue("fewest-swap score $fewest is not below most-swap score $most", fewest < most)
+        assertTrue(fewest < most, "fewest-swap score $fewest is not below most-swap score $most")
     }
 }

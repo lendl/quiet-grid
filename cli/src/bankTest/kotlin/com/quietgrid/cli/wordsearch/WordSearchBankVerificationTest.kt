@@ -10,12 +10,12 @@ import com.quietgrid.engine.wordsearch.WordSearchPuzzleEntry
 import com.quietgrid.engine.wordsearch.hasCoverageViolation
 import com.quietgrid.engine.wordsearch.hasDuplicateOccurrence
 import com.quietgrid.engine.wordsearch.toPuzzleEntry
+import java.io.File
+import kotlin.test.assertTrue
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
 
 class WordSearchBankVerificationTest {
     companion object {
@@ -46,13 +46,13 @@ class WordSearchBankVerificationTest {
             wordsByTheme.flatMap { (locale, themes) -> themes.keys.map { themeId -> Triple(difficulty.key, locale, themeId) } }
         }
         val short = buckets.filter { (counts[it] ?: 0) < 30 }.map { "$it=${counts[it] ?: 0}" }
-        assertTrue("${short.size} of ${buckets.size} buckets have fewer than 30 puzzles: ${short.take(20)}", short.isEmpty())
+        assertTrue(short.isEmpty(), "${short.size} of ${buckets.size} buckets have fewer than 30 puzzles: ${short.take(20)}")
     }
 
     @Test
     fun `every puzzle uses a shared theme id for its locale`() {
         bank.forEach { entry ->
-            assertTrue("${entry.id}: ${entry.locale}/${entry.themeId}", wordsByTheme[entry.locale]?.containsKey(entry.themeId) == true)
+            assertTrue(wordsByTheme[entry.locale]?.containsKey(entry.themeId) == true, "${entry.id}: ${entry.locale}/${entry.themeId}")
         }
     }
 
@@ -64,15 +64,15 @@ class WordSearchBankVerificationTest {
             val hasGap = entry.grid.any { row -> row.any { it.length != 1 } }
             hasGap || hasCoverageViolation(placements) || hasDuplicateOccurrence(entry.grid, allWords)
         }
-        assertTrue("${broken.size} puzzles break placement rules: ${broken.take(20).map { it.id }}", broken.isEmpty())
+        assertTrue(broken.isEmpty(), "${broken.size} puzzles break placement rules: ${broken.take(20).map { it.id }}")
     }
 
     @Test
     fun `every word and hidden word belongs to the puzzle's theme`() {
         bank.forEach { entry ->
             val words = wordsByTheme.getValue(entry.locale).getValue(entry.themeId)
-            assertTrue("${entry.id}: hidden ${entry.hiddenWord.word}", entry.hiddenWord.word in words)
-            entry.words.forEach { assertTrue("${entry.id}: ${it.word}", it.word in words) }
+            assertTrue(entry.hiddenWord.word in words, "${entry.id}: hidden ${entry.hiddenWord.word}")
+            entry.words.forEach { assertTrue(it.word in words, "${entry.id}: ${it.word}") }
         }
     }
 }

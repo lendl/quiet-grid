@@ -1,7 +1,6 @@
 package com.quietgrid.engine.minesweeper.endless
 
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlin.test.Test
 import kotlin.random.Random
@@ -54,81 +53,80 @@ class EndlessSettleTest {
         assertEquals(EndlessCellState.REVEALED, result.cellStateAt(WorldCell(9, 9)))
     }
 
-    @Test
-    fun `after settle no revealed zero has a hidden neighbour`() {
-        for (seed in 1..10) {
-            val random = Random(seed)
-            val started = startEndlessRun(WorldCell(4, 4), random).world
-            val result = settleEndlessWorld(revealEverySafeCell(started, start), random).world
-
-            assertTrue(endlessStalledSections(result).isEmpty(), "seed $seed")
-            assertTrue(everyOpenSectionHasBuiltNeighbours(result), "seed $seed")
-        }
-    }
-
-    private fun startedWithOpenStart(firstSeed: Int): Pair<EndlessWorld, Random> {
-        var seed = firstSeed
-        while (true) {
-            val random = Random(seed)
-            val world = startEndlessRun(WorldCell(4, 4), random).world
-            if (world.stateOf(start) == SectionState.OPEN) return world to random
-            seed++
-        }
+    private fun settledAfterClearingStart(): EndlessSettleResult {
+        val random = Random(1)
+        val started = startEndlessRun(WorldCell(4, 4), random).world
+        return settleEndlessWorld(revealEverySafeCell(started, start), random)
     }
 
     @Test
-    fun `first tap opens the start section with its neighbours built`() {
-        for (seed in 1..10) {
-            val tap = WorldCell(4, 4)
-            val world = startEndlessRun(tap, Random(seed)).world
-
-            assertTrue(world.stateOf(start) == SectionState.OPEN || world.stateOf(start) == SectionState.CLEARED)
-            for (cell in tap.neighbors() + tap) assertFalse(world.mineAt(cell)!!)
-            assertEquals(EndlessCellState.REVEALED, world.cellStateAt(tap))
-            assertTrue(everyOpenSectionHasBuiltNeighbours(world))
-        }
+    fun `after settle no section is stalled`() {
+        assertEquals(emptySet(), endlessStalledSections(settledAfterClearingStart().world))
     }
 
     @Test
-    fun `clearing a section flags its mines locks it and opens its neighbours`() {
-        val (started, random) = startedWithOpenStart(1)
-        val revealed = revealEverySafeCell(started, start)
+    fun `after settle every open section has built neighbours`() {
+        assertTrue(everyOpenSectionHasBuiltNeighbours(settledAfterClearingStart().world))
+    }
 
-        val result = settleEndlessWorld(revealed, random)
-        val world = result.world
-
-        assertEquals(SectionState.CLEARED, world.stateOf(start))
-        assertTrue(result.newlyCleared >= 1)
-        for (cell in start.cells()) {
-            if (world.mineAt(cell) == true) assertEquals(EndlessCellState.FLAGGED, world.cellStateAt(cell))
-        }
-        for (neighbor in start.sideNeighbors()) {
-            val state = world.stateOf(neighbor)
-            assertTrue(state == SectionState.OPEN || state == SectionState.CLEARED)
-        }
-        assertTrue(everyOpenSectionHasBuiltNeighbours(world))
+    private fun startedWithOpenStart(): Pair<EndlessWorld, Random> {
+        val random = Random(1)
+        val world = startEndlessRun(WorldCell(4, 4), random).world
+        assertEquals(SectionState.OPEN, world.stateOf(start), "seed 1 no longer leaves the start section open")
+        return world to random
     }
 
     @Test
-    fun `a section built after k clears gets level k plus one`() {
-        var checked = 0
-        for (seed in 1..20) {
-            val (started, random) = startedWithOpenStart(seed)
-            val before = started.sections.values.filter { it.state != SectionState.UNBUILT }.map { it.pos }.toSet()
-            val result = settleEndlessWorld(revealEverySafeCell(started, start), random)
-            if (result.newlyCleared != 1) continue
-            val builtInSettle = result.world.sections.values.filter { it.state != SectionState.UNBUILT && it.pos !in before }
-            assertTrue(builtInSettle.isNotEmpty())
-            assertTrue(builtInSettle.all { it.level == 2 })
-            assertTrue(start.sideNeighbors().all { result.world.sections.getValue(it).level == 1 })
-            checked++
-        }
-        assertTrue(checked > 0)
+    fun `first tap opens the start section`() {
+        assertEquals(SectionState.OPEN, startEndlessRun(WorldCell(4, 4), Random(1)).world.stateOf(start))
+    }
+
+    @Test
+    fun `first tap builds the neighbours of every open section`() {
+        assertTrue(everyOpenSectionHasBuiltNeighbours(startEndlessRun(WorldCell(4, 4), Random(1)).world))
+    }
+
+    @Test
+    fun `clearing a section marks it cleared`() {
+        val result = settledAfterClearingStart()
+        assertEquals(SectionState.CLEARED to true, result.world.stateOf(start) to (result.newlyCleared >= 1))
+    }
+
+    @Test
+    fun `clearing a section flags its mines`() {
+        val world = settledAfterClearingStart().world
+        val mines = start.cells().filter { world.mineAt(it) == true }
+        assertEquals(mines.map { EndlessCellState.FLAGGED }, mines.map { world.cellStateAt(it) })
+    }
+
+    @Test
+    fun `clearing a section opens its neighbours`() {
+        val world = settledAfterClearingStart().world
+        val closed = start.sideNeighbors().filter { world.stateOf(it) != SectionState.OPEN && world.stateOf(it) != SectionState.CLEARED }
+        assertEquals(emptyList(), closed)
+    }
+
+    @Test
+    fun `a section built during the first clear gets level two`() {
+        val (started, random) = startedWithOpenStart()
+        val before = started.sections.values.filter { it.state != SectionState.UNBUILT }.map { it.pos }.toSet()
+        val result = settleEndlessWorld(revealEverySafeCell(started, start), random)
+        assertEquals(1, result.newlyCleared)
+        val builtInSettle = result.world.sections.values.filter { it.state != SectionState.UNBUILT && it.pos !in before }
+        assertTrue(builtInSettle.isNotEmpty(), "nothing was built during the settle")
+        assertEquals(builtInSettle.map { 2 }, builtInSettle.map { it.level })
+    }
+
+    @Test
+    fun `sections built before the first clear keep level one`() {
+        val (started, random) = startedWithOpenStart()
+        val result = settleEndlessWorld(revealEverySafeCell(started, start), random)
+        assertEquals(start.sideNeighbors().map { 1 }, start.sideNeighbors().map { result.world.sections.getValue(it).level })
     }
 
     @Test
     fun `a neighbour already fully revealed clears right after it opens`() {
-        val (started, random) = startedWithOpenStart(1)
+        val (started, random) = startedWithOpenStart()
         val east = started.sections.getValue(EAST)
         val eastRevealed = east.copy(cells = east.layout.map { if (it == '*') '-' else 'o' }.joinToString(""))
         val world = revealEverySafeCell(started.withSection(eastRevealed), start)

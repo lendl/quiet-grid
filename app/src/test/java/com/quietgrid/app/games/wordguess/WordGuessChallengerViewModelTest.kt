@@ -1,12 +1,12 @@
 package com.quietgrid.app.games.wordguess
 
-import com.quietgrid.app.platform.BundledFiles
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.ChallengerPuzzleSolve
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.data.AppSettings
 import com.quietgrid.app.data.SettingsRepository
+import com.quietgrid.app.platform.BundledFiles
 import com.quietgrid.app.session.AppForeground
 import com.quietgrid.app.session.ChallengerResult
 import com.quietgrid.app.testutil.FakeHistoryStore
@@ -14,11 +14,11 @@ import com.quietgrid.app.testutil.FakeStatsStore
 import com.quietgrid.engine.wordguess.WordGuessPuzzleEntry
 import io.mockk.every
 import io.mockk.mockk
+import kotlin.test.assertNull
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 

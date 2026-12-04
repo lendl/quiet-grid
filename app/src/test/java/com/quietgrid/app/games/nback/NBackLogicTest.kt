@@ -2,9 +2,9 @@ package com.quietgrid.app.games.nback
 
 import com.quietgrid.app.core.Difficulty
 import kotlin.random.Random
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class NBackLogicTest {

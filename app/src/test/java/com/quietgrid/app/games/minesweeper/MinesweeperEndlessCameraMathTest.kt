@@ -5,8 +5,8 @@ import com.quietgrid.engine.minesweeper.endless.EndlessWorld
 import com.quietgrid.engine.minesweeper.endless.SectionPos
 import com.quietgrid.engine.minesweeper.endless.SectionState
 import com.quietgrid.engine.minesweeper.endless.WorldCell
+import kotlin.test.assertNull
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Test
 
 class MinesweeperEndlessCameraMathTest {

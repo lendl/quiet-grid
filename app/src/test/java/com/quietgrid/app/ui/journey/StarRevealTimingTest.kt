@@ -1,7 +1,7 @@
 package com.quietgrid.app.ui.journey
 
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class StarRevealTimingTest {
@@ -21,7 +21,7 @@ class StarRevealTimingTest {
     @Test
     fun `star overshoots then settles at 1`() {
         val peak = (0..GENTLE_POP_DURATION_MS).maxOf { gentlePopFrame(start(0) + it, 0).scale }
-        assertTrue("peak $peak", peak > 1.05f && peak < 1.3f)
+        assertTrue(peak > 1.05f && peak < 1.3f, "peak $peak")
         assertEquals(1f, gentlePopFrame(start(0) + GENTLE_POP_DURATION_MS, 0).scale, 0.0001f)
         assertEquals(StarFrame(1f, 1f), gentlePopFrame(start(2) + 5_000, 2))
     }

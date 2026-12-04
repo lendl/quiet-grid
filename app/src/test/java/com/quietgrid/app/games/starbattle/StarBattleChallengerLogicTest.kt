@@ -5,8 +5,8 @@ import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.session.challengerTierAfterSolve
 import com.quietgrid.app.session.tick
 import com.quietgrid.engine.starbattle.StarBattlePuzzleEntry
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 private fun testPuzzle(id: String, difficulty: String) = StarBattlePuzzleEntry(

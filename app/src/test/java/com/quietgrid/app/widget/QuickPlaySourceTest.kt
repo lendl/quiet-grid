@@ -12,11 +12,11 @@ import com.quietgrid.app.data.SettingsRepository
 import com.quietgrid.app.data.ThemeMode
 import com.quietgrid.app.data.preferencesDataStoreForTest
 import com.quietgrid.app.testutil.FakeHistoryStore
+import kotlin.test.assertNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder

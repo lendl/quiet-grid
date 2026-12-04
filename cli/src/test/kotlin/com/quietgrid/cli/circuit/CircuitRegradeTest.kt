@@ -6,10 +6,10 @@ import com.quietgrid.engine.circuit.CircuitTier
 import com.quietgrid.engine.circuit.countCircuitSolutions
 import com.quietgrid.engine.circuit.rotateCircuitMask
 import com.quietgrid.engine.core.Difficulty
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
-import org.junit.Test
 import kotlin.random.Random
+import kotlin.test.assertTrue
+import org.junit.Assert.assertEquals
+import org.junit.Test
 
 class CircuitRegradeTest {
 

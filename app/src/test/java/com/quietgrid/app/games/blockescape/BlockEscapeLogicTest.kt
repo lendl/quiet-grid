@@ -3,11 +3,11 @@ package com.quietgrid.app.games.blockescape
 import com.quietgrid.engine.blockescape.BlockEscapeBlock
 import com.quietgrid.engine.blockescape.BlockEscapeMove
 import com.quietgrid.engine.blockescape.BlockEscapePuzzleEntry
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class BlockEscapeLogicTest {
@@ -59,9 +59,8 @@ class BlockEscapeLogicTest {
     @Test
     fun `charging a hint adds one hint and leaves the board and moves alone`() {
         val moved = applyBlockEscapeSlide(createBlockEscapeSession(puzzle), BlockEscapeMove(3, 2))!!
-        val charged = chargeBlockEscapeHint(moved)
-        assertNotNull(charged)
-        assertEquals(1, charged!!.hintsUsed)
+        val charged = assertNotNull(chargeBlockEscapeHint(moved))
+        assertEquals(1, charged.hintsUsed)
         assertEquals(1, charged.moves)
         assertEquals(moved.blocks, charged.blocks)
         assertNull(chargeBlockEscapeHint(moved.copy(status = BlockEscapeStatus.WON)))

@@ -3,11 +3,9 @@ package com.quietgrid.engine.circuit
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
-import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.test.Test
-import kotlin.random.Random
 
 class CircuitSolverTest {
     private val u = CIRCUIT_UP
@@ -83,45 +81,52 @@ class CircuitSolverTest {
         assertNull(findCircuitHint(puzzle, comb.copyOf(), BooleanArray(9)))
     }
 
-    @Test
-    fun `every hint on random logic-complete boards matches the solution until solved`() {
-        val random = Random(11)
-        val board = CircuitBoard(5, 5, 12)
-        repeat(20) { round ->
-            val solution = generateLogicCompleteTree(board, random)
-            val puzzle = CircuitPuzzleEntry("r$round", 5, 5, "easy", 12, solution = solution.toList(), start = solution.map { rotateCircuitMask(it) })
-            val current = puzzle.start.toIntArray()
-            val locked = BooleanArray(board.size)
-            var guard = 0
-            while (guard++ < 100) {
-                val hint = findCircuitHint(puzzle, current, locked) ?: break
-                assertEquals(solution[hint.cell], hint.mask)
-                current[hint.cell] = hint.mask
-                locked[hint.cell] = true
-            }
-            assertContentEquals(solution, current)
+    private fun hintWalk(puzzle: CircuitPuzzleEntry): List<CircuitHint> {
+        val current = puzzle.start.toIntArray()
+        val locked = BooleanArray(current.size)
+        val hints = mutableListOf<CircuitHint>()
+        while (hints.size < current.size) {
+            val hint = findCircuitHint(puzzle, current, locked) ?: break
+            hints += hint
+            current[hint.cell] = hint.mask
+            locked[hint.cell] = true
         }
+        return hints
+    }
+
+    private val plainPuzzle = CircuitPuzzleEntry(
+        "plain", 5, 5, "easy", 12,
+        solution = LOGIC_COMPLETE_TREE.toList(),
+        start = LOGIC_COMPLETE_TREE.map { rotateCircuitMask(it) },
+    )
+
+    private val wrappedPuzzle = CircuitPuzzleEntry(
+        "wrapped", 5, 5, "hard", 12, wrap = true,
+        solution = LOGIC_COMPLETE_WRAPPED_TREE.toList(),
+        start = LOGIC_COMPLETE_WRAPPED_TREE.map { rotateCircuitMask(it) },
+    )
+
+    @Test
+    fun `following every hint on a logic-complete board solves it`() {
+        val hints = hintWalk(plainPuzzle)
+        assertEquals(plainPuzzle.solution, hints.fold(plainPuzzle.start.toMutableList()) { board, hint -> board.also { it[hint.cell] = hint.mask } })
     }
 
     @Test
-    fun `hints on wrapped boards name a technique and match the solution until solved`() {
-        val random = Random(21)
-        val board = CircuitBoard(5, 5, 12, wrap = true)
-        repeat(10) { round ->
-            val solution = generateLogicCompleteTree(board, random)
-            val puzzle = CircuitPuzzleEntry("w$round", 5, 5, "hard", 12, wrap = true, solution = solution.toList(), start = solution.map { rotateCircuitMask(it) })
-            val current = puzzle.start.toIntArray()
-            val locked = BooleanArray(board.size)
-            var hint: CircuitHint? = findCircuitHint(puzzle, current, locked)
-            var guard = 0
-            while (hint != null && guard++ < 100) {
-                assertEquals(solution[hint.cell], hint.mask)
-                assertNotNull(hint.technique)
-                current[hint.cell] = hint.mask
-                locked[hint.cell] = true
-                hint = findCircuitHint(puzzle, current, locked)
-            }
-            assertContentEquals(solution, current)
+    fun `every hint on a logic-complete board matches the solution`() {
+        hintWalk(plainPuzzle).forEach { assertEquals(plainPuzzle.solution[it.cell], it.mask, "cell ${it.cell}") }
+    }
+
+    @Test
+    fun `following every hint on a wrapped board solves it`() {
+        val hints = hintWalk(wrappedPuzzle)
+        assertEquals(wrappedPuzzle.solution, hints.fold(wrappedPuzzle.start.toMutableList()) { board, hint -> board.also { it[hint.cell] = hint.mask } })
+    }
+
+    @Test
+    fun `every hint on a wrapped board names a technique and matches the solution`() {
+        hintWalk(wrappedPuzzle).forEach { hint ->
+            assertEquals(wrappedPuzzle.solution[hint.cell] to true, hint.mask to (hint.technique != null), "cell ${hint.cell}")
         }
     }
 
