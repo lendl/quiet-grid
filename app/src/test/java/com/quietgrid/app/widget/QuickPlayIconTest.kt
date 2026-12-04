@@ -2,10 +2,9 @@ package com.quietgrid.app.widget
 
 import android.content.Context
 import android.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import androidx.test.core.app.ApplicationProvider
 import com.quietgrid.app.core.GameId
-import com.quietgrid.app.games.GameRegistry
+import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -19,12 +18,19 @@ class QuickPlayIconTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
 
     @Test
-    fun `icon bitmap has requested size, transparent corner and tile colour at top edge`() {
+    fun `icon bitmap has requested size and transparent corner`() {
         val bitmap = renderGameIconBitmap(context, GameId.SUDOKU, 96, isPencilTheme = false)
         assertEquals(96, bitmap.width)
         assertEquals(96, bitmap.height)
         assertEquals(0, Color.alpha(bitmap.getPixel(0, 0)))
-        assertEquals(GameRegistry.of(GameId.SUDOKU).iconHue.toArgb(), bitmap.getPixel(48, 2))
+    }
+
+    @Test
+    fun `icon tile runs from a lighter top left to a darker bottom right`() {
+        val bitmap = renderGameIconBitmap(context, GameId.SUDOKU, 96, isPencilTheme = false)
+        val topLeft = Color.luminance(bitmap.getPixel(20, 4))
+        val bottomRight = Color.luminance(bitmap.getPixel(76, 92))
+        assertTrue(topLeft > bottomRight)
     }
 
     @Test

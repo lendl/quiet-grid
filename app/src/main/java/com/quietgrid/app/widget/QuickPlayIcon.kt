@@ -2,7 +2,6 @@ package com.quietgrid.app.widget
 
 import android.content.Context
 import android.graphics.Bitmap
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.ImageBitmap
@@ -13,8 +12,8 @@ import androidx.compose.ui.text.font.createFontFamilyResolver
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import com.quietgrid.app.core.GameId
-import com.quietgrid.app.ui.components.CORNER_FRACTION
 import com.quietgrid.app.ui.components.drawGameGlyph
+import com.quietgrid.app.ui.components.drawGameIconTile
 import com.quietgrid.app.ui.components.gameIconTile
 import com.quietgrid.app.ui.components.glyphPathsFor
 import com.quietgrid.app.ui.theme.ResolvedTheme
@@ -26,7 +25,7 @@ fun renderGameIconBitmap(context: Context, gameId: GameId, sizePx: Int, isPencil
     val textMeasurer = TextMeasurer(createFontFamilyResolver(context), density, LayoutDirection.Ltr)
     val image = ImageBitmap(sizePx, sizePx)
     CanvasDrawScope().draw(density, LayoutDirection.Ltr, Canvas(image), Size(sizePx.toFloat(), sizePx.toFloat())) {
-        drawRoundRect(tile, cornerRadius = CornerRadius(sizePx * CORNER_FRACTION))
+        drawGameIconTile(tile, isPencilTheme)
         drawGameGlyph(gameId, tile, isPencilTheme, textMeasurer, glyphPathsFor(gameId), plusJakartaSans(context.assets))
     }
     return image.asAndroidBitmap()
