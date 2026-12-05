@@ -30,6 +30,8 @@ import com.quietgrid.shared.resources.killersudoku_tagline
 import com.quietgrid.shared.resources.killersudoku_title
 import com.quietgrid.shared.resources.links_tagline
 import com.quietgrid.shared.resources.links_title
+import com.quietgrid.shared.resources.matchingpairs_tagline
+import com.quietgrid.shared.resources.matchingpairs_title
 import com.quietgrid.shared.resources.minesweeper_tagline
 import com.quietgrid.shared.resources.minesweeper_title
 import com.quietgrid.shared.resources.minisudoku_tagline
@@ -84,6 +86,7 @@ enum class GameId(val key: String) {
     BLOCKESCAPE("blockescape"),
     WORDSWAP("wordswap"),
     CIRCUIT("circuit"),
+    MATCHINGPAIRS("matchingpairs"),
 }
 
 enum class GameCategory(val labelRes: StringResource) {
@@ -128,6 +131,7 @@ object GameCatalog {
         GameMeta(GameId.WORDSWAP, Res.string.wordswap_title, Res.string.wordswap_tagline, setOf(GameCategory.WORD)),
         GameMeta(GameId.CIRCUIT, Res.string.circuit_title, Res.string.circuit_tagline, setOf(GameCategory.LOGIC, GameCategory.SPATIAL)),
         GameMeta(GameId.KILLERSUDOKU, Res.string.killersudoku_title, Res.string.killersudoku_tagline, setOf(GameCategory.LOGIC)),
+        GameMeta(GameId.MATCHINGPAIRS, Res.string.matchingpairs_title, Res.string.matchingpairs_tagline, setOf(GameCategory.MEMORY), beta = true),
     )
 
     fun get(id: GameId): GameMeta = games.first { it.id == id }

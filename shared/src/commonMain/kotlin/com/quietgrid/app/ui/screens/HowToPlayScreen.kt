@@ -193,6 +193,20 @@ import com.quietgrid.shared.resources.links_how_to_play_controls
 import com.quietgrid.shared.resources.links_how_to_play_goal
 import com.quietgrid.shared.resources.links_how_to_play_scoring
 import com.quietgrid.shared.resources.links_how_to_play_wrong_move
+import com.quietgrid.shared.resources.matchingpairs_how_to_play_controls
+import com.quietgrid.shared.resources.matchingpairs_how_to_play_goal
+import com.quietgrid.shared.resources.matchingpairs_how_to_play_scoring
+import com.quietgrid.shared.resources.matchingpairs_how_to_play_wrong_move
+import com.quietgrid.shared.resources.matchingpairs_rule_1_body
+import com.quietgrid.shared.resources.matchingpairs_rule_1_title
+import com.quietgrid.shared.resources.matchingpairs_rule_2_body
+import com.quietgrid.shared.resources.matchingpairs_rule_2_title
+import com.quietgrid.shared.resources.matchingpairs_rule_3_body
+import com.quietgrid.shared.resources.matchingpairs_rule_3_title
+import com.quietgrid.shared.resources.matchingpairs_tip_1_body
+import com.quietgrid.shared.resources.matchingpairs_tip_1_title
+import com.quietgrid.shared.resources.matchingpairs_tip_2_body
+import com.quietgrid.shared.resources.matchingpairs_tip_2_title
 import com.quietgrid.shared.resources.links_rule_1_body
 import com.quietgrid.shared.resources.links_rule_1_title
 import com.quietgrid.shared.resources.links_rule_2_body
@@ -427,6 +441,7 @@ fun HowToPlayScreen(gameId: GameId) {
             GameId.CIRCUIT -> CircuitHowToPlay()
             GameId.KILLERSUDOKU -> KillerSudokuHowToPlay()
             GameId.MINISUDOKU -> SudokuHowToPlay(goalRes = Res.string.minisudoku_how_to_play_goal)
+            GameId.MATCHINGPAIRS -> MatchingPairsHowToPlay()
         }
 
         HorizontalDivider(Modifier.padding(vertical = 20.dp))
@@ -984,6 +999,37 @@ private fun ArrowEscapeHowToPlay() {
     RuleRow(1, Res.string.arrowescape_rule_1_title, Res.string.arrowescape_rule_1_body)
     RuleRow(2, Res.string.arrowescape_rule_2_title, Res.string.arrowescape_rule_2_body)
     RuleRow(3, Res.string.arrowescape_rule_3_title, Res.string.arrowescape_rule_3_body)
+}
+
+@Composable
+private fun MatchingPairsHowToPlay() {
+    SectionHeader(Icons.Outlined.EmojiEvents, stringResource(Res.string.how_to_play_goal_title))
+    BodyText(stringResource(Res.string.matchingpairs_how_to_play_goal))
+
+    HorizontalDivider(Modifier.padding(vertical = 20.dp))
+    SectionHeader(Icons.Outlined.PanTool, stringResource(Res.string.how_to_play_controls_title))
+    BodyText(stringResource(Res.string.matchingpairs_how_to_play_controls))
+
+    HorizontalDivider(Modifier.padding(vertical = 20.dp))
+    SectionHeader(Icons.Outlined.WarningAmber, stringResource(Res.string.how_to_play_wrong_move_title))
+    BodyText(stringResource(Res.string.matchingpairs_how_to_play_wrong_move))
+
+    HorizontalDivider(Modifier.padding(vertical = 20.dp))
+    SectionHeader(Icons.Outlined.Description, stringResource(Res.string.how_to_play_rules_title))
+    RuleRow(1, Res.string.matchingpairs_rule_1_title, Res.string.matchingpairs_rule_1_body)
+    RuleRow(2, Res.string.matchingpairs_rule_2_title, Res.string.matchingpairs_rule_2_body)
+    RuleRow(3, Res.string.matchingpairs_rule_3_title, Res.string.matchingpairs_rule_3_body)
+
+    HorizontalDivider(Modifier.padding(vertical = 20.dp))
+    Accordion(stringResource(Res.string.how_to_play_tips_title)) {
+        TechniqueItem(Res.string.matchingpairs_tip_1_title, Res.string.matchingpairs_tip_1_body)
+        TechniqueItem(Res.string.matchingpairs_tip_2_title, Res.string.matchingpairs_tip_2_body)
+    }
+
+    HorizontalDivider(Modifier.padding(vertical = 20.dp))
+    Accordion(stringResource(Res.string.how_to_play_scoring_title)) {
+        BodyText(stringResource(Res.string.matchingpairs_how_to_play_scoring))
+    }
 }
 
 @Composable

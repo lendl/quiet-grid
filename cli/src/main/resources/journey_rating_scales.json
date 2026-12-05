@@ -2251,6 +2251,154 @@
             }
         ]
     },
+    "matchingpairs": {
+        "targetSeconds": {
+            "points": [
+                {
+                    "rating": 100,
+                    "seconds": 50
+                },
+                {
+                    "rating": 325,
+                    "seconds": 80
+                },
+                {
+                    "rating": 550,
+                    "seconds": 130
+                },
+                {
+                    "rating": 775,
+                    "seconds": 200
+                },
+                {
+                    "rating": 1000,
+                    "seconds": 300
+                }
+            ]
+        },
+        "points": [
+            {
+                "raw": 8000,
+                "rating": 154
+            },
+            {
+                "raw": 10002,
+                "rating": 267
+            },
+            {
+                "raw": 1010045,
+                "rating": 379
+            },
+            {
+                "raw": 1012066,
+                "rating": 492
+            },
+            {
+                "raw": 2012006,
+                "rating": 604
+            },
+            {
+                "raw": 2015008,
+                "rating": 703
+            },
+            {
+                "raw": 2015009,
+                "rating": 762
+            },
+            {
+                "raw": 3015025,
+                "rating": 784
+            },
+            {
+                "raw": 3015028,
+                "rating": 793
+            },
+            {
+                "raw": 3015029,
+                "rating": 802
+            },
+            {
+                "raw": 3015030,
+                "rating": 811
+            },
+            {
+                "raw": 3015031,
+                "rating": 820
+            },
+            {
+                "raw": 3015032,
+                "rating": 829
+            },
+            {
+                "raw": 3015033,
+                "rating": 838
+            },
+            {
+                "raw": 3015034,
+                "rating": 847
+            },
+            {
+                "raw": 3015036,
+                "rating": 861
+            },
+            {
+                "raw": 3015037,
+                "rating": 874
+            },
+            {
+                "raw": 3015042,
+                "rating": 883
+            },
+            {
+                "raw": 3018035,
+                "rating": 892
+            },
+            {
+                "raw": 3018037,
+                "rating": 901
+            },
+            {
+                "raw": 3018039,
+                "rating": 910
+            },
+            {
+                "raw": 3018041,
+                "rating": 919
+            },
+            {
+                "raw": 3018042,
+                "rating": 928
+            },
+            {
+                "raw": 3018044,
+                "rating": 937
+            },
+            {
+                "raw": 3018046,
+                "rating": 951
+            },
+            {
+                "raw": 3018047,
+                "rating": 964
+            },
+            {
+                "raw": 3018048,
+                "rating": 973
+            },
+            {
+                "raw": 3018050,
+                "rating": 982
+            },
+            {
+                "raw": 3018053,
+                "rating": 991
+            },
+            {
+                "raw": 3018058,
+                "rating": 1000
+            }
+        ]
+    },
     "minisudoku": {
         "targetSeconds": {
             "points": [

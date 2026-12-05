@@ -23,6 +23,11 @@ import com.quietgrid.engine.core.Difficulty
 import com.quietgrid.engine.links.LinksPuzzleEntry
 import com.quietgrid.engine.links.linksRawScore
 import com.quietgrid.engine.links.solveLinks
+import com.quietgrid.engine.matchingpairs.MatchingPairsPuzzleEntry
+import com.quietgrid.engine.matchingpairs.matchingPairsProblems
+import com.quietgrid.engine.matchingpairs.matchingPairsRawScore
+import com.quietgrid.engine.matchingpairs.matchingPairsReplayCandidates
+import com.quietgrid.engine.matchingpairs.transformed
 import com.quietgrid.cli.wordswap.WORDSWAP_LOCALES
 import com.quietgrid.cli.wordswap.wordSwapBankFile
 import com.quietgrid.engine.wordswap.WordSwapPuzzleEntry
@@ -60,7 +65,7 @@ import kotlinx.serialization.KSerializer
 
 val JOURNEY_GAMES = listOf(
     "animaldoku", "arrowescape", "starbattle", "sudoku", "minisudoku", "killersudoku", "takuzu", "nonogram",
-    "blockescape", "circuit", "links", "wordswap",
+    "blockescape", "circuit", "links", "wordswap", "matchingpairs",
 )
 
 val JOURNEY_TRACKS: List<String> = JOURNEY_GAMES + WORDSWAP_LOCALES.filter { it != "en" }.map { "wordswap_$it" }
@@ -249,5 +254,19 @@ private fun journeyGameBank(game: String): JourneyBank<*> = when (game) {
         keepSiblings = false,
     )
     "wordswap" -> wordSwapJourneyBank(game, "en")
+    "matchingpairs" -> JourneyBank(
+        game = game,
+        files = listOf("matchingpairs_puzzles.json"),
+        serializer = MatchingPairsPuzzleEntry.serializer(),
+        id = { it.id },
+        difficulty = { it.difficulty },
+        rating = { it.rating },
+        withRating = { entry, rating -> entry.copy(rating = rating) },
+        rawScore = ::matchingPairsRawScore,
+        replayCandidates = ::matchingPairsReplayCandidates,
+        transformed = { entry, t -> entry.transformed(t) },
+        solves = { matchingPairsProblems(it).isEmpty() },
+        keepSiblings = false,
+    )
     else -> error("No journey for game '$game'. Expected one of: ${JOURNEY_GAMES.joinToString()}")
 }

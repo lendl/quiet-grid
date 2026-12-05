@@ -65,6 +65,7 @@ import com.quietgrid.app.games.circuit.circuitDifficultyDescriptionRes
 import com.quietgrid.app.games.gameDifficultyLabelRes
 import com.quietgrid.app.games.hashi.hashiDifficultyDescriptionRes
 import com.quietgrid.app.games.links.linksDifficultyDescriptionRes
+import com.quietgrid.app.games.matchingpairs.matchingPairsDifficultyDescriptionRes
 import com.quietgrid.app.games.blockescape.blockEscapeDifficultyDescriptionRes
 import com.quietgrid.app.games.wordswap.wordSwapDifficultyDescriptionRes
 import com.quietgrid.app.games.arrowescape.arrowEscapeDifficultyDescriptionRes
@@ -292,6 +293,7 @@ private fun difficultyDescriptionRes(gameId: GameId, difficulty: Difficulty): St
     GameId.WORDSWAP -> wordSwapDifficultyDescriptionRes(difficulty)
     GameId.KILLERSUDOKU -> killerSudokuDifficultyDescriptionRes(difficulty)
     GameId.MINISUDOKU -> miniSudokuDifficultyDescriptionRes(difficulty)
+    GameId.MATCHINGPAIRS -> matchingPairsDifficultyDescriptionRes(difficulty)
 }
 
 @Composable

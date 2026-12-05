@@ -15,6 +15,7 @@ import com.quietgrid.cli.arrowescape.arrowEscapeSizesForDifficulty
 import com.quietgrid.cli.circuit.generateCircuitPuzzle
 import com.quietgrid.cli.hashi.generateHashiPuzzle
 import com.quietgrid.cli.links.generateLinksPuzzle
+import com.quietgrid.cli.matchingpairs.generateMatchingPairsBatch
 import com.quietgrid.cli.blockescape.generateBlockEscapeEntry
 import com.quietgrid.cli.starbattle.generateStarBattleK1PuzzleForTier
 import com.quietgrid.cli.starbattle.generateStarBattleSolution
@@ -28,6 +29,7 @@ import com.quietgrid.engine.core.Difficulty
 import com.quietgrid.engine.circuit.CircuitPuzzleEntry
 import com.quietgrid.engine.hashi.HashiPuzzleEntry
 import com.quietgrid.engine.links.LinksPuzzleEntry
+import com.quietgrid.engine.matchingpairs.MatchingPairsPuzzleEntry
 import com.quietgrid.engine.blockescape.BlockEscapePuzzleEntry
 import com.quietgrid.engine.killersudoku.KillerSudokuPuzzleEntry
 import com.quietgrid.engine.starbattle.StarBattlePuzzleEntry
@@ -489,6 +491,14 @@ fun main(args: Array<String>) {
             state.save()
             appendPuzzleEntries(outFile, entries, LinksPuzzleEntry.serializer()) { it.id }
             println("Generated ${entries.size}/$requested links puzzles at $difficulty into $outFile")
+        }
+        "matchingpairs" -> {
+            val outFile = "${command.outDir}/matchingpairs_puzzles.json"
+            val existingIds = readPuzzleEntries(outFile, MatchingPairsPuzzleEntry.serializer()).map { it.id }.toSet()
+            val entries = generateMatchingPairsBatch(difficulty, command.count, command.size, Random.Default)
+                .filter { it.id !in existingIds }
+            appendPuzzleEntries(outFile, entries, MatchingPairsPuzzleEntry.serializer()) { it.id }
+            println("Generated ${entries.size}/${command.count} matchingpairs puzzles at $difficulty into $outFile")
         }
         "blockescape" -> {
             val outFile = "${command.outDir}/blockescape_puzzles.json"

@@ -11,6 +11,7 @@ import com.quietgrid.app.games.blockescape.BlockEscapePuzzleBank
 import com.quietgrid.app.games.circuit.CircuitPuzzleBank
 import com.quietgrid.app.games.killersudoku.KillerSudokuPuzzleBank
 import com.quietgrid.app.games.links.LinksPuzzleBank
+import com.quietgrid.app.games.matchingpairs.MatchingPairsPuzzleBank
 import com.quietgrid.app.games.minisudoku.MiniSudokuPuzzleBank
 import com.quietgrid.app.games.nonogram.NonogramPuzzleBank
 import com.quietgrid.app.games.starbattle.StarBattlePuzzleBank
@@ -30,7 +31,7 @@ import okio.IOException
 
 val JOURNEY_GAMES: Set<GameId> = setOf(
     GameId.ANIMALDOKU, GameId.ARROWESCAPE, GameId.STARBATTLE, GameId.SUDOKU, GameId.MINISUDOKU, GameId.KILLERSUDOKU, GameId.TAKUZU, GameId.NONOGRAM,
-    GameId.BLOCKESCAPE, GameId.CIRCUIT, GameId.LINKS, GameId.WORDSWAP,
+    GameId.BLOCKESCAPE, GameId.CIRCUIT, GameId.LINKS, GameId.WORDSWAP, GameId.MATCHINGPAIRS,
 )
 
 data class JourneyTrack(val gameId: GameId, val locale: String) {
@@ -77,6 +78,7 @@ suspend fun journeyRatedPool(files: BundledFiles, track: JourneyTrack, difficult
     GameId.CIRCUIT -> CircuitPuzzleBank.ratedPool(files, difficulty)
     GameId.LINKS -> LinksPuzzleBank.ratedPool(files, difficulty)
     GameId.WORDSWAP -> WordSwapPuzzleBank.ratedPool(files, track.locale, difficulty)
+    GameId.MATCHINGPAIRS -> MatchingPairsPuzzleBank.ratedPool(files, difficulty)
     else -> emptyList()
 }
 
