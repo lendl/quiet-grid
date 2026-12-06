@@ -4,7 +4,6 @@ import kotlin.experimental.ExperimentalNativeApi
 import kotlin.native.setUnhandledExceptionHook
 import platform.Foundation.NSDate
 import platform.Foundation.NSUserDefaults
-import platform.UIKit.UIDevice
 
 private const val KEY_TEXT = "crash_report_text"
 private const val KEY_IN_PUZZLE = "crash_report_in_puzzle"
@@ -28,11 +27,10 @@ class IosCrashRecorder(private val appInfo: AppInfo) : CrashRecorder {
     private fun recordCrash(error: Throwable) {
         val atStartup = !startupFinished
         val streak = if (atStartup) defaults.integerForKey(KEY_STARTUP_STREAK) + 1 else 0L
-        val device = UIDevice.currentDevice
         val text = crashReportText(
             appVersion = appInfo.versionName,
-            system = "${device.systemName} ${device.systemVersion}",
-            device = device.model,
+            system = appInfo.system,
+            device = appInfo.device,
             screen = screen,
             time = NSDate().description ?: "unknown",
             atStartup = atStartup,

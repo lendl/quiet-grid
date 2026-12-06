@@ -40,10 +40,30 @@ jobs:
           APK=$(ls app/build/outputs/apk/release/quiet-grid-v*.apk)
           sha256sum "$APK" | awk '{print $1}' > "${APK}.sha256"
 
+      - name: Write release notes
+        run: |
+          CODE=$(sed -n 's/^ *versionCode = \([0-9][0-9]*\).*/\1/p' app/build.gradle.kts)
+          test -n "$CODE"
+          NOTES="fastlane/metadata/android/en-US/changelogs/${CODE}.txt"
+          {
+            if [ -f "$NOTES" ]; then
+              sed '1{/^Version /d}' "$NOTES" | sed '/./,$!d'
+              echo
+            fi
+            echo "## Get Quiet Grid"
+            echo
+            echo "- Android: [F-Droid](https://f-droid.org/en/packages/com.quietgrid.app/), [Google Play](https://play.google.com/store/apps/details?id=com.quietgrid.app) or the APK below"
+            echo "- iPhone and iPad: [App Store](https://apps.apple.com/app/id6838225931)"
+            echo
+            echo "The APK below is the Android app. The iPhone and iPad app is only on the App Store. The stores can take a few days to show a new version."
+          } > release-notes.md
+          cat release-notes.md
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v3
         with:
           files: |
             app/build/outputs/apk/release/quiet-grid-v*.apk
             app/build/outputs/apk/release/quiet-grid-v*.apk.sha256
+          body_path: release-notes.md
           generate_release_notes: true

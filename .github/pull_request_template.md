@@ -9,4 +9,5 @@
 ## Checklist
 
 - [ ] The app builds and runs
+- [ ] The iOS CI jobs pass (no Mac needed, CI builds and starts the iOS app)
 - [ ] No new permissions or network access

@@ -24,6 +24,8 @@ class SupportLinksTest {
             result = "solved",
             appVersion = "1.7.0",
             appLanguage = "nl",
+            system = "Android 15 (API 35)",
+            device = "Google Pixel 8",
         )
 
         assertTrue(url.startsWith("$ISSUES_URL/new?"))
@@ -40,6 +42,34 @@ class SupportLinksTest {
     }
 
     @Test
+    fun puzzleReportNamesSystemAndDevice() {
+        val url = buildPuzzleReportUrl(
+            gameKey = "sudoku",
+            difficultyKey = "hard",
+            puzzleId = "sdk-8f3a",
+            dailyDate = null,
+            result = "solved",
+            appVersion = "1.16.0",
+            appLanguage = "en",
+            system = "iPadOS 26.1",
+            device = "iPad",
+        )
+
+        val body = decodedQuery(url).getValue("body")
+        assertEquals(listOf("Version: 1.16.0", "Language: en", "System: iPadOS 26.1", "Device: iPad"), body.lines().takeLast(4))
+    }
+
+    @Test
+    fun bugReportNamesVersionSystemAndDevice() {
+        val url = buildBugReportUrl(appVersion = "1.16.0", system = "iOS 26.1", device = "iPhone")
+
+        assertTrue(url.startsWith("$ISSUES_URL/new?"))
+        val query = decodedQuery(url)
+        assertEquals("[Bug] ", query["title"])
+        assertEquals(listOf("## App", "", "Version: 1.16.0", "System: iOS 26.1", "Device: iPhone"), query.getValue("body").lines().takeLast(5))
+    }
+
+    @Test
     fun puzzleReportForGeneratedPuzzleSaysGenerated() {
         val url = buildPuzzleReportUrl(
             gameKey = "game2048",
@@ -49,6 +79,8 @@ class SupportLinksTest {
             result = "lost (abandoned)",
             appVersion = "1.7.0",
             appLanguage = "en",
+            system = "Android 15 (API 35)",
+            device = "Google Pixel 8",
         )
 
         val query = decodedQuery(url)
@@ -68,6 +100,8 @@ class SupportLinksTest {
             result = "solved",
             appVersion = "1.7.0",
             appLanguage = "fr",
+            system = "Android 15 (API 35)",
+            device = "Google Pixel 8",
         )
 
         assertTrue(decodedQuery(url).getValue("body").contains("Daily: 2026-10-03"))
@@ -122,11 +156,11 @@ class SupportLinksTest {
 
     @Test
     fun issueUrlsMatchTheEarlierEncodingExceptSpacesAsPercent20() {
-        val oldPuzzle = "https://github.com/lendl/quiet-grid/issues/new?title=%5BPuzzle%5D+sudoku+hard+a+b%26c%2F%C3%A9&body=%23%23+What+went+wrong%0A%0ADescribe+the+problem+%28for+example%3A+more+than+one+solution%2C+a+correct+move+was+rejected%2C+a+clue+looks+wrong%29.%0A%0A%23%23+Puzzle%0A%0AGame%3A+sudoku%0ADifficulty%3A+hard%0APuzzle%3A+a+b%26c%2F%C3%A9%0ADaily%3A+2026-11-27%0AResult%3A+solved%0A%0A%23%23+App%0A%0AVersion%3A+1.7.0%0ALanguage%3A+nl"
+        val oldPuzzle = "https://github.com/lendl/quiet-grid/issues/new?title=%5BPuzzle%5D+sudoku+hard+a+b%26c%2F%C3%A9&body=%23%23+What+went+wrong%0A%0ADescribe+the+problem+%28for+example%3A+more+than+one+solution%2C+a+correct+move+was+rejected%2C+a+clue+looks+wrong%29.%0A%0A%23%23+Puzzle%0A%0AGame%3A+sudoku%0ADifficulty%3A+hard%0APuzzle%3A+a+b%26c%2F%C3%A9%0ADaily%3A+2026-11-27%0AResult%3A+solved%0A%0A%23%23+App%0A%0AVersion%3A+1.7.0%0ALanguage%3A+nl%0ASystem%3A+iOS+26.1%0ADevice%3A+iPad"
         val oldWords = "https://github.com/lendl/quiet-grid/issues/new?title=%5BTheme+words%5D+caf%C3%A9+noir+%28fr%29&body=%23%23+Theme%0A%0ATheme%3A+caf%C3%A9+noir%0ALanguage%3A+fr%0AGame%3A+wordsearch%0A%0A%23%23+Add%0A%0A-+%C3%A9t%C3%A9%0A-+x+y%0A%0A%23%23+Remove%0A%0A-+a%26b%0A%0A%23%23+Notes%0A%0AAnything+else+about+these+words+%28optional%29.%0A%0A%23%23+App%0A%0AVersion%3A+1.7.0"
         assertEquals(
             oldPuzzle.replace("+", "%20"),
-            buildPuzzleReportUrl("sudoku", "hard", "a b&c/\u00e9", "2026-11-27", "solved", "1.7.0", "nl"),
+            buildPuzzleReportUrl("sudoku", "hard", "a b&c/\u00e9", "2026-11-27", "solved", "1.7.0", "nl", "iOS 26.1", "iPad"),
         )
         assertEquals(
             oldWords.replace("+", "%20"),

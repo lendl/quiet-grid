@@ -62,6 +62,8 @@ fun ResultOverflowMenu(
             result = latest?.resultLabel() ?: "unknown",
             appVersion = graph.appInfo.versionName,
             appLanguage = language,
+            system = graph.appInfo.system,
+            device = graph.appInfo.device,
         )
         uriHandler.tryOpen(url)
     }

@@ -90,7 +90,8 @@ private val ABOUT_ICON_COLOR = Color(0xFFF472B6)
 fun SupportPageScreen() {
     val graph = LocalAppGraph.current
     val uriHandler = LocalUriHandler.current
-    val appVersion = remember { graph.appInfo.versionName }
+    val appInfo = graph.appInfo
+    val appVersion = remember { appInfo.versionName }
     fun openUrl(url: String): Boolean =
         uriHandler.tryOpen(url)
 
@@ -100,7 +101,7 @@ fun SupportPageScreen() {
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
     ) {
-        SupportRow(Icons.Filled.BugReport, SUPPORT_ICON_COLOR, stringResource(Res.string.support_report_bug), stringResource(Res.string.support_opens_github_issues), external = true) { openUrl(buildBugReportUrl(appVersion)) }
+        SupportRow(Icons.Filled.BugReport, SUPPORT_ICON_COLOR, stringResource(Res.string.support_report_bug), stringResource(Res.string.support_opens_github_issues), external = true) { openUrl(buildBugReportUrl(appVersion, appInfo.system, appInfo.device)) }
         SupportRow(Icons.Filled.Lightbulb, SUPPORT_ICON_COLOR, stringResource(Res.string.support_request_feature), stringResource(Res.string.support_opens_github_issues), external = true) { openUrl(buildFeatureRequestUrl()) }
         SupportRow(Icons.Filled.Mail, SUPPORT_ICON_COLOR, stringResource(Res.string.support_contact), SUPPORT_EMAIL, external = true) { openUrl("mailto:$SUPPORT_EMAIL") }
         StaticSupportRow(Icons.Filled.Tag, SUPPORT_ICON_COLOR, stringResource(Res.string.support_version), appVersion)

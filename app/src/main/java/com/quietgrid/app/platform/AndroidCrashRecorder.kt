@@ -2,7 +2,6 @@ package com.quietgrid.app.platform
 
 import android.content.Context
 import android.content.SharedPreferences
-import android.os.Build
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -36,8 +35,8 @@ class AndroidCrashRecorder(private val context: Context, private val appInfo: Ap
         val time = SimpleDateFormat("yyyy-MM-dd HH:mm 'UTC'", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }.format(Date())
         val text = crashReportText(
             appVersion = appInfo.versionName,
-            system = "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
-            device = "${Build.MANUFACTURER} ${Build.MODEL}",
+            system = appInfo.system,
+            device = appInfo.device,
             screen = screen,
             time = time,
             atStartup = atStartup,

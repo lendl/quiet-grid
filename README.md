@@ -1,10 +1,11 @@
 <p align="center"><img src="assets/banner.png" alt="Quiet Grid" width="100%"></p>
 
-<p align="center"><b>Calm logic and word puzzles for Android. No ads, no account, no internet.</b></p>
+<p align="center"><b>Calm logic and word puzzles for Android, iPhone and iPad. No ads, no account, no internet.</b></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue.svg" alt="License: GPL-3.0"></a>
   <a href="https://f-droid.org/en/packages/com.quietgrid.app/"><img src="https://img.shields.io/f-droid/v/com.quietgrid.app" alt="F-Droid version"></a>
+  <a href="https://apps.apple.com/app/id6838225931"><img src="https://img.shields.io/itunes/v/6838225931" alt="App Store version"></a>
   <a href="https://github.com/lendl/quiet-grid/releases/latest"><img src="https://img.shields.io/github/v/release/lendl/quiet-grid" alt="GitHub release"></a>
   <a href="https://github.com/lendl/quiet-grid/releases"><img src="https://img.shields.io/github/downloads/lendl/quiet-grid/total" alt="GitHub downloads"></a>
   <img src="https://img.shields.io/badge/no%20ads%20%C2%B7%20no%20tracking-brightgreen" alt="No ads, no tracking">
@@ -17,9 +18,12 @@
   <a href="https://play.google.com/store/apps/details?id=com.quietgrid.app">
     <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="60">
   </a>
+  <a href="https://apps.apple.com/app/id6838225931">
+    <img src="assets/app-store-badge.svg" alt="Download on the App Store" height="40" hspace="10" vspace="10">
+  </a>
 </p>
 
-<p align="center">Also on <a href="https://github.com/lendl/quiet-grid/releases/latest">GitHub Releases</a> · <a href="https://apkpure.com/p/com.quietgrid.app">APKPure</a></p>
+<p align="center">Android APK also on <a href="https://github.com/lendl/quiet-grid/releases/latest">GitHub Releases</a> · <a href="https://apkpure.com/p/com.quietgrid.app">APKPure</a></p>
 
 <p align="center">
   <img src="assets/phone/01.png" alt="Daily puzzle screenshot" width="200">
@@ -65,17 +69,21 @@
 - **Arrow Escape** — Clear the board, one arrow at a time.
 - **Block Escape** — Slide the blocks aside and set the coral block free.
 
-In beta, enable in Settings: N-Back, Who Did It?, Hashi.
+In beta on Android only, enable in Settings: N-Back, Who Did It?, Hashi, Matching Pairs.
 
 ### Also
 
 - Daily puzzle with reminders; puzzle mixes; four difficulty levels
+- Home-screen widgets (Android only)
 - Seven themes incl. colorblind-friendly Pencil; optional timer
 - Languages: English, Dutch, German, French, Spanish, Portuguese, Polish, Italian
 
 ## Privacy
 
-> Quiet Grid makes no network requests — the app has no INTERNET permission. The only permissions it requests are `POST_NOTIFICATIONS` (for optional daily puzzle reminders) and `VIBRATE` (for haptic feedback). No analytics, no crash reporting, no accounts. Everything — puzzle progress, stats, and settings — stays on your device. See [PRIVACY.md](PRIVACY.md).
+> Quiet Grid makes no network requests. No analytics, no crash reporting, no accounts. Everything — puzzle progress, stats, and settings — stays on your device. See [PRIVACY.md](PRIVACY.md).
+>
+> - **Android:** the app has no INTERNET permission. The only permissions it requests are `POST_NOTIFICATIONS` (for optional daily puzzle reminders) and `VIBRATE` (for haptic feedback).
+> - **iPhone and iPad:** the only permission it asks for is notifications, for the same optional reminders. The App Store privacy label is "Data Not Collected".
 
 ## Download
 
@@ -83,8 +91,9 @@ In beta, enable in Settings: N-Back, Who Did It?, Hashi.
 | --- | --- |
 | F-Droid | <https://f-droid.org/en/packages/com.quietgrid.app/> |
 | Google Play | <https://play.google.com/store/apps/details?id=com.quietgrid.app> |
-| GitHub Releases | <https://github.com/lendl/quiet-grid/releases/latest> |
-| APKPure | <https://apkpure.com/p/com.quietgrid.app> |
+| App Store (iPhone, iPad) | <https://apps.apple.com/app/id6838225931> |
+| GitHub Releases (Android APK) | <https://github.com/lendl/quiet-grid/releases/latest> |
+| APKPure (Android APK) | <https://apkpure.com/p/com.quietgrid.app> |
 
 ## Development
 

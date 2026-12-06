@@ -41,7 +41,7 @@ private fun buildIssueUrl(title: String, body: String): String {
     return "$ISSUES_URL/new?title=$encodedTitle&body=$encodedBody"
 }
 
-fun buildBugReportUrl(appVersion: String): String = buildIssueUrl(
+fun buildBugReportUrl(appVersion: String, system: String, device: String): String = buildIssueUrl(
     "[Bug] ",
     listOf(
         "## What happened",
@@ -58,9 +58,11 @@ fun buildBugReportUrl(appVersion: String): String = buildIssueUrl(
         "",
         "Describe what you expected instead.",
         "",
-        "## App version",
+        "## App",
         "",
-        appVersion,
+        "Version: $appVersion",
+        "System: $system",
+        "Device: $device",
     ).joinToString("\n"),
 )
 
@@ -85,6 +87,8 @@ fun buildPuzzleReportUrl(
     result: String,
     appVersion: String,
     appLanguage: String,
+    system: String,
+    device: String,
 ): String = buildIssueUrl(
     listOfNotNull("[Puzzle]", gameKey, difficultyKey, puzzleId).joinToString(" "),
     listOfNotNull(
@@ -104,6 +108,8 @@ fun buildPuzzleReportUrl(
         "",
         "Version: $appVersion",
         "Language: $appLanguage",
+        "System: $system",
+        "Device: $device",
     ).joinToString("\n"),
 )
 

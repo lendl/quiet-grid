@@ -15,6 +15,7 @@ Thanks for wanting to help. Quiet Grid is a small project with one maintainer, s
 - For anything beyond a small fix, open an issue or discussion first and wait for a reply. This matters most for **new games**: they're a big commitment to review and maintain, and it would be a shame to build one that doesn't fit.
 - Quiet Grid stays **offline, ad-free and account-free**. Changes that add network access, analytics, ads, sign-in or new permissions won't be merged.
 - Keep each pull request to one change, and include before and after screenshots for anything visible.
+- The Android and iOS apps share one codebase. Screens, games and data live in `shared/src/commonMain` and must build for both, so use no `java.*` or `android.*` APIs there. You don't need a Mac: `./gradlew '-Pquietgrid.ios=true' :shared:compileKotlinIosSimulatorArm64` compiles the iOS side on Windows and Linux too, and CI builds and starts the iOS app on a simulator. See [`docs/ios.md`](docs/ios.md).
 - Build setup and puzzle generation are in [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md), and how to run the tests is in [`docs/testing.md`](docs/testing.md).
 
 ## Translations
@@ -23,7 +24,7 @@ Quiet Grid is available in English, Dutch, German, French, Spanish, Portuguese, 
 
 - Fixes to existing translations are always welcome.
 - Recent features are often English-only on purpose while they're still changing. They get translated once they're ready.
-- To add a new language, open an issue first.
+- To add a new language, open an issue first. Besides the app's `strings.xml`, a new language also needs an iOS `iosApp/iosApp/<lang>.lproj/InfoPlist.strings` file and store listing text for Google Play (`fastlane/metadata/android/`) and the App Store (`fastlane/metadata/ios/`).
 
 ## License
 

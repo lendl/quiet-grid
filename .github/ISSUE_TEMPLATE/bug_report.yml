@@ -34,7 +34,7 @@ body:
         - Block Fill
         - Arrow Escape
         - Block Escape
-        - A beta game (say which below)
+        - A beta game, Android only (say which below)
     validations:
       required: true
   - type: dropdown
@@ -70,7 +70,7 @@ body:
     attributes:
       label: App version
       description: Shown at the bottom of the Support screen in the app menu.
-      placeholder: "1.15.0"
+      placeholder: "1.16.0"
     validations:
       required: true
   - type: dropdown
@@ -80,6 +80,7 @@ body:
       options:
         - F-Droid
         - Google Play
+        - App Store (iPhone or iPad)
         - GitHub Releases
         - APKPure
         - Built from source
@@ -88,8 +89,8 @@ body:
   - type: input
     id: device
     attributes:
-      label: Device and Android version
-      placeholder: "Pixel 8, Android 15"
+      label: Device and system version
+      placeholder: "Pixel 8, Android 15 / iPad Air, iPadOS 26"
     validations:
       required: true
   - type: dropdown

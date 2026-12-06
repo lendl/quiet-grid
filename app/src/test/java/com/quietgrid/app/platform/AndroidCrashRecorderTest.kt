@@ -13,6 +13,8 @@ class AndroidCrashRecorderTest {
 
     private val appInfo = object : AppInfo {
         override val versionName = "9.9.9"
+        override val system = "Android 15 (API 35)"
+        override val device = "Google Pixel 8"
     }
 
     private fun recorder() = AndroidCrashRecorder(ApplicationProvider.getApplicationContext(), appInfo)
