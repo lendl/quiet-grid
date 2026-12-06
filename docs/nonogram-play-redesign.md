@@ -133,5 +133,7 @@ Where the build differs from the plan above, and why:
 - **Overview.** The minimap sits in the empty top-left corner between the two clue bands instead of in the bottom right corner, so it never covers cells.
 - **Dock.** `nonogramDockHeight` replaces `playModeDockHeight`. The switch is 56 dp tall on phones (48 dp per option) and 64 dp on tablets. Undo reuses the `sudoku_undo` string.
 - **Challenger.** Challenger also gets undo, the active line, clue progress and the error-coloured wrong-line tiles. It gets no mistake card.
-- **Board padding.** The padding around the board went from 12 dp to 4 dp, to give the cells more room.
+- **Full-size board.** The board has no frame card around it (`showFrame = false`), because the clue tiles already give it its shape. It passes its real shape to the scaffold (`rememberNonogramBoardAspectRatio`), so the grid takes the full width or height instead of a square slot. The padding around the board went from 12 dp to 2 dp.
+- **Grid edge.** The outer edge is drawn like the every-5 lines (2 dp `onSurfaceVariant`, square corners), not as a 2 dp `onSurface` frame with rounded corners. It follows the grid when zoomed, so the edge of the visible area never looks like the edge of the grid.
+- **Clue text.** All copies of a clue number share one measured text layout, so every number is drawn with an explicit decoration (`LineThrough` or `None`). Otherwise a strike-through from one number shows up on the others.
 - **Untranslated strings.** The new `nonogram_mistake_*` keys are English only, until the translation pass.

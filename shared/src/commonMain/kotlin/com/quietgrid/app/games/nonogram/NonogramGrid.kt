@@ -58,8 +58,6 @@ private val ROW_TILE_PADDING = 6.dp
 private val COL_TILE_PADDING = 4.dp
 private val THIN_LINE = 1.dp
 private val GUIDE_LINE = 2.dp
-private val FRAME_LINE = 2.dp
-private val FRAME_RADIUS = 3.dp
 private val FILL_INSET = 1.dp
 private val FILL_RADIUS = 2.dp
 private val CROSS_MIN_STROKE = 1.5.dp
@@ -73,6 +71,8 @@ private val MINIMAP_MIN_SIZE = 24.dp
 private val MINIMAP_MARGIN = 4.dp
 private val MINIMAP_RADIUS = 4.dp
 private val MINIMAP_VIEW_STROKE = 1.5.dp
+private val ASPECT_REFERENCE_WIDTH = 360.dp
+private val ASPECT_REFERENCE_HEIGHT = 100_000.dp
 private val LARGE_CLUE_MIN_CELL = 28.dp
 private val MEDIUM_CLUE_MIN_CELL = 22.dp
 private const val LARGE_CLUE_SP = 14f
@@ -237,6 +237,19 @@ private fun nonogramBoardLayout(
 }
 
 @Composable
+fun rememberNonogramBoardAspectRatio(puzzle: NonogramPuzzle?, padding: Dp): Float {
+    val textMeasurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    return remember(puzzle, padding, density) {
+        if (puzzle == null) return@remember 1f
+        val layout = nonogramBoardLayout(puzzle, ASPECT_REFERENCE_WIDTH - padding * 2, ASPECT_REFERENCE_HEIGHT, density) { text, fontSize ->
+            textMeasurer.measure(text, clueTextStyle(fontSize)).size
+        }
+        (layout.gridX + layout.cellSize * puzzle.cols + padding * 2) / (layout.gridY + layout.cellSize * puzzle.rows + padding * 2)
+    }
+}
+
+@Composable
 fun NonogramBoard(
     puzzle: NonogramPuzzle,
     board: NonogramGrid,
@@ -337,13 +350,7 @@ fun NonogramBoard(
             drawColumnClues(model, geometry, currentZoom, colArea)
             drawRowClues(model, geometry, currentZoom, rowArea, layout.numberGap.toPx())
             drawCells(model, geometry, currentZoom, preview)
-            drawRoundRect(
-                colors.onSurface,
-                Offset(geometry.gridX, geometry.gridY),
-                Size(geometry.gridWidth, geometry.gridHeight),
-                CornerRadius(FRAME_RADIUS.toPx()),
-                style = Stroke(FRAME_LINE.toPx()),
-            )
+            drawGridEdge(geometry, currentZoom, colors)
             if (currentZoom.scale > 1f) drawMinimap(model, geometry, currentZoom, rowArea, colArea)
             if (preview != null) drawRunChip(textMeasurer, preview, colors)
         }
@@ -378,7 +385,7 @@ private fun DrawScope.drawClueNumber(text: TextLayoutResult, topLeft: Offset, st
         state == ClueTileState.ACTIVE -> colors.onPrimaryContainer
         else -> colors.onSurface
     }
-    drawText(text, color = color, topLeft = topLeft, textDecoration = if (done) TextDecoration.LineThrough else null)
+    drawText(text, color = color, topLeft = topLeft, textDecoration = if (done) TextDecoration.LineThrough else TextDecoration.None)
 }
 
 private fun DrawScope.drawColumnClues(model: NonogramDrawModel, geometry: NonogramGeometry, zoom: NonogramZoom, colArea: Float) {
@@ -510,6 +517,24 @@ private fun DrawScope.drawCells(model: NonogramDrawModel, geometry: NonogramGeom
                 }
             }
         }
+    }
+}
+
+private fun DrawScope.drawGridEdge(geometry: NonogramGeometry, zoom: NonogramZoom, colors: NonogramBoardColors) {
+    val stroke = GUIDE_LINE.toPx()
+    val outside = stroke / 2f
+    clipRect(
+        geometry.gridX - outside,
+        geometry.gridY - outside,
+        geometry.gridX + geometry.gridWidth + outside,
+        geometry.gridY + geometry.gridHeight + outside,
+    ) {
+        drawRect(
+            colors.onSurfaceVariant,
+            Offset(geometry.gridX + zoom.offset.x, geometry.gridY + zoom.offset.y),
+            Size(geometry.gridWidth * zoom.scale, geometry.gridHeight * zoom.scale),
+            style = Stroke(stroke),
+        )
     }
 }
 

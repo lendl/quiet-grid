@@ -54,6 +54,7 @@ fun NonogramChallengerPlayScreen(
         onBack = viewModel::endRun,
         onEndPuzzle = viewModel::endRun,
         info = info,
+        boardAspectRatio = rememberNonogramBoardAspectRatio(session?.puzzleSession?.puzzle, NONOGRAM_BOARD_PADDING),
         dockHeight = ::nonogramDockHeight,
         dock = { sizeClass ->
             if (session != null) {
@@ -71,6 +72,7 @@ fun NonogramChallengerPlayScreen(
                 visible = session != null,
                 playFresh = true,
                 zoomable = false,
+                showFrame = false,
             ) {
                 session?.let { current ->
                     val puzzle = current.puzzleSession.puzzle

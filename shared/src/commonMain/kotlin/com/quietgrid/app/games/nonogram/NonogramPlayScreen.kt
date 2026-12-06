@@ -48,7 +48,7 @@ import com.quietgrid.shared.resources.nonogram_hint_reveal_title
 import com.quietgrid.shared.resources.nonogram_hint_show
 import org.jetbrains.compose.resources.stringResource
 
-val NONOGRAM_BOARD_PADDING = 4.dp
+val NONOGRAM_BOARD_PADDING = 2.dp
 const val NONOGRAM_ZOOM_MIN_COLS = 10
 
 @Composable
@@ -98,6 +98,7 @@ fun NonogramPlayScreen(
         foldRows = session?.puzzle?.rows,
         foldCols = session?.puzzle?.cols,
         difficulty = session?.let { Difficulty.fromKey(it.puzzle.difficulty) },
+        boardAspectRatio = rememberNonogramBoardAspectRatio(session?.puzzle, NONOGRAM_BOARD_PADDING),
         hint = PlayHintAction(
             active = hintActive,
             busy = viewModel.isComputingHint,
@@ -123,7 +124,7 @@ fun NonogramPlayScreen(
             )
         },
         board = {
-            PuzzleBoardContainer(visible = session != null, playFresh = !resume, zoomable = false) {
+            PuzzleBoardContainer(visible = session != null, playFresh = !resume, zoomable = false, showFrame = false) {
                 if (session != null) {
                     NonogramBoard(
                         puzzle = session.puzzle,
