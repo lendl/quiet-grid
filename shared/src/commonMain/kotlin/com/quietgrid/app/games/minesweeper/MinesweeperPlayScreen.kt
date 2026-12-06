@@ -45,6 +45,7 @@ import com.quietgrid.shared.resources.minesweeper_hint_title_mines_left
 import com.quietgrid.shared.resources.minesweeper_hint_title_only_one_possible_mine
 import com.quietgrid.shared.resources.minesweeper_hint_title_single_mine_logic
 import com.quietgrid.shared.resources.minesweeper_mines_left_count
+import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -64,6 +65,7 @@ fun MinesweeperPlayScreen(
             graph.motionSettings,
             difficulty,
             resume,
+            betaGamesEnabled = { graph.settingsRepository.settings.first().betaGamesEnabled },
         )
     }
     CollectPuzzleResult(viewModel.result, onFinished)

@@ -89,6 +89,16 @@ class MinesweeperPlayViewModelTest {
     }
 
     @Test
+    fun `with beta games enabled a fresh Expert session gets the beta Expert puzzle`() {
+        val viewModel = MinesweeperPlayViewModel(
+            FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), FakeBadgeStore(), AppForeground { false }, MotionSettings { false },
+            Difficulty.EXPERT, resume = false, betaGamesEnabled = { true },
+        )
+
+        assertEquals(createMinesweeperPuzzle(Difficulty.EXPERT, betaGamesEnabled = true), viewModel.session?.puzzle)
+    }
+
+    @Test
     fun `flagging before the board is generated still flags the cell`() {
         val viewModel = MinesweeperPlayViewModel(FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), FakeBadgeStore(), AppForeground { false }, MotionSettings { false }, Difficulty.EASY, resume = false)
 

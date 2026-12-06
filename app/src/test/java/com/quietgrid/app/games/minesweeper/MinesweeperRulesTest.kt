@@ -2,6 +2,7 @@ package com.quietgrid.app.games.minesweeper
 
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.engine.minesweeper.isMinesweeperSolvableWithoutGuessing
+import kotlin.math.ceil
 import kotlin.random.Random
 import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
@@ -214,6 +215,34 @@ class MinesweeperRulesTest {
             val mines = BooleanArray(board.rows * board.cols) { board.cells[it / board.cols][it % board.cols].isMine }
 
             assertTrue(isMinesweeperSolvableWithoutGuessing(board.rows, board.cols, mines, start = 0), "$difficulty")
+        }
+    }
+
+    @Test
+    fun `with beta games the first Expert reveal opens at most a tenth of the board`() {
+        val dealt = createMinesweeperPuzzle(Difficulty.EXPERT, betaGamesEnabled = true)
+
+        val board = revealMinesweeperCell(createMinesweeperBoard(dealt), dealt, row = dealt.rows / 2, col = dealt.cols / 2, random = Random(7))
+
+        val revealed = board.cells.sumOf { row -> row.count { it.state == MinesweeperCellState.REVEALED } }
+        val tenthOfBoard = ceil(dealt.rows * dealt.cols / 10.0).toInt()
+        assertTrue(revealed <= tenthOfBoard)
+    }
+
+    @Test
+    fun `with beta games the first Expert reveal in a corner deals a board that can be finished without guessing`() {
+        val dealt = createMinesweeperPuzzle(Difficulty.EXPERT, betaGamesEnabled = true)
+
+        val board = revealMinesweeperCell(createMinesweeperBoard(dealt), dealt, row = 0, col = 0, random = Random(7))
+
+        val mines = BooleanArray(board.rows * board.cols) { board.cells[it / board.cols][it % board.cols].isMine }
+        assertTrue(isMinesweeperSolvableWithoutGuessing(board.rows, board.cols, mines, start = 0))
+    }
+
+    @Test
+    fun `beta games leave Easy, Medium and Hard puzzles unchanged`() {
+        for (difficulty in listOf(Difficulty.EASY, Difficulty.MEDIUM, Difficulty.HARD)) {
+            assertEquals("$difficulty", createMinesweeperPuzzle(difficulty), createMinesweeperPuzzle(difficulty, betaGamesEnabled = true))
         }
     }
 
