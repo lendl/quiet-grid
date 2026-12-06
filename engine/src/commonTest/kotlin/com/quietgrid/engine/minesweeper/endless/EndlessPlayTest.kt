@@ -170,15 +170,32 @@ class EndlessPlayTest {
     }
 
     @Test
-    fun `a chord does nothing on a covered cell a zero or outside an open section`() {
+    fun `a chord does nothing on a covered cell a zero or in a section that is neither open nor cleared`() {
         val world = flagged(revealedNumberWorld(3 to 3), WorldCell(3, 3))
         val withZero = revealEndlessCell(world, WorldCell(7, 7)).world
-        val closed = world.withSection(world.sections.getValue(start).copy(state = SectionState.CLEARED))
+        val closed = world.withSection(world.sections.getValue(start).copy(state = SectionState.BUILT))
 
         assertSame(world, chordEndlessCell(world, WorldCell(4, 3)).world)
         assertEquals(0, withZero.numberAt(WorldCell(7, 7)))
         assertSame(withZero, chordEndlessCell(withZero, WorldCell(7, 7)).world)
         assertSame(closed, chordEndlessCell(closed, WorldCell(4, 4)).world)
+    }
+
+    @Test
+    fun `a chord on a cleared section's border number opens the covered cells next door`() {
+        val border = WorldCell(8, 4)
+        val mine = localCell(EAST, 0, 4)
+        val base = allSafeWorld(2, mapOf(start to SectionState.CLEARED, EAST to SectionState.OPEN))
+            .withSection(section(EAST, SectionState.OPEN, rowsWithMines(0 to 4)))
+        val cleared = base.withSection(base.sections.getValue(start).copy(cells = "o".repeat(ENDLESS_SECTION_CELLS)))
+        val world = flagged(cleared, mine)
+
+        val result = chordEndlessCell(world, border)
+
+        assertFalse(result.hitMine)
+        assertEquals(EndlessCellState.FLAGGED, result.world.cellStateAt(mine))
+        assertEquals(EndlessCellState.REVEALED, result.world.cellStateAt(localCell(EAST, 0, 3)))
+        assertEquals(EndlessCellState.REVEALED, result.world.cellStateAt(localCell(EAST, 0, 5)))
     }
 
     @Test

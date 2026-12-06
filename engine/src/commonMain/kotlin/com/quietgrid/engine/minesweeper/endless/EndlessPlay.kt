@@ -29,7 +29,9 @@ fun revealEndlessCell(world: EndlessWorld, cell: WorldCell): EndlessReveal {
 
 fun chordEndlessCell(world: EndlessWorld, cell: WorldCell): EndlessReveal {
     val unchanged = EndlessReveal(world, hitMine = false)
-    if (world.stateOf(cell.section) != SectionState.OPEN || world.cellStateAt(cell) != EndlessCellState.REVEALED) return unchanged
+    val sectionState = world.stateOf(cell.section)
+    if (sectionState != SectionState.OPEN && sectionState != SectionState.CLEARED) return unchanged
+    if (world.cellStateAt(cell) != EndlessCellState.REVEALED) return unchanged
     val number = world.numberAt(cell)
     if (number == 0) return unchanged
     val neighbors = cell.neighbors()
