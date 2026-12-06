@@ -134,6 +134,8 @@ class HashiPlayViewModel(
         private set
     var isComputingHint by mutableStateOf(false)
         private set
+    var selectedIsland by mutableStateOf<Int?>(null)
+        private set
 
     var hintDispatcher: CoroutineDispatcher = Dispatchers.Default
     private var hintJob: Job? = null
@@ -144,6 +146,25 @@ class HashiPlayViewModel(
     }
 
     fun onEdgeTap(edge: Int) {
+        selectedIsland = null
+        applyBridge(edge)
+    }
+
+    fun onIslandTap(island: Int) {
+        if (controller.isFinalized) return
+        val current = session ?: return
+        when (val action = hashiIslandTapAction(current.board, selectedIsland, island)) {
+            HashiIslandTapAction.Clear -> selectedIsland = null
+            is HashiIslandTapAction.Select -> selectedIsland = action.island
+            is HashiIslandTapAction.Bridge -> applyBridge(action.edge)
+        }
+    }
+
+    fun onEmptyTap() {
+        selectedIsland = null
+    }
+
+    private fun applyBridge(edge: Int) {
         if (controller.isFinalized) return
         val current = session ?: return
         when (val outcome = applyHashiTap(current, edge) ?: return) {

@@ -7,6 +7,8 @@ import com.quietgrid.engine.hashi.hashiBridgesCross
 import com.quietgrid.engine.hashi.hashiIslandTotals
 import com.quietgrid.engine.hashi.isHashiSolved
 import kotlin.math.abs
+import kotlin.math.hypot
+import kotlin.math.sign
 
 enum class HashiIslandState { OPEN, COMPLETE, OVERFULL }
 
@@ -49,6 +51,57 @@ fun hashiIslandStates(session: HashiSession): List<HashiIslandState> {
             else -> HashiIslandState.OPEN
         }
     }
+}
+
+data class HashiPress(val island: Int, val moved: Boolean, val edge: Int?)
+
+data class HashiFocus(val active: Int?, val target: Int?)
+
+sealed interface HashiIslandTapAction {
+    data class Select(val island: Int) : HashiIslandTapAction
+    data object Clear : HashiIslandTapAction
+    data class Bridge(val edge: Int) : HashiIslandTapAction
+}
+
+fun hashiIslandTapAction(board: HashiBoard, selected: Int?, tapped: Int): HashiIslandTapAction {
+    if (selected == tapped) return HashiIslandTapAction.Clear
+    val edge = selected?.let { board.edgeIndex(it, tapped) } ?: -1
+    return if (edge >= 0) HashiIslandTapAction.Bridge(edge) else HashiIslandTapAction.Select(tapped)
+}
+
+fun hashiDragEdge(board: HashiBoard, from: Int, dx: Float, dy: Float): Int? {
+    val horizontal = abs(dx) >= abs(dy)
+    val step = (if (horizontal) dx else dy).sign.toInt()
+    if (step == 0) return null
+    val origin = board.islands[from]
+    return board.edgesOfIsland[from].firstOrNull { edge ->
+        val other = board.islands[board.otherEnd(edge, from)]
+        val delta = if (horizontal) other.col - origin.col else other.row - origin.row
+        board.edges[edge].horizontal == horizontal && delta.sign == step
+    }
+}
+
+fun hashiFocus(board: HashiBoard, selected: Int?, press: HashiPress?): HashiFocus = when {
+    press == null -> HashiFocus(active = selected, target = null)
+    !press.moved && selected != null && selected != press.island && board.edgeIndex(selected, press.island) >= 0 ->
+        HashiFocus(active = selected, target = press.island)
+    else -> HashiFocus(
+        active = press.island,
+        target = press.edge?.takeIf { press.moved }?.let { board.otherEnd(it, press.island) },
+    )
+}
+
+fun resolveHashiIsland(board: HashiBoard, tapRow: Float, tapCol: Float, radiusCells: Float): Int? {
+    var best: Int? = null
+    var bestDistance = Float.MAX_VALUE
+    board.islands.forEachIndexed { index, island ->
+        val distance = hypot(tapRow - (island.row + 0.5f), tapCol - (island.col + 0.5f))
+        if (distance <= radiusCells && distance < bestDistance) {
+            best = index
+            bestDistance = distance
+        }
+    }
+    return best
 }
 
 fun resolveHashiTap(board: HashiBoard, tapRow: Float, tapCol: Float, toleranceCells: Float): Int? {

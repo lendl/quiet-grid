@@ -3,9 +3,9 @@ package com.quietgrid.app.games.hashi
 import com.quietgrid.engine.hashi.HashiBridge
 import com.quietgrid.engine.hashi.HashiIsland
 import com.quietgrid.engine.hashi.HashiPuzzleEntry
+import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class HashiLogicTest {
@@ -90,5 +90,73 @@ class HashiLogicTest {
         assertEquals(board.edgeIndex(0, 2), resolveHashiTap(board, tapRow = 1.5f, tapCol = 0.6f, toleranceCells = 0.5f))
         assertNull(resolveHashiTap(board, tapRow = 0.5f, tapCol = 0.5f, toleranceCells = 0.5f))
         assertNull(resolveHashiTap(board, tapRow = 1.5f, tapCol = 1.5f, toleranceCells = 0.5f))
+    }
+
+    @Test
+    fun `a touch inside an island's target resolves to that island`() {
+        val board = createHashiSession(square).board
+        assertEquals(1, resolveHashiIsland(board, tapRow = 0.8f, tapCol = 2.2f, radiusCells = 0.5f))
+    }
+
+    @Test
+    fun `a touch outside every island's target resolves to no island`() {
+        val board = createHashiSession(square).board
+        assertNull(resolveHashiIsland(board, tapRow = 1.5f, tapCol = 1.5f, radiusCells = 0.5f))
+    }
+
+    @Test
+    fun `the nearest island wins when two targets overlap`() {
+        val board = createHashiSession(square).board
+        assertEquals(0, resolveHashiIsland(board, tapRow = 0.5f, tapCol = 1.4f, radiusCells = 1.2f))
+    }
+
+    @Test
+    fun `tapping an island with nothing selected selects it`() {
+        val board = createHashiSession(square).board
+        assertEquals(HashiIslandTapAction.Select(0), hashiIslandTapAction(board, selected = null, tapped = 0))
+    }
+
+    @Test
+    fun `tapping the selected island again clears the selection`() {
+        val board = createHashiSession(square).board
+        assertEquals(HashiIslandTapAction.Clear, hashiIslandTapAction(board, selected = 0, tapped = 0))
+    }
+
+    @Test
+    fun `tapping a neighbour of the selected island bridges them`() {
+        val board = createHashiSession(square).board
+        assertEquals(HashiIslandTapAction.Bridge(board.edgeIndex(0, 1)), hashiIslandTapAction(board, selected = 0, tapped = 1))
+    }
+
+    @Test
+    fun `tapping an island that is not a neighbour moves the selection`() {
+        val board = createHashiSession(square).board
+        assertEquals(HashiIslandTapAction.Select(3), hashiIslandTapAction(board, selected = 0, tapped = 3))
+    }
+
+    @Test
+    fun `a drag from an island follows its main direction to the neighbour`() {
+        val board = createHashiSession(square).board
+        assertEquals(board.edgeIndex(0, 2), hashiDragEdge(board, from = 0, dx = 12f, dy = 30f))
+    }
+
+    @Test
+    fun `a drag toward a side without a neighbour picks no bridge`() {
+        val board = createHashiSession(square).board
+        assertNull(hashiDragEdge(board, from = 0, dx = -30f, dy = 4f))
+    }
+
+    @Test
+    fun `pressing a neighbour of the selected island makes it the target`() {
+        val board = createHashiSession(square).board
+        val press = HashiPress(island = 1, moved = false, edge = null)
+        assertEquals(HashiFocus(active = 0, target = 1), hashiFocus(board, selected = 0, press = press))
+    }
+
+    @Test
+    fun `dragging from an island makes it active and targets the neighbour it points at`() {
+        val board = createHashiSession(square).board
+        val press = HashiPress(island = 3, moved = true, edge = board.edgeIndex(3, 2))
+        assertEquals(HashiFocus(active = 3, target = 2), hashiFocus(board, selected = 0, press = press))
     }
 }

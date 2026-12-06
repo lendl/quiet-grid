@@ -80,6 +80,7 @@ fun HashiPlayScreen(
                 visible = session != null,
                 playFresh = !resume,
                 zoomable = (session?.puzzle?.cols ?: 0) >= HASHI_ZOOM_MIN_COLUMNS,
+                singleFingerPan = false,
             ) {
                 session?.let { current ->
                     HashiGrid(
@@ -88,7 +89,10 @@ fun HashiPlayScreen(
                         islandStates = islandStates.orEmpty(),
                         highlight = current.highlight,
                         lastTap = viewModel.lastTapEvent,
+                        selectedIsland = viewModel.selectedIsland,
+                        onIslandTap = viewModel::onIslandTap,
                         onEdgeTap = viewModel::onEdgeTap,
+                        onEmptyTap = viewModel::onEmptyTap,
                     )
                 }
             }
