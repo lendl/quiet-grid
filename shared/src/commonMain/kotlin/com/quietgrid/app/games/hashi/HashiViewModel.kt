@@ -145,18 +145,26 @@ class HashiPlayViewModel(
         controller.start(requestedDifficulty, resume)
     }
 
-    fun onEdgeTap(edge: Int) {
+    fun onSwipe(edge: Int) {
         selectedIsland = null
         applyBridge(edge)
+    }
+
+    fun onGapTap(edge: Int) {
+        perform(hashiGapTapAction(selectedIsland, edge))
     }
 
     fun onIslandTap(island: Int) {
         if (controller.isFinalized) return
         val current = session ?: return
-        when (val action = hashiIslandTapAction(current.board, selectedIsland, island)) {
-            HashiIslandTapAction.Clear -> selectedIsland = null
-            is HashiIslandTapAction.Select -> selectedIsland = action.island
-            is HashiIslandTapAction.Bridge -> applyBridge(action.edge)
+        perform(hashiIslandTapAction(current.board, selectedIsland, island))
+    }
+
+    private fun perform(action: HashiTapAction) {
+        when (action) {
+            HashiTapAction.Clear -> selectedIsland = null
+            is HashiTapAction.Select -> selectedIsland = action.island
+            is HashiTapAction.Bridge -> applyBridge(action.edge)
         }
     }
 

@@ -57,16 +57,24 @@ data class HashiPress(val island: Int, val moved: Boolean, val edge: Int?)
 
 data class HashiFocus(val active: Int?, val target: Int?)
 
-sealed interface HashiIslandTapAction {
-    data class Select(val island: Int) : HashiIslandTapAction
-    data object Clear : HashiIslandTapAction
-    data class Bridge(val edge: Int) : HashiIslandTapAction
+sealed interface HashiTapAction {
+    data class Select(val island: Int) : HashiTapAction
+    data object Clear : HashiTapAction
+    data class Bridge(val edge: Int) : HashiTapAction
 }
 
-fun hashiIslandTapAction(board: HashiBoard, selected: Int?, tapped: Int): HashiIslandTapAction {
-    if (selected == tapped) return HashiIslandTapAction.Clear
-    val edge = selected?.let { board.edgeIndex(it, tapped) } ?: -1
-    return if (edge >= 0) HashiIslandTapAction.Bridge(edge) else HashiIslandTapAction.Select(tapped)
+fun hashiIslandTapAction(board: HashiBoard, selected: Int?, tapped: Int): HashiTapAction {
+    if (selected == null) return HashiTapAction.Select(tapped)
+    val edge = board.edgeIndex(selected, tapped)
+    return if (edge >= 0) HashiTapAction.Bridge(edge) else HashiTapAction.Clear
+}
+
+fun hashiGapTapAction(selected: Int?, edge: Int): HashiTapAction =
+    if (selected == null) HashiTapAction.Bridge(edge) else HashiTapAction.Clear
+
+fun hashiSwipeEdge(board: HashiBoard, from: Int, over: Int?, dx: Float, dy: Float): Int? {
+    val reached = over?.let { board.edgeIndex(from, it) } ?: -1
+    return if (reached >= 0) reached else hashiDragEdge(board, from, dx, dy)
 }
 
 fun hashiDragEdge(board: HashiBoard, from: Int, dx: Float, dy: Float): Int? {
@@ -83,12 +91,10 @@ fun hashiDragEdge(board: HashiBoard, from: Int, dx: Float, dy: Float): Int? {
 
 fun hashiFocus(board: HashiBoard, selected: Int?, press: HashiPress?): HashiFocus = when {
     press == null -> HashiFocus(active = selected, target = null)
-    !press.moved && selected != null && selected != press.island && board.edgeIndex(selected, press.island) >= 0 ->
-        HashiFocus(active = selected, target = press.island)
-    else -> HashiFocus(
-        active = press.island,
-        target = press.edge?.takeIf { press.moved }?.let { board.otherEnd(it, press.island) },
-    )
+    press.moved -> HashiFocus(active = press.island, target = press.edge?.let { board.otherEnd(it, press.island) })
+    selected == null -> HashiFocus(active = press.island, target = null)
+    board.edgeIndex(selected, press.island) >= 0 -> HashiFocus(active = selected, target = press.island)
+    else -> HashiFocus(active = selected, target = null)
 }
 
 fun resolveHashiIsland(board: HashiBoard, tapRow: Float, tapCol: Float, radiusCells: Float): Int? {

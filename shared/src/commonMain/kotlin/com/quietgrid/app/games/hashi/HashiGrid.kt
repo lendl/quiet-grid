@@ -41,6 +41,7 @@ private val ISLAND_TARGET_RADIUS = 24.dp
 private const val GAP_TOLERANCE_CELLS = 0.5f
 private val MIN_BRIDGE_STROKE = 1.5.dp
 private val MIN_GUIDE_STROKE = 1.dp
+private val GRID_STROKE = 1.dp
 private const val GUIDE_ALPHA = 0.6f
 private const val REMOVED_BRIDGE_ALPHA = 0.3f
 
@@ -53,13 +54,15 @@ fun HashiGrid(
     lastTap: HashiTapEvent?,
     selectedIsland: Int?,
     onIslandTap: (Int) -> Unit,
-    onEdgeTap: (Int) -> Unit,
+    onGapTap: (Int) -> Unit,
+    onSwipe: (Int) -> Unit,
     onEmptyTap: () -> Unit,
 ) {
     val textMeasurer = rememberTextMeasurer()
     val currentBridges by rememberUpdatedState(bridges)
     val currentOnIslandTap by rememberUpdatedState(onIslandTap)
-    val currentOnEdgeTap by rememberUpdatedState(onEdgeTap)
+    val currentOnGapTap by rememberUpdatedState(onGapTap)
+    val currentOnSwipe by rememberUpdatedState(onSwipe)
     val currentOnEmptyTap by rememberUpdatedState(onEmptyTap)
     var press by remember(board) { mutableStateOf<HashiPress?>(null) }
     val blockedShake = remember(board) { Animatable(0f) }
@@ -78,7 +81,7 @@ fun HashiGrid(
             },
         )
     }
-    val dotColor = MaterialTheme.colorScheme.outlineVariant
+    val gridColor = MaterialTheme.colorScheme.outlineVariant
     val bridgeColor = MaterialTheme.colorScheme.onSurface
     val hintColor = MaterialTheme.colorScheme.tertiary
     val blockedColor = MaterialTheme.colorScheme.outline
@@ -130,7 +133,13 @@ fun HashiGrid(
                             val delta = change.position - down.position
                             if (!moved && delta.getDistance() > touchSlop) moved = true
                             if (moved && island != null) {
-                                current = HashiPress(island, moved = true, edge = hashiDragEdge(board, island, delta.x, delta.y))
+                                val over = resolveHashiIsland(
+                                    board,
+                                    change.position.y / cellSizePx,
+                                    change.position.x / cellSizePx,
+                                    islandRadiusCells,
+                                )
+                                current = HashiPress(island, moved = true, edge = hashiSwipeEdge(board, island, over, delta.x, delta.y))
                                 press = current
                                 change.consume()
                             }
@@ -138,11 +147,11 @@ fun HashiGrid(
                         press = null
                         if (!released) return@awaitEachGesture
                         when {
-                            island != null && moved -> current?.edge?.let { currentOnEdgeTap(it) }
+                            island != null && moved -> current?.edge?.let { currentOnSwipe(it) }
                             island != null -> currentOnIslandTap(island)
                             !moved -> {
                                 val edge = resolveHashiTap(board, downRow, downCol, GAP_TOLERANCE_CELLS)
-                                if (edge != null) currentOnEdgeTap(edge) else currentOnEmptyTap()
+                                if (edge != null) currentOnGapTap(edge) else currentOnEmptyTap()
                             }
                         }
                     }
@@ -171,9 +180,17 @@ fun HashiGrid(
                     val previewBlocked = previewEdge != null && counts[previewEdge] == 0 && hashiBridgesCross(board, counts, previewEdge)
                     val previewCount = previewEdge?.let { (counts[it] + 1) % (HASHI_MAX_BRIDGES_PER_EDGE + 1) } ?: 0
 
-                    val dotRadius = cellSizePx * 0.04f
-                    for (row in 0 until board.rows) for (col in 0 until board.cols) {
-                        drawCircle(dotColor, radius = dotRadius, center = Offset(cellSizePx * (col + 0.5f), cellSizePx * (row + 0.5f)))
+                    val gridStroke = GRID_STROKE.toPx()
+                    val first = cellSizePx * 0.5f
+                    val lastX = cellSizePx * (board.cols - 0.5f)
+                    val lastY = cellSizePx * (board.rows - 0.5f)
+                    for (row in 0 until board.rows) {
+                        val y = cellSizePx * (row + 0.5f)
+                        drawLine(gridColor, Offset(first, y), Offset(lastX, y), strokeWidth = gridStroke)
+                    }
+                    for (col in 0 until board.cols) {
+                        val x = cellSizePx * (col + 0.5f)
+                        drawLine(gridColor, Offset(x, first), Offset(x, lastY), strokeWidth = gridStroke)
                     }
 
                     if (active != null) {

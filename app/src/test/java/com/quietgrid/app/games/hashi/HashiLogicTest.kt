@@ -113,25 +113,47 @@ class HashiLogicTest {
     @Test
     fun `tapping an island with nothing selected selects it`() {
         val board = createHashiSession(square).board
-        assertEquals(HashiIslandTapAction.Select(0), hashiIslandTapAction(board, selected = null, tapped = 0))
+        assertEquals(HashiTapAction.Select(0), hashiIslandTapAction(board, selected = null, tapped = 0))
     }
 
     @Test
     fun `tapping the selected island again clears the selection`() {
         val board = createHashiSession(square).board
-        assertEquals(HashiIslandTapAction.Clear, hashiIslandTapAction(board, selected = 0, tapped = 0))
+        assertEquals(HashiTapAction.Clear, hashiIslandTapAction(board, selected = 0, tapped = 0))
     }
 
     @Test
     fun `tapping a neighbour of the selected island bridges them`() {
         val board = createHashiSession(square).board
-        assertEquals(HashiIslandTapAction.Bridge(board.edgeIndex(0, 1)), hashiIslandTapAction(board, selected = 0, tapped = 1))
+        assertEquals(HashiTapAction.Bridge(board.edgeIndex(0, 1)), hashiIslandTapAction(board, selected = 0, tapped = 1))
     }
 
     @Test
-    fun `tapping an island that is not a neighbour moves the selection`() {
+    fun `tapping an island that is not a neighbour clears the selection`() {
         val board = createHashiSession(square).board
-        assertEquals(HashiIslandTapAction.Select(3), hashiIslandTapAction(board, selected = 0, tapped = 3))
+        assertEquals(HashiTapAction.Clear, hashiIslandTapAction(board, selected = 0, tapped = 3))
+    }
+
+    @Test
+    fun `tapping a gap with nothing selected bridges it`() {
+        assertEquals(HashiTapAction.Bridge(2), hashiGapTapAction(selected = null, edge = 2))
+    }
+
+    @Test
+    fun `tapping a gap while an island is selected only clears the selection`() {
+        assertEquals(HashiTapAction.Clear, hashiGapTapAction(selected = 0, edge = 2))
+    }
+
+    @Test
+    fun `a swipe that reaches a neighbour bridges to it even when the main direction points elsewhere`() {
+        val board = createHashiSession(square).board
+        assertEquals(board.edgeIndex(0, 1), hashiSwipeEdge(board, from = 0, over = 1, dx = 10f, dy = 30f))
+    }
+
+    @Test
+    fun `a swipe over an island that is not a neighbour follows the main direction`() {
+        val board = createHashiSession(square).board
+        assertEquals(board.edgeIndex(0, 2), hashiSwipeEdge(board, from = 0, over = 3, dx = 12f, dy = 30f))
     }
 
     @Test
@@ -151,6 +173,13 @@ class HashiLogicTest {
         val board = createHashiSession(square).board
         val press = HashiPress(island = 1, moved = false, edge = null)
         assertEquals(HashiFocus(active = 0, target = 1), hashiFocus(board, selected = 0, press = press))
+    }
+
+    @Test
+    fun `pressing an island that is not a neighbour keeps the selection active`() {
+        val board = createHashiSession(square).board
+        val press = HashiPress(island = 3, moved = false, edge = null)
+        assertEquals(HashiFocus(active = 0, target = null), hashiFocus(board, selected = 0, press = press))
     }
 
     @Test

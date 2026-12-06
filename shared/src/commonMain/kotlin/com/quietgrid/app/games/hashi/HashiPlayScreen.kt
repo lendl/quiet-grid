@@ -91,7 +91,8 @@ fun HashiPlayScreen(
                         lastTap = viewModel.lastTapEvent,
                         selectedIsland = viewModel.selectedIsland,
                         onIslandTap = viewModel::onIslandTap,
-                        onEdgeTap = viewModel::onEdgeTap,
+                        onGapTap = viewModel::onGapTap,
+                        onSwipe = viewModel::onSwipe,
                         onEmptyTap = viewModel::onEmptyTap,
                     )
                 }
