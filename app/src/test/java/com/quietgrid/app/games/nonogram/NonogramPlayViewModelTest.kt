@@ -83,6 +83,37 @@ class NonogramPlayViewModelTest {
         collectJob.cancel()
     }
 
+    @Test
+    fun `undo is unavailable on a fresh puzzle`() {
+        val viewModel = newViewModel()
+
+        assertFalse(viewModel.canUndo)
+    }
+
+    @Test
+    fun `one undo after a drag that finished a line removes the run and its auto crosses`() {
+        val entry = NonogramPuzzleEntry(
+            id = "undo-nonogram",
+            difficulty = Difficulty.EASY.key,
+            rows = 2,
+            cols = 3,
+            solution = listOf(listOf(true, true, false), listOf(true, false, false)),
+        )
+        val viewModel = NonogramPlayViewModel(
+            mockk<BundledFiles>(relaxed = true), FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), FakeJourneyStore(), FakeBadgeStore(),
+            AppForeground { false }, MotionSettings { false }, Difficulty.EASY, resume = false, journey = null,
+            puzzles = FakeNonogramPuzzles(random = listOf(entry)),
+        )
+        val fresh = viewModel.session?.board
+
+        viewModel.onDragPaint(listOf(0 to 0, 0 to 1))
+        assertEquals(listOf(1, 1, 0), viewModel.session?.board?.get(0))
+
+        viewModel.onUndo()
+
+        assertEquals(fresh, viewModel.session?.board)
+    }
+
     @OptIn(ExperimentalCoroutinesApi::class)
     @Test
     fun `toggling the hint computes asynchronously and ignores re-entrant taps while pending`() {

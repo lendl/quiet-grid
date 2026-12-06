@@ -1,8 +1,8 @@
 package com.quietgrid.app.games.nonogram
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -15,11 +15,16 @@ import com.quietgrid.app.ui.components.CollectPuzzleResult
 import com.quietgrid.app.ui.components.PuzzleBoardContainer
 import com.quietgrid.app.ui.components.rememberHapticController
 import com.quietgrid.app.ui.play.GamePlayScaffold
+import com.quietgrid.app.ui.play.LocalGamePlayPreferences
 import com.quietgrid.app.ui.play.PlayHintAction
 import com.quietgrid.app.ui.play.PlayHintMessage
 import com.quietgrid.app.ui.play.PlayTimer
-import com.quietgrid.app.ui.play.playModeDockHeight
+import com.quietgrid.engine.nonogram.NonogramLineConflict
 import com.quietgrid.shared.resources.Res
+import com.quietgrid.shared.resources.nonogram_mistake_block_too_long
+import com.quietgrid.shared.resources.nonogram_mistake_no_fit
+import com.quietgrid.shared.resources.nonogram_mistake_title
+import com.quietgrid.shared.resources.nonogram_mistake_too_many_filled
 import com.quietgrid.shared.resources.nonogram_hint_complete_line_body_one
 import com.quietgrid.shared.resources.nonogram_hint_complete_line_body_other
 import com.quietgrid.shared.resources.nonogram_hint_complete_line_title
@@ -42,6 +47,9 @@ import com.quietgrid.shared.resources.nonogram_hint_reveal_fill_body
 import com.quietgrid.shared.resources.nonogram_hint_reveal_title
 import com.quietgrid.shared.resources.nonogram_hint_show
 import org.jetbrains.compose.resources.stringResource
+
+val NONOGRAM_BOARD_PADDING = 4.dp
+const val NONOGRAM_ZOOM_MIN_COLS = 10
 
 @Composable
 fun NonogramPlayScreen(
@@ -73,9 +81,12 @@ fun NonogramPlayScreen(
 
     val session = viewModel.session
     val haptics = rememberHapticController()
+    val showMistakes = LocalGamePlayPreferences.current.showMistakes
+    SideEffect { viewModel.showMistakes = showMistakes }
 
     val hint = viewModel.nextMoveHint
     val hintActive = viewModel.nextMoveHintActive && !viewModel.isComputingHint
+    val mistake = viewModel.mistakeNotice?.takeIf { showMistakes }
     GamePlayScaffold(
         gameId = GameId.NONOGRAM,
         timer = PlayTimer.Elapsed(viewModel.elapsedSeconds.toInt()),
@@ -99,27 +110,50 @@ fun NonogramPlayScreen(
         } else {
             null
         },
-        dockHeight = ::playModeDockHeight,
+        notice = mistake?.let { resolveNonogramMistakeText(it) },
+        noticesEnabled = showMistakes,
+        dockHeight = ::nonogramDockHeight,
         dock = { sizeClass ->
-            NonogramModeDock(sizeClass, viewModel.inputMode) { viewModel.inputMode = it }
+            NonogramModeDock(
+                sizeClass = sizeClass,
+                mode = viewModel.inputMode,
+                onModeChange = { viewModel.inputMode = it },
+                canUndo = viewModel.canUndo,
+                onUndo = { haptics.tapFeedback(); viewModel.onUndo() },
+            )
         },
         board = {
             PuzzleBoardContainer(visible = session != null, playFresh = !resume, zoomable = false) {
                 if (session != null) {
-                    Box(Modifier.padding(12.dp)) {
-                        NonogramBoard(
-                            puzzle = session.puzzle,
-                            board = session.board,
-                            onTap = { row, col -> haptics.tapFeedback(); viewModel.onCellTap(row, col) },
-                            onDragPaint = { cells -> haptics.tapFeedback(); viewModel.onDragPaint(cells) },
-                            hintEvidenceCells = hint?.evidenceCells?.toSet() ?: emptySet(),
-                            hintTargetCells = hint?.targetCells?.associate { (r, c, v) -> (r to c) to v } ?: emptyMap(),
-                        )
-                    }
+                    NonogramBoard(
+                        puzzle = session.puzzle,
+                        board = session.board,
+                        inputMode = viewModel.inputMode,
+                        onTap = { row, col -> haptics.tapFeedback(); viewModel.onCellTap(row, col) },
+                        onDragPaint = { cells -> haptics.tapFeedback(); viewModel.onDragPaint(cells) },
+                        modifier = Modifier.padding(NONOGRAM_BOARD_PADDING),
+                        clueProgress = viewModel.clueProgress,
+                        activeCell = viewModel.activeCell,
+                        showMistakes = showMistakes,
+                        zoomable = session.puzzle.cols > NONOGRAM_ZOOM_MIN_COLS,
+                        hintEvidenceCells = hint?.evidenceCells?.toSet() ?: emptySet(),
+                        hintTargetCells = hint?.targetCells?.associate { (r, c, v) -> (r to c) to v } ?: emptyMap(),
+                    )
                 }
             }
         },
     )
+}
+
+@Composable
+private fun resolveNonogramMistakeText(notice: NonogramMistakeNotice): PlayHintMessage {
+    val label = nonogramLineLabel(if (notice.line.isRow) "row" else "col", notice.line.index)
+    val reason = when (notice.conflict) {
+        NonogramLineConflict.TOO_MANY_FILLED -> Res.string.nonogram_mistake_too_many_filled
+        NonogramLineConflict.BLOCK_TOO_LONG -> Res.string.nonogram_mistake_block_too_long
+        NonogramLineConflict.NO_FIT -> Res.string.nonogram_mistake_no_fit
+    }
+    return PlayHintMessage(stringResource(Res.string.nonogram_mistake_title, label), stringResource(reason))
 }
 
 @Composable

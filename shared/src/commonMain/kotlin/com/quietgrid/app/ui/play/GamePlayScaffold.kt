@@ -67,6 +67,8 @@ fun GamePlayScaffold(
     difficulty: Difficulty? = null,
     hint: PlayHintAction? = null,
     hintMessage: PlayHintMessage? = null,
+    notice: PlayHintMessage? = null,
+    noticesEnabled: Boolean = notice != null,
     info: List<InfoItem> = emptyList(),
     boardAspectRatio: Float = 1f,
     boardFillsSlot: Boolean = false,
@@ -110,6 +112,17 @@ fun GamePlayScaffold(
     val hintActive = shownHint?.active == true
     var hintCardHidden by remember(hintActive) { mutableStateOf(false) }
     val hintCardVisible = hintActive && !hintCardHidden && hintMessage != null && !restarting
+    var noticeHidden by remember(notice) { mutableStateOf(false) }
+    val noticeVisible = !hintCardVisible && notice != null && !noticeHidden && !restarting && !rulesOpen
+    val cardMessage = when {
+        hintCardVisible -> hintMessage
+        noticeVisible -> notice
+        else -> null
+    }
+    val closeCard: () -> Unit = {
+        if (hintCardVisible) hintCardHidden = true else noticeHidden = true
+    }
+    val reserveHintSpace = shownHint != null || noticesEnabled
     val chromeHint = shownHint?.copy(
         onClick = {
             rulesOpen = false
@@ -123,6 +136,7 @@ fun GamePlayScaffold(
         onBack = onBack,
         onToggleRules = {
             if (!rulesOpen && hintCardVisible) hintCardHidden = true
+            if (!rulesOpen && noticeVisible) noticeHidden = true
             rulesOpen = !rulesOpen
         },
         onEndPuzzle = { if (preferences.confirmEndPuzzle) showEndDialog = true else onEndPuzzle() },
@@ -151,18 +165,18 @@ fun GamePlayScaffold(
         } else {
             null
         }
-        val message = hintMessage
+        val message = cardMessage
         val hintCard: HintCardSlot? = when {
-            !hintCardVisible -> null
+            message == null -> null
             mirrored -> { cardMaxHeight, cardExpandedMaxHeight, cardModifier ->
                 Box(cardModifier.foldChrome(fold)) {
                     InContentDirection {
-                        PlayHintCard(message, onClose = { hintCardHidden = true }, cardMaxHeight, cardExpandedMaxHeight)
+                        PlayHintCard(message, onClose = closeCard, cardMaxHeight, cardExpandedMaxHeight)
                     }
                 }
             }
             else -> { cardMaxHeight, cardExpandedMaxHeight, cardModifier ->
-                PlayHintCard(message, onClose = { hintCardHidden = true }, cardMaxHeight, cardExpandedMaxHeight, cardModifier.foldChrome(fold))
+                PlayHintCard(message, onClose = closeCard, cardMaxHeight, cardExpandedMaxHeight, cardModifier.foldChrome(fold))
             }
         }
         val dockAreaHeight = if (dock != null) dockHeight(sizeClass) else 0.dp
@@ -174,14 +188,14 @@ fun GamePlayScaffold(
             when (sizeClass) {
                 PlaySizeClass.PhoneLandscape -> PhoneLandscapeLayout(
                     metrics, actions, stripItems, if (wideDock) maxWidth * WIDE_DOCK_FRACTION else phoneLandscapePanelWidth(maxWidth), ratio,
-                    reserveHintSpace = shownHint != null, dragSource = dockRole == DockRole.DragSource, fold, boardSlot, dockSlot, hintCard,
+                    reserveHintSpace = reserveHintSpace, dragSource = dockRole == DockRole.DragSource, fold, boardSlot, dockSlot, hintCard,
                 )
                 PlaySizeClass.TabletLandscape -> if (dockRole == DockRole.DragSource) {
                     TabletDragSourceLayout(metrics, actions, stripItems, fold, boardSlot, dockSlot)
                 } else {
                     TabletLandscapeLayout(
                         metrics, actions, stripItems, tabletPanelWidth(maxWidth),
-                        reserveHintArea = shownHint != null, fold, boardSlot, dockSlot, hintCard,
+                        reserveHintArea = reserveHintSpace, fold, boardSlot, dockSlot, hintCard,
                     )
                 }
                 else -> UprightLayout(metrics, actions, stripItems, ratio, dockAreaHeight, fold, boardSlot, dockSlot, hintCard)

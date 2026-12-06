@@ -589,6 +589,10 @@
     <string name="nonogram_how_to_play_scoring">Score starts at 10,000 and drops as the timer runs. Solving faster earns a higher score.</string>
     <string name="nonogram_input_mode_fill">Fill</string>
     <string name="nonogram_input_mode_cross">Mark empty</string>
+    <string name="nonogram_mistake_title">%1$s can't match its clue anymore</string>
+    <string name="nonogram_mistake_too_many_filled">It has more filled cells than its clue adds up to.</string>
+    <string name="nonogram_mistake_block_too_long">One filled block is longer than any number in its clue.</string>
+    <string name="nonogram_mistake_no_fit">Its filled and empty marks leave no way to place the clue's blocks.</string>
 
     <!-- Minesweeper -->
     <string name="minesweeper_title">Minesweeper</string>

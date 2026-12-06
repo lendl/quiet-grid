@@ -38,6 +38,16 @@ class NonogramChallengerViewModel(
     val result = controller.result
 
     var inputMode by mutableStateOf(NonogramInputMode.FILL)
+    var activeCell by mutableStateOf<Pair<Int, Int>?>(null)
+        private set
+    var canUndo by mutableStateOf(false)
+        private set
+
+    private val undoHistory = NonogramUndoHistory()
+    private val progressCache = NonogramClueProgressCache()
+
+    val clueProgress: NonogramClueProgress?
+        get() = session?.puzzleSession?.let(progressCache::progressFor)
 
     init {
         viewModelScope.launch {
@@ -54,7 +64,7 @@ class NonogramChallengerViewModel(
         if (controller.isFinalized || advancing) return
         val current = session ?: return
         val updated = applyNonogramTap(current.puzzleSession, row, col, inputMode) ?: return
-        applyPuzzleSession(current, updated)
+        commitMove(current, updated, row to col)
     }
 
     fun onDragPaint(cells: List<Pair<Int, Int>>) {
@@ -62,10 +72,21 @@ class NonogramChallengerViewModel(
         val current = session ?: return
         val value = if (inputMode == NonogramInputMode.FILL) 1 else 0
         val updated = applyNonogramPaint(current.puzzleSession, cells, value) ?: return
-        applyPuzzleSession(current, updated)
+        commitMove(current, updated, cells.last())
     }
 
-    private fun applyPuzzleSession(current: NonogramChallengerSession, puzzleSession: NonogramSession) {
+    fun onUndo() {
+        if (controller.isFinalized || advancing) return
+        val current = session ?: return
+        val previous = undoHistory.pop() ?: return
+        canUndo = undoHistory.isNotEmpty
+        controller.session = current.copy(puzzleSession = previous)
+    }
+
+    private fun commitMove(current: NonogramChallengerSession, puzzleSession: NonogramSession, lastCell: Pair<Int, Int>) {
+        undoHistory.push(current.puzzleSession)
+        canUndo = true
+        activeCell = lastCell
         val next = current.copy(puzzleSession = puzzleSession)
         controller.session = next
         if (isNonogramSolved(puzzleSession.board, puzzleSession.solution)) onSolved(next)
@@ -81,6 +102,9 @@ class NonogramChallengerViewModel(
                 controller.finalizeRun(credited, "bank_exhausted")
             } else {
                 controller.session = advanceNonogramChallengerAfterSolve(withTap, nextTier, nextSolvesInTier, nextPuzzle)
+                undoHistory.clear()
+                canUndo = false
+                activeCell = null
                 advancing = false
             }
         }

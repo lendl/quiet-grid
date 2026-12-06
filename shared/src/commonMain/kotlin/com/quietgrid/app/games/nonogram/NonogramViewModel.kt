@@ -152,9 +152,21 @@ class NonogramPlayViewModel(
         private set
     var isComputingHint by mutableStateOf(false)
         private set
+    var activeCell by mutableStateOf<Pair<Int, Int>?>(null)
+        private set
+    var canUndo by mutableStateOf(false)
+        private set
+    var mistakeNotice by mutableStateOf<NonogramMistakeNotice?>(null)
+        private set
 
     var hintDispatcher: CoroutineDispatcher = Dispatchers.Default
+    var showMistakes = true
     private var hintJob: Job? = null
+    private val undoHistory = NonogramUndoHistory()
+    private val progressCache = NonogramClueProgressCache()
+
+    val clueProgress: NonogramClueProgress?
+        get() = session?.let(progressCache::progressFor)
 
     init {
         controller.start(requestedDifficulty, resume, journey = journey)
@@ -171,9 +183,7 @@ class NonogramPlayViewModel(
     fun onCellTap(row: Int, col: Int) {
         val current = session ?: return
         val updated = applyNonogramTap(current, row, col, inputMode) ?: return
-        clearHint()
-        controller.updateSession(updated)
-        checkSolved(updated)
+        commitMove(current, updated, row to col)
     }
 
     fun onDragPaint(cells: List<Pair<Int, Int>>) {
@@ -181,7 +191,28 @@ class NonogramPlayViewModel(
         if (cells.isEmpty()) return
         val value = if (inputMode == NonogramInputMode.FILL) 1 else 0
         val updated = applyNonogramPaint(current, cells, value) ?: return
+        commitMove(current, updated, cells.last())
+    }
+
+    fun onUndo() {
+        if (controller.isFinalized) return
+        val current = session ?: return
+        val previous = undoHistory.pop() ?: return
+        canUndo = undoHistory.isNotEmpty
         clearHint()
+        mistakeNotice = null
+        controller.updateSession(previous.copy(hintsUsed = current.hintsUsed))
+    }
+
+    private fun commitMove(current: NonogramSession, updated: NonogramSession, lastCell: Pair<Int, Int>) {
+        if (controller.isFinalized) return
+        undoHistory.push(current)
+        canUndo = true
+        clearHint()
+        activeCell = lastCell
+        val before = progressCache.progressFor(current)
+        val after = progressCache.progressFor(updated)
+        mistakeNotice = if (showMistakes) nonogramMistakeNotice(before, after) else null
         controller.updateSession(updated)
         checkSolved(updated)
     }
@@ -195,6 +226,8 @@ class NonogramPlayViewModel(
         val current = session ?: return
         nextMoveHintActive = true
         isComputingHint = true
+        activeCell = null
+        mistakeNotice = null
         hintJob = viewModelScope.launch {
             val hint = withContext(hintDispatcher) { getNonogramNextMoveHint(current.puzzle, current.board, current.solution) }
             isComputingHint = false
@@ -215,6 +248,10 @@ class NonogramPlayViewModel(
 
     fun restartPuzzle() {
         clearHint()
+        undoHistory.clear()
+        canUndo = false
+        activeCell = null
+        mistakeNotice = null
         controller.restartPuzzle()
     }
 }

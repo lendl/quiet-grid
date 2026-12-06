@@ -1,6 +1,8 @@
 package com.quietgrid.app.games.nonogram
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import com.quietgrid.app.appViewModel
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.core.standardDifficultyLabelRes
@@ -10,8 +12,8 @@ import com.quietgrid.app.ui.components.CollectPuzzleResult
 import com.quietgrid.app.ui.components.PuzzleBoardContainer
 import com.quietgrid.app.ui.play.GamePlayScaffold
 import com.quietgrid.app.ui.play.InfoItem
+import com.quietgrid.app.ui.play.LocalGamePlayPreferences
 import com.quietgrid.app.ui.play.PlayTimer
-import com.quietgrid.app.ui.play.playModeDockHeight
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.challenger_solved_label
 import com.quietgrid.shared.resources.challenger_tier_label
@@ -35,6 +37,7 @@ fun NonogramChallengerPlayScreen(
     PlatformBackHandler { viewModel.endRun() }
 
     val session = viewModel.session
+    val showMistakes = LocalGamePlayPreferences.current.showMistakes
 
     val info = if (session == null) {
         emptyList()
@@ -51,10 +54,16 @@ fun NonogramChallengerPlayScreen(
         onBack = viewModel::endRun,
         onEndPuzzle = viewModel::endRun,
         info = info,
-        dockHeight = ::playModeDockHeight,
+        dockHeight = ::nonogramDockHeight,
         dock = { sizeClass ->
             if (session != null) {
-                NonogramModeDock(sizeClass, viewModel.inputMode) { viewModel.inputMode = it }
+                NonogramModeDock(
+                    sizeClass = sizeClass,
+                    mode = viewModel.inputMode,
+                    onModeChange = { viewModel.inputMode = it },
+                    canUndo = viewModel.canUndo,
+                    onUndo = viewModel::onUndo,
+                )
             }
         },
         board = {
@@ -64,11 +73,18 @@ fun NonogramChallengerPlayScreen(
                 zoomable = false,
             ) {
                 session?.let { current ->
+                    val puzzle = current.puzzleSession.puzzle
                     NonogramBoard(
-                        puzzle = current.puzzleSession.puzzle,
+                        puzzle = puzzle,
                         board = current.puzzleSession.board,
+                        inputMode = viewModel.inputMode,
                         onTap = viewModel::onCellTap,
                         onDragPaint = viewModel::onDragPaint,
+                        modifier = Modifier.padding(NONOGRAM_BOARD_PADDING),
+                        clueProgress = viewModel.clueProgress,
+                        activeCell = viewModel.activeCell,
+                        showMistakes = showMistakes,
+                        zoomable = puzzle.cols > NONOGRAM_ZOOM_MIN_COLS,
                     )
                 }
             }

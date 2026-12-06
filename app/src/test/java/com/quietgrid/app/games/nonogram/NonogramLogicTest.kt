@@ -1,8 +1,11 @@
 package com.quietgrid.app.games.nonogram
 
 import com.quietgrid.app.core.Difficulty
+import com.quietgrid.engine.nonogram.NonogramLine
+import com.quietgrid.engine.nonogram.NonogramLineConflict
 import com.quietgrid.engine.nonogram.NonogramPuzzleEntry
 import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
@@ -92,6 +95,28 @@ class NonogramLogicTest {
         val painted = applyNonogramPaint(session, cells = listOf(0 to 0), value = 1)!!
 
         assertNull(applyNonogramPaint(painted, cells = listOf(0 to 0), value = 1))
+    }
+
+    @Test
+    fun `a cross drag over a filled cell leaves it filled`() {
+        val session = createNonogramSession(entry.copy(rows = 1, cols = 4, solution = listOf(listOf(true, true, false, false))))
+        val filled = assertNotNull(applyNonogramTap(session, row = 0, col = 0, mode = NonogramInputMode.FILL))
+
+        val result = assertNotNull(applyNonogramPaint(filled, cells = listOf(0 to 0, 0 to 1), value = 0))
+
+        assertEquals(listOf(1, 0, null, null), result.board[0])
+    }
+
+    @Test
+    fun `a wrong line shows a notice that names it`() {
+        val wide = buildNonogramPuzzle(entry.copy(rows = 1, cols = 3, solution = listOf(listOf(true, false, false))))
+        val before = updateNonogramClueProgress(null, wide, listOf(listOf(1, null, null)))
+        val after = updateNonogramClueProgress(before, wide, listOf(listOf(1, null, 1)))
+
+        val notice = assertNotNull(nonogramMistakeNotice(before, after))
+
+        assertEquals(NonogramLine(isRow = true, index = 0), notice.line)
+        assertEquals(NonogramLineConflict.TOO_MANY_FILLED, notice.conflict)
     }
 
     @Test

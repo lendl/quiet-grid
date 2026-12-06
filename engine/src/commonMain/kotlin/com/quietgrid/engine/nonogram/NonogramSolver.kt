@@ -26,6 +26,7 @@ internal class NonogramLineSolution(
     val canEmpty: BooleanArray,
     val leftmost: IntArray,
     val rightmost: IntArray,
+    val fixedStarts: IntArray,
 )
 
 internal fun solveNonogramLine(line: IntArray, blocks: IntArray): NonogramLineSolution? {
@@ -78,14 +79,19 @@ internal fun solveNonogramLine(line: IntArray, blocks: IntArray): NonogramLineSo
 
     val canEmpty = BooleanArray(n) { x -> mayBeEmpty(x) && (0..k).any { j -> prefix[j][x] && suffix[j][x + 1] } }
     val cover = IntArray(n + 1)
+    val fixedStarts = IntArray(k) { -1 }
     for (j in 0 until k) {
         val length = blocks[j]
+        var feasibleStarts = 0
         for (start in 0..n - length) {
             if (blockFits(start, length) && fitsBefore(j, start) && fitsAfter(j, start + length)) {
                 cover[start] += 1
                 cover[start + length] -= 1
+                feasibleStarts += 1
+                fixedStarts[j] = start
             }
         }
+        if (feasibleStarts != 1) fixedStarts[j] = -1
     }
     val canFill = BooleanArray(n)
     var running = 0
@@ -120,7 +126,7 @@ internal fun solveNonogramLine(line: IntArray, blocks: IntArray): NonogramLineSo
         limit = end - length - 1
     }
 
-    return NonogramLineSolution(canFill, canEmpty, leftmost, rightmost)
+    return NonogramLineSolution(canFill, canEmpty, leftmost, rightmost, fixedStarts)
 }
 
 internal class NonogramWorkBoard(val rows: Int, val cols: Int, private val cells: Array<IntArray>) {

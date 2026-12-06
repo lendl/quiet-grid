@@ -18,6 +18,8 @@ object NonogramDefinition : GameDefinition {
     override val id = GameId.NONOGRAM
     override val capabilities = GameCapabilities(
         hints = true,
+        pinchZoom = true,
+        mistakeCheck = true,
     )
     override val challenger = ChallengerSpec(
         config = NONOGRAM_CHALLENGER_CONFIG,

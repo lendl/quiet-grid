@@ -45,7 +45,7 @@ Every valid input gets an answer, and the player must be able to **notice** that
 - Every grouped control is `GroupedButtons` (`ui/components/GroupedButtons.kt`), styled like the game page's Play, Rules, Stats and Settings pill: a surface track with the selected option on a darker pill that slides between options. It is used on the game page tabs, the Stats page (Overview / Logs), the Logs filter (All / Solo / Challenger), Who Did It's info tabs, Sudoku's mode switch and the play mode docks. Long chip rows for picking a category or a game stay chips.
 - With up to three short options, every option shows its label. With more options, or when space is tight, pass `expandSelected = true`: unselected options show only their icon and the selected one adds its label (game page tabs, Who Did It).
 - When the options follow a swipeable pager, pass `selectionPosition` (the pager's page plus its offset), so the selected pill follows the finger instead of jumping halfway.
-- In play docks, use `PlayModeDock` when the dock is only a mode switch (Nonogram Fill / Mark empty, Minesweeper Reveal / Flag).
+- In play docks, use `PlayModeDock` when the dock is only a mode switch (Minesweeper Reveal / Flag). When the switch shares the dock with a tool, use `GroupedButtons` inside the game's dock (Nonogram: Undo beside Fill / Mark empty).
 - In a play dock, each mode gets an icon drawn from the game's own cells (the same tiles as its rules-peek pictures), next to its label. When the labels don't fit beside their icons (narrow sideways panels), every option in the control stacks its icon over a smaller label together, so the control never mixes the two layouts and labels are never cut.
 - The selected option is visible without color (raised surface), and every option has the same height. An option that is temporarily unavailable is dimmed.
 - A single on/off setting is a switch. More than four options, or long labels, become a list or sheet.
@@ -99,6 +99,7 @@ Read this section before building or changing any `games/<id>/*PlayScreen.kt`. I
   - `timer`: `PlayTimer.Elapsed(seconds)` for normal play, `PlayTimer.Countdown(seconds)` for timed modes such as Challenger, or `null`.
   - `difficulty`: the difficulty of the loaded puzzle, read from the session, not from the route. The resume route always carries `EASY`.
   - `hint` (`PlayHintAction`) for the button and `hintMessage` (`PlayHintMessage(title, body)`) for the text, if the game has hints. The scaffold draws and places the card.
+  - `notice` (`PlayHintMessage`) for a short message the game raises by itself, such as Nonogram's "Row 7 can't match its clue anymore". It uses the hint card's place, shows only while no hint card shows, and its ✕ hides it. Pass `noticesEnabled = true` whenever notices can appear, so the sideways and tablet layouts keep room for the card even with hints turned off.
   - `info`: a `List<InfoItem>` for the strip.
   - `board`, and `dock` for controls. Leave `dock` out when the game has no controls. Sideways phones then have no right panel: the strip items and the hint share one column beside the board.
   - `boardAspectRatio` (width / height, default `1f`) and `dockHeight` (default `0.dp`) when the defaults don't fit.
