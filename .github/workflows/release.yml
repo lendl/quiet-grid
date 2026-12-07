@@ -67,3 +67,87 @@ jobs:
             app/build/outputs/apk/release/quiet-grid-v*.apk.sha256
           body_path: release-notes.md
           generate_release_notes: true
+
+  play:
+    name: Publish to Google Play
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      FASTLANE_VERSION: '2.242.0'
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read the app version
+        run: |
+          code=$(sed -n 's/^ *versionCode = \([0-9][0-9]*\).*/\1/p' app/build.gradle.kts)
+          name=$(sed -n 's/^ *versionName = "\([0-9.]*\)".*/\1/p' app/build.gradle.kts)
+          if [ -z "$code" ] || [ -z "$name" ]; then
+            echo "::error::versionCode or versionName not found in app/build.gradle.kts"
+            exit 1
+          fi
+          if [ "v$name" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match versionName '$name' in app/build.gradle.kts"
+            exit 1
+          fi
+          echo "VERSION_CODE=$code" >> "$GITHUB_ENV"
+          echo "VERSION_NAME=$name" >> "$GITHUB_ENV"
+
+      - name: Check the release notes
+        run: python3 .github/scripts/check_play_release_notes.py fastlane/metadata/android "$VERSION_CODE" "$VERSION_NAME"
+
+      - name: Check the Play service account
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::error::PLAY_SERVICE_ACCOUNT_JSON is not set"
+            exit 1
+          fi
+          key_path="$RUNNER_TEMP/play-service-account.json"
+          printf '%s\n' "$PLAY_SERVICE_ACCOUNT_JSON" > "$key_path"
+          echo "PLAY_KEY_PATH=$key_path" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@v6
+        with:
+          java-version: '17'
+          distribution: temurin
+          cache: gradle
+
+      - name: Decode keystore
+        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > app/release.keystore
+
+      - name: Build release bundle
+        env:
+          ANDROID_KEYSTORE_PATH: release.keystore
+          ANDROID_STORE_PASSWORD: ${{ secrets.KEYSTORE_STORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.KEYSTORE_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.KEYSTORE_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew bundleRelease
+          echo "AAB_PATH=$(ls app/build/outputs/bundle/release/*.aab)" >> "$GITHUB_ENV"
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+
+      - name: Install fastlane
+        run: gem install fastlane --no-document -v "$FASTLANE_VERSION"
+
+      - name: Upload to the production track
+        run: |
+          fastlane supply \
+            --package_name com.quietgrid.app \
+            --json_key "$PLAY_KEY_PATH" \
+            --aab "$AAB_PATH" \
+            --version_name "$VERSION_NAME" \
+            --track production \
+            --release_status completed \
+            --metadata_path fastlane/metadata/android \
+            --skip_upload_apk true \
+            --skip_upload_metadata true \
+            --skip_upload_images true \
+            --skip_upload_screenshots true
