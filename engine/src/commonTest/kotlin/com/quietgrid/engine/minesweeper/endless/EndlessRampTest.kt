@@ -8,22 +8,27 @@ class EndlessRampTest {
 
     @Test
     fun `mine counts match the spec at key levels`() {
-        assertEquals(9, endlessTargetsFor(1).mines)
-        assertEquals(9, endlessTargetsFor(10).mines)
-        assertEquals(10, endlessTargetsFor(11).mines)
-        assertEquals(11, endlessTargetsFor(21).mines)
-        assertEquals(12, endlessTargetsFor(31).mines)
-        assertEquals(13, endlessTargetsFor(41).mines)
+        assertEquals(10, endlessTargetsFor(1).mines)
+        assertEquals(10, endlessTargetsFor(5).mines)
+        assertEquals(11, endlessTargetsFor(6).mines)
+        assertEquals(12, endlessTargetsFor(11).mines)
+        assertEquals(13, endlessTargetsFor(16).mines)
         assertEquals(13, endlessTargetsFor(200).mines)
-        assertEquals(9.0 / 81, endlessTargetsFor(1).density, 1e-9)
-        assertEquals(13.0 / 81, endlessTargetsFor(41).density, 1e-9)
+        assertEquals(10.0 / 81, endlessTargetsFor(1).density, 1e-9)
+        assertEquals(13.0 / 81, endlessTargetsFor(16).density, 1e-9)
     }
 
     @Test
-    fun `clue pair and bottleneck limits rise late in small steps with no minimum`() {
-        assertEquals(0..2, endlessTargetsFor(29).cluePairSteps)
-        assertEquals(0..3, endlessTargetsFor(30).cluePairSteps)
-        assertEquals(0..4, endlessTargetsFor(34).cluePairSteps)
+    fun `clue pair steps need one from level 15 and two from level 30`() {
+        assertEquals(0..2, endlessTargetsFor(14).cluePairSteps)
+        assertEquals(1..2, endlessTargetsFor(15).cluePairSteps)
+        assertEquals(1..2, endlessTargetsFor(29).cluePairSteps)
+        assertEquals(2..3, endlessTargetsFor(30).cluePairSteps)
+        assertEquals(2..4, endlessTargetsFor(34).cluePairSteps)
+    }
+
+    @Test
+    fun `bottleneck limits rise late in small steps with no minimum`() {
         assertEquals(0..3, endlessTargetsFor(39).bottleneckSteps)
         assertEquals(0..4, endlessTargetsFor(40).bottleneckSteps)
         assertEquals(0..5, endlessTargetsFor(45).bottleneckSteps)
@@ -35,9 +40,10 @@ class EndlessRampTest {
         for (level in 2..300) {
             val current = endlessTargetsFor(level)
             assertTrue(current.mines >= previous.mines)
+            assertTrue(current.cluePairSteps.first >= previous.cluePairSteps.first)
             assertTrue(current.cluePairSteps.last >= previous.cluePairSteps.last)
             assertTrue(current.bottleneckSteps.last >= previous.bottleneckSteps.last)
-            assertEquals(0, current.cluePairSteps.first)
+            assertTrue(!current.cluePairSteps.isEmpty())
             assertEquals(0, current.bottleneckSteps.first)
             previous = current
         }

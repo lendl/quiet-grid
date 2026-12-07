@@ -2,9 +2,11 @@ package com.quietgrid.engine.minesweeper.endless
 
 import kotlin.math.min
 
-const val ENDLESS_START_MINES = 9
+const val ENDLESS_START_MINES = 10
 const val ENDLESS_MINES_CAP = 13
-const val ENDLESS_LEVELS_PER_MINE = 10
+const val ENDLESS_LEVELS_PER_MINE = 5
+const val ENDLESS_CLUE_PAIR_ONE_FROM_LEVEL = 15
+const val ENDLESS_CLUE_PAIR_TWO_FROM_LEVEL = 30
 const val ENDLESS_CLUE_PAIR_FROM_LEVEL = 30
 const val ENDLESS_CLUE_PAIR_EVERY = 4
 const val ENDLESS_CLUE_PAIR_CAP = 6
@@ -30,9 +32,15 @@ fun endlessTargetsFor(level: Int): EndlessTargets {
         level = level,
         density = mines / ENDLESS_SECTION_CELLS.toDouble(),
         mines = mines,
-        cluePairSteps = 0..cluePairStep + ENDLESS_CLUE_PAIR_MARGIN,
+        cluePairSteps = cluePairMinimum(level)..cluePairStep + ENDLESS_CLUE_PAIR_MARGIN,
         bottleneckSteps = 0..bottleneckStep + ENDLESS_BOTTLENECK_MARGIN,
     )
+}
+
+private fun cluePairMinimum(level: Int): Int = when {
+    level >= ENDLESS_CLUE_PAIR_TWO_FROM_LEVEL -> 2
+    level >= ENDLESS_CLUE_PAIR_ONE_FROM_LEVEL -> 1
+    else -> 0
 }
 
 private fun steppedLevel(level: Int, fromLevel: Int, every: Int, cap: Int): Int =
