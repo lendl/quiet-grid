@@ -87,3 +87,13 @@ fun hunspellParadigmsContaining(locale: String, words: Set<String>): Set<String>
     }
     return result
 }
+
+fun loadWordGuessUninflectedWords(locale: String): Set<String> {
+    val bare = HashSet<String>()
+    val inflected = HashSet<String>()
+    forEachHunspellParadigm(locale) { _, forms ->
+        val lowered = forms.map { it.lowercase() }.distinct()
+        if (lowered.size == 1) bare += lowered else inflected += lowered
+    }
+    return bare - inflected
+}

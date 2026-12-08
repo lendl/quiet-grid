@@ -12,6 +12,11 @@ class WordGuessTierBuilderTest {
     }
 
     @Test
+    fun `loadWordGuessAnswerBlocklist reads its own file, apart from the shared blocklist`() {
+        assertEquals(setOf("smith", "ready"), loadWordGuessAnswerBlocklist("xx"))
+    }
+
+    @Test
     fun `removeWordGuessBlocklisted drops blocklisted words and keeps order`() {
         val words = listOf("there", "Peter", "right", "fücks")
         assertEquals(listOf("there", "right"), removeWordGuessBlocklisted(words, setOf("peter", "fucks")))
@@ -105,5 +110,34 @@ class WordGuessTierBuilderTest {
         val words = listOf("zebra", "apple")
         val sorted = sortWordGuessByRarity(words, locale = "de")
         assertEquals(words.toSet(), sorted.toSet())
+    }
+
+    @Test
+    fun `buildWordGuessTiers drops roman numerals`() {
+        val tiers = buildWordGuessTiers(listOf("mdccc", "mango", "cdiii"), wordLength = 5, commonSize = 10, fullSize = 10)
+        assertEquals(listOf("mango"), tiers.full)
+    }
+
+    @Test
+    fun `removeWordGuessEnglishLoanwords drops uninflected words that are also English`() {
+        val words = listOf("ready", "water", "terug")
+        val kept = removeWordGuessEnglishLoanwords(words, uninflected = setOf("ready", "terug"), english = setOf("ready", "water"))
+        assertEquals(listOf("water", "terug"), kept)
+    }
+
+    @Test
+    fun `wideWordGuessPool keeps the order of the other words when one word is removed`() {
+        val words = listOf("aaaaa", "bbbbb", "ccccc", "ddddd", "eeeee", "fffff", "ggggg")
+        val full = wideWordGuessPool(WordGuessTieredWords(common = emptyList(), full = words, dictionary = words.toSet()))
+        val withoutOne = wideWordGuessPool(WordGuessTieredWords(common = emptyList(), full = words - "ddddd", dictionary = words.toSet()))
+        assertEquals(full - "ddddd", withoutOne)
+    }
+
+    @Test
+    fun `wideWordGuessPool spreads out words that differ only in the last letter`() {
+        val words = ('a'..'z').map { "mang$it" } + ('a'..'z').map { "riva$it" }
+        val pool = wideWordGuessPool(WordGuessTieredWords(common = emptyList(), full = words, dictionary = words.toSet()))
+        val mangPositions = pool.indices.filter { pool[it].startsWith("mang") }
+        assertTrue(mangPositions.last() - mangPositions.first() > 25)
     }
 }

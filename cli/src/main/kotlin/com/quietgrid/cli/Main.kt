@@ -277,9 +277,21 @@ fun main(args: Array<String>) {
             } else {
                 com.quietgrid.cli.wordguess.sortWordGuessByRarity(hunspellWords, locale)
             }
+            val withoutLoanwords = if (locale == "en") {
+                ranked
+            } else {
+                com.quietgrid.cli.wordguess.removeWordGuessEnglishLoanwords(
+                    ranked,
+                    com.quietgrid.cli.wordguess.loadWordGuessUninflectedWords(locale),
+                    com.quietgrid.cli.wordguess.loadWordGuessFrequencyWords("en")
+                        .take(com.quietgrid.cli.wordguess.WORDGUESS_ENGLISH_REFERENCE_SIZE)
+                        .mapTo(HashSet()) { com.quietgrid.cli.wordguess.asciiFoldWord(it).lowercase() },
+                )
+            }
             val raw = com.quietgrid.cli.wordguess.removeWordGuessBlocklisted(
-                ranked,
-                com.quietgrid.cli.wordguess.loadWordGuessBlocklist(locale),
+                withoutLoanwords,
+                com.quietgrid.cli.wordguess.loadWordGuessBlocklist(locale) +
+                    com.quietgrid.cli.wordguess.loadWordGuessAnswerBlocklist(locale),
             )
             val tiers5 = com.quietgrid.cli.wordguess.buildWordGuessTiers(raw, wordLength = 5)
             val tiers6 = com.quietgrid.cli.wordguess.buildWordGuessTiers(raw, wordLength = 6)

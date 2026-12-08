@@ -45,4 +45,14 @@ class WordGuessHunspellCorpusTest {
         assertTrue("prijs" in words)
         assertFalse(words.any { 'ĳ' in it })
     }
+
+    @Test
+    fun `loadWordGuessUninflectedWords returns entries that have no other forms`() {
+        assertEquals(setOf("cat", "dog", "susan"), loadWordGuessUninflectedWords("xx"))
+    }
+
+    @Test
+    fun `loadWordGuessUninflectedWords leaves out every form of an inflected entry`() {
+        assertTrue(loadWordGuessUninflectedWords("ww").isEmpty())
+    }
 }
