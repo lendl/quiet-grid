@@ -11,7 +11,7 @@ fun generateLinksSolution(size: Int, pairCount: Int, random: Random = Random.Def
     var nextId = cellCount
 
     while (paths.size > pairCount) {
-        val order = paths.keys.shuffled(random).sortedBy { paths.getValue(it).size }
+        val order = paths.keys.sorted().shuffled(random).sortedBy { paths.getValue(it).size }
         var merged = false
         for (id in order) {
             val path = paths.getValue(id)
