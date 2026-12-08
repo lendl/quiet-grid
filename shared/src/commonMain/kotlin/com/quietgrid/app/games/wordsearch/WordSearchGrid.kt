@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicText
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -24,7 +23,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
-import androidx.compose.ui.unit.sp
+import com.quietgrid.app.ui.components.BoardCellText
+import com.quietgrid.app.ui.components.boardTextSize
 import com.quietgrid.engine.wordsearch.WSCellRef
 import com.quietgrid.engine.wordsearch.WordSearchPuzzleEntry
 import kotlin.math.floor
@@ -58,7 +58,7 @@ fun WordSearchGrid(
 
     BoxWithConstraints(contentAlignment = Alignment.Center) {
         val cellSize = min(maxWidth / puzzle.cols, maxHeight / puzzle.rows)
-        val fontSize = (cellSize.value * 0.42f).sp
+        val fontSize = boardTextSize(cellSize, 0.42f)
 
         fun cellAt(xDp: Dp, yDp: Dp): WSCellRef? {
             val col = floor(xDp / cellSize).toInt()
@@ -158,7 +158,7 @@ fun WordSearchGrid(
                             ),
                         contentAlignment = Alignment.Center,
                     ) {
-                        BasicText(
+                        BoardCellText(
                             text = letter,
                             style = TextStyle(
                                 fontSize = fontSize,

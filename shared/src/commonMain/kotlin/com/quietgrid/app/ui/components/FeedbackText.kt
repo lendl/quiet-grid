@@ -22,6 +22,7 @@ fun FeedbackText(
     isCorrect: Boolean,
     isIncorrect: Boolean,
     modifier: Modifier = Modifier,
+    boardCell: Boolean = false,
 ) {
     val reduceMotion = LocalReduceMotion.current
     val rotation = remember { Animatable(0f) }
@@ -69,5 +70,8 @@ fun FeedbackText(
             rotationZ = rotation.value,
             translationX = shakeX.value,
         ),
+        softWrap = !boardCell,
+        maxLines = if (boardCell) 1 else Int.MAX_VALUE,
+        autoSize = if (boardCell) boardTextAutoSize(style.fontSize) else null,
     )
 }

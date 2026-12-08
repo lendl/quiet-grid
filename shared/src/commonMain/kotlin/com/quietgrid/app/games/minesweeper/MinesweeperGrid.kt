@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicText
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -33,7 +32,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
-import androidx.compose.ui.unit.sp
+import com.quietgrid.app.ui.components.BoardCellText
+import com.quietgrid.app.ui.components.boardTextSize
 import com.quietgrid.app.ui.theme.LocalIsPencilTheme
 
 private val GAP = 2.dp
@@ -105,7 +105,7 @@ fun MinesweeperGrid(
         BoxWithConstraints(contentAlignment = Alignment.Center) {
             val cellSize = min(maxWidth / board.cols, maxHeight / board.rows)
             val stride = cellSize
-            val fontSize = (cellSize.value * 0.42f).sp
+            val fontSize = boardTextSize(cellSize, 0.42f)
 
             val isPencilTheme = LocalIsPencilTheme.current
             val palette = minesweeperPaletteFor(MaterialTheme.colorScheme.surface)
@@ -166,7 +166,7 @@ fun MinesweeperGrid(
                                 bodyColor = MaterialTheme.colorScheme.onErrorContainer,
                                 fuseColor = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
-                            cell.state == MinesweeperCellState.REVEALED && cell.adjacentMines > 0 -> BasicText(
+                            cell.state == MinesweeperCellState.REVEALED && cell.adjacentMines > 0 -> BoardCellText(
                                 text = cell.adjacentMines.toString(),
                                 style = TextStyle(
                                     fontSize = fontSize,

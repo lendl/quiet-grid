@@ -18,6 +18,7 @@ The tone in one line: **every action gets a clear answer, and nothing shouts.**
 - Touch targets are at least 48dp (44pt on iOS), even when the icon is smaller.
 - Every screen works in Dark, Light and Pencil (grayscale). State is never shown by color alone.
 - Text survives large system font sizes without overlapping or being cut off.
+- Numbers and letters on a board's cells use one size across the whole board, whatever the value. The size comes from the cell, not from the system text size, so they grow and shrink with the board. They never wrap to a second line, and shrink only if a value would not fit at that size. Use `BoardCellText` and `boardTextSize` (`ui/components/BoardCellText.kt`), or `FeedbackText(boardCell = true)` for cells with correct/incorrect feedback.
 
 ## 3. Feedback the player can notice
 
@@ -201,6 +202,7 @@ Timer, hint button, screen rotation, keep screen awake, vibration, check lines a
 - [ ] No gesture conflicts with another gesture on the same surface, and gesture-only actions have a visible alternative.
 - [ ] Empty pages use `EmptyPageLayout`, like the Mixes empty state.
 - [ ] Looks right in Dark, Light and Pencil.
+- [ ] Text on board cells is one size for every value and never wraps, also with the longest value the game can reach.
 
 ### A new or changed play screen
 

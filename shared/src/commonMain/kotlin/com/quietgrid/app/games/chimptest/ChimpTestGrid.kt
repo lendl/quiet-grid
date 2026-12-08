@@ -19,8 +19,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
-import androidx.compose.ui.unit.sp
 import com.quietgrid.app.ui.components.FeedbackText
+import com.quietgrid.app.ui.components.boardTextSize
 
 private val GAP = 6.dp
 private val WRONG_TAP_BORDER = Color(0xFFEF4444)
@@ -40,7 +40,7 @@ fun ChimpTestGrid(
             (maxHeight - GAP * (gridSize - 1)) / gridSize,
         )
         val borderRadius = cellSize * 0.16f
-        val fontSize = (cellSize.value * 0.44f).sp
+        val fontSize = boardTextSize(cellSize, 0.44f)
         val stride = cellSize + GAP
         val gridExtent = stride * gridSize - GAP
 
@@ -75,6 +75,7 @@ fun ChimpTestGrid(
                             ),
                             isCorrect = false,
                             isIncorrect = isWrongCell,
+                            boardCell = true,
                         )
                     }
                 }

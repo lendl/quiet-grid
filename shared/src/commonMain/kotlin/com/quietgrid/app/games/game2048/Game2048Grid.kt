@@ -7,9 +7,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -24,12 +24,16 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
-import androidx.compose.ui.unit.sp
+import com.quietgrid.app.ui.components.BoardCellText
+import com.quietgrid.app.ui.components.boardTextSize
 import com.quietgrid.app.ui.theme.LocalIsPencilTheme
 
 private val GAP = 4.dp
+private val TILE_TEXT_PADDING = 4.dp
+private const val TILE_FONT_SCALE = 0.28f
 private const val SLIDE_DURATION_MS = 130
 private const val POP_DURATION_MS = 90
 private const val POP_SCALE = 1.15f
@@ -67,6 +71,20 @@ private val EMPTY_CELL_COLOR_PENCIL = Color(0xFFD8D8D8)
 
 fun tileColor(value: Int, pencil: Boolean): Color =
     (if (pencil) PENCIL_TILE_COLORS else TILE_COLORS)[value] ?: (if (pencil) Color(0xFF000000) else Color(0xFF3C3A32))
+
+@Composable
+private fun TileLabel(value: Int, cellSize: Dp, pencil: Boolean) {
+    BoardCellText(
+        text = value.toString(),
+        modifier = Modifier.padding(horizontal = TILE_TEXT_PADDING),
+        style = TextStyle(
+            fontSize = boardTextSize(cellSize, TILE_FONT_SCALE),
+            fontWeight = FontWeight.Bold,
+            color = tileTextColor(value, pencil),
+            textAlign = TextAlign.Center,
+        ),
+    )
+}
 
 fun tileTextColor(value: Int, pencil: Boolean): Color = when {
     !pencil && value <= 4 -> Color(0xFF776E65)
@@ -108,7 +126,6 @@ fun Game2048Grid(board: Game2048Board, lastMove: Game2048MoveResult? = null) {
 
     BoxWithConstraints(contentAlignment = Alignment.Center) {
         val cellSize = min(maxWidth / board.size, maxHeight / board.size)
-        val fontSize = (cellSize.value * 0.38f).sp
 
         Box(Modifier.size(cellSize * board.size)) {
             if (slidingMoves.isNotEmpty()) {
@@ -134,15 +151,7 @@ fun Game2048Grid(board: Game2048Board, lastMove: Game2048MoveResult? = null) {
                             .background(tileColor(move.value, pencil)),
                         contentAlignment = Alignment.Center,
                     ) {
-                        BasicText(
-                            text = move.value.toString(),
-                            style = TextStyle(
-                                fontSize = fontSize,
-                                fontWeight = FontWeight.Bold,
-                                color = tileTextColor(move.value, pencil),
-                                textAlign = TextAlign.Center,
-                            ),
-                        )
+                        TileLabel(move.value, cellSize, pencil)
                     }
                 }
             } else {
@@ -166,15 +175,7 @@ fun Game2048Grid(board: Game2048Board, lastMove: Game2048MoveResult? = null) {
                             contentAlignment = Alignment.Center,
                         ) {
                             if (value != null) {
-                                BasicText(
-                                    text = value.toString(),
-                                    style = TextStyle(
-                                        fontSize = fontSize,
-                                        fontWeight = FontWeight.Bold,
-                                        color = tileTextColor(value, pencil),
-                                        textAlign = TextAlign.Center,
-                                    ),
-                                )
+                                TileLabel(value, cellSize, pencil)
                             }
                         }
                     }

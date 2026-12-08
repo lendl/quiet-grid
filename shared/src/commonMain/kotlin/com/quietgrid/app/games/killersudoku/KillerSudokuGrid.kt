@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.foundation.text.BasicText
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -28,9 +27,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
-import androidx.compose.ui.unit.sp
 import com.quietgrid.app.games.sudoku.sudokuBoxIndex
+import com.quietgrid.app.ui.components.BoardCellText
 import com.quietgrid.app.ui.components.FeedbackText
+import com.quietgrid.app.ui.components.boardTextSize
 import com.quietgrid.engine.killersudoku.KillerCageLayout
 import com.quietgrid.engine.sudoku.SudokuGrid
 
@@ -132,7 +132,7 @@ private fun KillerCandidates(candidates: Set<Int>, cellSize: Dp, fontSize: TextU
                     .size(slotWidth, slotHeight),
                 contentAlignment = Alignment.Center,
             ) {
-                BasicText(text = digit.toString(), style = style, modifier = Modifier.wrapContentSize(unbounded = true))
+                BoardCellText(text = digit.toString(), style = style, modifier = Modifier.wrapContentSize(unbounded = true))
             }
         }
     }
@@ -158,7 +158,7 @@ fun KillerSudokuGrid(
     BoxWithConstraints(contentAlignment = Alignment.Center) {
         val cellSize = min(maxWidth / 9, maxHeight / 9)
         val density = LocalDensity.current
-        val fontSize = (cellSize.value * 0.5f).sp
+        val fontSize = boardTextSize(cellSize, 0.5f)
         val noteFontSize = with(density) { (cellSize * 0.24f).toSp() }
         val sumFontSize = with(density) { (cellSize * 0.22f).toSp() }
         val cellSizePx = with(density) { cellSize.toPx() }
@@ -237,8 +237,9 @@ fun KillerSudokuGrid(
                                 ),
                                 isCorrect = isCorrect,
                                 isIncorrect = isIncorrect,
+                                boardCell = true,
                             )
-                            placementDigit != null -> BasicText(
+                            placementDigit != null -> BoardCellText(
                                 text = placementDigit.toString(),
                                 style = TextStyle(
                                     fontSize = fontSize,
@@ -251,7 +252,7 @@ fun KillerSudokuGrid(
                             else -> Unit
                         }
                         labelCells[cell]?.let { sum ->
-                            BasicText(
+                            BoardCellText(
                                 text = sum.toString(),
                                 style = TextStyle(
                                     fontSize = sumFontSize,

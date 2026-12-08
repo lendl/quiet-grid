@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.foundation.text.BasicText
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -25,8 +24,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
-import androidx.compose.ui.unit.sp
+import com.quietgrid.app.ui.components.BoardCellText
 import com.quietgrid.app.ui.components.FeedbackText
+import com.quietgrid.app.ui.components.boardTextSize
 import com.quietgrid.engine.sudoku.SudokuGrid
 import com.quietgrid.engine.sudoku.SudokuLayout
 
@@ -70,7 +70,7 @@ private fun SudokuCandidates(candidates: Set<Int>, cellSize: Dp, fontSize: TextU
                     .size(slotWidth, slotHeight),
                 contentAlignment = Alignment.Center,
             ) {
-                BasicText(
+                BoardCellText(
                     text = digit.toString(),
                     style = style,
                     modifier = Modifier.wrapContentSize(unbounded = true),
@@ -104,7 +104,7 @@ fun SudokuGrid(
     BoxWithConstraints(contentAlignment = Alignment.Center) {
         val layout = SudokuLayout.forSize(board.size)
         val cellSize = min(maxWidth / layout.size, maxHeight / layout.size)
-        val fontSize = (cellSize.value * 0.5f).sp
+        val fontSize = boardTextSize(cellSize, 0.5f)
         val density = LocalDensity.current
         val noteFontSize = with(density) { (cellSize * 0.3f).toSp() }
 
@@ -175,8 +175,9 @@ fun SudokuGrid(
                             ),
                             isCorrect = isCorrect,
                             isIncorrect = isIncorrect,
+                            boardCell = true,
                         )
-                        hintDigit != null -> BasicText(
+                        hintDigit != null -> BoardCellText(
                             text = hintDigit.toString(),
                             style = TextStyle(
                                 fontSize = fontSize,

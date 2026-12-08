@@ -11,8 +11,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -31,7 +31,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
-import androidx.compose.ui.unit.sp
+import com.quietgrid.app.ui.components.BoardCellText
+import com.quietgrid.app.ui.components.boardTextSize
 import com.quietgrid.app.ui.components.rememberReduceMotion
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -137,11 +138,13 @@ private fun ThemeClearTile(
             .clickable(enabled = position != null, onClick = onTap),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
-            letter.toString(),
-            color = foreground,
-            fontWeight = FontWeight.Bold,
-            fontSize = (cellSize.value * 0.45f).sp,
+        BoardCellText(
+            text = letter.toString(),
+            style = LocalTextStyle.current.copy(
+                color = foreground,
+                fontWeight = FontWeight.Bold,
+                fontSize = boardTextSize(cellSize, 0.45f),
+            ),
         )
     }
 }

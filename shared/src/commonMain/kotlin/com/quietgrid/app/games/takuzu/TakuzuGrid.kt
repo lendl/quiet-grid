@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicText
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -18,8 +17,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
-import androidx.compose.ui.unit.sp
+import com.quietgrid.app.ui.components.BoardCellText
 import com.quietgrid.app.ui.components.FeedbackText
+import com.quietgrid.app.ui.components.boardTextSize
 import com.quietgrid.engine.takuzu.TakuzuGrid
 
 private val GAP = 2.dp
@@ -46,7 +46,7 @@ fun TakuzuBoard(
             (maxHeight - GAP * (size - 1)) / size,
         )
         val borderRadius = cellSize * 0.14f
-        val fontSize = (cellSize.value * 0.44f).sp
+        val fontSize = boardTextSize(cellSize, 0.44f)
         val stride = cellSize + GAP
         val gridExtent = stride * size - GAP
 
@@ -103,8 +103,9 @@ fun TakuzuBoard(
                             ),
                             isCorrect = isCorrect,
                             isIncorrect = isIncorrect,
+                            boardCell = true,
                         )
-                        hintTargetValue != null -> BasicText(
+                        hintTargetValue != null -> BoardCellText(
                             text = hintTargetValue.toString(),
                             style = TextStyle(
                                 fontSize = fontSize,
