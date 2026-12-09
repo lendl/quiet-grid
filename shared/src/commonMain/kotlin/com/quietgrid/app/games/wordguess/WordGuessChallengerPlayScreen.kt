@@ -48,21 +48,14 @@ fun WordGuessChallengerPlayScreen(
     val session = viewModel.session
 
     val haptics = rememberHapticController()
-    var flashTrigger by remember { mutableStateOf(0) }
     LaunchedEffect(viewModel.wrongGuessTrigger) {
-        if (viewModel.wrongGuessTrigger > 0) {
-            haptics.incorrectFeedback()
-            flashTrigger++
-        }
+        if (viewModel.wrongGuessTrigger > 0) haptics.incorrectFeedback()
     }
     LaunchedEffect(viewModel.puzzleWonTrigger) {
         if (viewModel.puzzleWonTrigger > 0) haptics.correctFeedback()
     }
     LaunchedEffect(viewModel.puzzleLostTrigger) {
-        if (viewModel.puzzleLostTrigger > 0) {
-            haptics.incorrectFeedback()
-            flashTrigger++
-        }
+        if (viewModel.puzzleLostTrigger > 0) haptics.incorrectFeedback()
     }
 
     LaunchedEffect(invalidFlash) {
@@ -128,7 +121,6 @@ fun WordGuessChallengerPlayScreen(
                 playFresh = true,
                 zoomable = false,
                 showFrame = false,
-                flashTrigger = flashTrigger,
             ) {
                 session?.let { current ->
                     WordGuessGrid(

@@ -130,7 +130,6 @@ fun WordGuessPlayScreen(
                 playFresh = !resume,
                 zoomable = false,
                 showFrame = false,
-                flashTrigger = viewModel.wrongGuessTrigger,
             ) {
                 if (session != null) {
                     WordGuessGrid(

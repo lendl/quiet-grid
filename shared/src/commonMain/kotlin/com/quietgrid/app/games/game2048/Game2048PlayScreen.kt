@@ -89,7 +89,7 @@ fun Game2048PlayScreen(
             listOf(InfoItem.Label(stringResource(Res.string.game2048_score_value, session.board.score), emphasized = true))
         },
         board = {
-            PuzzleBoardContainer(visible = session != null, playFresh = !resume, zoomable = false) {
+            PuzzleBoardContainer(visible = session != null, playFresh = !resume, zoomable = false, showFrame = false) {
                 if (session != null) {
                     Game2048Grid(board = session.board, lastMove = viewModel.lastMove)
                 }

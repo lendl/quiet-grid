@@ -53,7 +53,7 @@ fun ChimpTestPlayScreen(
         finishing = finishing,
         difficulty = session?.let { Difficulty.fromKey(it.puzzle.difficulty) },
         board = {
-            PuzzleBoardContainer(visible = session != null, playFresh = !resume, zoomable = false) {
+            PuzzleBoardContainer(visible = session != null, playFresh = !resume, zoomable = false, showFrame = false) {
                 if (session != null) {
                     Box(Modifier.padding(24.dp)) {
                         ChimpTestGrid(

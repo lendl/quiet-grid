@@ -140,7 +140,6 @@ fun GuessByNumbersPlayScreen(
                 playFresh = !resume,
                 zoomable = false,
                 showFrame = false,
-                flashTrigger = viewModel.wrongGuessTrigger,
             ) {
                 if (session != null) {
                     GuessByNumbersGrid(

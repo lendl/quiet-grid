@@ -76,7 +76,7 @@ fun SequenceMemoryPlayScreen(
             )
         },
         board = {
-            PuzzleBoardContainer(visible = session != null, playFresh = !resume, zoomable = false) {
+            PuzzleBoardContainer(visible = session != null, playFresh = !resume, zoomable = false, showFrame = false) {
                 if (session != null) {
                     val config = sequenceMemoryConfig(session)
                     Box(Modifier.padding(24.dp)) {

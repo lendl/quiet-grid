@@ -65,7 +65,7 @@ fun ChimpTestChallengerPlayScreen(
                 visible = session != null,
                 playFresh = true,
                 zoomable = false,
-                flashTrigger = viewModel.wrongTapTrigger,
+                showFrame = false,
             ) {
                 session?.let { current ->
                     Box(Modifier.padding(24.dp)) {

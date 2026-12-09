@@ -109,7 +109,7 @@ fun NBackPlayScreen(
             }
         },
         board = {
-            PuzzleBoardContainer(visible = session != null, playFresh = !resume, zoomable = false) {
+            PuzzleBoardContainer(visible = session != null, playFresh = !resume, zoomable = false, showFrame = false) {
                 if (session != null) {
                     val litPosition = if (session.showStimulus) {
                         session.trials.getOrNull(session.currentIndex)?.position

@@ -106,6 +106,7 @@ fun WordSwapPlayScreen(
                 visible = session != null,
                 playFresh = !resume,
                 zoomable = false,
+                showFrame = false,
             ) {
                 if (session != null) {
                     WordSwapGrid(
