@@ -74,6 +74,7 @@ jobs:
     timeout-minutes: 45
     permissions:
       contents: read
+      id-token: write
     env:
       FASTLANE_VERSION: '2.242.0'
 
@@ -98,17 +99,15 @@ jobs:
       - name: Check the release notes
         run: python3 .github/scripts/check_play_release_notes.py fastlane/metadata/android "$VERSION_CODE" "$VERSION_NAME"
 
-      - name: Check the Play service account
+      - name: Check the Play login settings
         env:
-          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          PLAY_WIF_PROVIDER: ${{ vars.PLAY_WIF_PROVIDER }}
+          PLAY_SERVICE_ACCOUNT: ${{ vars.PLAY_SERVICE_ACCOUNT }}
         run: |
-          if [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]; then
-            echo "::error::PLAY_SERVICE_ACCOUNT_JSON is not set"
+          if [ -z "$PLAY_WIF_PROVIDER" ] || [ -z "$PLAY_SERVICE_ACCOUNT" ]; then
+            echo "::error::Set the PLAY_WIF_PROVIDER and PLAY_SERVICE_ACCOUNT repository variables"
             exit 1
           fi
-          key_path="$RUNNER_TEMP/play-service-account.json"
-          printf '%s\n' "$PLAY_SERVICE_ACCOUNT_JSON" > "$key_path"
-          echo "PLAY_KEY_PATH=$key_path" >> "$GITHUB_ENV"
 
       - uses: actions/setup-java@v6
         with:
@@ -137,7 +136,16 @@ jobs:
       - name: Install fastlane
         run: gem install fastlane --no-document -v "$FASTLANE_VERSION"
 
+      - name: Log in to Google
+        id: auth
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.PLAY_WIF_PROVIDER }}
+          service_account: ${{ vars.PLAY_SERVICE_ACCOUNT }}
+
       - name: Upload to the production track
+        env:
+          PLAY_KEY_PATH: ${{ steps.auth.outputs.credentials_file_path }}
         run: |
           fastlane supply \
             --package_name com.quietgrid.app \
