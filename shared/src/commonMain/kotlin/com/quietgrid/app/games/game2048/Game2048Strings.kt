@@ -8,6 +8,8 @@ import com.quietgrid.shared.resources.game2048_difficulty_desc_easy
 import com.quietgrid.shared.resources.game2048_difficulty_desc_expert
 import com.quietgrid.shared.resources.game2048_difficulty_desc_hard
 import com.quietgrid.shared.resources.game2048_difficulty_desc_medium
+import com.quietgrid.shared.resources.game2048_endless_rules_goal
+import com.quietgrid.shared.resources.game2048_endless_rules_hook
 import com.quietgrid.shared.resources.game2048_quickstart_bullet_1
 import com.quietgrid.shared.resources.game2048_quickstart_bullet_2
 import com.quietgrid.shared.resources.game2048_quickstart_bullet_3
@@ -38,4 +40,9 @@ val Game2048QuickStart = QuickStartContent(
         QuickRule(Res.string.game2048_rule_2_title) { Game2048MergePicture() },
         QuickRule(Res.string.game2048_rule_3_title) { Game2048OneMergePicture() },
     ),
+)
+
+val Game2048EndlessQuickStart = Game2048QuickStart.copy(
+    goalRes = Res.string.game2048_endless_rules_goal,
+    hookRes = Res.string.game2048_endless_rules_hook,
 )

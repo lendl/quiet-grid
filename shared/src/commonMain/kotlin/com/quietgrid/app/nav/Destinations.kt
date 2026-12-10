@@ -125,6 +125,16 @@ data class MinesweeperEndlessResultRoute(
 )
 
 @Serializable
+data class Game2048EndlessResultRoute(
+    val score: Int,
+    val bestTile: Int,
+    val moves: Int,
+    val isNewBest: Boolean,
+    val previousBest: Int,
+    val reason: String,
+)
+
+@Serializable
 data class MixEditorRoute(val mixId: String)
 
 @Serializable

@@ -14,7 +14,14 @@ import com.quietgrid.app.ui.components.GlyphShape
 import com.quietgrid.app.ui.components.GlyphText
 import com.quietgrid.app.ui.screens.CompletionExtras
 import com.quietgrid.app.ui.screens.CompletionHighlight
+import com.quietgrid.app.ui.screens.EndlessModeCopy
 import com.quietgrid.shared.resources.Res
+import com.quietgrid.shared.resources.completion_best_tile
+import com.quietgrid.shared.resources.game2048_endless_best_value
+import com.quietgrid.shared.resources.game2048_endless_description
+import com.quietgrid.shared.resources.game2048_endless_label
+import com.quietgrid.shared.resources.game2048_endless_stats_best_score
+import com.quietgrid.shared.resources.game2048_endless_stats_title
 import com.quietgrid.shared.resources.game2048_loss_rule_failure_body
 import com.quietgrid.shared.resources.game2048_loss_rule_failure_eyebrow
 import com.quietgrid.shared.resources.game2048_loss_rule_failure_title
@@ -26,6 +33,15 @@ object Game2048Definition : GameDefinition {
     )
     override val abandonedCopy = LossCopy(Res.string.game2048_loss_rule_failure_eyebrow, Res.string.game2048_loss_rule_failure_title, Res.string.game2048_loss_rule_failure_body)
     override val quickStart = Game2048QuickStart
+    override val endlessCopy = EndlessModeCopy(
+        label = Res.string.game2048_endless_label,
+        description = Res.string.game2048_endless_description,
+        bestValue = Res.string.game2048_endless_best_value,
+        statsTitle = Res.string.game2048_endless_stats_title,
+        statsBestScore = Res.string.game2048_endless_stats_best_score,
+        statsBestLevel = Res.string.completion_best_tile,
+        bestLevelFormat = null,
+    )
     override val iconHue = Color(0xFFB9822B)
     override val iconGlyph: List<GlyphShape> = listOf(
         GlyphRect(1.5f, 1.5f, 9.5f, 9.5f, 2f, GlyphPaint.NEUTRAL),

@@ -15,7 +15,6 @@ class AppArchitectureTest {
     private val knownCrossGameImports = setOf(
         "guessbynumbers" to "wordguess",
         "killersudoku" to "sudoku",
-        "minesweeper" to "blockfill",
         "minisudoku" to "sudoku",
         "starbattle" to "animaldoku",
         "sudoku" to "minisudoku",

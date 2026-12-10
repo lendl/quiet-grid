@@ -14,6 +14,9 @@ import com.quietgrid.app.games.GameRegistry
 import com.quietgrid.app.games.blockfill.BlockFillEndlessPlayScreen
 import com.quietgrid.app.games.blockfill.BlockFillEndlessResult
 import com.quietgrid.app.games.blockfill.BlockFillEndlessResultScreen
+import com.quietgrid.app.games.game2048.Game2048EndlessPlayScreen
+import com.quietgrid.app.games.game2048.Game2048EndlessResult
+import com.quietgrid.app.games.game2048.Game2048EndlessResultScreen
 import com.quietgrid.app.games.minesweeper.MinesweeperEndlessPlayScreen
 import com.quietgrid.app.games.minesweeper.MinesweeperEndlessResult
 import com.quietgrid.app.games.minesweeper.MinesweeperEndlessResultScreen
@@ -79,12 +82,12 @@ fun NavGraphBuilder.challengerGraph(navigator: AppNavigator, sharedScope: Shared
 fun NavGraphBuilder.endlessGraph(navigator: AppNavigator) {
     composable<EndlessRoute>(typeMap = ROUTE_NAV_TYPES) { entry ->
         val route = entry.toRoute<EndlessRoute>()
-        val gameId = if (route.gameId == GameId.MINESWEEPER) GameId.MINESWEEPER else GameId.BLOCKFILL
+        val gameId = route.gameId.takeIf { it == GameId.MINESWEEPER || it == GameId.GAME_2048 } ?: GameId.BLOCKFILL
         val playPreferences = navigator.playPreferencesFor(gameId)
         if (playPreferences.keepScreenOn) Box(Modifier.keepScreenOn())
         ProvideGamePlayPreferences(playPreferences) {
-            if (gameId == GameId.MINESWEEPER) {
-                MinesweeperEndlessPlayScreen(
+            when (gameId) {
+                GameId.MINESWEEPER -> MinesweeperEndlessPlayScreen(
                     resume = route.resume,
                     onBack = { navigator.back() },
                     onFinished = { result ->
@@ -93,8 +96,16 @@ fun NavGraphBuilder.endlessGraph(navigator: AppNavigator) {
                         )
                     },
                 )
-            } else {
-                BlockFillEndlessPlayScreen(
+                GameId.GAME_2048 -> Game2048EndlessPlayScreen(
+                    resume = route.resume,
+                    onBack = { navigator.back() },
+                    onFinished = { result ->
+                        navigator.navigateFromTabs(
+                            Game2048EndlessResultRoute(result.score, result.bestTile, result.moves, result.isNewBest, result.previousBest, result.reason),
+                        )
+                    },
+                )
+                else -> BlockFillEndlessPlayScreen(
                     resume = route.resume,
                     onBack = { navigator.back() },
                     onFinished = { result ->
@@ -122,6 +133,18 @@ fun NavGraphBuilder.endlessGraph(navigator: AppNavigator) {
                 result = MinesweeperEndlessResult(route.score, route.ring, route.elapsedSeconds, route.isNewBest, route.previousBest, route.reason),
                 onPlayAgain = { navigator.navigateFromTabs(EndlessRoute(GameId.MINESWEEPER, resume = false)) },
                 onBack = { navigator.navigateFromTabs(PickerRoute(GameId.MINESWEEPER)) },
+                onTryAnotherGame = { navigator.endMixAndGoToGames() },
+            )
+        }
+    }
+
+    composable<Game2048EndlessResultRoute>(typeMap = ROUTE_NAV_TYPES) { entry ->
+        val route = entry.toRoute<Game2048EndlessResultRoute>()
+        ProvideGamePlayPreferences(navigator.playPreferencesFor(GameId.GAME_2048)) {
+            Game2048EndlessResultScreen(
+                result = Game2048EndlessResult(route.score, route.bestTile, route.moves, route.isNewBest, route.previousBest, route.reason),
+                onPlayAgain = { navigator.navigateFromTabs(EndlessRoute(GameId.GAME_2048, resume = false)) },
+                onBack = { navigator.navigateFromTabs(PickerRoute(GameId.GAME_2048)) },
                 onTryAnotherGame = { navigator.endMixAndGoToGames() },
             )
         }

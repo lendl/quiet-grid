@@ -3,6 +3,7 @@ package com.quietgrid.app.games.game2048
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
@@ -14,7 +15,9 @@ import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.ui.components.CollectPuzzleResult
 import com.quietgrid.app.ui.components.PuzzleBoardContainer
+import com.quietgrid.app.ui.components.QuickStartContent
 import com.quietgrid.app.ui.components.rememberHapticController
+import com.quietgrid.app.session.FinishKind
 import com.quietgrid.app.ui.play.GamePlayScaffold
 import com.quietgrid.app.ui.play.InfoItem
 import com.quietgrid.app.ui.play.PlayTimer
@@ -49,15 +52,49 @@ fun Game2048PlayScreen(
     val finishing by viewModel.finishing.collectAsStateWithLifecycle()
 
     val session = viewModel.session
+
+    Game2048PlayLayout(
+        board = session?.board,
+        lastMove = viewModel.lastMove,
+        playFresh = !resume,
+        timer = PlayTimer.Elapsed(viewModel.elapsedSeconds.toInt()),
+        onBack = onBack,
+        onEndPuzzle = { viewModel.endPuzzle() },
+        onSwipe = viewModel::onSwipe,
+        finishing = finishing,
+        difficulty = session?.let { Difficulty.fromKey(it.puzzle.difficulty) },
+        info = if (session == null) {
+            emptyList()
+        } else {
+            listOf(InfoItem.Label(stringResource(Res.string.game2048_score_value, session.board.score), emphasized = true))
+        },
+    )
+}
+
+@Composable
+fun Game2048PlayLayout(
+    board: Game2048Board?,
+    lastMove: Game2048MoveResult?,
+    playFresh: Boolean,
+    timer: PlayTimer?,
+    onBack: () -> Unit,
+    onEndPuzzle: () -> Unit,
+    onSwipe: (Game2048Direction) -> Unit,
+    info: List<InfoItem>,
+    finishing: FinishKind? = null,
+    difficulty: Difficulty? = null,
+    rulesContent: QuickStartContent? = null,
+) {
     val haptics = rememberHapticController()
+    val currentOnSwipe by rememberUpdatedState(onSwipe)
     val density = LocalDensity.current
     val thresholdPx = with(density) { SWIPE_THRESHOLD_DP.toPx() }
 
     GamePlayScaffold(
         gameId = GameId.GAME_2048,
-        timer = PlayTimer.Elapsed(viewModel.elapsedSeconds.toInt()),
+        timer = timer,
         onBack = onBack,
-        onEndPuzzle = { viewModel.endPuzzle() },
+        onEndPuzzle = onEndPuzzle,
         finishing = finishing,
         modifier = Modifier.pointerInput(Unit) {
             var totalDrag = Offset.Zero
@@ -77,21 +114,18 @@ fun Game2048PlayScreen(
                             if (dy > 0) Game2048Direction.DOWN else Game2048Direction.UP
                         }
                         haptics.tapFeedback()
-                        viewModel.onSwipe(direction)
+                        currentOnSwipe(direction)
                     }
                 },
             )
         },
-        difficulty = session?.let { Difficulty.fromKey(it.puzzle.difficulty) },
-        info = if (session == null) {
-            emptyList()
-        } else {
-            listOf(InfoItem.Label(stringResource(Res.string.game2048_score_value, session.board.score), emphasized = true))
-        },
+        difficulty = difficulty,
+        info = info,
+        rulesContent = rulesContent,
         board = {
-            PuzzleBoardContainer(visible = session != null, playFresh = !resume, zoomable = false, showFrame = false) {
-                if (session != null) {
-                    Game2048Grid(board = session.board, lastMove = viewModel.lastMove)
+            PuzzleBoardContainer(visible = board != null, playFresh = playFresh, zoomable = false, showFrame = false) {
+                if (board != null) {
+                    Game2048Grid(board = board, lastMove = lastMove)
                 }
             }
         },

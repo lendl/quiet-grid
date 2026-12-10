@@ -131,14 +131,22 @@ fun applyGame2048MoveDetailed(
     puzzle: Game2048Puzzle,
     direction: Game2048Direction,
     random: Random = Random.Default,
+): Game2048MoveResult = slideBoard(board, direction, puzzle.fourSpawnChance, puzzle.targetTile, random)
+
+private fun slideBoard(
+    board: Game2048Board,
+    direction: Game2048Direction,
+    fourSpawnChance: Double,
+    targetTile: Int?,
+    random: Random,
 ): Game2048MoveResult {
     if (board.status != Game2048Status.PLAYING) return Game2048MoveResult(board, emptyList())
 
     val (moved, scoreGained, tileMoves) = slideAndMerge(board.tiles, direction)
     if (moved == board.tiles) return Game2048MoveResult(board, emptyList())
 
-    val spawned = spawnRandomTile(moved, puzzle.fourSpawnChance, random)
-    val reachedTarget = spawned.any { row -> row.any { it != null && it >= puzzle.targetTile } }
+    val spawned = spawnRandomTile(moved, fourSpawnChance, random)
+    val reachedTarget = targetTile != null && spawned.any { row -> row.any { it != null && it >= targetTile } }
     val status = when {
         reachedTarget -> Game2048Status.WON
         !hasAnyMove(spawned) -> Game2048Status.LOST
@@ -166,3 +174,26 @@ fun game2048BestTile(board: Game2048Board): Int =
 
 fun game2048HasMeaningfulProgress(session: Game2048Session): Boolean =
     session.board.moveCount > 0
+
+fun createGame2048EndlessSession(bestAtStart: Int, random: Random = Random.Default): Game2048EndlessSession {
+    var tiles = emptyTiles(GAME2048_ENDLESS_SIZE)
+    tiles = spawnRandomTile(tiles, GAME2048_ENDLESS_FOUR_SPAWN_CHANCE, random)
+    tiles = spawnRandomTile(tiles, GAME2048_ENDLESS_FOUR_SPAWN_CHANCE, random)
+    val board = Game2048Board(size = GAME2048_ENDLESS_SIZE, tiles = tiles, score = 0, moveCount = 0, status = Game2048Status.PLAYING)
+    return Game2048EndlessSession(board = board, bestAtStart = bestAtStart)
+}
+
+fun applyGame2048EndlessMove(
+    session: Game2048EndlessSession,
+    direction: Game2048Direction,
+    random: Random = Random.Default,
+): Game2048MoveResult = slideBoard(session.board, direction, GAME2048_ENDLESS_FOUR_SPAWN_CHANCE, targetTile = null, random)
+
+fun game2048TileFontScale(value: Int): Float =
+    if (value.toString().length >= GAME2048_SMALL_FONT_DIGITS) GAME2048_SMALL_TILE_FONT_SCALE else GAME2048_TILE_FONT_SCALE
+
+private const val GAME2048_ENDLESS_SIZE = 4
+private const val GAME2048_ENDLESS_FOUR_SPAWN_CHANCE = 0.10
+private const val GAME2048_SMALL_FONT_DIGITS = 5
+private const val GAME2048_TILE_FONT_SCALE = 0.28f
+private const val GAME2048_SMALL_TILE_FONT_SCALE = 0.21f

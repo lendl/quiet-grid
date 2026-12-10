@@ -10,6 +10,7 @@ import com.quietgrid.app.session.ChallengerResult
 import com.quietgrid.app.session.LossReason
 import com.quietgrid.app.ui.components.GlyphShape
 import com.quietgrid.app.ui.components.QuickStartContent
+import com.quietgrid.app.ui.screens.EndlessModeCopy
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.challenger_description
 import com.quietgrid.shared.resources.challenger_result_puzzles_solved
@@ -55,6 +56,8 @@ interface GameDefinition {
     val iconHue: Color
     val iconGlyph: List<GlyphShape>
     val challenger: ChallengerSpec?
+        get() = null
+    val endlessCopy: EndlessModeCopy?
         get() = null
     val abandonedCopy: LossCopy
         get() = SHARED_ABANDONED_COPY

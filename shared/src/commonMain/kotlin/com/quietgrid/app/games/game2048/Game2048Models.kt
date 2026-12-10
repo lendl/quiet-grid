@@ -32,3 +32,9 @@ data class Game2048PersistedSession(
     val puzzle: Game2048Puzzle,
     val board: Game2048Board,
 )
+
+@Serializable
+data class Game2048EndlessSession(
+    val board: Game2048Board,
+    val bestAtStart: Int,
+)

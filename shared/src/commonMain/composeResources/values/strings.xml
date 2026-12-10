@@ -692,6 +692,25 @@
     <string name="game2048_loss_rule_failure_eyebrow">Puzzle lost</string>
     <string name="game2048_loss_rule_failure_title">No moves left</string>
     <string name="game2048_loss_rule_failure_body">No empty cells remained and no matching tiles were left to merge.</string>
+    <string name="game2048_endless_label">Endless</string>
+    <string name="game2048_endless_description">Classic 4x4 board with no target tile. Keep merging for as long as you can.</string>
+    <string name="game2048_endless_best_value">Best %1$d</string>
+    <string name="game2048_endless_rules_goal">Merge tiles for as long as you can. There is no target tile.</string>
+    <string name="game2048_endless_rules_hook">The run ends when no swipe can move the board.</string>
+    <string name="game2048_endless_result_no_moves_title">No moves left</string>
+    <string name="game2048_endless_result_abandoned_title">Run ended</string>
+    <string name="game2048_endless_result_no_moves_body">No empty cells remained and no matching tiles were left to merge.</string>
+    <string name="game2048_endless_result_abandoned_body">You ended the run.</string>
+    <string name="game2048_endless_result_new_best_body">You beat your previous best.</string>
+    <string name="game2048_endless_result_first_run_body">Your first Endless run.</string>
+    <string name="game2048_endless_result_new_best">New best!</string>
+    <string name="game2048_endless_result_short_of_best">%1$d short of your best</string>
+    <string name="game2048_endless_result_over_best">+%1$d over your best</string>
+    <string name="game2048_endless_result_moves">Moves</string>
+    <string name="game2048_endless_play_again">Play Again</string>
+    <string name="game2048_endless_back">Back</string>
+    <string name="game2048_endless_stats_title">Endless</string>
+    <string name="game2048_endless_stats_best_score">Best score</string>
 
     <!-- Sudoku -->
     <string name="sudoku_title">Sudoku</string>

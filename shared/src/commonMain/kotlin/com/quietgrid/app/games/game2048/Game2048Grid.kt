@@ -33,7 +33,6 @@ import com.quietgrid.app.ui.theme.LocalIsPencilTheme
 
 private val GAP = 4.dp
 private val TILE_TEXT_PADDING = 4.dp
-private const val TILE_FONT_SCALE = 0.28f
 private const val SLIDE_DURATION_MS = 130
 private const val POP_DURATION_MS = 90
 private const val POP_SCALE = 1.15f
@@ -78,7 +77,7 @@ private fun TileLabel(value: Int, cellSize: Dp, pencil: Boolean) {
         text = value.toString(),
         modifier = Modifier.padding(horizontal = TILE_TEXT_PADDING),
         style = TextStyle(
-            fontSize = boardTextSize(cellSize, TILE_FONT_SCALE),
+            fontSize = boardTextSize(cellSize, game2048TileFontScale(value)),
             fontWeight = FontWeight.Bold,
             color = tileTextColor(value, pencil),
             textAlign = TextAlign.Center,

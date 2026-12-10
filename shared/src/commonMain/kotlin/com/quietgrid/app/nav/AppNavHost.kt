@@ -417,4 +417,5 @@ private val FULL_SCREEN_ROUTES: List<KClass<*>> = listOf(
     EndlessRoute::class,
     BlockFillEndlessResultRoute::class,
     MinesweeperEndlessResultRoute::class,
+    Game2048EndlessResultRoute::class,
 )

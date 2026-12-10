@@ -142,4 +142,38 @@ class Game2048LogicTest {
 
         assertTrue(game2048HasMeaningfulProgress(session.copy(board = session.board.copy(moveCount = 1))))
     }
+
+    @Test
+    fun `an endless run starts on a 4x4 board with two tiles and the stored best`() {
+        val run = createGame2048EndlessSession(bestAtStart = 5000, random = Random(1))
+
+        assertEquals(4, run.board.size)
+        assertEquals(2, run.board.tiles.flatten().count { it != null })
+        assertEquals(5000, run.bestAtStart)
+        assertEquals(Game2048Status.PLAYING, run.board.status)
+    }
+
+    @Test
+    fun `an endless run keeps playing after reaching 2048`() {
+        val run = Game2048EndlessSession(board(listOf(1024, 1024, null, null), emptyRow, emptyRow, emptyRow), bestAtStart = 0)
+
+        val next = applyGame2048EndlessMove(run, Game2048Direction.LEFT, Random(1)).board
+
+        assertEquals(2048, game2048BestTile(next))
+        assertEquals(Game2048Status.PLAYING, next.status)
+    }
+
+    @Test
+    fun `an endless run is lost when no swipe can move the board`() {
+        val run = Game2048EndlessSession(board(listOf(8, 16), listOf(32, null)), bestAtStart = 0)
+
+        val next = applyGame2048EndlessMove(run, Game2048Direction.RIGHT, Random(1)).board
+
+        assertEquals(Game2048Status.LOST, next.status)
+    }
+
+    @Test
+    fun `five digit tiles use a smaller font than four digit tiles`() {
+        assertTrue(game2048TileFontScale(16384) < game2048TileFontScale(8192))
+    }
 }
