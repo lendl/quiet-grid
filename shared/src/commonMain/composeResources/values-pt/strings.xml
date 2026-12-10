@@ -973,10 +973,10 @@
 
     <string name="starbattle_title">Batalha de Estrelas</string>
     <string name="starbattle_tagline">Coloque suas estrelas, mantenha-as separadas</string>
-    <string name="starbattle_difficulty_desc_easy">Uma estrela por linha, coluna e região</string>
-    <string name="starbattle_difficulty_desc_medium">Alguns quebra-cabeças precisam de duas estrelas por linha</string>
-    <string name="starbattle_difficulty_desc_hard">Deduções mais profundas, às vezes com duas estrelas por linha</string>
-    <string name="starbattle_difficulty_desc_expert">As deduções de duas estrelas mais profundas do jogo</string>
+    <string name="starbattle_difficulty_desc_easy">Duas estrelas por linha, coluna e região</string>
+    <string name="starbattle_difficulty_desc_medium">Mais células para descartar antes de cada estrela</string>
+    <string name="starbattle_difficulty_desc_hard">Testar uma estrela e seguir as consequências, às vezes com três estrelas por linha</string>
+    <string name="starbattle_difficulty_desc_expert">As cadeias de hipóteses mais longas, com duas ou três estrelas por linha</string>
     <string name="starbattle_how_to_play_goal">Coloque exatamente o número certo de estrelas em cada linha, coluna e região.</string>
     <string name="starbattle_how_to_play_controls">Toque em uma célula para marcá-la, toque de novo para apagar a marca. Arraste sobre várias células para marcá-las ou apagá-las de uma vez. Toque duas vezes para colocar uma estrela — palpites errados custam uma vida.</string>
     <string name="starbattle_how_to_play_wrong_move">Um duplo toque errado trava a célula como uma estrela mal colocada e custa uma vida. Perca as 3 vidas e o quebra-cabeça termina.</string>

@@ -3,8 +3,8 @@ package com.quietgrid.app.games.starbattle
 import com.quietgrid.app.session.ChallengerConfig
 import com.quietgrid.app.session.ChallengerSession
 
-const val STARBATTLE_CHALLENGER_STARTING_SECONDS = 90.0
-const val STARBATTLE_CHALLENGER_BONUS_SECONDS = 15.0
+const val STARBATTLE_CHALLENGER_STARTING_SECONDS = 150.0
+const val STARBATTLE_CHALLENGER_BONUS_SECONDS = 25.0
 const val STARBATTLE_CHALLENGER_SOLVES_PER_TIER = 3
 
 val STARBATTLE_CHALLENGER_CONFIG = ChallengerConfig(

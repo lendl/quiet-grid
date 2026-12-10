@@ -2,8 +2,13 @@ package com.quietgrid.cli.starbattle
 
 import com.quietgrid.cli.ASSETS_DIR
 import com.quietgrid.engine.core.Difficulty
+import com.quietgrid.engine.journey.gridTransformsFor
+import com.quietgrid.engine.journey.mapCell
+import com.quietgrid.engine.starbattle.STARBATTLE_STAR_COUNTS
 import com.quietgrid.engine.starbattle.StarBattlePuzzleEntry
+import com.quietgrid.engine.starbattle.classifyStarBattlePuzzle
 import com.quietgrid.engine.starbattle.countStarBattleSolutions
+import com.quietgrid.engine.starbattle.solveStarBattle
 import java.io.File
 import kotlin.math.abs
 import kotlin.test.assertTrue
@@ -16,6 +21,13 @@ private val bank: List<StarBattlePuzzleEntry> by lazy {
     Json { ignoreUnknownKeys = true }
         .decodeFromString(ListSerializer(StarBattlePuzzleEntry.serializer()), File("$ASSETS_DIR/starbattle_puzzles.json").readText())
 }
+
+private fun starLayoutKey(entry: StarBattlePuzzleEntry): String =
+    gridTransformsFor(entry.size, entry.size).minOf { transform ->
+        entry.solution.flatMapIndexed { row, cols -> cols.map { col -> transform.mapCell(row, col, entry.size, entry.size) } }
+            .sortedWith(compareBy({ it.first }, { it.second }))
+            .joinToString(";") { (row, col) -> "$row,$col" }
+    }
 
 class StarBattleBankVerificationTest {
     private fun ruleBreaks(entry: StarBattlePuzzleEntry): List<String> {
@@ -41,6 +53,36 @@ class StarBattleBankVerificationTest {
         Difficulty.entries.forEach { difficulty ->
             assertTrue(bank.any { it.difficulty == difficulty.key }, "no ${difficulty.key} puzzles")
         }
+    }
+
+    @Test
+    fun `every puzzle uses two or three stars per line`() {
+        assertEquals("puzzles with another star count", emptyList<String>(), bank.filter { it.k !in STARBATTLE_STAR_COUNTS }.map { it.id })
+    }
+
+    @Test
+    fun `three-star puzzles sit only in hard and expert`() {
+        val misplaced = bank.filter { it.k == 3 && it.difficulty != Difficulty.HARD.key && it.difficulty != Difficulty.EXPERT.key }
+        assertEquals("three-star puzzles outside hard and expert", emptyList<String>(), misplaced.map { it.id })
+    }
+
+    @Test
+    fun `every puzzle grades into its tier`() {
+        val misgraded = bank.mapNotNull { entry ->
+            val tier = classifyStarBattlePuzzle(entry.size, entry.k, entry.regions, solveStarBattle(entry.size, entry.k, entry.regions))
+            "${entry.id}: ${entry.difficulty} grades as $tier".takeIf { tier != entry.difficulty }
+        }
+        assertEquals("puzzles outside their tier", emptyList<String>(), misgraded)
+    }
+
+    @Test
+    fun `no star layout answers more than one in twenty puzzles of a tier`() {
+        val overused = bank.groupBy { it.difficulty }.flatMap { (tier, puzzles) ->
+            puzzles.groupingBy { "${it.k} stars ${it.size}x${it.size} ${starLayoutKey(it)}" }.eachCount()
+                .filterValues { it * 20 > puzzles.size }
+                .map { (layout, count) -> "$tier: $count of ${puzzles.size} share $layout" }
+        }
+        assertEquals("star layouts shared by too many puzzles", emptyList<String>(), overused)
     }
 
     @Test

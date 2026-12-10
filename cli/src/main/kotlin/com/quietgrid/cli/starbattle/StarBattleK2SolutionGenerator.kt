@@ -7,7 +7,42 @@ fun generateStarBattleSolution(size: Int, k: Int, maxAttempts: Int = 2000, rando
         val result = tryBuildStarBattleSolution(size, k, random)
         if (result != null) return result
     }
-    return null
+    return searchStarBattleSolution(size, k, random)
+}
+
+private const val MAX_SOLUTION_SEARCH_NODES = 200_000
+
+private fun searchStarBattleSolution(size: Int, k: Int, random: Random): List<List<Int>>? {
+    val rowChoices = mutableListOf<List<Int>>()
+    fun collect(start: Int, current: List<Int>) {
+        if (current.size == k) {
+            rowChoices.add(current)
+            return
+        }
+        for (col in start until size) if (current.isEmpty() || col - current.last() > 1) collect(col + 1, current + col)
+    }
+    collect(0, emptyList())
+    val colCount = IntArray(size)
+    val rows = mutableListOf<List<Int>>()
+    var nodes = 0
+    fun search(row: Int, previous: List<Int>): Boolean {
+        if (++nodes > MAX_SOLUTION_SEARCH_NODES) return false
+        if (row == size) return true
+        val rowsLeft = size - row
+        if (colCount.any { k - it > (rowsLeft + 1) / 2 }) return false
+        val options = rowChoices.filter { choice ->
+            choice.all { colCount[it] < k } && choice.none { col -> previous.any { kotlin.math.abs(col - it) <= 1 } }
+        }.shuffled(random)
+        for (choice in options) {
+            choice.forEach { colCount[it]++ }
+            rows.add(choice)
+            if (search(row + 1, choice)) return true
+            rows.removeAt(rows.size - 1)
+            choice.forEach { colCount[it]-- }
+        }
+        return false
+    }
+    return if (search(0, emptyList())) rows.toList() else null
 }
 
 private fun tryBuildStarBattleSolution(size: Int, k: Int, random: Random): List<List<Int>>? {

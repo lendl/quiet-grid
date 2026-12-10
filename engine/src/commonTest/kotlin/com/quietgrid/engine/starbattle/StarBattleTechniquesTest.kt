@@ -4,6 +4,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.test.Test
+import kotlin.test.assertFalse
 
 class StarBattleTechniquesTest {
     @Test
@@ -192,5 +193,19 @@ class StarBattleTechniquesTest {
         assertTrue(move != null)
         assertEquals(listOf(0 to 0), move!!.cells)
         assertEquals(StarBattleTechnique.FORCED_PLACEMENT, move.technique)
+    }
+
+    @Test
+    fun `a 2x2 block of cells holds only one star`() {
+        val block = listOf(0 to 0, 0 to 1, 1 to 0, 1 to 1)
+        assertTrue(canHoldStars(block, 1))
+        assertFalse(canHoldStars(block, 2))
+    }
+
+    @Test
+    fun `two rows of five cells hold three stars but not four`() {
+        val band = (0..1).flatMap { row -> (0..4).map { col -> row to col } }
+        assertTrue(canHoldStars(band, 3))
+        assertFalse(canHoldStars(band, 4))
     }
 }

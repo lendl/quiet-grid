@@ -1,6 +1,6 @@
 package com.quietgrid.engine.starbattle
 
-enum class StarBattleTechnique { FORCED_PLACEMENT, STRUCTURAL_CONFINEMENT, CONFINEMENT, PAIRING, CHAIN }
+enum class StarBattleTechnique { FORCED_PLACEMENT, STRUCTURAL_CONFINEMENT, CONFINEMENT, PAIRING, TOUCH, CHAIN }
 
 sealed class StarBattleStep {
     abstract val technique: StarBattleTechnique
@@ -206,23 +206,70 @@ private fun propagateForcedPlacements(state: StarBattleSolverState, maxDepth: In
     return depth
 }
 
-private fun hasContradiction(state: StarBattleSolverState): Boolean {
-    fun unitIsContradictory(remaining: Int, cells: List<Pair<Int, Int>>): Boolean {
-        if (remaining <= 0) return false
-        if (cells.size < remaining) return true
-        if (remaining == 2 && !hasNonTouchingPair(cells)) return true
-        return false
-    }
-    for (region in 0 until state.size) {
-        if (unitIsContradictory(state.regionRemaining(region), state.candidatesInRegion(region))) return true
-    }
-    for (row in 0 until state.size) {
-        if (unitIsContradictory(state.rowRemaining(row), state.candidatesInRow(row))) return true
-    }
-    for (col in 0 until state.size) {
-        if (unitIsContradictory(state.colRemaining(col), state.candidatesInCol(col))) return true
+internal fun canHoldStars(cells: List<Pair<Int, Int>>, stars: Int): Boolean {
+    if (stars <= 0) return true
+    if (cells.size < stars) return false
+    for (i in cells.indices) {
+        val (row, col) = cells[i]
+        val rest = cells.subList(i + 1, cells.size).filter { (r, c) -> kotlin.math.abs(r - row) > 1 || kotlin.math.abs(c - col) > 1 }
+        if (canHoldStars(rest, stars - 1)) return true
     }
     return false
+}
+
+private fun maskCanHoldStars(mask: Int, stars: Int): Boolean {
+    if (stars <= 0) return true
+    var placed = 0
+    var remaining = mask
+    while (remaining != 0) {
+        val position = remaining.countTrailingZeroBits()
+        placed++
+        if (placed >= stars) return true
+        remaining = remaining and ((1 shl (position + 2)) - 1).inv()
+    }
+    return false
+}
+
+private fun hasContradiction(state: StarBattleSolverState): Boolean {
+    val size = state.size
+    val rowMasks = IntArray(size)
+    val colMasks = IntArray(size)
+    val regionCells = Array(size) { mutableListOf<Pair<Int, Int>>() }
+    for (row in 0 until size) for (col in 0 until size) {
+        if (!state.isCandidate(row, col)) continue
+        rowMasks[row] = rowMasks[row] or (1 shl col)
+        colMasks[col] = colMasks[col] or (1 shl row)
+        regionCells[state.regionOf[row][col]].add(row to col)
+    }
+    for (region in 0 until size) {
+        val remaining = state.regionRemaining(region)
+        if (remaining > 0 && !canHoldStars(regionCells[region], remaining)) return true
+    }
+    for (line in 0 until size) {
+        if (!maskCanHoldStars(rowMasks[line], state.rowRemaining(line))) return true
+        if (!maskCanHoldStars(colMasks[line], state.colRemaining(line))) return true
+    }
+    if (state.k >= 2) {
+        for (line in 0 until size - 1) {
+            val rowsNeed = state.rowRemaining(line) + state.rowRemaining(line + 1)
+            if (!maskCanHoldStars(rowMasks[line] or rowMasks[line + 1], rowsNeed)) return true
+            val colsNeed = state.colRemaining(line) + state.colRemaining(line + 1)
+            if (!maskCanHoldStars(colMasks[line] or colMasks[line + 1], colsNeed)) return true
+        }
+    }
+    return false
+}
+
+fun findTouchElimination(state: StarBattleSolverState): StarBattleStep.Elimination? {
+    for (region in 0 until state.size) {
+        if (state.regionRemaining(region) <= 0) continue
+        for ((row, col) in state.candidatesInRegion(region)) {
+            val hypothesis = state.copy()
+            hypothesis.place(row, col)
+            if (hasContradiction(hypothesis)) return StarBattleStep.Elimination(listOf(row to col), StarBattleTechnique.TOUCH)
+        }
+    }
+    return null
 }
 
 fun findChainContradiction(state: StarBattleSolverState): StarBattleStep.Elimination? {

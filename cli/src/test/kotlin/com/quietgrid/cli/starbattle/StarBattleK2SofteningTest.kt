@@ -1,56 +1,58 @@
 package com.quietgrid.cli.starbattle
 
-import com.quietgrid.engine.starbattle.classifyStarBattleK2Grade
+import com.quietgrid.engine.starbattle.classifyStarBattleGrade
+import com.quietgrid.engine.starbattle.classifyStarBattlePuzzle
 import kotlin.random.Random
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import org.junit.Test
 
-private const val SOFTENING_SEED = 0
+private const val SOFTENING_SEED = 2
+private const val HARDENING_SEED = 3
 
-private class ExpertK2Puzzle(val solution: List<List<Int>>, val repaired: StarBattleRepairedPuzzle, val random: Random)
+private class RepairedK2Puzzle(val size: Int, val solution: List<List<Int>>, val repaired: StarBattleRepairedPuzzle, val random: Random)
 
-private fun expertK2Puzzle(): ExpertK2Puzzle {
-    val random = Random(SOFTENING_SEED)
-    val solution = assertNotNull(generateStarBattleSolution(8, 2, random = random))
-    val regions = assertNotNull(growStarBattleRegions(8, solution, random))
-    val repaired = assertNotNull(repairStarBattleRegionsTowardUniqueSolution(8, 2, solution, regions, random = random))
-    return ExpertK2Puzzle(solution, repaired, random)
+private fun repairedK2Puzzle(size: Int, seed: Int): RepairedK2Puzzle {
+    val random = Random(seed)
+    val solution = assertNotNull(generateStarBattleSolution(size, 2, random = random))
+    val regions = assertNotNull(growStarBattleRegions(size, solution, random))
+    val repaired = assertNotNull(repairStarBattleRegionsTowardUniqueSolution(size, 2, solution, regions, maxRepairAttempts = 400, random = random))
+    return RepairedK2Puzzle(size, solution, repaired, random)
 }
 
-private fun soften(targetGrade: String, maxStallMutations: Int): StarBattleRepairedPuzzle {
-    val puzzle = expertK2Puzzle()
+private fun soften(targetGrade: String): StarBattleRepairedPuzzle {
+    val puzzle = repairedK2Puzzle(9, SOFTENING_SEED)
     return softenStarBattleTowardGrade(
-        size = 8,
+        size = 9,
         k = 2,
         solution = puzzle.solution,
         initialRegions = puzzle.repaired.regions,
         initialSolveResult = puzzle.repaired.solveResult,
         targetGrade = targetGrade,
-        maxStallMutations = maxStallMutations,
+        maxStallMutations = 3000,
         random = puzzle.random,
     )
 }
 
 class StarBattleK2SofteningTest {
     @Test
-    fun `a naturally repaired k=2 puzzle at size 8 classifies as expert`() {
-        assertEquals("expert", classifyStarBattleK2Grade(expertK2Puzzle().repaired.solveResult))
+    fun `the seeded repaired k=2 puzzle at size 9 starts out hard`() {
+        assertEquals("hard", classifyStarBattleGrade(repairedK2Puzzle(9, SOFTENING_SEED).repaired.solveResult))
     }
 
     @Test
-    fun `softening can redirect an expert puzzle to medium`() {
-        assertEquals("medium", classifyStarBattleK2Grade(soften("medium", maxStallMutations = 3000).solveResult))
+    fun `softening can redirect a hard puzzle to medium`() {
+        val softened = soften("medium")
+        assertTrue(softened.solveResult.solved)
+        assertEquals("medium", classifyStarBattlePuzzle(9, 2, softened.regions, softened.solveResult))
     }
 
     @Test
-    fun `softening can redirect an expert puzzle to hard`() {
-        assertEquals("hard", classifyStarBattleK2Grade(soften("hard", maxStallMutations = 6000).solveResult))
-    }
-
-    @Test
-    fun `softening never returns an unsolved puzzle`() {
-        assertTrue(soften("medium", maxStallMutations = 2000).solveResult.solved)
+    fun `hardening turns a seeded size 9 k=2 puzzle into an expert puzzle`() {
+        val puzzle = repairedK2Puzzle(9, HARDENING_SEED)
+        val hardened = hardenStarBattleTowardGrade(9, 2, puzzle.solution, puzzle.repaired, "expert", random = puzzle.random)
+        assertTrue(hardened.solveResult.solved)
+        assertEquals("expert", classifyStarBattlePuzzle(9, 2, hardened.regions, hardened.solveResult))
     }
 }

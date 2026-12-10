@@ -970,10 +970,10 @@
     <!-- Star Battle -->
     <string name="starbattle_title">Star Battle</string>
     <string name="starbattle_tagline">Plaats je sterren, houd ze uit elkaar</string>
-    <string name="starbattle_difficulty_desc_easy">Eén ster per rij, kolom en regio</string>
-    <string name="starbattle_difficulty_desc_medium">Sommige puzzels vragen twee sterren per lijn</string>
-    <string name="starbattle_difficulty_desc_hard">Diepere deducties, soms met twee sterren per lijn</string>
-    <string name="starbattle_difficulty_desc_expert">De diepste deducties met twee sterren in het spel</string>
+    <string name="starbattle_difficulty_desc_easy">Twee sterren per rij, kolom en regio</string>
+    <string name="starbattle_difficulty_desc_medium">Meer cellen uitsluiten vóór elke ster</string>
+    <string name="starbattle_difficulty_desc_hard">Een ster uitproberen en de gevolgen volgen, soms met drie sterren per lijn</string>
+    <string name="starbattle_difficulty_desc_expert">De langste wat-als-ketens, met twee of drie sterren per lijn</string>
     <string name="starbattle_how_to_play_goal">Plaats precies het juiste aantal sterren in elke rij, kolom en regio.</string>
     <string name="starbattle_how_to_play_controls">Tik op een cel om hem te markeren, tik nogmaals om de markering te wissen. Sleep over cellen om er meerdere tegelijk te markeren of te wissen. Dubbeltik om een ster te plaatsen — verkeerde gokken kosten een leven.</string>
     <string name="starbattle_how_to_play_wrong_move">Een verkeerde dubbeltik vergrendelt de cel als een verkeerd geplaatste ster en kost één leven. Verlies alle 3 levens en de puzzel eindigt.</string>

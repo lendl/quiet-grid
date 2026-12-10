@@ -1011,10 +1011,10 @@
     <!-- Star Battle -->
     <string name="starbattle_title">Bitwa gwiazd</string>
     <string name="starbattle_tagline">Rozmieść swoje gwiazdy, trzymając je z dala od siebie</string>
-    <string name="starbattle_difficulty_desc_easy">Jedna gwiazda w każdym wierszu, kolumnie i obszarze</string>
-    <string name="starbattle_difficulty_desc_medium">Niektóre łamigłówki wymagają dwóch gwiazd w linii</string>
-    <string name="starbattle_difficulty_desc_hard">Głębsze dedukcje, czasem z dwiema gwiazdami w linii</string>
-    <string name="starbattle_difficulty_desc_expert">Najgłębsze dedukcje z dwiema gwiazdami w całej grze</string>
+    <string name="starbattle_difficulty_desc_easy">Dwie gwiazdy w każdym wierszu, kolumnie i regionie</string>
+    <string name="starbattle_difficulty_desc_medium">Więcej pól do wykluczenia przed każdą gwiazdą</string>
+    <string name="starbattle_difficulty_desc_hard">Sprawdzanie gwiazdy i śledzenie skutków, czasem z trzema gwiazdami w linii</string>
+    <string name="starbattle_difficulty_desc_expert">Najdłuższe łańcuchy hipotez, z dwiema lub trzema gwiazdami w linii</string>
     <string name="starbattle_how_to_play_goal">Umieść dokładnie odpowiednią liczbę gwiazd w każdym wierszu, kolumnie i obszarze.</string>
     <string name="starbattle_how_to_play_controls">Stuknij pole, aby je oznaczyć, stuknij ponownie, aby wyczyścić oznaczenie. Przeciągnij palcem po polach, aby oznaczyć lub wyczyścić kilka naraz. Stuknij dwukrotnie, aby umieścić gwiazdę — błędne typowania kosztują życie.</string>
     <string name="starbattle_how_to_play_wrong_move">Błędne dwukrotne stuknięcie blokuje pole jako źle umieszczoną gwiazdę i kosztuje jedno życie. Utrata wszystkich 3 żyć kończy łamigłówkę.</string>

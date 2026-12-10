@@ -17,7 +17,6 @@ import com.quietgrid.cli.hashi.generateHashiPuzzle
 import com.quietgrid.cli.links.generateLinksPuzzle
 import com.quietgrid.cli.matchingpairs.generateMatchingPairsBatch
 import com.quietgrid.cli.blockescape.generateBlockEscapeEntry
-import com.quietgrid.cli.starbattle.generateStarBattleK1PuzzleForTier
 import com.quietgrid.cli.starbattle.generateStarBattleSolution
 import com.quietgrid.cli.starbattle.growStarBattleRegions
 import com.quietgrid.cli.starbattle.repairStarBattleRegionsTowardUniqueSolution
@@ -33,9 +32,13 @@ import com.quietgrid.engine.matchingpairs.MatchingPairsPuzzleEntry
 import com.quietgrid.engine.blockescape.BlockEscapePuzzleEntry
 import com.quietgrid.engine.killersudoku.KillerSudokuPuzzleEntry
 import com.quietgrid.engine.starbattle.StarBattlePuzzleEntry
-import com.quietgrid.engine.starbattle.STARBATTLE_K2_SIZES_BY_GRADE
-import com.quietgrid.engine.starbattle.classifyStarBattleK2Grade
-import com.quietgrid.engine.starbattle.meetsStarBattleK2RegionShape
+import com.quietgrid.engine.starbattle.starBattleSizesFor
+import com.quietgrid.engine.starbattle.STARBATTLE_STARS
+import com.quietgrid.engine.starbattle.classifyStarBattleGrade
+import com.quietgrid.engine.starbattle.classifyStarBattlePuzzle
+import com.quietgrid.engine.starbattle.solveStarBattle
+import com.quietgrid.engine.starbattle.starBattleGradeRank
+import com.quietgrid.cli.starbattle.hardenStarBattleTowardGrade
 import com.quietgrid.engine.sudoku.SudokuPuzzleEntry
 import com.quietgrid.engine.takuzu.TakuzuPuzzleEntry
 import com.quietgrid.engine.themeclear.toBankEntry
@@ -56,6 +59,7 @@ data class GenerateCommand(
     val shape: String? = null,
     val season: String? = null,
     val size: Int? = null,
+    val stars: Int? = null,
 )
 
 private fun requireFlag(args: Array<String>, flag: String): String {
@@ -71,7 +75,7 @@ private fun optionalFlag(args: Array<String>, flag: String, default: String): St
 
 fun parseArgs(args: Array<String>): GenerateCommand {
     require(args.isNotEmpty() && args[0] == "generate") {
-        "Usage: generate --game <id> --difficulty <d> [--count <n>] [--out <dir>] [--locale <l>] [--fill-to <n>] [--threads <n>] [--theme <id>] [--shape <id|all>] [--season <id>] [--size <n>]"
+        "Usage: generate --game <id> --difficulty <d> [--count <n>] [--out <dir>] [--locale <l>] [--fill-to <n>] [--threads <n>] [--theme <id>] [--shape <id|all>] [--season <id>] [--size <n>] [--stars <n>]"
     }
     return GenerateCommand(
         game = requireFlag(args, "--game"),
@@ -85,6 +89,7 @@ fun parseArgs(args: Array<String>): GenerateCommand {
         shape = optionalFlag(args, "--shape", "").ifEmpty { null },
         season = optionalFlag(args, "--season", "").ifEmpty { null },
         size = optionalFlag(args, "--size", "").toIntOrNull(),
+        stars = optionalFlag(args, "--stars", "").toIntOrNull(),
     )
 }
 
@@ -144,6 +149,7 @@ fun main(args: Array<String>) {
             "links" -> com.quietgrid.cli.links.runLinksRegrade(path, write = "--write" in args)
             "wordswap" -> com.quietgrid.cli.wordswap.runWordSwapRegrade(path, write = "--write" in args)
             "circuit" -> com.quietgrid.cli.circuit.runCircuitRegrade(path, write = "--write" in args)
+            "starbattle" -> com.quietgrid.cli.starbattle.runStarBattleRegrade(path, write = "--write" in args)
             else -> error("Regrade not implemented for game '$game'")
         }
         return
@@ -367,54 +373,32 @@ fun main(args: Array<String>) {
         }
         "starbattle" -> {
             val entries = mutableListOf<StarBattlePuzzleEntry>()
-            val k1Source = when (difficulty) {
-                Difficulty.EASY -> Difficulty.MEDIUM
-                Difficulty.MEDIUM -> Difficulty.HARD
-                Difficulty.HARD -> Difficulty.EXPERT
-                Difficulty.EXPERT -> null
-            }
-            val k2TargetCount = when (difficulty) {
-                Difficulty.MEDIUM, Difficulty.HARD -> kotlin.math.ceil(command.count * 0.3).toInt()
-                Difficulty.EXPERT -> command.count
-                Difficulty.EASY -> 0
-            }
-            if (k2TargetCount > 0) {
-                var k2Attempts = 0
-                val maxK2Attempts = command.count * 30
-                while (entries.size < k2TargetCount && k2Attempts < maxK2Attempts) {
-                    k2Attempts++
-                    val size = STARBATTLE_K2_SIZES_BY_GRADE.getValue(difficulty.key).random()
-                    val solution = generateStarBattleSolution(size, 2) ?: continue
-                    val initialRegions = growStarBattleRegions(size, solution) ?: continue
-                    val repaired = repairStarBattleRegionsTowardUniqueSolution(size, 2, solution, initialRegions, maxRepairAttempts = 400) ?: continue
-                    var grade = classifyStarBattleK2Grade(repaired.solveResult)
-                    var finalRegions = repaired.regions
-                    if (grade != difficulty.key && (difficulty == Difficulty.MEDIUM || difficulty == Difficulty.HARD)) {
-                        val softened = softenStarBattleTowardGrade(size, 2, solution, repaired.regions, repaired.solveResult, difficulty.key)
-                        grade = classifyStarBattleK2Grade(softened.solveResult)
-                        finalRegions = softened.regions
-                    }
-                    if (grade != difficulty.key) continue
-                    if (!meetsStarBattleK2RegionShape(difficulty.key, size, finalRegions)) continue
-                    entries += StarBattlePuzzleEntry(
-                        id = "sbk2$size-${solution.joinToString("_") { it.joinToString(",") }}-${finalRegions.joinToString("") { it.joinToString("") }}",
-                        size = size,
-                        difficulty = difficulty.key,
-                        k = 2,
-                        regions = finalRegions,
-                        solution = solution,
-                    )
+            val stars = command.stars ?: STARBATTLE_STARS
+            var attempts = 0
+            val maxAttempts = command.count * 30
+            while (entries.size < command.count && attempts < maxAttempts) {
+                attempts++
+                val size = command.size ?: starBattleSizesFor(stars, difficulty.key).random()
+                val solution = generateStarBattleSolution(size, stars) ?: continue
+                val initialRegions = growStarBattleRegions(size, solution) ?: continue
+                val repaired = repairStarBattleRegionsTowardUniqueSolution(size, stars, solution, initialRegions, maxRepairAttempts = 400) ?: continue
+                var puzzle = repaired
+                val rank = starBattleGradeRank(classifyStarBattleGrade(puzzle.solveResult))
+                if (rank > starBattleGradeRank(difficulty.key)) {
+                    puzzle = softenStarBattleTowardGrade(size, stars, solution, puzzle.regions, puzzle.solveResult, difficulty.key)
+                } else if (rank < starBattleGradeRank(difficulty.key)) {
+                    puzzle = hardenStarBattleTowardGrade(size, stars, solution, puzzle, difficulty.key)
                 }
-            }
-            if (k1Source != null && entries.size < command.count) {
-                var k1Attempts = 0
-                val maxK1Attempts = command.count * 30
-                while (entries.size < command.count && k1Attempts < maxK1Attempts) {
-                    k1Attempts++
-                    val size = ANIMALDOKU_SIZES_BY_DIFFICULTY.getValue(k1Source).random()
-                    val entry = generateStarBattleK1PuzzleForTier(size, k1Source, difficulty.key, idPrefix = "sbk1$size") ?: continue
-                    entries += entry
-                }
+                if (classifyStarBattlePuzzle(size, stars, puzzle.regions, puzzle.solveResult) != difficulty.key) continue
+                val finalRegions = puzzle.regions
+                entries += StarBattlePuzzleEntry(
+                    id = "sbk$stars$size-${solution.joinToString("_") { it.joinToString(",") }}-${finalRegions.joinToString("") { row -> row.joinToString("") { it.toString(36) } }}",
+                    size = size,
+                    difficulty = difficulty.key,
+                    k = stars,
+                    regions = finalRegions,
+                    solution = solution,
+                )
             }
             appendPuzzleEntries("${command.outDir}/starbattle_puzzles.json", entries, StarBattlePuzzleEntry.serializer()) { it.id }
             println("Generated ${entries.size}/${command.count} starbattle puzzles at $difficulty into ${command.outDir}/starbattle_puzzles.json")

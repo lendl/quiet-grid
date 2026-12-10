@@ -2,25 +2,22 @@ package com.quietgrid.cli.starbattle
 
 import com.quietgrid.engine.starbattle.StarBattleSolveResult
 import com.quietgrid.engine.starbattle.analyzeStarBattleSolveResult
-import com.quietgrid.engine.starbattle.classifyStarBattleK2Grade
+import com.quietgrid.engine.starbattle.classifyStarBattleGrade
+import com.quietgrid.engine.starbattle.starBattleGradeRank
 import com.quietgrid.engine.starbattle.solveStarBattle
 import kotlin.random.Random
 
-data class StarBattleHardnessKey(val maxChainDepth: Int, val chainRepeats: Int) : Comparable<StarBattleHardnessKey> {
+data class StarBattleHardnessKey(val chainRepeats: Int, val touchRepeats: Int) : Comparable<StarBattleHardnessKey> {
     override fun compareTo(other: StarBattleHardnessKey): Int {
-        maxChainDepth.compareTo(other.maxChainDepth).let { if (it != 0) return it }
-        return chainRepeats.compareTo(other.chainRepeats)
+        chainRepeats.compareTo(other.chainRepeats).let { if (it != 0) return it }
+        return touchRepeats.compareTo(other.touchRepeats)
     }
 }
 
 fun starBattleHardnessKeyOf(result: StarBattleSolveResult): StarBattleHardnessKey {
     val profile = analyzeStarBattleSolveResult(result)
-    return StarBattleHardnessKey(profile.maxChainDepth, profile.chainRepeats)
+    return StarBattleHardnessKey(profile.chainRepeats, profile.touchRepeats)
 }
-
-private val K2_GRADE_ORDER = listOf("medium", "hard", "expert")
-
-internal fun starBattleGradeRank(grade: String?): Int = K2_GRADE_ORDER.indexOf(grade)
 
 fun isAcceptableSofteningCandidate(
     candidateResult: StarBattleSolveResult,
@@ -28,7 +25,7 @@ fun isAcceptableSofteningCandidate(
     bestKey: StarBattleHardnessKey,
     targetGrade: String,
 ): Boolean {
-    val candidateGrade = classifyStarBattleK2Grade(candidateResult)
+    val candidateGrade = classifyStarBattleGrade(candidateResult)
     if (starBattleGradeRank(candidateGrade) < starBattleGradeRank(targetGrade)) return false
     return candidateKey <= bestKey
 }
@@ -43,7 +40,7 @@ fun softenStarBattleTowardGrade(
     maxStallMutations: Int = 2000,
     random: Random = Random.Default,
 ): StarBattleRepairedPuzzle {
-    if (starBattleGradeRank(classifyStarBattleK2Grade(initialSolveResult)) < starBattleGradeRank(targetGrade)) {
+    if (starBattleGradeRank(classifyStarBattleGrade(initialSolveResult)) < starBattleGradeRank(targetGrade)) {
         return StarBattleRepairedPuzzle(initialRegions, initialSolveResult)
     }
 
@@ -52,7 +49,7 @@ fun softenStarBattleTowardGrade(
     var bestKey = starBattleHardnessKeyOf(initialSolveResult)
     var stall = 0
 
-    while (stall < maxStallMutations && classifyStarBattleK2Grade(bestResult) != targetGrade) {
+    while (stall < maxStallMutations && classifyStarBattleGrade(bestResult) != targetGrade) {
         val mutated = mutateOneStarBattleBoundaryCell(size, solution, bestRegions, random = random)
         if (mutated == null) {
             stall++

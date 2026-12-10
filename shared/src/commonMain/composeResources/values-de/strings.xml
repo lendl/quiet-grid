@@ -936,10 +936,10 @@
     <!-- Star Battle -->
     <string name="starbattle_title">Star Battle</string>
     <string name="starbattle_tagline">Platziere deine Sterne, halte sie auf Abstand</string>
-    <string name="starbattle_difficulty_desc_easy">Ein Stern pro Zeile, Spalte und Region</string>
-    <string name="starbattle_difficulty_desc_medium">Manche Rätsel benötigen zwei Sterne pro Linie</string>
-    <string name="starbattle_difficulty_desc_hard">Tiefere Schlussfolgerungen, manchmal mit zwei Sternen pro Linie</string>
-    <string name="starbattle_difficulty_desc_expert">Die tiefsten Zwei-Sterne-Schlussfolgerungen im Spiel</string>
+    <string name="starbattle_difficulty_desc_easy">Zwei Sterne pro Zeile, Spalte und Region</string>
+    <string name="starbattle_difficulty_desc_medium">Vor jedem Stern mehr Zellen ausschließen</string>
+    <string name="starbattle_difficulty_desc_hard">Einen Stern testen und die Folgen verfolgen, manchmal mit drei Sternen pro Linie</string>
+    <string name="starbattle_difficulty_desc_expert">Die längsten Was-wäre-wenn-Ketten, mit zwei oder drei Sternen pro Linie</string>
     <string name="starbattle_how_to_play_goal">Platziere genau die richtige Anzahl an Sternen in jeder Zeile, Spalte und Region.</string>
     <string name="starbattle_how_to_play_controls">Tippe auf eine Zelle, um sie zu markieren, tippe erneut, um die Markierung zu entfernen. Ziehe über mehrere Zellen, um sie auf einmal zu markieren oder zu leeren. Doppeltippe, um einen Stern zu platzieren — falsche Vermutungen kosten ein Leben.</string>
     <string name="starbattle_how_to_play_wrong_move">Ein falscher Doppeltipp sperrt die Zelle als falsch platzierten Stern und kostet ein Leben. Verliere alle 3 Leben und das Rätsel endet.</string>

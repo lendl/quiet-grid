@@ -6,76 +6,106 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-private fun chainResult(chains: Int, depth: Int, stepsBeforeFirstPlacement: Int): StarBattleSolveResult {
-    val steps = mutableListOf<StarBattleSolveStep>()
-    repeat(stepsBeforeFirstPlacement) { steps.add(StarBattleSolveStep(StarBattleTechnique.CHAIN, depth)) }
-    steps.add(StarBattleSolveStep(StarBattleTechnique.FORCED_PLACEMENT, 0))
-    repeat(chains - stepsBeforeFirstPlacement) { steps.add(StarBattleSolveStep(StarBattleTechnique.CHAIN, depth)) }
+private fun solveOf(chains: Int = 0, touches: Int = 0, depth: Int = 3): StarBattleSolveResult {
+    val steps = mutableListOf(StarBattleSolveStep(StarBattleTechnique.FORCED_PLACEMENT, 0))
+    repeat(touches) { steps.add(StarBattleSolveStep(StarBattleTechnique.TOUCH, 0)) }
+    repeat(chains) { steps.add(StarBattleSolveStep(StarBattleTechnique.CHAIN, depth)) }
     return StarBattleSolveResult(solved = true, steps = steps)
 }
 
 class StarBattleDifficultyTest {
     @Test
     fun `unsolved result classifies as null`() {
-        val result = StarBattleSolveResult(solved = false, steps = emptyList())
-        assertNull(classifyStarBattleK2Grade(result))
+        assertNull(classifyStarBattleGrade(StarBattleSolveResult(solved = false, steps = emptyList())))
     }
 
     @Test
-    fun `a solve with no chain steps at all classifies as null not medium-eligible by forced placement alone`() {
-        val result = StarBattleSolveResult(
-            solved = true,
-            steps = listOf(StarBattleSolveStep(StarBattleTechnique.FORCED_PLACEMENT, 0)),
-        )
-        assertNull(classifyStarBattleK2Grade(result))
+    fun `a few touch steps and no chains is easy`() {
+        assertEquals("easy", classifyStarBattleGrade(solveOf(touches = 6)))
     }
 
     @Test
-    fun `a single shallow chain step clears medium grade`() {
-        val result = StarBattleSolveResult(
-            solved = true,
-            steps = listOf(StarBattleSolveStep(StarBattleTechnique.CHAIN, 1)),
-        )
-        assertEquals("medium", classifyStarBattleK2Grade(result))
+    fun `seven touch steps make a puzzle medium`() {
+        assertEquals("medium", classifyStarBattleGrade(solveOf(touches = 7)))
     }
 
     @Test
-    fun `a single deep chain is no longer enough for expert`() {
-        val result = StarBattleSolveResult(
-            solved = true,
-            steps = listOf(StarBattleSolveStep(StarBattleTechnique.FORCED_PLACEMENT, 0), StarBattleSolveStep(StarBattleTechnique.CHAIN, 9)),
-        )
-        assertEquals("medium", classifyStarBattleK2Grade(result))
+    fun `twenty touch steps make a puzzle hard`() {
+        assertEquals("medium", classifyStarBattleGrade(solveOf(touches = 19)))
+        assertEquals("hard", classifyStarBattleGrade(solveOf(touches = 20)))
     }
 
     @Test
-    fun `enough chains and a delayed first placement clear hard`() {
-        assertEquals("hard", classifyStarBattleK2Grade(chainResult(chains = 6, depth = 3, stepsBeforeFirstPlacement = 6)))
-        assertEquals("medium", classifyStarBattleK2Grade(chainResult(chains = 6, depth = 3, stepsBeforeFirstPlacement = 5)))
-        assertEquals("medium", classifyStarBattleK2Grade(chainResult(chains = 5, depth = 3, stepsBeforeFirstPlacement = 5)))
+    fun `one to four chains make a puzzle hard`() {
+        assertEquals("hard", classifyStarBattleGrade(solveOf(chains = 1)))
+        assertEquals("hard", classifyStarBattleGrade(solveOf(chains = 4)))
     }
 
     @Test
-    fun `expert needs many deep chains and a long opening`() {
-        assertEquals("expert", classifyStarBattleK2Grade(chainResult(chains = 12, depth = 8, stepsBeforeFirstPlacement = 12)))
-        assertEquals("hard", classifyStarBattleK2Grade(chainResult(chains = 12, depth = 7, stepsBeforeFirstPlacement = 12)))
-        assertEquals("hard", classifyStarBattleK2Grade(chainResult(chains = 12, depth = 8, stepsBeforeFirstPlacement = 11)))
+    fun `five chains make a puzzle expert`() {
+        assertEquals("expert", classifyStarBattleGrade(solveOf(chains = 5)))
     }
 
     @Test
-    fun `analyzeStarBattleSolveResult counts the steps before the first placement`() {
-        assertEquals(7, analyzeStarBattleSolveResult(chainResult(chains = 9, depth = 2, stepsBeforeFirstPlacement = 7)).stepsBeforeFirstPlacement)
+    fun `touch steps alone never reach expert`() {
+        assertEquals("hard", classifyStarBattleGrade(solveOf(touches = 40)))
     }
 
     @Test
-    fun `classifyStarBattleK2Puzzle enforces each grades sizes and minimum region size`() {
-        val expert = chainResult(chains = 12, depth = 8, stepsBeforeFirstPlacement = 12)
-        val stripes9 = List(9) { row -> List(9) { row } }
+    fun `analyzeStarBattleSolveResult counts touch and chain steps apart`() {
+        val profile = analyzeStarBattleSolveResult(solveOf(chains = 2, touches = 4, depth = 5))
+        assertEquals(2, profile.chainRepeats)
+        assertEquals(4, profile.touchRepeats)
+        assertEquals(5, profile.maxChainDepth)
+    }
+
+    @Test
+    fun `two-star boards smaller than 9x9 get no tier`() {
         val stripes8 = List(8) { row -> List(8) { row } }
-        assertEquals("expert", classifyStarBattleK2Puzzle(9, stripes9, expert))
-        assertNull(classifyStarBattleK2Puzzle(8, stripes8, expert))
-        val tinyRegion = stripes9.mapIndexed { r, line -> if (r == 0) List(9) { c -> if (c < 3) 0 else 1 } else line }
-        assertFalse(meetsStarBattleK2RegionShape("expert", 9, tinyRegion))
-        assertTrue(meetsStarBattleK2RegionShape("medium", 9, tinyRegion))
+        assertNull(classifyStarBattlePuzzle(8, 2, stripes8, solveOf(touches = 3)))
+    }
+
+    @Test
+    fun `regions of three cells are too small for hard and expert`() {
+        val tinyRegion = tinyRegionStripes(size = 9, regionCells = 3)
+        assertFalse(meetsStarBattleRegionShape("expert", 9, tinyRegion))
+        assertTrue(meetsStarBattleRegionShape("medium", 9, tinyRegion))
+    }
+
+    @Test
+    fun `a chain puzzle with a region of three cells gets no tier instead of a lower one`() {
+        assertNull(classifyStarBattlePuzzle(9, 2, tinyRegionStripes(size = 9, regionCells = 3), solveOf(chains = 6)))
+    }
+
+    @Test
+    fun `a medium puzzle may keep a region of three cells`() {
+        assertEquals("medium", classifyStarBattlePuzzle(9, 2, tinyRegionStripes(size = 9, regionCells = 3), solveOf(touches = 7)))
+    }
+
+    @Test
+    fun `three-star puzzles grade on the same scale at 13x13`() {
+        val stripes13 = List(13) { row -> List(13) { row } }
+        assertEquals("expert", classifyStarBattlePuzzle(13, 3, stripes13, solveOf(chains = 5)))
+        assertEquals("hard", classifyStarBattlePuzzle(13, 3, stripes13, solveOf(chains = 1)))
+    }
+
+    @Test
+    fun `three-star puzzles that solve at medium get no tier`() {
+        val stripes13 = List(13) { row -> List(13) { row } }
+        assertNull(classifyStarBattlePuzzle(13, 3, stripes13, solveOf(touches = 7)))
+    }
+
+    @Test
+    fun `three-star boards smaller than 13x13 get no tier`() {
+        val stripes12 = List(12) { row -> List(12) { row } }
+        assertNull(classifyStarBattlePuzzle(12, 3, stripes12, solveOf(chains = 5)))
+    }
+
+    @Test
+    fun `three-star regions need six cells for hard and expert`() {
+        assertNull(classifyStarBattlePuzzle(13, 3, tinyRegionStripes(size = 13, regionCells = 5), solveOf(chains = 5)))
     }
 }
+
+private fun tinyRegionStripes(size: Int, regionCells: Int): List<List<Int>> =
+    List(size) { row -> if (row == 0) List(size) { col -> if (col < regionCells) 0 else 1 } else List(size) { row } }

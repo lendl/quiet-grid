@@ -32,4 +32,17 @@ class StarBattleK2SolutionGeneratorTest {
         val perColumn = (0 until 8).map { col -> solution.count { col in it } }
         assertEquals(List(8) { 2 }, perColumn)
     }
+
+    @Test
+    fun `seeded 13x13 k=3 solution follows every rule`() {
+        val threeStar = requireNotNull(generateStarBattleSolution(13, 3, random = Random(1)))
+        threeStar.forEachIndexed { row, cols ->
+            assertEquals("stars in row $row", 3, cols.size)
+            cols.sorted().zipWithNext().forEach { (left, right) -> assertTrue(right - left >= 2, "row $row stars at $left and $right touch") }
+        }
+        threeStar.zipWithNext().forEachIndexed { row, (above, below) ->
+            for (a in above) for (b in below) assertTrue(abs(a - b) >= 2, "star at ($row,$a) touches star at (${row + 1},$b)")
+        }
+        assertEquals(List(13) { 3 }, (0 until 13).map { col -> threeStar.count { col in it } })
+    }
 }

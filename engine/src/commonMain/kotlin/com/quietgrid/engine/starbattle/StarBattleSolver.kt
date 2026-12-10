@@ -30,6 +30,13 @@ fun solveStarBattle(size: Int, k: Int, regionOf: List<List<Int>>, maxPairingGrou
             continue
         }
 
+        val touch = findTouchElimination(state)
+        if (touch != null) {
+            touch.cells.forEach { (r, c) -> state.eliminated[r][c] = true }
+            steps.add(StarBattleSolveStep(StarBattleTechnique.TOUCH, 0))
+            continue
+        }
+
         val chain = findChainContradiction(state)
         if (chain != null) {
             chain.cells.forEach { (r, c) -> state.eliminated[r][c] = true }

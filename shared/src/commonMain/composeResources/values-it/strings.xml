@@ -1020,10 +1020,10 @@
 
     <string name="starbattle_title">Battaglia di stelle</string>
     <string name="starbattle_tagline">Metti le tue stelle, tienile separate</string>
-    <string name="starbattle_difficulty_desc_easy">Una stella per riga, colonna e regione</string>
-    <string name="starbattle_difficulty_desc_medium">Alcuni puzzle richiedono due stelle per linea</string>
-    <string name="starbattle_difficulty_desc_hard">Deduzioni più profonde, a volte con due stelle per linea</string>
-    <string name="starbattle_difficulty_desc_expert">Le deduzioni a due stelle più profonde del gioco</string>
+    <string name="starbattle_difficulty_desc_easy">Due stelle per riga, colonna e regione</string>
+    <string name="starbattle_difficulty_desc_medium">Più caselle da escludere prima di ogni stella</string>
+    <string name="starbattle_difficulty_desc_hard">Provare una stella e seguirne le conseguenze, a volte con tre stelle per linea</string>
+    <string name="starbattle_difficulty_desc_expert">Le catene di ipotesi più lunghe, con due o tre stelle per linea</string>
     <string name="starbattle_how_to_play_goal">Metti esattamente il numero giusto di stelle in ogni riga, colonna e regione.</string>
     <string name="starbattle_how_to_play_controls">Tocca una casella per segnarla, tocca di nuovo per togliere il segno. Trascina sulle caselle per segnarne o pulirne diverse alla volta. Tocca due volte per mettere una stella: i tentativi sbagliati costano una vita.</string>
     <string name="starbattle_how_to_play_wrong_move">Un doppio tocco sbagliato blocca la casella come stella fuori posto e costa una vita. Perdi tutte e 3 le vite e il puzzle finisce.</string>

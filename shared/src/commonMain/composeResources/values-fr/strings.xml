@@ -955,10 +955,10 @@
     <!-- Star Battle -->
     <string name="starbattle_title">Star Battle</string>
     <string name="starbattle_tagline">Place tes étoiles, garde-les séparées.</string>
-    <string name="starbattle_difficulty_desc_easy">Une étoile par ligne, colonne et région.</string>
-    <string name="starbattle_difficulty_desc_medium">Certains puzzles demandent deux étoiles par ligne.</string>
-    <string name="starbattle_difficulty_desc_hard">Déductions plus poussées, parfois avec deux étoiles par ligne.</string>
-    <string name="starbattle_difficulty_desc_expert">Les déductions à deux étoiles les plus poussées du jeu.</string>
+    <string name="starbattle_difficulty_desc_easy">Deux étoiles par ligne, colonne et région.</string>
+    <string name="starbattle_difficulty_desc_medium">Plus de cases à éliminer avant chaque étoile.</string>
+    <string name="starbattle_difficulty_desc_hard">Tester une étoile et en suivre les conséquences, parfois avec trois étoiles par ligne.</string>
+    <string name="starbattle_difficulty_desc_expert">Les plus longues chaînes d'hypothèses, avec deux ou trois étoiles par ligne.</string>
     <string name="starbattle_how_to_play_goal">Place exactement le bon nombre d'étoiles dans chaque ligne, colonne et région.</string>
     <string name="starbattle_how_to_play_controls">Appuie sur une case pour la marquer, appuie à nouveau pour effacer la marque. Fais glisser sur plusieurs cases pour les marquer ou les effacer d'un coup. Appuie deux fois pour placer une étoile — une erreur coûte une vie.</string>
     <string name="starbattle_how_to_play_wrong_move">Un double appui incorrect verrouille la case comme étoile mal placée et coûte une vie. Perds tes 3 vies et le puzzle se termine.</string>

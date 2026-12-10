@@ -16,6 +16,8 @@ import com.quietgrid.engine.journey.JOURNEY_TIER_SPAN
 import com.quietgrid.engine.links.LinksPuzzleEntry
 import com.quietgrid.engine.links.linksRawScore
 import com.quietgrid.engine.starbattle.StarBattlePuzzleEntry
+import com.quietgrid.engine.starbattle.analyzeStarBattleSolveResult
+import com.quietgrid.engine.starbattle.solveStarBattle
 import com.quietgrid.engine.starbattle.starBattleRawScore
 import com.quietgrid.engine.sudoku.SudokuPuzzleEntry
 import com.quietgrid.engine.sudoku.sudokuRawScore
@@ -77,11 +79,12 @@ class JourneyRawScoreBankTest {
     }
 
     @Test
-    fun `hard two-star boards rank above hard one-star boards`() {
+    fun `hard boards that need a chain rank above hard boards that need none`() {
         val hard = starBattle.filter { it.difficulty == "hard" }
-        val oneStar = hard.filter { it.k == 1 }.maxOf { starBattleRawScore(it) }
-        val twoStar = hard.filter { it.k == 2 }.minOf { starBattleRawScore(it) }
-        assertTrue(oneStar < twoStar, "best one-star $oneStar is not below worst two-star $twoStar")
+            .groupBy { analyzeStarBattleSolveResult(solveStarBattle(it.size, it.k, it.regions)).chainRepeats > 0 }
+        val withoutChains = hard.getValue(false).maxOf { starBattleRawScore(it) }
+        val withChains = hard.getValue(true).minOf { starBattleRawScore(it) }
+        assertTrue(withoutChains < withChains, "best chain-free board $withoutChains is not below worst chain board $withChains")
     }
 
     @Test

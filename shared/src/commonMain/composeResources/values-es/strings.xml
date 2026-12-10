@@ -986,10 +986,10 @@
     <!-- Star Battle -->
     <string name="starbattle_title">Batalla de Estrellas</string>
     <string name="starbattle_tagline">Coloca tus estrellas, mantenlas separadas</string>
-    <string name="starbattle_difficulty_desc_easy">Una estrella por fila, columna y región</string>
-    <string name="starbattle_difficulty_desc_medium">Algunos puzzles necesitan dos estrellas por línea</string>
-    <string name="starbattle_difficulty_desc_hard">Deducciones más profundas, a veces con dos estrellas por línea</string>
-    <string name="starbattle_difficulty_desc_expert">Las deducciones de dos estrellas más profundas del juego</string>
+    <string name="starbattle_difficulty_desc_easy">Dos estrellas por fila, columna y región</string>
+    <string name="starbattle_difficulty_desc_medium">Más celdas que descartar antes de cada estrella</string>
+    <string name="starbattle_difficulty_desc_hard">Probar una estrella y seguir sus consecuencias, a veces con tres estrellas por línea</string>
+    <string name="starbattle_difficulty_desc_expert">Las cadenas de hipótesis más largas, con dos o tres estrellas por línea</string>
     <string name="starbattle_how_to_play_goal">Coloca exactamente el número correcto de estrellas en cada fila, columna y región.</string>
     <string name="starbattle_how_to_play_controls">Toca una celda para marcarla, tócala de nuevo para borrar la marca. Arrastra por varias celdas para marcarlas o borrarlas a la vez. Toca dos veces para colocar una estrella — los errores cuestan una vida.</string>
     <string name="starbattle_how_to_play_wrong_move">Un doble toque incorrecto bloquea la celda como una estrella mal colocada y cuesta una vida. Pierde las 3 vidas y el puzzle termina.</string>

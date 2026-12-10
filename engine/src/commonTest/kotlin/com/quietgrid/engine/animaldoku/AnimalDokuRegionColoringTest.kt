@@ -73,9 +73,27 @@ class AnimalDokuRegionColoringTest {
     }
 
     @Test
-    fun `more regions than colors falls back to index colors`() {
+    fun `more regions than colors reuses a color only for regions that do not touch`() {
         val regions = listOf(listOf(0, 1, 2, 3))
 
-        assertEquals(listOf(0, 1, 2, 0), assignRegionColors(regions, paletteSize = 3, forbiddenPairs = setOf(0 to 1)))
+        assertEquals(listOf(0, 2, 1, 2), assignRegionColors(regions, paletteSize = 3, forbiddenPairs = setOf(0 to 1)))
+    }
+
+    @Test
+    fun `twelve striped regions with ten colors never put one color on both sides of a border`() {
+        val regions = List(12) { row -> List(12) { row } }
+        val colors = assignRegionColors(regions, paletteSize = 10, forbiddenPairs = emptySet())
+
+        assertTrue(touchingPairs(regions).none { (a, b) -> colors[a] == colors[b] })
+    }
+
+    @Test
+    fun `thirteen striped regions with ten colors keep forbidden pairs apart`() {
+        val regions = List(13) { row -> List(13) { row } }
+        val forbidden = setOf(0 to 1, 1 to 2, 3 to 4)
+        val colors = assignRegionColors(regions, paletteSize = 10, forbiddenPairs = forbidden)
+
+        val clashing = touchingPairs(regions).filter { (a, b) -> (colors[a] to colors[b]) in forbidden || (colors[b] to colors[a]) in forbidden }
+        assertEquals(emptyList(), clashing)
     }
 }

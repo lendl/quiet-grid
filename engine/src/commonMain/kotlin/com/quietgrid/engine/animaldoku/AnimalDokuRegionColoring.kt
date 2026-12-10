@@ -7,11 +7,16 @@ fun assignRegionColors(
 ): List<Int> {
     val regionCount = (regions.flatten().maxOrNull() ?: -1) + 1
     val indexColors = List(regionCount) { it % paletteSize }
-    if (regionCount == 0 || regionCount > paletteSize) return indexColors
+    if (regionCount == 0) return indexColors
 
     val neighbors = regionNeighbors(regions, regionCount)
     val forbidden = forbiddenPairs.map { (a, b) -> minOf(a, b) to maxOf(a, b) }.toSet()
     fun clashes(colorA: Int, colorB: Int): Boolean = (minOf(colorA, colorB) to maxOf(colorA, colorB)) in forbidden
+    if (regionCount > paletteSize) {
+        return reuseColorsAcrossDistantRegions(neighbors, paletteSize, ::clashes)
+            ?: reuseColorsAcrossDistantRegions(neighbors, paletteSize) { _, _ -> false }
+            ?: indexColors
+    }
     fun candidateOrder(region: Int): List<Int> = listOf(region % paletteSize) + (0 until paletteSize).filter { it != region % paletteSize }
 
     val colors = IntArray(regionCount) { -1 }
@@ -58,6 +63,33 @@ fun assignRegionColors(
 
     searchFewestClashes(0, 0)
     return best
+}
+
+private fun reuseColorsAcrossDistantRegions(
+    neighbors: List<Set<Int>>,
+    paletteSize: Int,
+    clashes: (Int, Int) -> Boolean,
+): List<Int>? {
+    val colors = IntArray(neighbors.size) { -1 }
+    val usage = IntArray(paletteSize)
+
+    fun assign(region: Int): Boolean {
+        if (region == neighbors.size) return true
+        val taken = neighbors[region].mapNotNull { colors[it].takeIf { color -> color >= 0 } }.toSet()
+        val order = (0 until paletteSize)
+            .filter { color -> color !in taken && taken.none { clashes(color, it) } }
+            .sortedWith(compareBy({ usage[it] }, { it }))
+        for (color in order) {
+            colors[region] = color
+            usage[color]++
+            if (assign(region + 1)) return true
+            usage[color]--
+            colors[region] = -1
+        }
+        return false
+    }
+
+    return if (assign(0)) colors.toList() else null
 }
 
 private fun regionNeighbors(regions: List<List<Int>>, regionCount: Int): List<Set<Int>> {

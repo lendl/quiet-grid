@@ -1059,10 +1059,10 @@
 
     <string name="starbattle_title">Star Battle</string>
     <string name="starbattle_tagline">Place your stars, keep them apart</string>
-    <string name="starbattle_difficulty_desc_easy">One star per row, column, and region</string>
-    <string name="starbattle_difficulty_desc_medium">Some puzzles need two stars per line</string>
-    <string name="starbattle_difficulty_desc_hard">Deeper deductions, sometimes with two stars per line</string>
-    <string name="starbattle_difficulty_desc_expert">The deepest two-star deductions in the game</string>
+    <string name="starbattle_difficulty_desc_easy">Two stars per row, column, and region</string>
+    <string name="starbattle_difficulty_desc_medium">More cells to rule out before each star</string>
+    <string name="starbattle_difficulty_desc_hard">Testing a star and following it through, sometimes with three stars per line</string>
+    <string name="starbattle_difficulty_desc_expert">The longest what-if chains, with two or three stars per line</string>
     <string name="starbattle_how_to_play_goal">Place exactly the right number of stars in every row, column, and region.</string>
     <string name="starbattle_how_to_play_controls">Tap a cell to mark it, tap again to clear the mark. Drag across cells to mark or clear several at once. Double-tap to place a star — wrong guesses cost a life.</string>
     <string name="starbattle_how_to_play_wrong_move">A wrong double-tap locks the cell as a misplaced star and costs one life. Lose all 3 lives and the puzzle ends.</string>

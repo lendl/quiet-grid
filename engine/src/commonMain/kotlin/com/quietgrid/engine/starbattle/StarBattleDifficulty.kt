@@ -1,26 +1,40 @@
 package com.quietgrid.engine.starbattle
 
-const val STARBATTLE_MEDIUM_K2_CHAIN_DEPTH_FLOOR = 1
-const val STARBATTLE_K2_MIN_REGION_SIZE = 4
+const val STARBATTLE_STARS = 2
+val STARBATTLE_STAR_COUNTS: Set<Int> = setOf(2, 3)
+const val STARBATTLE_MIN_REGION_SIZE = 4
+const val STARBATTLE_TWO_STAR_MIN_SIZE = 9
+const val STARBATTLE_THREE_STAR_SIZE = 13
+const val STARBATTLE_THREE_STAR_MIN_REGION_SIZE = 6
 
-const val STARBATTLE_HARD_K2_MIN_CHAINS = 6
-const val STARBATTLE_HARD_K2_MIN_STEPS_BEFORE_FIRST_PLACEMENT = 6
+const val STARBATTLE_MEDIUM_MIN_TOUCHES = 7
+const val STARBATTLE_HARD_MIN_TOUCHES = 20
+const val STARBATTLE_HARD_MIN_CHAINS = 1
+const val STARBATTLE_EXPERT_MIN_CHAINS = 5
 
-const val STARBATTLE_EXPERT_K2_MIN_CHAINS = 12
-const val STARBATTLE_EXPERT_K2_MIN_CHAIN_DEPTH = 8
-const val STARBATTLE_EXPERT_K2_MIN_STEPS_BEFORE_FIRST_PLACEMENT = 12
-
-val STARBATTLE_K2_SIZES_BY_GRADE: Map<String, List<Int>> = mapOf(
-    "medium" to listOf(8),
-    "hard" to listOf(8, 9),
+val STARBATTLE_SIZES_BY_GRADE: Map<String, List<Int>> = mapOf(
+    "easy" to listOf(9, 10),
+    "medium" to listOf(9, 10),
+    "hard" to listOf(9, 10),
     "expert" to listOf(9, 10),
 )
+
+private val STARBATTLE_THREE_STAR_GRADES = setOf("hard", "expert")
+
+fun starBattleSizesFor(stars: Int, grade: String): List<Int> =
+    if (stars == 3) listOf(STARBATTLE_THREE_STAR_SIZE) else STARBATTLE_SIZES_BY_GRADE.getValue(grade)
+
+private fun starBattleMinSize(stars: Int): Int =
+    if (stars == 3) STARBATTLE_THREE_STAR_SIZE else STARBATTLE_TWO_STAR_MIN_SIZE
+
+private val STARBATTLE_GRADE_ORDER = listOf("easy", "medium", "hard", "expert")
 
 data class StarBattleSolveProfile(
     val hardestTechnique: StarBattleTechnique,
     val hardestTechniqueRepeats: Int,
     val maxChainDepth: Int,
     val chainRepeats: Int,
+    val touchRepeats: Int,
     val confinementRepeats: Int,
     val stepsBeforeFirstPlacement: Int,
 )
@@ -30,6 +44,7 @@ fun analyzeStarBattleSolveResult(result: StarBattleSolveResult): StarBattleSolve
     val chainSteps = result.steps.filter { it.technique == StarBattleTechnique.CHAIN }
     val maxChainDepth = chainSteps.maxOfOrNull { it.chainDepth } ?: 0
     val hardestTechniqueRepeats = result.steps.count { it.technique == hardestTechnique }
+    val touchRepeats = result.steps.count { it.technique == StarBattleTechnique.TOUCH }
     val confinementRepeats = result.steps.count { it.technique == StarBattleTechnique.CONFINEMENT }
     val firstPlacement = result.steps.indexOfFirst { it.technique == StarBattleTechnique.FORCED_PLACEMENT }
     val stepsBeforeFirstPlacement = if (firstPlacement == -1) result.steps.size else firstPlacement
@@ -38,34 +53,37 @@ fun analyzeStarBattleSolveResult(result: StarBattleSolveResult): StarBattleSolve
         hardestTechniqueRepeats,
         maxChainDepth,
         chainSteps.size,
+        touchRepeats,
         confinementRepeats,
         stepsBeforeFirstPlacement,
     )
 }
 
-fun classifyStarBattleK2Grade(result: StarBattleSolveResult): String? {
+fun classifyStarBattleGrade(result: StarBattleSolveResult): String? {
     if (!result.solved) return null
     val profile = analyzeStarBattleSolveResult(result)
-    if (profile.chainRepeats == 0) return null
     return when {
-        profile.chainRepeats >= STARBATTLE_EXPERT_K2_MIN_CHAINS &&
-            profile.maxChainDepth >= STARBATTLE_EXPERT_K2_MIN_CHAIN_DEPTH &&
-            profile.stepsBeforeFirstPlacement >= STARBATTLE_EXPERT_K2_MIN_STEPS_BEFORE_FIRST_PLACEMENT -> "expert"
-        profile.chainRepeats >= STARBATTLE_HARD_K2_MIN_CHAINS &&
-            profile.stepsBeforeFirstPlacement >= STARBATTLE_HARD_K2_MIN_STEPS_BEFORE_FIRST_PLACEMENT -> "hard"
-        profile.maxChainDepth >= STARBATTLE_MEDIUM_K2_CHAIN_DEPTH_FLOOR -> "medium"
-        else -> null
+        profile.chainRepeats >= STARBATTLE_EXPERT_MIN_CHAINS -> "expert"
+        profile.chainRepeats >= STARBATTLE_HARD_MIN_CHAINS -> "hard"
+        profile.touchRepeats >= STARBATTLE_HARD_MIN_TOUCHES -> "hard"
+        profile.touchRepeats >= STARBATTLE_MEDIUM_MIN_TOUCHES -> "medium"
+        else -> "easy"
     }
 }
 
-fun meetsStarBattleK2RegionShape(grade: String, size: Int, regions: List<List<Int>>): Boolean {
+fun starBattleGradeRank(grade: String?): Int = STARBATTLE_GRADE_ORDER.indexOf(grade)
+
+fun meetsStarBattleRegionShape(grade: String, size: Int, regions: List<List<Int>>, stars: Int = STARBATTLE_STARS): Boolean {
+    if (starBattleGradeRank(grade) < starBattleGradeRank("hard")) return true
     val sizes = IntArray(size)
     for (row in regions) for (region in row) sizes[region]++
-    return grade == "medium" || sizes.min() >= STARBATTLE_K2_MIN_REGION_SIZE
+    val minimum = if (stars == 3) STARBATTLE_THREE_STAR_MIN_REGION_SIZE else STARBATTLE_MIN_REGION_SIZE
+    return sizes.min() >= minimum
 }
 
-fun classifyStarBattleK2Puzzle(size: Int, regions: List<List<Int>>, result: StarBattleSolveResult): String? {
-    val grade = classifyStarBattleK2Grade(result) ?: return null
-    if (size !in STARBATTLE_K2_SIZES_BY_GRADE.getValue(grade)) return null
-    return if (meetsStarBattleK2RegionShape(grade, size, regions)) grade else null
+fun classifyStarBattlePuzzle(size: Int, stars: Int, regions: List<List<Int>>, result: StarBattleSolveResult): String? {
+    val grade = classifyStarBattleGrade(result) ?: return null
+    if (size < starBattleMinSize(stars)) return null
+    if (stars == 3 && grade !in STARBATTLE_THREE_STAR_GRADES) return null
+    return grade.takeIf { meetsStarBattleRegionShape(it, size, regions, stars) }
 }
