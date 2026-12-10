@@ -18,6 +18,7 @@ import androidx.compose.material.icons.outlined.FilterHdr
 import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material.icons.outlined.Fullscreen
 import androidx.compose.material.icons.outlined.HourglassEmpty
+import androidx.compose.material.icons.outlined.Hub
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Landscape
 import androidx.compose.material.icons.outlined.Layers
@@ -35,6 +36,7 @@ import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Shuffle
 import androidx.compose.material.icons.outlined.SportsScore
 import androidx.compose.material.icons.outlined.StarOutline
+import androidx.compose.material.icons.outlined.Style
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.Terrain
 import androidx.compose.material.icons.outlined.TipsAndUpdates
@@ -115,6 +117,8 @@ fun badgeGlyphIcon(glyph: BadgeGlyph): ImageVector = when (glyph) {
     BadgeGlyph.BOLT -> Icons.Outlined.Bolt
     BadgeGlyph.LINK -> Icons.Outlined.Link
     BadgeGlyph.SWAP -> Icons.Outlined.SwapHoriz
+    BadgeGlyph.CARDS -> Icons.Outlined.Style
+    BadgeGlyph.BRIDGE -> Icons.Outlined.Hub
 }
 
 fun journeyStageIcon(stage: JourneyStage): ImageVector = when (stage) {

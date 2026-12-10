@@ -1,4 +1,10 @@
-Version 1.16.0
+Version 1.17.0
 
-- Mixe sind leichter einzurichten: Tippe auf Spielsymbole, um sie hinzuzufügen, und wähle dann die Rätsel jedes Spiels.
+- Neue Spiele: Hashi und Paare finden, beide mit Reise.
+- Nonogramm: neuer Spielbildschirm mit Hinweisfortschritt, Ziehen über Zeilen, Rückgängig und Zoom, dazu neue Rätsel.
+- Stromkreis: größere Gitter.
+- Minesweeper Endlos wird schneller schwerer.
+- Sauberere Lösungswörter bei Wort erraten in allen Sprachen.
+- Neue Spielsymbole.
+- Wähle die App-Sprache direkt in den Einstellungen der App.
 - Fehlerbehebungen und Stabilitätsverbesserungen

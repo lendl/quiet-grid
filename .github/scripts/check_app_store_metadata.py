@@ -26,7 +26,7 @@ CATEGORY_FILES = [
     "primary_second_sub_category.txt",
 ]
 
-FORBIDDEN = ["android", "google play", "f-droid", "widget", "permission", "n-back", "who did it", "hashi"]
+FORBIDDEN = ["android", "google play", "f-droid", "widget", "permission", "n-back", "who did it"]
 
 HTML_TAG = re.compile(r"<[A-Za-z/]")
 

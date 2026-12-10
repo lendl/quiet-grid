@@ -1,0 +1,9 @@
+Version 1.17.0
+
+- New games: Hashi and Matching Pairs, each with a Journey.
+- Nonogram: new play screen with clue progress, line drag, undo and zoom, and new puzzles.
+- Circuit: bigger grids.
+- Minesweeper Endless gets harder faster.
+- Cleaner Word Guess answers in every language.
+- New game icons.
+- Bug fixes and stability improvements

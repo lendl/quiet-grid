@@ -10,6 +10,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
+import com.quietgrid.app.core.journey.JourneyRequest
+import com.quietgrid.app.core.journey.JourneySignals
+import com.quietgrid.app.data.BadgeStore
+import com.quietgrid.app.data.JourneyProgressStore
 import com.quietgrid.app.data.PlayHistoryStore
 import com.quietgrid.app.data.SessionStore
 import com.quietgrid.app.data.StatsStore
@@ -29,9 +33,6 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 private val json = Json { ignoreUnknownKeys = true }
-private const val HASHI_BASE_SCORE = 1000
-private const val HASHI_HINT_PENALTY = 100
-private const val HASHI_TIME_PENALTY_PER_SECOND = 1
 
 data class HashiResult(
     val difficulty: Difficulty,
@@ -41,24 +42,28 @@ data class HashiResult(
     val lossReason: LossReason?,
     val isFirstSolve: Boolean = false,
     val isNewHighScore: Boolean = false,
+    val journeySignals: JourneySignals = JourneySignals(0, 0),
 )
 
 data class HashiTapEvent(val id: Int, val edge: Int, val blocked: Boolean)
 
-fun hashiScore(hintsUsed: Int, elapsedSeconds: Int): Int =
-    maxOf(0, HASHI_BASE_SCORE - hintsUsed * HASHI_HINT_PENALTY - elapsedSeconds * HASHI_TIME_PENALTY_PER_SECOND)
-
-private class HashiPuzzleAdapter(
+class HashiPuzzleAdapter(
     private val files: BundledFiles,
     private val historyStore: PlayHistoryStore,
+    private val puzzles: HashiPuzzles = HashiPuzzleBank,
 ) : PuzzleAdapter<HashiSession, HashiResult> {
     override val gameId: GameId = GameId.HASHI
 
     override suspend fun freshSession(difficulty: Difficulty): HashiSession? {
         val recentIds = historyStore.recentlyPlayedPuzzleIds(gameId, difficulty)
-        val puzzle = HashiPuzzleBank.randomPuzzle(files, difficulty, recentIds) ?: return null
+        val puzzle = puzzles.randomPuzzle(files, difficulty, recentIds) ?: return null
         return createHashiSession(puzzle)
     }
+
+    override suspend fun journeySession(difficulty: Difficulty, puzzleId: String, transform: Int): HashiSession? =
+        puzzles.puzzleById(files, difficulty, puzzleId)?.let(::createHashiSession)
+
+    override fun journeySignals(session: HashiSession): JourneySignals = JourneySignals(session.hintsUsed, 0)
 
     override suspend fun restoreSession(payload: String, elapsedSeconds: Double): HashiSession? = runCatching {
         val persisted = json.decodeFromString<HashiPersistedSession>(payload)
@@ -91,7 +96,7 @@ private class HashiPuzzleAdapter(
     override fun puzzleIdOf(session: HashiSession): String? = session.puzzle.id
 
     override fun scoreOnWin(session: HashiSession, difficulty: Difficulty, elapsedSeconds: Int): Int =
-        hashiScore(session.hintsUsed, elapsedSeconds)
+        hashiScore(difficulty, session.hintsUsed, elapsedSeconds)
 
     override fun buildResult(session: HashiSession?, outcome: PuzzleOutcome): HashiResult = HashiResult(
         difficulty = outcome.difficulty,
@@ -101,6 +106,7 @@ private class HashiPuzzleAdapter(
         lossReason = outcome.lossReason,
         isFirstSolve = outcome.isFirstSolve,
         isNewHighScore = outcome.isNewHighScore,
+        journeySignals = outcome.journeySignals,
     )
 }
 
@@ -109,10 +115,14 @@ class HashiPlayViewModel(
     sessionRepository: SessionStore,
     statsRepository: StatsStore,
     historyRepository: PlayHistoryStore,
+    journeyStore: JourneyProgressStore,
+    badgeStore: BadgeStore,
     appForeground: AppForeground,
     motion: MotionSettings,
     requestedDifficulty: Difficulty,
     resume: Boolean,
+    journey: JourneyRequest?,
+    puzzles: HashiPuzzles = HashiPuzzleBank,
 ) : ViewModel() {
 
     private val controller = PuzzleSessionController(
@@ -120,15 +130,19 @@ class HashiPlayViewModel(
         sessionStore = sessionRepository,
         statsStore = statsRepository,
         historyStore = historyRepository,
-        adapter = HashiPuzzleAdapter(files, historyRepository),
+        adapter = HashiPuzzleAdapter(files, historyRepository, puzzles),
         isAppForeground = appForeground::isForeground,
         animationsEnabled = motion::animationsEnabled,
+        journeyStore = journeyStore,
+        badgeStore = badgeStore,
     )
 
     val session get() = controller.session
     val elapsedSeconds get() = controller.elapsedSeconds
+    val restarting get() = controller.restarting
     val result = controller.result
     val finishing = controller.finishing
+    val restarts = controller.restarts
 
     var lastTapEvent by mutableStateOf<HashiTapEvent?>(null)
         private set
@@ -142,7 +156,7 @@ class HashiPlayViewModel(
     private var tapEventSeq = 0
 
     init {
-        controller.start(requestedDifficulty, resume)
+        controller.start(requestedDifficulty, resume, journey = journey)
     }
 
     fun onSwipe(edge: Int) {
@@ -201,4 +215,9 @@ class HashiPlayViewModel(
     }
 
     fun endPuzzle() = controller.endPuzzle()
+
+    fun restartPuzzle() {
+        selectedIsland = null
+        controller.restartPuzzle()
+    }
 }

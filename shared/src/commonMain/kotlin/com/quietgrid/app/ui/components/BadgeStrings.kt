@@ -102,6 +102,10 @@ import com.quietgrid.shared.resources.badge_wordsearch_every_corner_desc
 import com.quietgrid.shared.resources.badge_wordsearch_every_corner_name
 import com.quietgrid.shared.resources.badge_wordsearch_hidden_word_desc
 import com.quietgrid.shared.resources.badge_wordsearch_hidden_word_name
+import com.quietgrid.shared.resources.badge_hashi_far_shore_desc
+import com.quietgrid.shared.resources.badge_hashi_far_shore_name
+import com.quietgrid.shared.resources.badge_matchingpairs_perfect_recall_desc
+import com.quietgrid.shared.resources.badge_matchingpairs_perfect_recall_name
 import com.quietgrid.shared.resources.badge_wordswap_word_perfect_desc
 import com.quietgrid.shared.resources.badge_wordswap_word_perfect_name
 import org.jetbrains.compose.resources.StringResource
@@ -135,6 +139,8 @@ private val BADGE_TEXT: Map<String, BadgeText> = mapOf(
     "circuit_live_wire" to BadgeText(Res.string.badge_circuit_live_wire_name, Res.string.badge_circuit_live_wire_desc),
     "links_unbroken" to BadgeText(Res.string.badge_links_unbroken_name, Res.string.badge_links_unbroken_desc),
     "wordswap_word_perfect" to BadgeText(Res.string.badge_wordswap_word_perfect_name, Res.string.badge_wordswap_word_perfect_desc),
+    "matchingpairs_perfect_recall" to BadgeText(Res.string.badge_matchingpairs_perfect_recall_name, Res.string.badge_matchingpairs_perfect_recall_desc),
+    "hashi_far_shore" to BadgeText(Res.string.badge_hashi_far_shore_name, Res.string.badge_hashi_far_shore_desc),
     "minesweeper_clean_sweep" to BadgeText(Res.string.badge_minesweeper_clean_sweep_name, Res.string.badge_minesweeper_clean_sweep_desc),
     "minesweeper_every_flag" to BadgeText(Res.string.badge_minesweeper_every_flag_name, Res.string.badge_minesweeper_every_flag_desc),
     "minesweeper_wide_open" to BadgeText(Res.string.badge_minesweeper_wide_open_name, Res.string.badge_minesweeper_wide_open_desc),

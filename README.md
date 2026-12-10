@@ -48,6 +48,7 @@
 - **Star Battle** — Place your stars, keep them apart.
 - **Links** — Join every pair of dots and fill the grid.
 - **Circuit** — Turn the tiles until every wire is live.
+- **Hashi** — Bridge the islands into one network.
 
 ### Word
 
@@ -61,6 +62,7 @@
 
 - **Chimp Test** — Tap the numbers in order before they disappear.
 - **Sequence Memory** — Watch the pads light up, then repeat the sequence.
+- **Matching Pairs** — Flip two cards at a time and find every pair.
 
 ### Spatial
 
@@ -69,7 +71,7 @@
 - **Arrow Escape** — Clear the board, one arrow at a time.
 - **Block Escape** — Slide the blocks aside and set the coral block free.
 
-In beta on Android only, enable in Settings: N-Back, Who Did It?, Hashi, Matching Pairs.
+In beta on Android only, enable in Settings: N-Back, Who Did It?.
 
 ### Also
 

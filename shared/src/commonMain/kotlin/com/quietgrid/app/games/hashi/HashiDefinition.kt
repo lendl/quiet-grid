@@ -33,6 +33,8 @@ object HashiDefinition : GameDefinition {
         HashiPlayScreen(
             difficulty = request.difficulty,
             resume = request.resume,
+            journey = request.journey,
+            onRestarted = request.onRestarted,
             onBack = request.onBack,
             onFinished = { result ->
                 request.onFinished(
@@ -45,6 +47,7 @@ object HashiDefinition : GameDefinition {
                         isFirstSolve = result.isFirstSolve,
                         isNewHighScore = result.isNewHighScore,
                         lossReason = result.lossReason,
+                        journeySignals = result.journeySignals,
                     ),
                 )
             },

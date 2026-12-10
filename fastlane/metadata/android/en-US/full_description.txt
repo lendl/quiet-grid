@@ -4,7 +4,7 @@
 Choose which games give you a new puzzle every day, in every difficulty. Share your result when you're done, and get an optional reminder if you haven't played yet.</p>
 
 <p><b>JOURNEY</b><br>
-Work your way through chapters of puzzles that slowly get harder, and earn up to three stars at every stop. In 12 games.</p>
+Work your way through chapters of puzzles that slowly get harder, and earn up to three stars at every stop. In 14 games.</p>
 
 <p><b>PUZZLES THAT PLAY FAIR</b></p>
 <ul>
@@ -27,6 +27,7 @@ Work your way through chapters of puzzles that slowly get harder, and earn up to
 <li><b>Animal Doku</b> — One animal per row, column and colored region, never touching, not even diagonally.</li>
 <li><b>Links</b> — Join every pair of dots and fill the grid.</li>
 <li><b>Circuit</b> — Turn the tiles until every wire is live.</li>
+<li><b>Hashi</b> — Bridge the islands into one network.</li>
 </ul>
 
 <p><b>WORD GAMES</b></p>
@@ -46,6 +47,7 @@ Work your way through chapters of puzzles that slowly get harder, and earn up to
 <li><b>Block Fill</b> — Drag pieces onto the board and clear full rows and columns. Includes an Endless mode.</li>
 <li><b>Arrow Escape</b> — Tap an arrow to send it off the board. It only gets out if nothing blocks its path.</li>
 <li><b>Block Escape</b> — Slide the blocks aside and set the coral block free.</li>
+<li><b>Matching Pairs</b> — Flip two cards at a time and find every pair.</li>
 </ul>
 
 <p><b>MAKE IT YOURS</b><br>

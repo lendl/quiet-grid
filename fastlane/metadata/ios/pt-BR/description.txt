@@ -4,7 +4,7 @@ UM QUEBRA-CABEÇA NOVO TODO DIA
 Escolha quais jogos oferecem um quebra-cabeça novo todo dia, em cada dificuldade. Compartilhe seu resultado ao terminar e receba um lembrete opcional se ainda não tiver jogado.
 
 JORNADA
-Avance por capítulos de quebra-cabeças cada vez mais difíceis e ganhe até três estrelas em cada parada. Em 12 jogos.
+Avance por capítulos de quebra-cabeças cada vez mais difíceis e ganhe até três estrelas em cada parada. Em 14 jogos.
 
 QUEBRA-CABEÇAS JUSTOS
 • Quatro níveis, de Fácil a Especialista, classificados pela lógica que cada quebra-cabeça exige, não pela quantidade de casas vazias.
@@ -24,6 +24,7 @@ QUEBRA-CABEÇAS DE LÓGICA
 • Animal Doku — Um animal por linha, coluna e região colorida, sem nunca se tocarem, nem na diagonal.
 • Ligações — Ligue cada par de pontos e preencha a grade.
 • Circuito — Gire as fichas até que todos os fios tenham energia.
+• Hashi — Ligue as ilhas em uma única rede.
 
 JOGOS DE PALAVRAS
 • Caça-Palavras — Encontre palavras escondidas em grades temáticas.
@@ -39,6 +40,7 @@ MEMÓRIA, NÚMEROS E BLOCOS
 • Block Fill — Arraste peças para o tabuleiro e limpe linhas e colunas inteiras. Inclui modo infinito.
 • Escape das Setas — Toque em uma seta para tirá-la do tabuleiro. Ela só sai se nada bloquear o caminho.
 • Escape dos Blocos — Afaste os blocos e liberte o bloco coral.
+• Encontre os pares — Vire duas cartas por vez e encontre todos os pares.
 
 DO SEU JEITO
 Sete temas de cores, incluindo Lápis, em tons de cinza como papel, ótimo para daltônicos. Jogos favoritos e ajustes por jogo. Jogue em 8 idiomas, com um idioma à parte para os jogos de palavras.

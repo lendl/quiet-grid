@@ -4,7 +4,7 @@ JEDEN TAG EIN NEUES RÄTSEL
 Wähle, welche Spiele dir jeden Tag ein neues Rätsel geben, in jeder Schwierigkeitsstufe. Teile dein Ergebnis, wenn du fertig bist, und erhalte auf Wunsch eine Erinnerung, falls du noch nicht gespielt hast.
 
 REISE
-Arbeite dich durch Kapitel mit Rätseln, die langsam schwerer werden, und hol dir bis zu drei Sterne pro Station. In 12 Spielen.
+Arbeite dich durch Kapitel mit Rätseln, die langsam schwerer werden, und hol dir bis zu drei Sterne pro Station. In 14 Spielen.
 
 FAIRE RÄTSEL
 • Vier Stufen von Leicht bis Experte, eingestuft nach der Logik, die ein Rätsel verlangt, nicht nach der Zahl leerer Felder.
@@ -24,6 +24,7 @@ LOGIKRÄTSEL
 • Animal Doku — Ein Tier pro Zeile, Spalte und farbiger Region, die sich nie berühren, auch nicht diagonal.
 • Verbinden — Verbinde jedes Punktepaar und fülle das Gitter.
 • Stromkreis — Drehe die Kacheln, bis jeder Draht Strom führt.
+• Hashi — Verbinde die Inseln zu einem Netz.
 
 WORTSPIELE
 • Wortsuche — Finde versteckte Wörter in thematischen Rastern.
@@ -39,6 +40,7 @@ GEDÄCHTNIS, ZAHLEN UND BLÖCKE
 • Block Fill — Ziehe Teile aufs Feld und räume volle Reihen und Spalten. Mit Endlos-Modus.
 • Pfeilflucht — Tippe einen Pfeil an. Er fliegt nur raus, wenn nichts im Weg ist.
 • Blockflucht — Schiebe die Blöcke beiseite und befreie den korallenroten Block.
+• Paare finden — Decke immer zwei Karten auf und finde jedes Paar.
 
 GANZ NACH DEINEM GESCHMACK
 Sieben Farbthemen, darunter Bleistift in papierartigen Graustufen, gut für Farbenblinde. Lieblingsspiele und Einstellungen pro Spiel. Spiele in 8 Sprachen, mit eigener Sprache für Worträtsel.

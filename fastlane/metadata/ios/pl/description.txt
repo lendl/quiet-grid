@@ -4,7 +4,7 @@ NOWA ŁAMIGŁÓWKA CODZIENNIE
 Wybierz, które gry mają codziennie dawać Ci nową łamigłówkę, na każdym poziomie trudności. Udostępnij wynik po ukończeniu i włącz opcjonalne przypomnienie, gdy dzisiejsza łamigłówka wciąż czeka.
 
 PODRÓŻ
-Przemierzaj rozdziały coraz trudniejszych łamigłówek i zdobywaj do trzech gwiazdek na każdym przystanku. W 12 grach.
+Przemierzaj rozdziały coraz trudniejszych łamigłówek i zdobywaj do trzech gwiazdek na każdym przystanku. W 14 grach.
 
 UCZCIWE ŁAMIGŁÓWKI
 • Cztery poziomy: Łatwy, Średni, Trudny i Ekspert, oceniane według logiki, jakiej wymaga łamigłówka, a nie liczby pustych pól.
@@ -24,6 +24,7 @@ UCZCIWE ŁAMIGŁÓWKI
 • Zwierzęce Doku — Jedno zwierzę w każdym wierszu, kolumnie i kolorowym obszarze, bez stykania się, nawet po przekątnej.
 • Połączenia — Połącz każdą parę kropek i wypełnij siatkę.
 • Obwód — Obracaj kafelki, aż każdy przewód będzie pod napięciem.
+• Hashi — Połącz wyspy w jedną sieć.
 
 GRY SŁOWNE
 • Wykreślanka — Znajdź ukryte słowa w tematycznych siatkach.
@@ -39,6 +40,7 @@ PAMIĘĆ, LICZBY I KLOCKI
 • Układanka z klocków — Przeciągaj klocki na planszę i oczyszczaj pełne wiersze i kolumny. Z trybem bez końca.
 • Ucieczka strzałek — Stuknij strzałkę, aby zsunąć ją z planszy. Wydostanie się tylko wtedy, gdy nic nie blokuje jej drogi.
 • Ucieczka klocków — Przesuń klocki na bok i uwolnij koralowy klocek.
+• Znajdź pary — Odkrywaj po dwie karty i znajdź wszystkie pary.
 
 PO SWOJEMU
 Siedem motywów kolorystycznych, w tym Ołówek w szarościach jak papier, przyjazny dla osób z daltonizmem. Ulubione gry i ustawienia dla każdej gry. Graj w 8 językach, z osobnym językiem gier słownych.

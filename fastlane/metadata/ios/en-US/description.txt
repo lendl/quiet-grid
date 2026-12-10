@@ -4,7 +4,7 @@ A FRESH PUZZLE EVERY DAY
 Choose which games give you a new puzzle every day, in every difficulty. Share your result when you're done, and get an optional reminder if you haven't played yet.
 
 JOURNEY
-Work your way through chapters of puzzles that slowly get harder, and earn up to three stars at every stop. In 12 games.
+Work your way through chapters of puzzles that slowly get harder, and earn up to three stars at every stop. In 14 games.
 
 PUZZLES THAT PLAY FAIR
 • Four levels, Easy to Expert, graded by the logic each puzzle needs, not by how many squares are empty.
@@ -24,6 +24,7 @@ LOGIC PUZZLES
 • Animal Doku — One animal per row, column and colored region, never touching, not even diagonally.
 • Links — Join every pair of dots and fill the grid.
 • Circuit — Turn the tiles until every wire is live.
+• Hashi — Bridge the islands into one network.
 
 WORD GAMES
 • Word Search — Find hidden words in themed grids.
@@ -39,6 +40,7 @@ MEMORY, NUMBERS AND BLOCKS
 • Block Fill — Drag pieces onto the board and clear full rows and columns. Includes an Endless mode.
 • Arrow Escape — Tap an arrow to send it off the board. It only gets out if nothing blocks its path.
 • Block Escape — Slide the blocks aside and set the coral block free.
+• Matching Pairs — Flip two cards at a time and find every pair.
 
 MAKE IT YOURS
 Seven color themes, including Pencil, a paper-like grayscale theme that works well for colorblind players. Star your favorite games, and set hints, timer and layout per game. Play in 8 languages, and pick the language for word puzzles separately.

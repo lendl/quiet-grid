@@ -150,6 +150,7 @@ import com.quietgrid.shared.resources.guessbynumbers_rule_4_body
 import com.quietgrid.shared.resources.guessbynumbers_rule_4_title
 import com.quietgrid.shared.resources.hashi_how_to_play_controls
 import com.quietgrid.shared.resources.hashi_how_to_play_goal
+import com.quietgrid.shared.resources.hashi_how_to_play_scoring
 import com.quietgrid.shared.resources.hashi_how_to_play_wrong_move
 import com.quietgrid.shared.resources.hashi_rule_1_body
 import com.quietgrid.shared.resources.hashi_rule_1_title
@@ -1051,6 +1052,11 @@ private fun HashiHowToPlay() {
     RuleRow(2, Res.string.hashi_rule_2_title, Res.string.hashi_rule_2_body)
     RuleRow(3, Res.string.hashi_rule_3_title, Res.string.hashi_rule_3_body)
     RuleRow(4, Res.string.hashi_rule_4_title, Res.string.hashi_rule_4_body)
+
+    HorizontalDivider(Modifier.padding(vertical = 20.dp))
+    Accordion(stringResource(Res.string.how_to_play_scoring_title)) {
+        BodyText(stringResource(Res.string.hashi_how_to_play_scoring))
+    }
 }
 
 @Composable

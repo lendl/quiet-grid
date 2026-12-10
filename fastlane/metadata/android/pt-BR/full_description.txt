@@ -1,10 +1,10 @@
 <p>Quiet Grid é uma coleção tranquila de quebra-cabeças de lógica e jogos de palavras: Sudoku, Nonograma, Takuzu, Campo Minado, Batalha de Estrelas, Caça-Palavras, 2048 e mais. Sem anúncios, sem conta, sem internet. Tudo fica no seu dispositivo.</p>
 
 <p><b>UM QUEBRA-CABEÇA NOVO TODO DIA</b><br>
-Escolha quais jogos oferecem um quebra-cabeça novo todo dia, em cada dificuldade. Compartilhe seu resultado ao terminar e receba um lembrete opcional se ainda não tiver jogado.</p>
+Escolha quais jogos oferecem um quebra-cabeça novo todo dia, em cada dificuldade. Compartilhe seu resultado e receba um lembrete opcional.</p>
 
 <p><b>JORNADA</b><br>
-Avance por capítulos de quebra-cabeças cada vez mais difíceis e ganhe até três estrelas em cada parada. Em 12 jogos.</p>
+Avance por capítulos de quebra-cabeças cada vez mais difíceis e ganhe até três estrelas em cada parada. Em 14 jogos.</p>
 
 <p><b>QUEBRA-CABEÇAS JUSTOS</b></p>
 <ul>
@@ -12,13 +12,13 @@ Avance por capítulos de quebra-cabeças cada vez mais difíceis e ganhe até tr
 <li>Travou? Uma dica mostra o próximo passo.</li>
 <li>Modo Desafiante: resolva o máximo de quebra-cabeças possível antes que o tempo acabe.</li>
 <li>Monte Combinados com seus jogos e dificuldades favoritos e jogue um atrás do outro.</li>
-<li>Acompanhe vitórias, sequências e pontuações de cada jogo e dificuldade, com o histórico completo de cada quebra-cabeça que você jogar.</li>
+<li>Acompanhe vitórias, sequências e pontuações de cada jogo e dificuldade, com o histórico completo.</li>
 </ul>
 
 <p><b>QUEBRA-CABEÇAS DE LÓGICA</b></p>
 <ul>
 <li><b>Sudoku</b> — Cada dígito de 1 a 9, uma vez por linha, coluna e bloco 3×3.</li>
-<li><b>Killer Sudoku</b> — Sem dígitos iniciais: as somas de cada gaiola tracejada mostram o que vai onde.</li>
+<li><b>Killer Sudoku</b> — Sem dígitos iniciais: as somas das gaiolas mostram o que vai onde.</li>
 <li><b>Mini Sudoku</b> — Sudokus rápidos de 4×4 e 6×6 para uma pausa curta.</li>
 <li><b>Takuzu (Binairo)</b> — Preencha a grade com 0 e 1, sem três seguidos nem linhas idênticas.</li>
 <li><b>Nonograma (Hanjie)</b> — Revele uma imagem escondida usando as pistas numéricas de cada linha e coluna.</li>
@@ -27,6 +27,7 @@ Avance por capítulos de quebra-cabeças cada vez mais difíceis e ganhe até tr
 <li><b>Animal Doku</b> — Um animal por linha, coluna e região colorida, sem nunca se tocarem, nem na diagonal.</li>
 <li><b>Ligações</b> — Ligue cada par de pontos e preencha a grade.</li>
 <li><b>Circuito</b> — Gire as fichas até que todos os fios tenham energia.</li>
+<li><b>Hashi</b> — Ligue as ilhas em uma única rede.</li>
 </ul>
 
 <p><b>JOGOS DE PALAVRAS</b></p>
@@ -41,15 +42,16 @@ Avance por capítulos de quebra-cabeças cada vez mais difíceis e ganhe até tr
 <p><b>MEMÓRIA, NÚMEROS E BLOCOS</b></p>
 <ul>
 <li><b>Chimp Test</b> — Toque nos números em ordem antes que desapareçam.</li>
-<li><b>Memória de Sequências</b> — Veja os quadrados acenderem e repita a sequência, que cresce a cada rodada.</li>
+<li><b>Memória de Sequências</b> — Veja os quadrados acenderem e repita a sequência crescente.</li>
 <li><b>2048</b> — Deslize e junte peças até chegar a 2048.</li>
 <li><b>Block Fill</b> — Arraste peças para o tabuleiro e limpe linhas e colunas inteiras. Inclui modo infinito.</li>
 <li><b>Escape das Setas</b> — Toque em uma seta para tirá-la do tabuleiro. Ela só sai se nada bloquear o caminho.</li>
 <li><b>Escape dos Blocos</b> — Afaste os blocos e liberte o bloco coral.</li>
+<li><b>Encontre os pares</b> — Vire duas cartas por vez e encontre todos os pares.</li>
 </ul>
 
 <p><b>DO SEU JEITO</b><br>
 Sete temas de cores, incluindo Lápis, em tons de cinza como papel, ótimo para daltônicos. Jogos favoritos, ajustes por jogo e um widget na tela inicial. Jogue em 8 idiomas, com um idioma à parte para os jogos de palavras.</p>
 
 <p><b>CALMO, PRIVADO E DE CÓDIGO ABERTO</b><br>
-Feito para momentos tranquilos: só há pressão de tempo quando você inicia o modo Desafiante por conta própria. Sem anúncios, sem rastreamento, sem conta e sem permissão de internet. Única permissão: notificações, para lembretes opcionais. Código aberto sob a licença GPLv3.</p>
+Feito para momentos tranquilos: só há pressão de tempo se você iniciar o modo Desafiante. Sem anúncios, sem rastreamento, sem conta e sem permissão de internet. Única permissão: notificações, para lembretes opcionais. Código aberto sob a licença GPLv3.</p>

@@ -4,7 +4,7 @@ UN NOUVEAU PUZZLE CHAQUE JOUR
 Choisissez les jeux qui vous proposent un nouveau puzzle chaque jour, dans chaque difficulté. Partagez votre résultat une fois terminé et recevez un rappel facultatif si vous n'avez pas encore joué.
 
 VOYAGE
-Parcourez des chapitres de puzzles de plus en plus difficiles et gagnez jusqu'à trois étoiles à chaque étape. Dans 12 jeux.
+Parcourez des chapitres de puzzles de plus en plus difficiles et gagnez jusqu'à trois étoiles à chaque étape. Dans 14 jeux.
 
 DES PUZZLES ÉQUITABLES
 • Quatre niveaux, de Facile à Expert, classés selon la logique requise par chaque puzzle, et non selon le nombre de cases vides.
@@ -24,6 +24,7 @@ PUZZLES LOGIQUES
 • Animal Doku — Un animal par ligne, colonne et région colorée, jamais en contact, même en diagonale.
 • Liaisons — Reliez chaque paire de points et remplissez la grille.
 • Circuit — Tournez les tuiles jusqu'à ce que chaque fil soit sous tension.
+• Hashi — Reliez les îles en un seul réseau.
 
 JEUX DE MOTS
 • Mots mêlés — Trouvez les mots cachés dans des grilles à thème.
@@ -39,6 +40,7 @@ MÉMOIRE, NOMBRES ET BLOCS
 • Block Fill — Placez des pièces et videz lignes et colonnes. Avec un mode infini.
 • Évasion des Flèches — Touchez une flèche pour la faire sortir, si rien ne lui barre la route.
 • Évasion des Blocs — Écartez les blocs et libérez le bloc corail.
+• Trouve les paires — Retournez deux cartes à la fois et trouvez toutes les paires.
 
 À VOTRE GOÛT
 Sept thèmes de couleurs, dont Crayon, en niveaux de gris façon papier, adapté aux daltoniens. Jeux favoris et réglages par jeu. Jouez en 8 langues, avec une langue à part pour les jeux de mots.

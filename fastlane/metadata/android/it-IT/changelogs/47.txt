@@ -1,0 +1,9 @@
+Versione 1.17.0
+
+- Nuovi giochi: Hashi e Trova le coppie, ciascuno con il suo Viaggio.
+- Nonogram: nuova schermata di gioco con avanzamento degli indizi, trascinamento sulle righe, annulla e zoom, e nuovi puzzle.
+- Circuito: griglie più grandi.
+- Campo minato Infinito diventa difficile più in fretta.
+- Risposte più pulite in Indovina la parola, in tutte le lingue.
+- Nuove icone dei giochi.
+- Correzioni e miglioramenti di stabilità

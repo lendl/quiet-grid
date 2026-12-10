@@ -20,6 +20,10 @@ import com.quietgrid.engine.circuit.circuitShapes
 import com.quietgrid.engine.circuit.solveCircuit
 import com.quietgrid.engine.circuit.toBoard
 import com.quietgrid.engine.core.Difficulty
+import com.quietgrid.engine.hashi.HashiPuzzleEntry
+import com.quietgrid.engine.hashi.hashiRawScore
+import com.quietgrid.engine.hashi.solveHashi
+import com.quietgrid.engine.hashi.toBoard
 import com.quietgrid.engine.links.LinksPuzzleEntry
 import com.quietgrid.engine.links.linksRawScore
 import com.quietgrid.engine.links.solveLinks
@@ -65,7 +69,7 @@ import kotlinx.serialization.KSerializer
 
 val JOURNEY_GAMES = listOf(
     "animaldoku", "arrowescape", "starbattle", "sudoku", "minisudoku", "killersudoku", "takuzu", "nonogram",
-    "blockescape", "circuit", "links", "wordswap", "matchingpairs",
+    "blockescape", "circuit", "links", "wordswap", "matchingpairs", "hashi",
 )
 
 val JOURNEY_TRACKS: List<String> = JOURNEY_GAMES + WORDSWAP_LOCALES.filter { it != "en" }.map { "wordswap_$it" }
@@ -266,6 +270,20 @@ private fun journeyGameBank(game: String): JourneyBank<*> = when (game) {
         replayCandidates = ::matchingPairsReplayCandidates,
         transformed = { entry, t -> entry.transformed(t) },
         solves = { matchingPairsProblems(it).isEmpty() },
+        keepSiblings = false,
+    )
+    "hashi" -> JourneyBank(
+        game = game,
+        files = listOf("hashi_puzzles.json"),
+        serializer = HashiPuzzleEntry.serializer(),
+        id = { it.id },
+        difficulty = { it.difficulty },
+        rating = { it.rating },
+        withRating = { entry, rating -> entry.copy(rating = rating) },
+        rawScore = ::hashiRawScore,
+        replayCandidates = { emptyList() },
+        transformed = { entry, _ -> entry },
+        solves = { solveHashi(it.toBoard()).solved },
         keepSiblings = false,
     )
     else -> error("No journey for game '$game'. Expected one of: ${JOURNEY_GAMES.joinToString()}")

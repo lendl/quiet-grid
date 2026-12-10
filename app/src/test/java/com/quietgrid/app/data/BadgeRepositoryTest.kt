@@ -97,11 +97,11 @@ class BadgeRepositoryTest {
         badges.recordFinish(finish(GameId.GAME_2048, Difficulty.EASY, solved = false, facts = BadgeFacts(maxTile = 2048)))
         assertEquals("game2048_1024", badges.takeAnnouncement())
 
-        badges.recordFinish(finish(GameId.HASHI, Difficulty.EXPERT, solved = true))
+        badges.recordFinish(finish(GameId.WHODIDIT, Difficulty.EXPERT, solved = true))
 
         assertNull(badges.announcement.first())
         assertEquals(setOf("game2048_1024"), badges.earned.first().keys)
-        assertTrue("hashi" !in badges.overview().first().progress.solvedGames)
+        assertTrue("whodidit" !in badges.overview().first().progress.solvedGames)
     }
 
     @Test

@@ -39,6 +39,7 @@ class JourneyBankFieldsTest {
         assertKnownFields("circuit_puzzles.json", com.quietgrid.engine.circuit.CircuitPuzzleEntry.serializer())
         assertKnownFields("links_puzzles.json", com.quietgrid.engine.links.LinksPuzzleEntry.serializer())
         assertKnownFields("wordswap_puzzles.json", com.quietgrid.engine.wordswap.WordSwapPuzzleEntry.serializer())
+        assertKnownFields("hashi_puzzles.json", com.quietgrid.engine.hashi.HashiPuzzleEntry.serializer())
         listOf("easy", "medium", "hard", "expert", "halloween").forEach { suffix ->
             val file = if (suffix == "halloween") "arrowescape_halloween_puzzles.json" else "arrowescape_puzzles_$suffix.json"
             assertKnownFields(file, ArrowEscapePuzzleEntry.serializer())

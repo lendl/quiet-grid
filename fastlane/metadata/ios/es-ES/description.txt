@@ -4,7 +4,7 @@ UN PUZZLE NUEVO CADA DÍA
 Elige qué juegos te dan un puzzle nuevo cada día, en cada dificultad. Comparte tu resultado al terminar y recibe un recordatorio opcional si aún no has jugado.
 
 VIAJE
-Avanza por capítulos de puzzles cada vez más difíciles y gana hasta tres estrellas en cada parada. En 12 juegos.
+Avanza por capítulos de puzzles cada vez más difíciles y gana hasta tres estrellas en cada parada. En 14 juegos.
 
 PUZZLES JUSTOS
 • Cuatro niveles, de Fácil a Experto, clasificados según la lógica que necesita cada puzzle, no según cuántas casillas están vacías.
@@ -24,6 +24,7 @@ PUZZLES DE LÓGICA
 • Animal Doku — Un animal por fila, columna y región de color, sin tocarse nunca, ni siquiera en diagonal.
 • Enlaces — Une cada par de puntos y llena la cuadrícula.
 • Circuito — Gira las fichas hasta que todos los cables tengan corriente.
+• Hashi — Une las islas en una sola red.
 
 JUEGOS DE PALABRAS
 • Sopa de Letras — Encuentra palabras ocultas en cuadrículas temáticas.
@@ -39,6 +40,7 @@ MEMORIA, NÚMEROS Y BLOQUES
 • Block Fill — Arrastra piezas al tablero y despeja filas y columnas completas. Incluye un modo sin fin.
 • Escape de Flechas — Toca una flecha para sacarla del tablero. Solo sale si nada le bloquea el paso.
 • Escape de Bloques — Aparta los bloques y libera el bloque coral.
+• Encuentra parejas — Gira dos cartas cada vez y encuentra todas las parejas.
 
 A TU MANERA
 Siete temas de color, entre ellos Lápiz, en grises con aspecto de papel, ideal para daltónicos. Juegos favoritos y ajustes por juego. Juega en 8 idiomas, con un idioma aparte para los juegos de palabras.

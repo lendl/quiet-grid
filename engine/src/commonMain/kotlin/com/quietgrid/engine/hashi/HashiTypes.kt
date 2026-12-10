@@ -18,6 +18,7 @@ data class HashiPuzzleEntry(
     val difficulty: String,
     val islands: List<HashiIsland>,
     val solution: List<HashiBridge>,
+    val rating: Int? = null,
 )
 
 data class HashiEdge(val a: Int, val b: Int, val horizontal: Boolean)

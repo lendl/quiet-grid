@@ -1,4 +1,10 @@
-Versie 1.16.0
+Versie 1.17.0
 
-- Mixen zijn makkelijker in te stellen: tik op spelicoontjes om ze toe te voegen en kies daarna de puzzels per spel.
+- Nieuwe spellen: Hashi en Paren zoeken, allebei met een Reis.
+- Nonogram: nieuw speelscherm met hintvoortgang, slepen over lijnen, ongedaan maken en zoom, plus nieuwe puzzels.
+- Stroomkring: grotere rasters.
+- Mijnenveger Eindeloos wordt sneller moeilijk.
+- Schonere antwoorden bij Woord Raden in alle talen.
+- Nieuwe spelicoontjes.
+- Kies de taal van de app direct in de Instellingen van de app.
 - Bugfixes en stabiliteitsverbeteringen

@@ -1,4 +1,10 @@
-Version 1.16.0
+Version 1.17.0
 
-- Mixes are easier to set up: tap game icons to add them, then choose each game's puzzles.
+- New games: Hashi and Matching Pairs, each with a Journey.
+- Nonogram: new play screen with clue progress, line drag, undo and zoom, and new puzzles.
+- Circuit: bigger grids.
+- Minesweeper Endless gets harder faster.
+- Cleaner Word Guess answers in every language.
+- New game icons.
+- Pick the app language right in the app's Settings.
 - Bug fixes and stability improvements

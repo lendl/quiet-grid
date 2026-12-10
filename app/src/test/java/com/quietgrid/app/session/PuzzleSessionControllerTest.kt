@@ -1053,7 +1053,7 @@ class PuzzleSessionControllerTest {
     fun `beta games never reach the badge store`() = runTest {
         val badges = FakeBadgeStore()
         val controller = PuzzleSessionController(
-            backgroundScope, FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), FakePuzzleAdapter(gameId = GameId.HASHI),
+            backgroundScope, FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), FakePuzzleAdapter(gameId = GameId.WHODIDIT),
             isAppForeground = { true },
             badgeStore = badges,
             animationsEnabled = { false },

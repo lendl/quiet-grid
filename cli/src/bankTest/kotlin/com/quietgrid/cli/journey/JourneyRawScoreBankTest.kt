@@ -10,6 +10,8 @@ import com.quietgrid.engine.blockescape.blockEscapeRawScore
 import com.quietgrid.engine.circuit.CircuitPuzzleEntry
 import com.quietgrid.engine.circuit.circuitRawScore
 import com.quietgrid.engine.core.Difficulty
+import com.quietgrid.engine.hashi.HashiPuzzleEntry
+import com.quietgrid.engine.hashi.hashiRawScore
 import com.quietgrid.engine.journey.JOURNEY_TIER_SPAN
 import com.quietgrid.engine.links.LinksPuzzleEntry
 import com.quietgrid.engine.links.linksRawScore
@@ -42,6 +44,7 @@ private val blockEscape by lazy { bank("blockescape_puzzles.json", BlockEscapePu
 private val circuit by lazy { bank("circuit_puzzles.json", CircuitPuzzleEntry.serializer()) }
 private val links by lazy { bank("links_puzzles.json", LinksPuzzleEntry.serializer()) }
 private val wordSwap by lazy { bank("wordswap_puzzles.json", WordSwapPuzzleEntry.serializer()) }
+private val hashi by lazy { bank("hashi_puzzles.json", HashiPuzzleEntry.serializer()) }
 
 class JourneyRawScoreBankTest {
     private fun <T> samplePerTier(entries: List<T>, difficulty: (T) -> String, count: Int): List<T> =
@@ -94,6 +97,11 @@ class JourneyRawScoreBankTest {
     @Test
     fun `links raw scores sit inside their tier slot`() {
         assertInTierSlot(links, { it.id }, { it.difficulty }, ::linksRawScore)
+    }
+
+    @Test
+    fun `hashi raw scores sit inside their tier slot`() {
+        assertInTierSlot(hashi, { it.id }, { it.difficulty }, ::hashiRawScore)
     }
 
     @Test

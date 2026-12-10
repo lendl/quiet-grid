@@ -1,0 +1,9 @@
+Version 1.17.0
+
+- Nouveaux jeux : Hashi et Trouve les paires, chacun avec son Voyage.
+- Nonogramme : nouvel écran de jeu avec progression des indices, glisser sur les lignes, annuler et zoom, et de nouveaux puzzles.
+- Circuit : grilles plus grandes.
+- Démineur Infini devient difficile plus vite.
+- Réponses plus propres dans Devine le Mot, dans toutes les langues.
+- Nouvelles icônes de jeux.
+- Corrections et améliorations de stabilité

@@ -1,0 +1,9 @@
+Versão 1.17.0
+
+- Novos jogos: Hashi e Encontre os pares, cada um com sua Jornada.
+- Nonograma: nova tela de jogo com progresso das pistas, arrastar pelas linhas, desfazer e zoom, e novos quebra-cabeças.
+- Circuito: grades maiores.
+- Campo Minado Infinito fica difícil mais rápido.
+- Respostas mais limpas em Adivinhe a Palavra, em todos os idiomas.
+- Novos ícones de jogos.
+- Correções de bugs e melhorias de estabilidade

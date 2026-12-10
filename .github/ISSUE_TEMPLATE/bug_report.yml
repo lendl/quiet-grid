@@ -23,6 +23,7 @@ body:
         - Star Battle
         - Links
         - Circuit
+        - Hashi
         - Word Search
         - Word Guess
         - Guess by Numbers
@@ -30,6 +31,7 @@ body:
         - Word Swap
         - Chimp Test
         - Sequence Memory
+        - Matching Pairs
         - "2048"
         - Block Fill
         - Arrow Escape

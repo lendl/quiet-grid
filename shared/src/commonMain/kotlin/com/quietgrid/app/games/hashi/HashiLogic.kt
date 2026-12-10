@@ -1,5 +1,6 @@
 package com.quietgrid.app.games.hashi
 
+import com.quietgrid.app.core.Difficulty
 import com.quietgrid.engine.hashi.HASHI_MAX_BRIDGES_PER_EDGE
 import com.quietgrid.engine.hashi.HashiBoard
 import com.quietgrid.engine.hashi.findHashiHint
@@ -9,6 +10,19 @@ import com.quietgrid.engine.hashi.isHashiSolved
 import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.sign
+
+private const val HASHI_BASE_SCORE = 10_000
+private const val HASHI_HINT_PENALTY = 1_000
+
+private fun hashiPointsPerSecond(difficulty: Difficulty): Int = when (difficulty) {
+    Difficulty.EASY -> 10
+    Difficulty.MEDIUM -> 5
+    Difficulty.HARD -> 4
+    Difficulty.EXPERT -> 3
+}
+
+fun hashiScore(difficulty: Difficulty, hintsUsed: Int, elapsedSeconds: Int): Int =
+    maxOf(0, HASHI_BASE_SCORE - hintsUsed * HASHI_HINT_PENALTY - elapsedSeconds * hashiPointsPerSecond(difficulty))
 
 enum class HashiIslandState { OPEN, COMPLETE, OVERFULL }
 

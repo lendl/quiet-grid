@@ -1,4 +1,10 @@
-Versión 1.16.0
+Versión 1.17.0
 
-- Los mixes son más fáciles de crear: toca los iconos de los juegos para añadirlos y elige los puzzles de cada juego.
+- Juegos nuevos: Hashi y Encuentra parejas, cada uno con su Viaje.
+- Nonograma: nueva pantalla de juego con progreso de pistas, arrastre por líneas, deshacer y zoom, y puzzles nuevos.
+- Circuito: cuadrículas más grandes.
+- Buscaminas Sin fin se vuelve difícil más rápido.
+- Respuestas más limpias en Adivina la Palabra en todos los idiomas.
+- Nuevos iconos de juegos.
+- Elige el idioma de la app directamente en sus Ajustes.
 - Corrección de errores y mejoras de estabilidad

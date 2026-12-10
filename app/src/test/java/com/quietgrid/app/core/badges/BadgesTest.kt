@@ -59,14 +59,14 @@ private fun journeyFile(gameId: GameId, vararg chapters: List<String>) = Journey
 class BadgesTest {
 
     @Test
-    fun `the catalog holds 83 badges with unique ids and no beta games`() {
-        assertEquals(83, BadgeCatalog.all.size)
-        assertEquals(83, BadgeCatalog.all.map { it.id }.toSet().size)
+    fun `the catalog holds 91 badges with unique ids and no beta games`() {
+        assertEquals(91, BadgeCatalog.all.size)
+        assertEquals(91, BadgeCatalog.all.map { it.id }.toSet().size)
         assertEquals(8, BadgeCatalog.general.size)
         assertTrue(BadgeCatalog.all.mapNotNull { it.gameId }.none { GameCatalog.get(it).beta })
         assertEquals(4, BadgeCatalog.forGame(GameId.SUDOKU).size)
         assertEquals(3, BadgeCatalog.forGame(GameId.MINESWEEPER).size)
-        assertTrue(BadgeCatalog.forGame(GameId.HASHI).isEmpty())
+        assertTrue(BadgeCatalog.forGame(GameId.WHODIDIT).isEmpty())
         assertTrue(BadgeCatalog.byId("game2048_4096") != null)
     }
 
@@ -86,6 +86,20 @@ class BadgesTest {
 
         assertEquals(listOf("sudoku_summit"), result)
         assertEquals(emptyList<String>(), qualifying(finish(GameId.SUDOKU, Difficulty.EXPERT, facts = BadgeFacts(hintsUsed = 1))))
+    }
+
+    @Test
+    fun `an expert matching pairs board with no mistakes qualifies its skill badge`() {
+        val result = qualifying(finish(GameId.MATCHINGPAIRS, Difficulty.EXPERT, facts = BadgeFacts(mistakes = 0)))
+
+        assertEquals(listOf("matchingpairs_perfect_recall"), result)
+    }
+
+    @Test
+    fun `an expert matching pairs board with a mistake misses its skill badge`() {
+        val result = qualifying(finish(GameId.MATCHINGPAIRS, Difficulty.EXPERT, facts = BadgeFacts(mistakes = 1)))
+
+        assertEquals(emptyList<String>(), result)
     }
 
     @Test
@@ -137,10 +151,10 @@ class BadgesTest {
 
     @Test
     fun `beta games never qualify and never add to solved games`() {
-        val hashi = finish(GameId.HASHI, Difficulty.EXPERT)
+        val whoDidIt = finish(GameId.WHODIDIT, Difficulty.EXPERT)
 
-        assertEquals(emptyList<String>(), qualifying(hashi))
-        assertEquals(BadgeProgress(), updatedProgress(BadgeProgress(), hashi))
+        assertEquals(emptyList<String>(), qualifying(whoDidIt))
+        assertEquals(BadgeProgress(), updatedProgress(BadgeProgress(), whoDidIt))
     }
 
     @Test
@@ -246,7 +260,7 @@ class BadgesTest {
 
     @Test
     fun `badge counts follow natural totals`() {
-        val progress = BadgeProgress(solvedGames = setOf("sudoku", "takuzu", "hashi"), expertGames = setOf("sudoku"))
+        val progress = BadgeProgress(solvedGames = setOf("sudoku", "takuzu", "whodidit"), expertGames = setOf("sudoku"))
 
         assertEquals(BadgeCount(2, NON_BETA_GAME_KEYS.size), badgeCount("full_tour", progress, NO_JOURNEYS))
         assertEquals(BadgeCount(1, EXPERT_OF_MANY_GAMES), badgeCount("expert_of_many", progress, NO_JOURNEYS))

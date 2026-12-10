@@ -4,7 +4,7 @@ UN NUOVO PUZZLE OGNI GIORNO
 Scegli quali giochi ti danno un nuovo puzzle ogni giorno, in ogni difficoltà. Condividi il risultato quando hai finito e ricevi un promemoria facoltativo se non hai ancora giocato.
 
 VIAGGIO
-Attraversa capitoli di puzzle sempre più difficili e guadagna fino a tre stelle a ogni tappa. In 12 giochi.
+Attraversa capitoli di puzzle sempre più difficili e guadagna fino a tre stelle a ogni tappa. In 14 giochi.
 
 PUZZLE LEALI
 • Quattro livelli, da Facile a Esperto, classificati in base alla logica che ogni puzzle richiede, non a quante caselle sono vuote.
@@ -24,6 +24,7 @@ PUZZLE DI LOGICA
 • Animal Doku — Un animale per riga, colonna e regione colorata, mai a contatto, nemmeno in diagonale.
 • Collegamenti — Collega ogni coppia di punti e riempi la griglia.
 • Circuito — Ruota le tessere finché ogni filo è sotto tensione.
+• Hashi — Collega le isole in un'unica rete.
 
 GIOCHI DI PAROLE
 • Cerca parole — Trova le parole nascoste in griglie a tema.
@@ -39,6 +40,7 @@ MEMORIA, NUMERI E BLOCCHI
 • Block Fill — Trascina i pezzi sulla griglia e libera righe e colonne complete. Con modalità infinita.
 • Fuga delle frecce — Tocca una freccia per farla uscire dalla griglia. Esce solo se niente le sbarra la strada.
 • Fuga dei blocchi — Sposta i blocchi e libera il blocco corallo.
+• Trova le coppie — Gira due carte alla volta e trova tutte le coppie.
 
 A MODO TUO
 Sette temi di colore, tra cui Matita, in grigi effetto carta, adatto ai daltonici. Giochi preferiti e impostazioni per gioco. Gioca in 8 lingue, con una lingua a parte per i giochi di parole.

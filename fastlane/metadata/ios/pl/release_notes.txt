@@ -1,4 +1,10 @@
-Wersja 1.16.0
+Wersja 1.17.0
 
-- Miksy łatwiej ustawić: stuknij ikony gier, aby je dodać, a potem wybierz łamigłówki dla każdej gry.
+- Nowe gry: Hashi i Znajdź pary, każda z własną Podróżą.
+- Nonogram: nowy ekran gry z postępem wskazówek, przeciąganiem po liniach, cofaniem i powiększeniem oraz nowe łamigłówki.
+- Obwód: większe siatki.
+- Saper Bez końca szybciej robi się trudny.
+- Czystsze odpowiedzi w Zgadnij słowo we wszystkich językach.
+- Nowe ikony gier.
+- Wybierz język aplikacji bezpośrednio w jej Ustawieniach.
 - Poprawki błędów i większa stabilność

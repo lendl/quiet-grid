@@ -1,4 +1,10 @@
-Versione 1.16.0
+Versione 1.17.0
 
-- I mix sono più facili da creare: tocca le icone dei giochi per aggiungerli, poi scegli i puzzle di ogni gioco.
+- Nuovi giochi: Hashi e Trova le coppie, ciascuno con il suo Viaggio.
+- Nonogram: nuova schermata di gioco con avanzamento degli indizi, trascinamento sulle righe, annulla e zoom, e nuovi puzzle.
+- Circuito: griglie più grandi.
+- Campo minato Infinito diventa difficile più in fretta.
+- Risposte più pulite in Indovina la parola, in tutte le lingue.
+- Nuove icone dei giochi.
+- Scegli la lingua dell'app direttamente nelle sue Impostazioni.
 - Correzioni e miglioramenti di stabilità

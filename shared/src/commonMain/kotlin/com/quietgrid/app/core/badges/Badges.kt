@@ -61,6 +61,8 @@ enum class BadgeGlyph {
     BOLT,
     LINK,
     SWAP,
+    CARDS,
+    BRIDGE,
 }
 
 sealed interface BadgeIcon {
@@ -134,19 +136,23 @@ fun journeyBadgeId(gameId: GameId, stage: JourneyStage): String = "${gameId.key}
 private fun BadgeCheck.journeyDone(gameIds: Collection<GameId>, flags: Map<GameId, Boolean>): Boolean =
     solved && gameIds.isNotEmpty() && gameIds.all { flags[it] == true }
 
-private val SKILL_BADGES: Map<GameId, Pair<String, BadgeGlyph>> = mapOf(
-    GameId.SUDOKU to ("summit" to BadgeGlyph.SUMMIT),
-    GameId.KILLERSUDOKU to ("cage_keeper" to BadgeGlyph.CAGE),
-    GameId.MINISUDOKU to ("small_summit" to BadgeGlyph.SMALL_SUMMIT),
-    GameId.ANIMALDOKU to ("top_of_the_herd" to BadgeGlyph.PAW),
-    GameId.ARROWESCAPE to ("no_bumps" to BadgeGlyph.ARROW),
-    GameId.STARBATTLE to ("night_owl" to BadgeGlyph.NIGHT),
-    GameId.TAKUZU to ("even_keel" to BadgeGlyph.BALANCE),
-    GameId.NONOGRAM to ("full_picture" to BadgeGlyph.PICTURE),
-    GameId.BLOCKESCAPE to ("clear_way" to BadgeGlyph.EXIT),
-    GameId.CIRCUIT to ("live_wire" to BadgeGlyph.BOLT),
-    GameId.LINKS to ("unbroken" to BadgeGlyph.LINK),
-    GameId.WORDSWAP to ("word_perfect" to BadgeGlyph.SWAP),
+private class SkillBadge(val suffix: String, val glyph: BadgeGlyph, val noMistakes: Boolean = false)
+
+private val SKILL_BADGES: Map<GameId, SkillBadge> = mapOf(
+    GameId.SUDOKU to SkillBadge("summit", BadgeGlyph.SUMMIT),
+    GameId.KILLERSUDOKU to SkillBadge("cage_keeper", BadgeGlyph.CAGE),
+    GameId.MINISUDOKU to SkillBadge("small_summit", BadgeGlyph.SMALL_SUMMIT),
+    GameId.ANIMALDOKU to SkillBadge("top_of_the_herd", BadgeGlyph.PAW),
+    GameId.ARROWESCAPE to SkillBadge("no_bumps", BadgeGlyph.ARROW, noMistakes = true),
+    GameId.STARBATTLE to SkillBadge("night_owl", BadgeGlyph.NIGHT),
+    GameId.TAKUZU to SkillBadge("even_keel", BadgeGlyph.BALANCE),
+    GameId.NONOGRAM to SkillBadge("full_picture", BadgeGlyph.PICTURE),
+    GameId.BLOCKESCAPE to SkillBadge("clear_way", BadgeGlyph.EXIT),
+    GameId.CIRCUIT to SkillBadge("live_wire", BadgeGlyph.BOLT),
+    GameId.LINKS to SkillBadge("unbroken", BadgeGlyph.LINK),
+    GameId.WORDSWAP to SkillBadge("word_perfect", BadgeGlyph.SWAP),
+    GameId.MATCHINGPAIRS to SkillBadge("perfect_recall", BadgeGlyph.CARDS, noMistakes = true),
+    GameId.HASHI to SkillBadge("far_shore", BadgeGlyph.BRIDGE),
 )
 
 private fun isBeta(gameId: GameId): Boolean = GameCatalog.get(gameId).beta
@@ -155,9 +161,9 @@ val BADGE_JOURNEY_GAMES: List<GameId> =
     GameCatalog.games.map { it.id }.filter { it in JOURNEY_GAMES && !isBeta(it) }
 
 private fun journeyGameEntries(gameId: GameId): List<BadgeEntry> {
-    val (suffix, skillGlyph) = SKILL_BADGES.getValue(gameId)
-    val skill = game(gameId, suffix, glyph(skillGlyph)) { check ->
-        check.expert && check.facts.hintsUsed == 0 && (gameId != GameId.ARROWESCAPE || check.facts.mistakes == 0)
+    val badge = SKILL_BADGES.getValue(gameId)
+    val skill = game(gameId, badge.suffix, glyph(badge.glyph)) { check ->
+        check.expert && check.facts.hintsUsed == 0 && (!badge.noMistakes || check.facts.mistakes == 0)
     }
     return listOf(
         skill,

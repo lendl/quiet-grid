@@ -4,7 +4,7 @@ ELKE DAG EEN NIEUWE PUZZEL
 Kies zelf welke spellen je elke dag een nieuwe puzzel geven, in elke moeilijkheidsgraad. Deel je resultaat als je klaar bent, en krijg een optionele herinnering als je nog niet hebt gespeeld.
 
 REIS
-Reis door hoofdstukken met puzzels die langzaam moeilijker worden, en verdien tot drie sterren per halte. In 12 spellen.
+Reis door hoofdstukken met puzzels die langzaam moeilijker worden, en verdien tot drie sterren per halte. In 14 spellen.
 
 EERLIJKE PUZZELS
 • Vier niveaus, van Makkelijk tot Expert, ingedeeld op de logica die een puzzel vraagt, niet op het aantal lege vakjes.
@@ -24,6 +24,7 @@ LOGICAPUZZELS
 • Animal Doku — Eén dier per rij, kolom en gekleurde regio, nooit naast elkaar, ook niet diagonaal.
 • Verbinden — Verbind elk paar stippen en vul het raster.
 • Stroomkring — Draai de tegels tot elke draad onder stroom staat.
+• Hashi — Verbind de eilanden tot één netwerk.
 
 WOORDSPELLEN
 • Woordzoeker — Vind verborgen woorden in rasters met een thema.
@@ -39,6 +40,7 @@ GEHEUGEN, GETALLEN EN BLOKKEN
 • Block Fill — Sleep stukken op het bord en maak volle rijen en kolommen leeg. Met eindeloze modus.
 • Pijlenvlucht — Tik een pijl aan om hem van het bord te halen. Hij komt alleen vrij als niets in de weg zit.
 • Blokkenvlucht — Schuif de blokken opzij en bevrijd het koraalrode blok.
+• Paren zoeken — Draai steeds twee kaarten om en vind elk paar.
 
 HELEMAAL VAN JOU
 Zeven kleurthema's, waaronder Potlood in grijstinten als op papier, prettig bij kleurenblindheid. Favoriete spellen en instellingen per spel. Speel in 8 talen, met een eigen taal voor woordpuzzels.

@@ -1,0 +1,9 @@
+Versie 1.17.0
+
+- Nieuwe spellen: Hashi en Paren zoeken, allebei met een Reis.
+- Nonogram: nieuw speelscherm met hintvoortgang, slepen over lijnen, ongedaan maken en zoom, plus nieuwe puzzels.
+- Stroomkring: grotere rasters.
+- Mijnenveger Eindeloos wordt sneller moeilijk.
+- Schonere antwoorden bij Woord Raden in alle talen.
+- Nieuwe spelicoontjes.
+- Bugfixes en stabiliteitsverbeteringen

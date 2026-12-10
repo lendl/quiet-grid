@@ -1,10 +1,10 @@
 <p>Quiet Grid to spokojna kolekcja łamigłówek logicznych i gier słownych: Sudoku, Nonogram, Takuzu, Saper, Bitwa gwiazd, Wykreślanka, 2048 i więcej. Bez reklam, bez konta, bez internetu. Wszystko zostaje na Twoim urządzeniu.</p>
 
 <p><b>NOWA ŁAMIGŁÓWKA CODZIENNIE</b><br>
-Wybierz, które gry mają codziennie dawać Ci nową łamigłówkę, na każdym poziomie trudności. Udostępnij wynik po ukończeniu i włącz opcjonalne przypomnienie, gdy dzisiejsza łamigłówka wciąż czeka.</p>
+Wybierz, które gry mają codziennie dawać Ci nową łamigłówkę, na każdym poziomie trudności. Udostępnij wynik i włącz opcjonalne przypomnienie.</p>
 
 <p><b>PODRÓŻ</b><br>
-Przemierzaj rozdziały coraz trudniejszych łamigłówek i zdobywaj do trzech gwiazdek na każdym przystanku. W 12 grach.</p>
+Przemierzaj rozdziały coraz trudniejszych łamigłówek i zdobywaj do trzech gwiazdek na każdym przystanku. W 14 grach.</p>
 
 <p><b>UCZCIWE ŁAMIGŁÓWKI</b></p>
 <ul>
@@ -12,7 +12,7 @@ Przemierzaj rozdziały coraz trudniejszych łamigłówek i zdobywaj do trzech gw
 <li>Brak pomysłu? Podpowiedź pokaże Ci następny krok.</li>
 <li>Tryb Pretendent: rozwiąż jak najwięcej łamigłówek, zanim skończy się czas.</li>
 <li>Twórz Miksy ulubionych gier i poziomów trudności i graj w nie jedna po drugiej.</li>
-<li>Śledź zwycięstwa, serie i wyniki dla każdej gry i poziomu, z pełną historią każdej rozegranej łamigłówki.</li>
+<li>Śledź zwycięstwa, serie i wyniki dla każdej gry i poziomu, z pełną historią.</li>
 </ul>
 
 <p><b>ŁAMIGŁÓWKI LOGICZNE</b></p>
@@ -27,6 +27,7 @@ Przemierzaj rozdziały coraz trudniejszych łamigłówek i zdobywaj do trzech gw
 <li><b>Zwierzęce Doku</b> — Jedno zwierzę w każdym wierszu, kolumnie i kolorowym obszarze, bez stykania się, nawet po przekątnej.</li>
 <li><b>Połączenia</b> — Połącz każdą parę kropek i wypełnij siatkę.</li>
 <li><b>Obwód</b> — Obracaj kafelki, aż każdy przewód będzie pod napięciem.</li>
+<li><b>Hashi</b> — Połącz wyspy w jedną sieć.</li>
 </ul>
 
 <p><b>GRY SŁOWNE</b></p>
@@ -44,12 +45,13 @@ Przemierzaj rozdziały coraz trudniejszych łamigłówek i zdobywaj do trzech gw
 <li><b>Pamięć sekwencji</b> — Patrz, jak pola się podświetlają, i powtórz coraz dłuższą sekwencję.</li>
 <li><b>2048</b> — Przesuwaj i łącz kafelki, aż osiągniesz 2048.</li>
 <li><b>Układanka z klocków</b> — Przeciągaj klocki na planszę i oczyszczaj pełne wiersze i kolumny. Z trybem bez końca.</li>
-<li><b>Ucieczka strzałek</b> — Stuknij strzałkę, aby zsunąć ją z planszy. Wydostanie się tylko wtedy, gdy nic nie blokuje jej drogi.</li>
+<li><b>Ucieczka strzałek</b> — Stuknij strzałkę, aby zsunąć ją z planszy. Wyjdzie tylko, gdy nic nie blokuje jej drogi.</li>
 <li><b>Ucieczka klocków</b> — Przesuń klocki na bok i uwolnij koralowy klocek.</li>
+<li><b>Znajdź pary</b> — Odkrywaj po dwie karty i znajdź wszystkie pary.</li>
 </ul>
 
 <p><b>PO SWOJEMU</b><br>
 Siedem motywów kolorystycznych, w tym Ołówek w szarościach jak papier, przyjazny dla osób z daltonizmem. Ulubione gry, ustawienia dla każdej gry i widżet na ekranie głównym. Graj w 8 językach, z osobnym językiem gier słownych.</p>
 
 <p><b>SPOKOJNIE, PRYWATNIE I OPEN SOURCE</b><br>
-Stworzone z myślą o spokojnym czasie z łamigłówkami: presja czasu pojawia się tylko wtedy, gdy samodzielnie włączysz tryb Pretendent. Bez reklam, bez śledzenia, bez konta i bez uprawnienia do internetu. Jedyne uprawnienie, o które prosi aplikacja, to powiadomienia – do opcjonalnych codziennych przypomnień. Open source na licencji GPLv3.</p>
+Stworzone z myślą o spokojnym czasie z łamigłówkami: presja czasu pojawia się tylko, gdy samodzielnie włączysz tryb Pretendent. Bez reklam, bez śledzenia, bez konta i bez uprawnienia do internetu. Jedyne uprawnienie: powiadomienia, do opcjonalnych przypomnień. Open source na licencji GPLv3.</p>

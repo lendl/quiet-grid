@@ -1,10 +1,10 @@
 <p>Quiet Grid ist eine ruhige Sammlung von Logikrätseln und Wortspielen: Sudoku, Nonogramm, Takuzu, Minesweeper, Star Battle, Wortsuche, 2048 und mehr. Keine Werbung, kein Konto, kein Internet. Alles bleibt auf deinem Gerät.</p>
 
 <p><b>JEDEN TAG EIN NEUES RÄTSEL</b><br>
-Wähle, welche Spiele dir jeden Tag ein neues Rätsel geben, in jeder Schwierigkeitsstufe. Teile dein Ergebnis, wenn du fertig bist, und erhalte auf Wunsch eine Erinnerung, falls du noch nicht gespielt hast.</p>
+Wähle, welche Spiele dir täglich ein neues Rätsel geben, in jeder Stufe. Teile dein Ergebnis und erhalte auf Wunsch eine Erinnerung.</p>
 
 <p><b>REISE</b><br>
-Arbeite dich durch Kapitel mit Rätseln, die langsam schwerer werden, und hol dir bis zu drei Sterne pro Station. In 12 Spielen.</p>
+Arbeite dich durch Kapitel mit Rätseln, die langsam schwerer werden, und hol dir bis zu drei Sterne pro Station. In 14 Spielen.</p>
 
 <p><b>FAIRE RÄTSEL</b></p>
 <ul>
@@ -12,13 +12,13 @@ Arbeite dich durch Kapitel mit Rätseln, die langsam schwerer werden, und hol di
 <li>Nicht weiter? Ein Hinweis zeigt dir den nächsten Schritt.</li>
 <li>Challenger-Modus: Löse so viele Rätsel wie möglich, bevor die Zeit abläuft.</li>
 <li>Stelle Mixe aus deinen Lieblingsspielen und Schwierigkeitsstufen zusammen und spiele sie nacheinander.</li>
-<li>Verfolge Siege, Streaks und Punkte für jedes Spiel und jede Stufe, mit einem vollständigen Verlauf aller gespielten Rätsel.</li>
+<li>Verfolge Siege, Streaks und Punkte für jedes Spiel und jede Stufe, mit Verlauf aller Rätsel.</li>
 </ul>
 
 <p><b>LOGIKRÄTSEL</b></p>
 <ul>
 <li><b>Sudoku</b> — Jede Ziffer 1–9 einmal pro Zeile, Spalte und 3×3-Block.</li>
-<li><b>Killer Sudoku</b> — Keine vorgegebenen Ziffern: Die Summen in den gestrichelten Käfigen zeigen, was wohin gehört.</li>
+<li><b>Killer Sudoku</b> — Keine Startziffern: Die Summen in den Käfigen zeigen, was wohin gehört.</li>
 <li><b>Mini Sudoku</b> — Schnelle 4×4- und 6×6-Sudokus für eine kurze Pause.</li>
 <li><b>Takuzu (Binairo)</b> — Fülle das Raster mit Nullen und Einsen, nie drei in Folge, keine gleichen Zeilen.</li>
 <li><b>Nonogramm (Hanjie)</b> — Decke mit den Zahlenhinweisen an jeder Zeile und Spalte ein verborgenes Bild auf.</li>
@@ -27,6 +27,7 @@ Arbeite dich durch Kapitel mit Rätseln, die langsam schwerer werden, und hol di
 <li><b>Animal Doku</b> — Ein Tier pro Zeile, Spalte und farbiger Region, die sich nie berühren, auch nicht diagonal.</li>
 <li><b>Verbinden</b> — Verbinde jedes Punktepaar und fülle das Gitter.</li>
 <li><b>Stromkreis</b> — Drehe die Kacheln, bis jeder Draht Strom führt.</li>
+<li><b>Hashi</b> — Verbinde die Inseln zu einem Netz.</li>
 </ul>
 
 <p><b>WORTSPIELE</b></p>
@@ -46,6 +47,7 @@ Arbeite dich durch Kapitel mit Rätseln, die langsam schwerer werden, und hol di
 <li><b>Block Fill</b> — Ziehe Teile aufs Feld und räume volle Reihen und Spalten. Mit Endlos-Modus.</li>
 <li><b>Pfeilflucht</b> — Tippe einen Pfeil an. Er fliegt nur raus, wenn nichts im Weg ist.</li>
 <li><b>Blockflucht</b> — Schiebe die Blöcke beiseite und befreie den korallenroten Block.</li>
+<li><b>Paare finden</b> — Decke immer zwei Karten auf und finde jedes Paar.</li>
 </ul>
 
 <p><b>GANZ NACH DEINEM GESCHMACK</b><br>

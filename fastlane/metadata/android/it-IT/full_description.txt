@@ -1,24 +1,24 @@
-<p>Quiet Grid è una raccolta rilassante di puzzle di logica e giochi di parole: Sudoku, Nonogram, Takuzu, Campo minato, Battaglia di stelle, Cerca parole, 2048 e altro ancora. Niente pubblicità, niente account, niente internet. Tutto resta sul tuo dispositivo.</p>
+<p>Quiet Grid è una raccolta rilassante di puzzle di logica e giochi di parole: Sudoku, Nonogram, Takuzu, Campo minato, Battaglia di stelle, Cerca parole, 2048 e altro. Niente pubblicità, niente account, niente internet. Tutto resta sul tuo dispositivo.</p>
 
 <p><b>UN NUOVO PUZZLE OGNI GIORNO</b><br>
-Scegli quali giochi ti danno un nuovo puzzle ogni giorno, in ogni difficoltà. Condividi il risultato quando hai finito e ricevi un promemoria facoltativo se non hai ancora giocato.</p>
+Scegli quali giochi ti danno un nuovo puzzle ogni giorno, in ogni difficoltà. Condividi il risultato e ricevi un promemoria facoltativo.</p>
 
 <p><b>VIAGGIO</b><br>
-Attraversa capitoli di puzzle sempre più difficili e guadagna fino a tre stelle a ogni tappa. In 12 giochi.</p>
+Attraversa capitoli di puzzle sempre più difficili e guadagna fino a tre stelle a ogni tappa. In 14 giochi.</p>
 
 <p><b>PUZZLE LEALI</b></p>
 <ul>
 <li>Quattro livelli, da Facile a Esperto, classificati in base alla logica che ogni puzzle richiede, non a quante caselle sono vuote.</li>
 <li>Serve un aiuto? Un suggerimento ti mostra il passo successivo.</li>
 <li>Modalità Challenger: risolvi più puzzle che puoi prima che scada il tempo.</li>
-<li>Crea Mix con i tuoi giochi e le tue difficoltà preferite e giocali uno dopo l'altro.</li>
-<li>Tieni traccia di vittorie, serie e punteggi per ogni gioco e difficoltà, con la cronologia completa di ogni puzzle giocato.</li>
+<li>Crea Mix con i tuoi giochi e difficoltà preferiti e giocali uno dopo l'altro.</li>
+<li>Tieni traccia di vittorie, serie e punteggi per ogni gioco e difficoltà, con la cronologia completa.</li>
 </ul>
 
 <p><b>PUZZLE DI LOGICA</b></p>
 <ul>
 <li><b>Sudoku</b> — Ogni cifra da 1 a 9, una volta per riga, colonna e riquadro 3×3.</li>
-<li><b>Killer Sudoku</b> — Nessuna cifra iniziale: le somme di ogni gabbia tratteggiata ti dicono cosa va dove.</li>
+<li><b>Killer Sudoku</b> — Nessuna cifra iniziale: le somme delle gabbie ti dicono cosa va dove.</li>
 <li><b>Mini Sudoku</b> — Sudoku veloci 4×4 e 6×6 per una breve pausa.</li>
 <li><b>Takuzu (Binairo)</b> — Riempi la griglia con 0 e 1, mai tre di fila né righe identiche.</li>
 <li><b>Nonogram (Hanjie)</b> — Svela un'immagine nascosta con gli indizi numerici di ogni riga e colonna.</li>
@@ -27,6 +27,7 @@ Attraversa capitoli di puzzle sempre più difficili e guadagna fino a tre stelle
 <li><b>Animal Doku</b> — Un animale per riga, colonna e regione colorata, mai a contatto, nemmeno in diagonale.</li>
 <li><b>Collegamenti</b> — Collega ogni coppia di punti e riempi la griglia.</li>
 <li><b>Circuito</b> — Ruota le tessere finché ogni filo è sotto tensione.</li>
+<li><b>Hashi</b> — Collega le isole in un'unica rete.</li>
 </ul>
 
 <p><b>GIOCHI DI PAROLE</b></p>
@@ -34,7 +35,7 @@ Attraversa capitoli di puzzle sempre più difficili e guadagna fino a tre stelle
 <li><b>Cerca parole</b> — Trova le parole nascoste in griglie a tema.</li>
 <li><b>Indovina la parola</b> — Indovina la parola nascosta in sei tentativi.</li>
 <li><b>Indovina con i numeri</b> — Indovina la parola in dieci tentativi, aiutato da due numeri.</li>
-<li><b>Svuota il tema</b> — Componi parole di un solo tema finché ogni lettera è stata usata.</li>
+<li><b>Svuota il tema</b> — Componi parole di un solo tema finché usi tutte le lettere.</li>
 <li><b>Scambio di parole</b> — Scambia le tessere finché ogni riga forma una parola.</li>
 </ul>
 
@@ -44,8 +45,9 @@ Attraversa capitoli di puzzle sempre più difficili e guadagna fino a tre stelle
 <li><b>Memoria di sequenze</b> — Guarda le caselle illuminarsi, poi ripeti la sequenza che si allunga.</li>
 <li><b>2048</b> — Fai scorrere e unisci le tessere fino a raggiungere 2048.</li>
 <li><b>Block Fill</b> — Trascina i pezzi sulla griglia e libera righe e colonne complete. Con modalità infinita.</li>
-<li><b>Fuga delle frecce</b> — Tocca una freccia per farla uscire dalla griglia. Esce solo se niente le sbarra la strada.</li>
+<li><b>Fuga delle frecce</b> — Tocca una freccia: esce dalla griglia solo se niente le sbarra la strada.</li>
 <li><b>Fuga dei blocchi</b> — Sposta i blocchi e libera il blocco corallo.</li>
+<li><b>Trova le coppie</b> — Gira due carte alla volta e trova tutte le coppie.</li>
 </ul>
 
 <p><b>A MODO TUO</b><br>

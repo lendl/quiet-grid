@@ -1,4 +1,10 @@
-Version 1.16.0
+Version 1.17.0
 
-- Les mixes sont plus simples à créer : touche les icônes des jeux pour les ajouter, puis choisis les puzzles de chaque jeu.
+- Nouveaux jeux : Hashi et Trouve les paires, chacun avec son Voyage.
+- Nonogramme : nouvel écran de jeu avec progression des indices, glisser sur les lignes, annuler et zoom, et de nouveaux puzzles.
+- Circuit : grilles plus grandes.
+- Démineur Infini devient difficile plus vite.
+- Réponses plus propres dans Devine le Mot, dans toutes les langues.
+- Nouvelles icônes de jeux.
+- Choisis la langue de l'app directement dans ses Paramètres.
 - Corrections et améliorations de stabilité

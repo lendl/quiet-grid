@@ -7,6 +7,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.quietgrid.app.appViewModel
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
+import com.quietgrid.app.core.journey.JourneyRequest
 import com.quietgrid.app.ui.components.CollectPuzzleResult
 import com.quietgrid.app.ui.components.PuzzleBoardContainer
 import com.quietgrid.app.ui.components.rememberHapticController
@@ -27,6 +28,8 @@ fun HashiPlayScreen(
     resume: Boolean,
     onBack: () -> Unit,
     onFinished: (HashiResult) -> Unit,
+    journey: JourneyRequest? = null,
+    onRestarted: () -> Unit = {},
 ) {
     val viewModel = appViewModel { graph ->
         HashiPlayViewModel(
@@ -34,13 +37,17 @@ fun HashiPlayScreen(
             graph.sessionRepository,
             graph.statsRepository,
             graph.playHistoryRepository,
+            graph.journeyProgressRepository,
+            graph.badgeRepository,
             graph.appForeground,
             graph.motionSettings,
             difficulty,
             resume,
+            journey,
         )
     }
     CollectPuzzleResult(viewModel.result, onFinished)
+    CollectPuzzleResult(viewModel.restarts) { onRestarted() }
     val finishing by viewModel.finishing.collectAsStateWithLifecycle()
 
     val session = viewModel.session
@@ -56,6 +63,8 @@ fun HashiPlayScreen(
         timer = PlayTimer.Elapsed(viewModel.elapsedSeconds.toInt()),
         onBack = onBack,
         onEndPuzzle = { viewModel.endPuzzle() },
+        onRestartPuzzle = if (journey != null) viewModel::restartPuzzle else null,
+        restarting = viewModel.restarting,
         finishing = finishing,
         foldRows = session?.puzzle?.rows,
         foldCols = session?.puzzle?.cols,
