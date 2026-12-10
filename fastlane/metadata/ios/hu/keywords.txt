@@ -1,0 +1,1 @@
+sudoku,nonogram,aknakereső,szókereső,takuzu,binairo,killer,agytorna,logika,2048,japán rejtvény

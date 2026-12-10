@@ -1,0 +1,1 @@
+sudoku,nonogram,malovaná křížovka,hledání min,osmisměrka,takuzu,binairo,killer,logika,2048,hanjie

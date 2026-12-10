@@ -1,0 +1,49 @@
+A Quiet Grid logikai fejtörők és szójátékok nyugodt gyűjteménye: Sudoku, Nonogram, Takuzu, Minesweeper, Star Battle, Word Search, 2048 és sok más. Nincs reklám, nincs fiók, nincs internet. Minden az eszközödön marad.
+
+MINDEN NAP ÚJ FEJTÖRŐ
+Válaszd ki, mely játékok adjanak neked minden nap új fejtörőt. Oszd meg az eredményedet, és kérhetsz emlékeztetőt is arra az esetre, ha még nem játszottál.
+
+JOURNEY
+Haladj végig a fejezeteken, ahol a fejtörők fokozatosan nehezednek, és szerezz akár három csillagot minden állomáson. 14 játékban.
+
+KORREKT FEJTÖRŐK
+• Négy szint a könnyűtől a szakértőig, a megoldáshoz szükséges logika alapján besorolva, nem az üres mezők száma szerint.
+• Elakadtál? Egy tipp megmutatja a következő lépést.
+• Challenger mód: oldj meg minél több fejtörőt, mielőtt lejár az idő.
+• Mixek: játszd a kedvenc játékaidat és nehézségi szintjeidet egymás után.
+• Győzelmek, sorozatok és pontszámok minden játékhoz, teljes előzményekkel.
+
+LOGIKAI FEJTÖRŐK
+• Sudoku — a klasszikus 9×9-es rács.
+• Killer Sudoku — nincsenek kezdő számjegyek, csak a ketrecek összegei.
+• Mini Sudoku — gyors 4×4-es és 6×6-os rácsok.
+• Takuzu (Binairo) — töltsd ki a rácsot nullákkal és egyesekkel.
+• Nonogram (japán rejtvény) — fedd fel a rejtett képet a sorok és oszlopok számaiból.
+• Minesweeper (Aknakereső) — a klasszikus táblákon soha nem kell találgatni. Endless móddal.
+• Star Battle — csillagok minden sorban, oszlopban és területen, amelyek sosem érintkeznek.
+• Animal Doku — egy állat minden sorban, oszlopban és színes területen.
+• Links — kösd össze az összes pontpárt, és töltsd ki a rácsot.
+• Circuit — forgasd a lapkákat, amíg minden vezetékben áram nem folyik.
+• Hashi — köss össze hidakkal minden szigetet egyetlen hálózattá.
+
+SZÓJÁTÉKOK
+• Word Search (szókereső) — keress elrejtett szavakat tematikus rácsokban.
+• Word Guess — találd ki a rejtett szót hat próbálkozásból.
+• Guess by Numbers — két szám mutatja, mennyire közel jár minden tipp.
+• Theme Clear — rakj ki szavakat egy témából, amíg minden betű el nem fogy.
+• Word Swap — cserélgesd a betűket, amíg minden sor egy szót nem ad ki.
+
+MEMÓRIA, SZÁMOK ÉS BLOKKOK
+• Chimp Test — koppints a számokra sorrendben, mielőtt eltűnnek.
+• Sequence Memory — ismételd meg a növekvő sorozatot.
+• 2048 — csúsztasd és egyesítsd a lapkákat, amíg el nem éred a 2048-at.
+• Block Fill — helyezd le az elemeket, és tüntesd el a teli sorokat. Endless móddal.
+• Arrow Escape — küldj le minden nyilat a tábláról.
+• Block Escape — told félre a blokkokat, és szabadítsd ki a korallszínű blokkot.
+• Matching Pairs — fordíts fel egyszerre két kártyát, és találd meg az összes párt.
+
+A TE STÍLUSOD
+Hét színtéma, köztük a Pencil, egy szürkeárnyalatos téma, amely színtévesztőknek is jól használható. Kedvenc játékok és játékonkénti beállítások. Az alkalmazás angolul, németül, franciául, spanyolul, olaszul, hollandul, lengyelül és portugálul érhető el, a szójátékok pedig ugyanezeken a nyelveken.
+
+NYUGODT, PRIVÁT ÉS NYÍLT FORRÁSKÓDÚ
+Időnyomás csak akkor van, ha te magad indítod el a Challenger módot. Nincs reklám, nincs követés, nincs fiók, és az alkalmazás soha nem csatlakozik az internethez. Csak értesítések küldésére kér engedélyt, az opcionális napi emlékeztetőkhöz. Nyílt forráskódú, GPLv3 licenc alatt.

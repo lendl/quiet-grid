@@ -1,0 +1,57 @@
+<p>Quiet Grid er en rolig samling af logikspil og ordspil: Sudoku, Nonogram, Takuzu, Minesweeper, Star Battle, Word Search, 2048 og mere. Ingen reklamer, ingen konto, intet internet. Alt bliver på din enhed.</p>
+
+<p><b>EN NY OPGAVE HVER DAG</b><br>
+Vælg hvilke spil der giver dig en ny opgave hver dag. Del dit resultat, og få en valgfri påmindelse, hvis du ikke har spillet endnu.</p>
+
+<p><b>JOURNEY</b><br>
+Arbejd dig gennem kapitler med opgaver, der langsomt bliver sværere, og optjen op til tre stjerner ved hvert stop. I 14 spil.</p>
+
+<p><b>RETFÆRDIGE OPGAVER</b></p>
+<ul>
+<li>Fire niveauer fra let til ekspert, bedømt efter den logik hver opgave kræver, ikke efter hvor mange felter der er tomme.</li>
+<li>Kørt fast? Et hint viser dig næste skridt.</li>
+<li>Challenger-tilstand: løs så mange opgaver som muligt, før tiden løber ud.</li>
+<li>Mixes: spil dine yndlingsspil og sværhedsgrader i træk.</li>
+<li>Sejre, stimer og point for hvert spil, med fuld historik.</li>
+</ul>
+
+<p><b>LOGIKSPIL</b></p>
+<ul>
+<li><b>Sudoku</b> — det klassiske 9×9-gitter.</li>
+<li><b>Killer Sudoku</b> — ingen startcifre, kun summerne i hvert bur.</li>
+<li><b>Mini Sudoku</b> — hurtige gitre i 4×4 og 6×6.</li>
+<li><b>Takuzu (Binairo)</b> — udfyld gitteret med nuller og ettaller.</li>
+<li><b>Nonogram (Hanjie)</b> — afslør et skjult billede ud fra tallene ved hver række og kolonne.</li>
+<li><b>Minesweeper (Minestryger)</b> — klassiske brætter kræver aldrig gæt. Med Endless-tilstand.</li>
+<li><b>Star Battle</b> — stjerner i hver række, kolonne og region, som aldrig rører hinanden.</li>
+<li><b>Animal Doku</b> — ét dyr per række, kolonne og farvet region.</li>
+<li><b>Links</b> — forbind hvert par prikker, og fyld gitteret.</li>
+<li><b>Circuit</b> — drej brikkerne, til hver ledning har strøm.</li>
+<li><b>Hashi</b> — byg broer mellem øerne til ét netværk.</li>
+</ul>
+
+<p><b>ORDSPIL</b></p>
+<ul>
+<li><b>Word Search</b> — find skjulte ord i gitre med temaer.</li>
+<li><b>Word Guess</b> — gæt det skjulte ord på seks forsøg.</li>
+<li><b>Guess by Numbers</b> — to tal viser, hvor tæt hvert gæt er på.</li>
+<li><b>Theme Clear</b> — stav ord fra ét tema, til hvert bogstav er brugt.</li>
+<li><b>Word Swap</b> — byt rundt på bogstaverne, til hver linje danner et ord.</li>
+</ul>
+
+<p><b>HUKOMMELSE, TAL OG BLOKKE</b></p>
+<ul>
+<li><b>Chimp Test</b> — tryk på tallene i rækkefølge, før de forsvinder.</li>
+<li><b>Sequence Memory</b> — gentag den voksende sekvens.</li>
+<li><b>2048</b> — skub og sammenlæg brikker for at nå 2048.</li>
+<li><b>Block Fill</b> — placer brikker, og ryd fulde linjer. Med Endless-tilstand.</li>
+<li><b>Arrow Escape</b> — send hver pil ud af brættet.</li>
+<li><b>Block Escape</b> — skub blokkene til side, og sæt den koralfarvede blok fri.</li>
+<li><b>Matching Pairs</b> — vend to kort ad gangen, og find alle par.</li>
+</ul>
+
+<p><b>GØR DET TIL DIT EGET</b><br>
+Syv farvetemaer, bl.a. Pencil, et gråtonetema, der fungerer godt for farveblinde. Yndlingsspil, indstillinger per spil og en widget til startskærmen. Appen findes på engelsk, tysk, fransk, spansk, italiensk, nederlandsk, polsk og portugisisk, og ordspillene findes på de samme sprog.</p>
+
+<p><b>ROLIGT, PRIVAT OG OPEN SOURCE</b><br>
+Der er kun tidspres, når du selv starter Challenger-tilstand. Ingen reklamer, ingen sporing, ingen konto og ingen internettilladelse. Den eneste tilladelse, appen beder om, er notifikationer til valgfrie daglige påmindelser. Open source under GPLv3.</p>

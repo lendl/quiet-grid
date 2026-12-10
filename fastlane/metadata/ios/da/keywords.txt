@@ -1,0 +1,1 @@
+sudoku,nonogram,minestryger,takuzu,binairo,killer,star battle,hjernetræning,logik,2048,ordspil

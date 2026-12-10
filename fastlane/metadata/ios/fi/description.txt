@@ -1,0 +1,49 @@
+Quiet Grid on rauhallinen kokoelma logiikkapulmia ja sanapelejä: Sudoku, Nonogram, Takuzu, Minesweeper, Star Battle, Word Search, 2048 ja paljon muuta. Ei mainoksia, ei tiliä, ei internetiä. Kaikki pysyy laitteellasi.
+
+UUSI PULMA JOKA PÄIVÄ
+Valitse, mitkä pelit antavat sinulle uuden pulman joka päivä. Jaa tuloksesi ja saa halutessasi muistutus, jos et ole vielä pelannut.
+
+JOURNEY
+Etene lukujen läpi pulmissa, jotka vaikeutuvat vähitellen, ja ansaitse jopa kolme tähteä jokaisella pysäkillä. 14 pelissä.
+
+REILUJA PULMIA
+• Neljä tasoa helposta asiantuntijaan, luokiteltu sen mukaan, mitä päättelyä pulma vaatii, ei tyhjien ruutujen määrän mukaan.
+• Jumissa? Vihje näyttää seuraavan askeleen.
+• Challenger-tila: ratkaise niin monta pulmaa kuin ehdit, ennen kuin aika loppuu.
+• Mixit: pelaa suosikkipelejäsi ja -vaikeustasojasi peräkkäin.
+• Voitot, putket ja pisteet jokaisesta pelistä sekä koko pelihistoria.
+
+LOGIIKKAPULMAT
+• Sudoku — klassinen 9×9-ruudukko.
+• Killer Sudoku — ei valmiita numeroita, vain häkkien summat.
+• Mini Sudoku — nopeat 4×4- ja 6×6-ruudukot.
+• Takuzu (Binairo) — täytä ruudukko nollilla ja ykkösillä.
+• Nonogram (Hanjie) — paljasta piilotettu kuva rivien ja sarakkeiden numerovihjeistä.
+• Minesweeper (Miinaharava) — klassiset laudat eivät koskaan vaadi arvaamista. Mukana Endless-tila.
+• Star Battle — aseta tähdet jokaiseen riviin, sarakkeeseen ja alueeseen niin, etteivät ne kosketa toisiaan.
+• Animal Doku — yksi eläin jokaiseen riviin, sarakkeeseen ja värilliseen alueeseen.
+• Links — yhdistä jokainen pistepari ja täytä ruudukko.
+• Circuit — käännä laattoja, kunnes jokaisessa johdossa kulkee virta.
+• Hashi — rakenna saarten välille siltoja, kunnes ne muodostavat yhden verkoston.
+
+SANAPELIT
+• Word Search — etsi piilotettuja sanoja teemoitetuista ruudukoista.
+• Word Guess — arvaa piilotettu sana kuudella yrityksellä.
+• Guess by Numbers — kaksi numeroa kertoo, kuinka lähellä kukin arvaus on.
+• Theme Clear — muodosta sanoja yhdestä teemasta, kunnes jokainen kirjain on käytetty.
+• Word Swap — vaihda kirjainten paikkoja, kunnes jokainen rivi muodostaa sanan.
+
+MUISTI, NUMEROT JA PALIKAT
+• Chimp Test — napauta numerot järjestyksessä, ennen kuin ne katoavat.
+• Sequence Memory — toista kasvava sarja.
+• 2048 — liu'uta ja yhdistä laattoja, kunnes saat 2048.
+• Block Fill — aseta palat laudalle ja tyhjennä täydet rivit. Mukana Endless-tila.
+• Arrow Escape — lähetä jokainen nuoli pois laudalta.
+• Block Escape — siirrä palikat sivuun ja vapauta korallinvärinen palikka.
+• Matching Pairs — käännä kaksi korttia kerrallaan ja löydä kaikki parit.
+
+TEE SIITÄ OMASI
+Seitsemän väriteemaa, mukaan lukien Pencil, harmaasävyteema, joka sopii hyvin värisokeille. Suosikkipelit ja pelikohtaiset asetukset. Sovellus on saatavilla englanniksi, saksaksi, ranskaksi, espanjaksi, italiaksi, hollanniksi, puolaksi ja portugaliksi, ja sanapelit toimivat samoilla kielillä.
+
+RAUHALLINEN, YKSITYINEN JA AVOINTA LÄHDEKOODIA
+Aikapainetta on vain, kun itse aloitat Challenger-tilan. Ei mainoksia, ei seurantaa, ei tiliä, eikä sovellus koskaan muodosta yhteyttä verkkoon. Se pyytää vain lupaa lähettää ilmoituksia valinnaisia päivittäisiä muistutuksia varten. Avointa lähdekoodia GPLv3-lisenssillä.

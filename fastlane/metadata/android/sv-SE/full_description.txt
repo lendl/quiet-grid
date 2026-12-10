@@ -1,0 +1,57 @@
+<p>Quiet Grid är en lugn samling logikpussel och ordspel: Sudoku, Nonogram, Takuzu, Minesweeper, Star Battle, Word Search, 2048 och mer. Ingen reklam, inget konto, inget internet. Allt stannar på din enhet.</p>
+
+<p><b>ETT NYTT PUSSEL VARJE DAG</b><br>
+Välj vilka spel som ger dig ett nytt pussel varje dag. Dela ditt resultat och få en valfri påminnelse om du inte har spelat än.</p>
+
+<p><b>JOURNEY</b><br>
+Ta dig igenom kapitel med pussel som sakta blir svårare, och samla upp till tre stjärnor vid varje stopp. I 14 spel.</p>
+
+<p><b>PUSSEL SOM ÄR RÄTTVISA</b></p>
+<ul>
+<li>Fyra nivåer från lätt till expert, graderade efter den logik varje pussel kräver, inte efter hur många rutor som är tomma.</li>
+<li>Fastnat? En ledtråd visar nästa steg.</li>
+<li>Challenger-läge: lös så många pussel du kan innan tiden tar slut.</li>
+<li>Mixar: spela dina favoritspel och svårighetsgrader i följd.</li>
+<li>Vinster, sviter och poäng för varje spel, med full historik.</li>
+</ul>
+
+<p><b>LOGIKPUSSEL</b></p>
+<ul>
+<li><b>Sudoku</b> — det klassiska 9×9-rutnätet.</li>
+<li><b>Killer Sudoku</b> — inga startsiffror, bara summorna i varje bur.</li>
+<li><b>Mini Sudoku</b> — snabba rutnät i 4×4 och 6×6.</li>
+<li><b>Takuzu (Binairo)</b> — fyll rutnätet med nollor och ettor.</li>
+<li><b>Nonogram (Hanjie)</b> — avslöja en dold bild med hjälp av siffrorna vid varje rad och kolumn.</li>
+<li><b>Minesweeper (Minröjning)</b> — klassiska brädor kräver aldrig gissningar. Med Endless-läge.</li>
+<li><b>Star Battle</b> — stjärnor i varje rad, kolumn och region, som aldrig rör varandra.</li>
+<li><b>Animal Doku</b> — ett djur per rad, kolumn och färgad region.</li>
+<li><b>Links</b> — förbind varje par av prickar och fyll rutnätet.</li>
+<li><b>Circuit</b> — vrid brickorna tills varje ledning är strömförande.</li>
+<li><b>Hashi</b> — bygg broar mellan öarna till ett enda nätverk.</li>
+</ul>
+
+<p><b>ORDSPEL</b></p>
+<ul>
+<li><b>Word Search</b> — hitta dolda ord i rutnät med teman.</li>
+<li><b>Word Guess</b> — gissa det dolda ordet på sex försök.</li>
+<li><b>Guess by Numbers</b> — två siffror visar hur nära varje gissning är.</li>
+<li><b>Theme Clear</b> — stava ord från ett tema tills varje bokstav är använd.</li>
+<li><b>Word Swap</b> — byt plats på bokstäver tills varje rad bildar ett ord.</li>
+</ul>
+
+<p><b>MINNE, SIFFROR OCH BLOCK</b></p>
+<ul>
+<li><b>Chimp Test</b> — tryck på siffrorna i ordning innan de försvinner.</li>
+<li><b>Sequence Memory</b> — upprepa den växande sekvensen.</li>
+<li><b>2048</b> — skjut och slå ihop brickor för att nå 2048.</li>
+<li><b>Block Fill</b> — placera bitar och rensa fulla rader. Med Endless-läge.</li>
+<li><b>Arrow Escape</b> — skicka ut varje pil från brädet.</li>
+<li><b>Block Escape</b> — skjut undan blocken och befria det korallfärgade blocket.</li>
+<li><b>Matching Pairs</b> — vänd två kort åt gången och hitta alla par.</li>
+</ul>
+
+<p><b>GÖR DET TILL DITT</b><br>
+Sju färgteman, bland annat Pencil, ett gråskaletema som fungerar bra för färgblinda. Favoritspel, inställningar per spel och en widget för hemskärmen. Appen finns på engelska, tyska, franska, spanska, italienska, nederländska, polska och portugisiska, och ordpusslen finns på samma språk.</p>
+
+<p><b>LUGNT, PRIVAT OCH ÖPPEN KÄLLKOD</b><br>
+Tidspress finns bara när du själv startar Challenger-läget. Ingen reklam, ingen spårning, inget konto och ingen internetbehörighet. Den enda behörighet appen ber om är aviseringar, för valfria dagliga påminnelser. Öppen källkod under GPLv3.</p>

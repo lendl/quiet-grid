@@ -2,7 +2,7 @@ import re
 import sys
 from pathlib import Path
 
-LOCALES = ["en-US", "de-DE", "es-ES", "fr-FR", "it", "nl-NL", "pl", "pt-BR"]
+LOCALES = ["en-US", "de-DE", "es-ES", "fr-FR", "it", "nl-NL", "pl", "pt-BR", "sv", "da", "no", "fi", "cs", "hu"]
 
 STORE_NAME = "Quiet Grid: Logic Puzzles"
 

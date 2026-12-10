@@ -1,0 +1,57 @@
+<p>Quiet Grid je klidná sbírka logických hlavolamů a slovních her: Sudoku, Nonogram, Takuzu, Minesweeper, Star Battle, Word Search, 2048 a další. Žádné reklamy, žádný účet, žádný internet. Všechno zůstává ve vašem zařízení.</p>
+
+<p><b>NOVÝ HLAVOLAM KAŽDÝ DEN</b><br>
+Vyberte si, které hry vám každý den nabídnou nový hlavolam. Sdílejte svůj výsledek a zapněte si volitelnou připomínku pro dny, kdy jste ještě nehráli.</p>
+
+<p><b>JOURNEY</b><br>
+Projděte kapitolami hlavolamů, které jsou postupně těžší, a na každé zastávce získejte až tři hvězdy. Ve 14 hrách.</p>
+
+<p><b>FÉROVÉ HLAVOLAMY</b></p>
+<ul>
+<li>Čtyři úrovně od snadné po expertní, hodnocené podle logiky, kterou každý hlavolam vyžaduje, ne podle počtu prázdných polí.</li>
+<li>Zasekli jste se? Nápověda ukáže další krok.</li>
+<li>Režim Challenger: vyřešte co nejvíc hlavolamů, než vyprší čas.</li>
+<li>Mixy: hrajte své oblíbené hry a obtížnosti jednu po druhé.</li>
+<li>Výhry, série a skóre pro každou hru, s úplnou historií.</li>
+</ul>
+
+<p><b>LOGICKÉ HLAVOLAMY</b></p>
+<ul>
+<li><b>Sudoku</b> — klasická mřížka 9×9.</li>
+<li><b>Killer Sudoku</b> — žádné výchozí číslice, jen součty v každé kleci.</li>
+<li><b>Mini Sudoku</b> — rychlé mřížky 4×4 a 6×6.</li>
+<li><b>Takuzu (Binairo)</b> — vyplňte mřížku nulami a jedničkami.</li>
+<li><b>Nonogram (malovaná křížovka)</b> — odhalte skrytý obrázek podle čísel u řádků a sloupců.</li>
+<li><b>Minesweeper (Hledání min)</b> — klasické plochy nikdy nevyžadují hádání. Včetně režimu Endless.</li>
+<li><b>Star Battle</b> — hvězdy v každém řádku, sloupci a oblasti, které se nikdy nedotýkají.</li>
+<li><b>Animal Doku</b> — jedno zvíře v každém řádku, sloupci a barevné oblasti.</li>
+<li><b>Links</b> — spojte každou dvojici teček a vyplňte mřížku.</li>
+<li><b>Circuit</b> — otáčejte dílky, dokud nebudou všechny vodiče pod proudem.</li>
+<li><b>Hashi</b> — propojte ostrovy mosty do jedné sítě.</li>
+</ul>
+
+<p><b>SLOVNÍ HRY</b></p>
+<ul>
+<li><b>Word Search (osmisměrka)</b> — najděte skrytá slova v tematických mřížkách.</li>
+<li><b>Word Guess</b> — uhodněte skryté slovo na šest pokusů.</li>
+<li><b>Guess by Numbers</b> — dvě čísla ukazují, jak blízko je každý tip.</li>
+<li><b>Theme Clear</b> — skládejte slova z jednoho tématu, dokud nepoužijete všechna písmena.</li>
+<li><b>Word Swap</b> — prohazujte písmena, dokud každý řádek netvoří slovo.</li>
+</ul>
+
+<p><b>PAMĚŤ, ČÍSLA A BLOKY</b></p>
+<ul>
+<li><b>Chimp Test</b> — klepejte na čísla popořadě, než zmizí.</li>
+<li><b>Sequence Memory</b> — zopakujte rostoucí sekvenci.</li>
+<li><b>2048</b> — posouvejte a slučujte dlaždice až k 2048.</li>
+<li><b>Block Fill</b> — pokládejte dílky a mažte plné řady. Včetně režimu Endless.</li>
+<li><b>Arrow Escape</b> — pošlete každou šipku pryč z plochy.</li>
+<li><b>Block Escape</b> — odsuňte bloky stranou a vysvoboďte korálový blok.</li>
+<li><b>Matching Pairs</b> — otáčejte dvě karty najednou a najděte všechny dvojice.</li>
+</ul>
+
+<p><b>PODLE VÁS</b><br>
+Sedm barevných motivů včetně Pencil, šedého motivu, který dobře poslouží barvoslepým hráčům. Oblíbené hry, nastavení pro každou hru a widget na domovskou obrazovku. Aplikace je v angličtině, němčině, francouzštině, španělštině, italštině, nizozemštině, polštině a portugalštině a slovní hry jsou ve stejných jazycích.</p>
+
+<p><b>KLIDNÉ, SOUKROMÉ A OPEN SOURCE</b><br>
+Časový tlak přijde jen tehdy, když sami spustíte režim Challenger. Žádné reklamy, žádné sledování, žádný účet a žádné oprávnění k internetu. Jediné oprávnění, o které aplikace žádá, jsou oznámení pro volitelné denní připomínky. Open source pod licencí GPLv3.</p>

@@ -1,0 +1,1 @@
+sudoku,nonogram,minesveiper,takuzu,binairo,killer,star battle,hjernetrim,logikk,2048,ordspill,hanjie

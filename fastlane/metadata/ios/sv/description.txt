@@ -1,0 +1,49 @@
+Quiet Grid är en lugn samling logikpussel och ordspel: Sudoku, Nonogram, Takuzu, Minesweeper, Star Battle, Word Search, 2048 och mer. Ingen reklam, inget konto, inget internet. Allt stannar på din enhet.
+
+ETT NYTT PUSSEL VARJE DAG
+Välj vilka spel som ger dig ett nytt pussel varje dag. Dela ditt resultat och få en valfri påminnelse om du inte har spelat än.
+
+JOURNEY
+Ta dig igenom kapitel med pussel som sakta blir svårare, och samla upp till tre stjärnor vid varje stopp. I 14 spel.
+
+PUSSEL SOM ÄR RÄTTVISA
+• Fyra nivåer från lätt till expert, graderade efter den logik varje pussel kräver, inte efter hur många rutor som är tomma.
+• Fastnat? En ledtråd visar nästa steg.
+• Challenger-läge: lös så många pussel du kan innan tiden tar slut.
+• Mixar: spela dina favoritspel och svårighetsgrader i följd.
+• Vinster, sviter och poäng för varje spel, med full historik.
+
+LOGIKPUSSEL
+• Sudoku — det klassiska 9×9-rutnätet.
+• Killer Sudoku — inga startsiffror, bara summorna i varje bur.
+• Mini Sudoku — snabba rutnät i 4×4 och 6×6.
+• Takuzu (Binairo) — fyll rutnätet med nollor och ettor.
+• Nonogram (Hanjie) — avslöja en dold bild med hjälp av siffrorna vid varje rad och kolumn.
+• Minesweeper (Minröjning) — klassiska brädor kräver aldrig gissningar. Med Endless-läge.
+• Star Battle — stjärnor i varje rad, kolumn och region, som aldrig rör varandra.
+• Animal Doku — ett djur per rad, kolumn och färgad region.
+• Links — förbind varje par av prickar och fyll rutnätet.
+• Circuit — vrid brickorna tills varje ledning är strömförande.
+• Hashi — bygg broar mellan öarna till ett enda nätverk.
+
+ORDSPEL
+• Word Search — hitta dolda ord i rutnät med teman.
+• Word Guess — gissa det dolda ordet på sex försök.
+• Guess by Numbers — två siffror visar hur nära varje gissning är.
+• Theme Clear — stava ord från ett tema tills varje bokstav är använd.
+• Word Swap — byt plats på bokstäver tills varje rad bildar ett ord.
+
+MINNE, SIFFROR OCH BLOCK
+• Chimp Test — tryck på siffrorna i ordning innan de försvinner.
+• Sequence Memory — upprepa den växande sekvensen.
+• 2048 — skjut och slå ihop brickor för att nå 2048.
+• Block Fill — placera bitar och rensa fulla rader. Med Endless-läge.
+• Arrow Escape — skicka ut varje pil från brädet.
+• Block Escape — skjut undan blocken och befria det korallfärgade blocket.
+• Matching Pairs — vänd två kort åt gången och hitta alla par.
+
+GÖR DET TILL DITT
+Sju färgteman, bland annat Pencil, ett gråskaletema som fungerar bra för färgblinda. Favoritspel och inställningar per spel. Appen finns på engelska, tyska, franska, spanska, italienska, nederländska, polska och portugisiska, och ordpusslen finns på samma språk.
+
+LUGNT, PRIVAT OCH ÖPPEN KÄLLKOD
+Tidspress finns bara när du själv startar Challenger-läget. Ingen reklam, ingen spårning, inget konto, och appen går aldrig ut på nätet. Den ber bara om att få skicka aviseringar, för valfria dagliga påminnelser. Öppen källkod under GPLv3.

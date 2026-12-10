@@ -1,0 +1,49 @@
+Quiet Grid je klidná sbírka logických hlavolamů a slovních her: Sudoku, Nonogram, Takuzu, Minesweeper, Star Battle, Word Search, 2048 a další. Žádné reklamy, žádný účet, žádný internet. Všechno zůstává ve vašem zařízení.
+
+NOVÝ HLAVOLAM KAŽDÝ DEN
+Vyberte si, které hry vám každý den nabídnou nový hlavolam. Sdílejte svůj výsledek a zapněte si volitelnou připomínku pro dny, kdy jste ještě nehráli.
+
+JOURNEY
+Projděte kapitolami hlavolamů, které jsou postupně těžší, a na každé zastávce získejte až tři hvězdy. Ve 14 hrách.
+
+FÉROVÉ HLAVOLAMY
+• Čtyři úrovně od snadné po expertní, hodnocené podle logiky, kterou každý hlavolam vyžaduje, ne podle počtu prázdných polí.
+• Zasekli jste se? Nápověda ukáže další krok.
+• Režim Challenger: vyřešte co nejvíc hlavolamů, než vyprší čas.
+• Mixy: hrajte své oblíbené hry a obtížnosti jednu po druhé.
+• Výhry, série a skóre pro každou hru, s úplnou historií.
+
+LOGICKÉ HLAVOLAMY
+• Sudoku — klasická mřížka 9×9.
+• Killer Sudoku — žádné výchozí číslice, jen součty v každé kleci.
+• Mini Sudoku — rychlé mřížky 4×4 a 6×6.
+• Takuzu (Binairo) — vyplňte mřížku nulami a jedničkami.
+• Nonogram (malovaná křížovka) — odhalte skrytý obrázek podle čísel u řádků a sloupců.
+• Minesweeper (Hledání min) — klasické plochy nikdy nevyžadují hádání. Včetně režimu Endless.
+• Star Battle — hvězdy v každém řádku, sloupci a oblasti, které se nikdy nedotýkají.
+• Animal Doku — jedno zvíře v každém řádku, sloupci a barevné oblasti.
+• Links — spojte každou dvojici teček a vyplňte mřížku.
+• Circuit — otáčejte dílky, dokud nebudou všechny vodiče pod proudem.
+• Hashi — propojte ostrovy mosty do jedné sítě.
+
+SLOVNÍ HRY
+• Word Search (osmisměrka) — najděte skrytá slova v tematických mřížkách.
+• Word Guess — uhodněte skryté slovo na šest pokusů.
+• Guess by Numbers — dvě čísla ukazují, jak blízko je každý tip.
+• Theme Clear — skládejte slova z jednoho tématu, dokud nepoužijete všechna písmena.
+• Word Swap — prohazujte písmena, dokud každý řádek netvoří slovo.
+
+PAMĚŤ, ČÍSLA A BLOKY
+• Chimp Test — klepejte na čísla popořadě, než zmizí.
+• Sequence Memory — zopakujte rostoucí sekvenci.
+• 2048 — posouvejte a slučujte dlaždice až k 2048.
+• Block Fill — pokládejte dílky a mažte plné řady. Včetně režimu Endless.
+• Arrow Escape — pošlete každou šipku pryč z plochy.
+• Block Escape — odsuňte bloky stranou a vysvoboďte korálový blok.
+• Matching Pairs — otáčejte dvě karty najednou a najděte všechny dvojice.
+
+PODLE VÁS
+Sedm barevných motivů včetně Pencil, šedého motivu, který dobře poslouží barvoslepým hráčům. Oblíbené hry a nastavení pro každou hru. Aplikace je v angličtině, němčině, francouzštině, španělštině, italštině, nizozemštině, polštině a portugalštině a slovní hry jsou ve stejných jazycích.
+
+KLIDNÉ, SOUKROMÉ A OPEN SOURCE
+Časový tlak přijde jen tehdy, když sami spustíte režim Challenger. Žádné reklamy, žádné sledování, žádný účet a aplikace se nikdy nepřipojuje k internetu. Žádá jen o povolení posílat oznámení pro volitelné denní připomínky. Open source pod licencí GPLv3.

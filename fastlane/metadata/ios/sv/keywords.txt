@@ -1,0 +1,1 @@
+sudoku,nonogram,minröjning,takuzu,binairo,killer,star battle,hjärngympa,logik,2048,ordspel,hanjie
