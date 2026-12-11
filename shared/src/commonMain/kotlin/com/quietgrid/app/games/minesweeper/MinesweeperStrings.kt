@@ -44,6 +44,7 @@ val MinesweeperQuickStart = QuickStartContent(
         QuickRule(Res.string.minesweeper_rule_2_title) { MinesweeperNumbersPicture() },
         QuickRule(Res.string.minesweeper_rule_3_title) { MinesweeperFlagPicture() },
     ),
+    tryIt = MinesweeperTryIt,
 )
 
 val MinesweeperEndlessQuickStart = QuickStartContent(
@@ -55,4 +56,5 @@ val MinesweeperEndlessQuickStart = QuickStartContent(
         Res.string.minesweeper_how_to_play_chord,
     ),
     hookRes = Res.string.minesweeper_endless_rules_hook,
+    tryIt = MinesweeperTryIt,
 )

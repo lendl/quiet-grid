@@ -38,4 +38,5 @@ val BlockFillQuickStart = QuickStartContent(
         QuickRule(Res.string.blockfill_rule_2_title) { BlockFillPlanAheadPicture() },
         QuickRule(Res.string.blockfill_rule_3_title) { BlockFillLinePicture(rows = 2, family = BlockFillShapeFamily.RECTANGLE, trailing = "×2") },
     ),
+    tryIt = BlockFillTryIt,
 )

@@ -46,4 +46,5 @@ val ThemeClearQuickStart = QuickStartContent(
         QuickRule(Res.string.themeclear_rule_2_title) { ThemeClearThemeWordPicture() },
         QuickRule(Res.string.themeclear_rule_3_title) { ThemeClearTakeBackPicture() },
     ),
+    tryIt = ThemeClearTryIt,
 )

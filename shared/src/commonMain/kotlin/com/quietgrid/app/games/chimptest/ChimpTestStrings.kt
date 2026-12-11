@@ -33,4 +33,5 @@ val ChimpTestQuickStart = QuickStartContent(
         QuickRule(Res.string.chimp_rule_2_title) { ChimpTapOrderPicture() },
         QuickRule(Res.string.chimp_rule_3_title) { ChimpVanishPicture() },
     ),
+    tryIt = ChimpTestTryIt,
 )

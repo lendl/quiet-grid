@@ -39,4 +39,5 @@ val AnimalDokuQuickStart = QuickStartContent(
         QuickRule(Res.string.animaldoku_rule_2_title) { PlacementRegionPicture(AnimalDokuQuickRuleMarker) },
         QuickRule(Res.string.animaldoku_rule_3_title) { PlacementNoTouchPicture(AnimalDokuQuickRuleMarker) },
     ),
+    tryIt = AnimalDokuTryIt,
 )

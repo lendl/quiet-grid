@@ -62,4 +62,5 @@ val CircuitQuickStart = QuickStartContent(
         QuickRule(Res.string.circuit_rule_2_title) { CircuitNoLooseEndsPicture() },
         QuickRule(Res.string.circuit_rule_3_title) { CircuitNoLoopsPicture() },
     ),
+    tryIt = CircuitTryIt,
 )

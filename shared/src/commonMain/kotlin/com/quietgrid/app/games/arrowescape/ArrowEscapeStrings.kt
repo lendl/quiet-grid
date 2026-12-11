@@ -39,4 +39,5 @@ val ArrowEscapeQuickStart = QuickStartContent(
         QuickRule(Res.string.arrowescape_rule_2_title) { ArrowEscapeClearWayPicture() },
         QuickRule(Res.string.arrowescape_rule_3_title) { ArrowEscapeLivesPicture() },
     ),
+    tryIt = ArrowEscapeTryIt,
 )

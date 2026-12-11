@@ -38,4 +38,5 @@ val BlockEscapeQuickStart = QuickStartContent(
         QuickRule(Res.string.blockescape_rule_2_title) { BlockEscapeNoPassingPicture() },
         QuickRule(Res.string.blockescape_rule_3_title) { BlockEscapeExitPicture() },
     ),
+    tryIt = BlockEscapeTryIt,
 )

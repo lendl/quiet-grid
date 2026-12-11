@@ -38,4 +38,5 @@ val LinksQuickStart = QuickStartContent(
         QuickRule(Res.string.links_rule_2_title) { LinksNoCrossingPicture() },
         QuickRule(Res.string.links_rule_3_title) { LinksFillEveryCellPicture() },
     ),
+    tryIt = LinksTryIt,
 )

@@ -44,4 +44,5 @@ val WordSearchQuickStart = QuickStartContent(
         QuickRule(Res.string.wordsearch_rule_2_title) { WordSearchLeftoverPicture() },
         QuickRule(Res.string.wordsearch_rule_3_title) { WordSearchReadingOrderPicture() },
     ),
+    tryIt = WordSearchTryIt,
 )

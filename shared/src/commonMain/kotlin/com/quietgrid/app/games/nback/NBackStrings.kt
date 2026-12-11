@@ -38,4 +38,5 @@ val NBackQuickStart = QuickStartContent(
         QuickRule(Res.string.nback_rule_2_title) { NBackStepsBackPicture() },
         QuickRule(Res.string.nback_rule_3_title) { NBackMatchPicture() },
     ),
+    tryIt = NBackTryIt,
 )

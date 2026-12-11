@@ -39,13 +39,15 @@ fun createTakuzuSession(puzzle: TakuzuPuzzleEntry): TakuzuSession = TakuzuSessio
 
 fun applyTakuzuPressCell(session: TakuzuSession, row: Int, col: Int): TakuzuSession? {
     if (session.isGiven[row][col] || session.finishedCells[row][col]) return null
+    return session.copy(board = takuzuBoardAfterPress(session.board, row, col))
+}
 
-    val prev = session.board[row][col]
+fun takuzuBoardAfterPress(board: TakuzuGrid, row: Int, col: Int): TakuzuGrid {
+    val prev = board[row][col]
     val next = if (prev == null) 0 else if (prev == 0) 1 else null
-    val board = session.board.mapIndexed { r, line ->
+    return board.mapIndexed { r, line ->
         if (r != row) line else line.mapIndexed { c, v -> if (c == col) next else v }
     }
-    return session.copy(board = board)
 }
 
 data class TakuzuValidationEffect(

@@ -171,13 +171,22 @@
     <!-- quick start bottom sheet (shown once per game, first picker visit) -->
     <string name="quick_start_title">How to Play</string>
     <string name="quick_start_examples_title">Examples</string>
+    <string name="quick_start_try_it_solved">Solved! That's all there is to it.</string>
 
     <string name="chimp_quickstart_goal">Click the numbers in the correct sequence.</string>
+    <string name="chimp_tryit_step_first">Remember where each number is, then tap 1.</string>
+    <string name="chimp_tryit_step_rest">The numbers are hidden now. Tap 2, then 3.</string>
+    <string name="chimp_tryit_wrong">Wrong order. Look again.</string>
     <string name="chimp_quickstart_bullet_1">One mistake and you're out.</string>
     <string name="chimp_quickstart_bullet_2">Speed is of the essence.</string>
     <string name="chimp_quickstart_hook">The quicker you are, the higher your score.</string>
 
     <string name="wordguess_quickstart_goal">Six tries to find the secret word.</string>
+    <string name="wordguess_tryit_target">crane</string>
+    <string name="wordguess_tryit_first">crate</string>
+    <string name="wordguess_tryit_step_fit">Green letters are in the right spot. Grey ones are not in the word. Type a word that fits and press Enter.</string>
+    <string name="wordguess_tryit_step_retry">Not yet. Yellow means the letter is in the word, in another spot. Try again.</string>
+    <string name="wordguess_tryit_lost">Out of rows. Here we go again.</string>
     <string name="wordguess_quickstart_bullet_1">Every entry must be a real word.</string>
     <string name="wordguess_quickstart_bullet_2">Tile color shows how close you got.</string>
     <string name="wordguess_quickstart_example_1_word">COLOR</string>
@@ -189,35 +198,54 @@
     <string name="wordguess_quickstart_hook">Fewer guesses and a faster solve mean a bigger score.</string>
 
     <string name="takuzu_quickstart_goal">Fill the grid with 0s and 1s.</string>
+    <string name="takuzu_tryit_step_pairs">Never three of the same side by side. Tap the cell to change it.</string>
+    <string name="takuzu_tryit_step_balance">Each row has as many 0s as 1s.</string>
     <string name="takuzu_quickstart_bullet_1">Each row and column has equal 0s and 1s.</string>
     <string name="takuzu_quickstart_bullet_2">No more than two of the same number in a row, adjacent.</string>
     <string name="takuzu_quickstart_bullet_3">No two rows or columns can be identical.</string>
     <string name="takuzu_quickstart_hook">Solve it clean and fast for the highest score.</string>
 
     <string name="nonogram_quickstart_goal">Fill cells to reveal the picture.</string>
+    <string name="nonogram_tryit_step_full">Each clue counts filled cells in a row. This row says 3, so fill all of it.</string>
+    <string name="nonogram_tryit_step_column">This column says 2: two filled cells together. Fill the one under the top.</string>
+    <string name="nonogram_tryit_step_gap">1 1 means two single cells with a gap between them.</string>
     <string name="nonogram_quickstart_bullet_1">Row/column numbers show groups of filled cells, in order.</string>
     <string name="nonogram_quickstart_bullet_2">Leave at least one gap between groups.</string>
     <string name="nonogram_quickstart_bullet_3">Mark cells you know are empty to track progress.</string>
     <string name="nonogram_quickstart_hook">The faster you solve it, the higher your score.</string>
 
     <string name="minesweeper_quickstart_goal">Clear the grid without hitting a mine.</string>
+    <string name="minesweeper_tryit_step_flag">This 1 touches only one hidden cell, so that's the mine. Long-press it to flag it.</string>
+    <string name="minesweeper_tryit_step_open">This 1 already has its mine, so the other cell is safe. Tap it.</string>
+    <string name="minesweeper_tryit_mine">That was the mine. Try again.</string>
     <string name="minesweeper_quickstart_bullet_1">Tap a cell to reveal it.</string>
     <string name="minesweeper_quickstart_bullet_2">Numbers show how many mines touch that cell.</string>
     <string name="minesweeper_quickstart_bullet_3">Flag cells you think hide a mine.</string>
     <string name="minesweeper_quickstart_hook">Clear it fast to keep your score high.</string>
 
     <string name="game2048_quickstart_goal">Swipe to merge matching tiles until you reach 2048.</string>
+    <string name="game2048_tryit_step_slide">Swipe to slide every tile. Two 2s join into a 4.</string>
+    <string name="game2048_tryit_step_join">Now join the two 4s to make 8.</string>
     <string name="game2048_quickstart_bullet_1">Swipe up, down, left, or right to slide every tile.</string>
     <string name="game2048_quickstart_bullet_2">Two tiles with the same number merge into one when they collide.</string>
     <string name="game2048_quickstart_bullet_3">A new tile appears after every swipe that moves the board.</string>
     <string name="game2048_quickstart_hook">Run out of moves and it is over, so plan ahead.</string>
 
     <string name="sudoku_quickstart_goal">Fill every cell 1-9.</string>
+    <string name="sudoku_tryit_step_row">Each row holds 1 to 4 once. Tap the missing number.</string>
+    <string name="sudoku_tryit_step_column">Each column too.</string>
+    <string name="sudoku_tryit_step_box">And each box.</string>
     <string name="sudoku_quickstart_bullet_1">Each row, column and box has every digit once.</string>
     <string name="sudoku_quickstart_bullet_2">No repeats in a row, column, or box.</string>
     <string name="sudoku_quickstart_hook">Stay accurate and fast for the highest score.</string>
 
     <string name="wordsearch_quickstart_goal">Find every hidden word in the grid.</string>
+    <string name="wordsearch_tryit_word_1">SUN</string>
+    <string name="wordsearch_tryit_hidden">SKY</string>
+    <string name="wordsearch_tryit_word_2">SEA</string>
+    <string name="wordsearch_tryit_step_first">Drag across the glowing letters to find a word.</string>
+    <string name="wordsearch_tryit_step_second">Nice. Now drag across the next word.</string>
+    <string name="wordsearch_tryit_step_hidden">The letters left over spell the hidden word. Tap them in reading order.</string>
     <string name="wordsearch_quickstart_bullet_1">Drag across letters to select a word.</string>
     <string name="wordsearch_quickstart_bullet_2">Words run in any direction, including backwards.</string>
     <string name="wordsearch_quickstart_bullet_3">Leftover letters, read left to right and top to bottom, spell the hidden word.</string>
@@ -226,30 +254,48 @@
     <string name="wordsearch_quickstart_hook">Find every word fast, then nail the hidden word for bonus points.</string>
 
     <string name="blockfill_quickstart_goal">Drop pieces to clear lines.</string>
+    <string name="blockfill_tryit_step_row">Drag the flat piece into the gap at the bottom. A full row clears.</string>
+    <string name="blockfill_tryit_step_column">Columns clear too. Drag the tall piece in to finish the right column.</string>
+    <string name="blockfill_tryit_miss">That fills no line. Drop it where it completes one.</string>
     <string name="blockfill_quickstart_bullet_1">Drag pieces from the tray onto the board.</string>
     <string name="blockfill_quickstart_bullet_2">Fill a full row or column to clear it and score.</string>
     <string name="blockfill_quickstart_bullet_3">Game ends when none of your pieces fit.</string>
     <string name="blockfill_quickstart_hook">Chain clears back-to-back for big bonus points.</string>
 
     <string name="animaldoku_quickstart_goal">Find where one animal hides in every row, column, and region.</string>
+    <string name="animaldoku_tryit_step_touch">Animals never share a row or column, and never touch. One cell in this row is left. Double-tap it.</string>
+    <string name="animaldoku_tryit_step_region">Each color region needs one animal too. Double-tap the last free cell.</string>
+    <string name="animaldoku_tryit_wrong">Not there. That cell breaks a rule.</string>
     <string name="animaldoku_quickstart_bullet_1">No two animals share a row, column, or region.</string>
     <string name="animaldoku_quickstart_bullet_2">No two animals can touch, even diagonally.</string>
     <string name="animaldoku_quickstart_bullet_3">Wrong guess costs a life — lose all 3 and the puzzle ends.</string>
     <string name="animaldoku_quickstart_hook">More lives left means more points.</string>
 
     <string name="arrowescape_quickstart_goal">Clear every arrow from the board.</string>
+    <string name="arrowescape_tryit_step_free">Arrows slide the way they point. Tap the glowing one: its way out is clear.</string>
+    <string name="arrowescape_tryit_step_next">Now the other arrow's way is clear too. Tap it.</string>
+    <string name="arrowescape_tryit_blocked">Blocked! Another arrow is in its way. Free that one first.</string>
     <string name="arrowescape_quickstart_bullet_1">Tap an arrow to pull it off in the direction it points.</string>
     <string name="arrowescape_quickstart_bullet_2">It only comes free once every cell in its path is clear.</string>
     <string name="arrowescape_quickstart_bullet_3">A blocked tap costs a life — lose all 3 and the run ends.</string>
     <string name="arrowescape_quickstart_hook">Clearing the board faster earns a higher score.</string>
 
     <string name="starbattle_quickstart_goal">Place exactly the right number of stars in every row, column, and region.</string>
+    <string name="starbattle_tryit_step_touch">Here each row, column and region gets 1 star, and stars never touch. Double-tap the outlined cell.</string>
+    <string name="starbattle_tryit_step_column">One column has no star yet. Double-tap the last free spot.</string>
+    <string name="starbattle_tryit_wrong">Not there. That cell breaks a rule.</string>
     <string name="starbattle_quickstart_bullet_1">Tap a cell to mark it, tap again to clear the mark.</string>
     <string name="starbattle_quickstart_bullet_2">Drag across cells to mark or clear several at once.</string>
     <string name="starbattle_quickstart_bullet_3">Double-tap to place a star — wrong guesses cost a life.</string>
     <string name="starbattle_quickstart_hook">No two stars may touch, not even diagonally.</string>
 
     <string name="guessbynumbers_quickstart_goal">Ten tries to find the secret word — no color clues, just two numbers.</string>
+    <string name="guessbynumbers_tryit_target">cat</string>
+    <string name="guessbynumbers_tryit_clue_1">car</string>
+    <string name="guessbynumbers_tryit_clue_2">cot</string>
+    <string name="guessbynumbers_tryit_step_read">Exact counts letters in the right spot. Both words have 2 exact. Which word shares them all? Type it.</string>
+    <string name="guessbynumbers_tryit_step_retry">Not yet. Compare the numbers and try again.</string>
+    <string name="guessbynumbers_tryit_lost">Out of rows. Here we go again.</string>
     <string name="guessbynumbers_quickstart_bullet_1">Every entry must be a real word.</string>
     <string name="guessbynumbers_quickstart_bullet_2">Matches counts shared letters. Exact counts letters in the right spot.</string>
     <string name="guessbynumbers_quickstart_example_1_word">WRONG</string>
@@ -257,6 +303,10 @@
     <string name="guessbynumbers_quickstart_hook">Fewer guesses and a faster solve mean a bigger score.</string>
 
     <string name="nback_quickstart_goal">Tap Match when the lit square repeats its position from N steps back.</string>
+    <string name="nback_tryit_step_watch">Watch where the square lights up.</string>
+    <string name="nback_tryit_step_moved">It moved, so this is no match. Don't tap.</string>
+    <string name="nback_tryit_step_match">Same spot as the one before. Tap Match!</string>
+    <string name="nback_tryit_wrong">Only tap when it lights the same spot as the one before.</string>
     <string name="nback_quickstart_bullet_1">A square lights up in the grid every interval.</string>
     <string name="nback_quickstart_bullet_2">Tap Match only when it is in the same spot it was N turns ago.</string>
     <string name="nback_quickstart_bullet_3">The puzzle runs a fixed number of turns, then shows your accuracy.</string>
@@ -1186,6 +1236,11 @@
     <string name="themeclear_difficulty_desc_hard">Bigger grid, words that block each other</string>
     <string name="themeclear_difficulty_desc_expert">Large grid where most tempting words lead nowhere</string>
     <string name="themeclear_quickstart_goal">Use every letter in the grid to spell words from the theme.</string>
+    <string name="themeclear_tryit_word_1">OWL</string>
+    <string name="themeclear_tryit_word_2">CAT</string>
+    <string name="themeclear_tryit_step_first">The theme is animals. Tap the glowing letters to spell one.</string>
+    <string name="themeclear_tryit_step_last">The word clears and the rest drop down. Spell the last animal.</string>
+    <string name="themeclear_tryit_miss">Those letters spell no animal. Follow the glow.</string>
     <string name="themeclear_quickstart_bullet_1">Tap letters in any order to spell a word. They don't need to touch.</string>
     <string name="themeclear_quickstart_bullet_2">Theme words are accepted automatically. The letters above fall down.</string>
     <string name="themeclear_quickstart_bullet_3">Tap × on a found word to put its letters back.</string>
@@ -1777,6 +1832,9 @@
     <string name="whodidit_difficulty_desc_hard">Adds a motive for every suspect</string>
     <string name="whodidit_difficulty_desc_expert">Five suspects, motives, and one statement is a lie</string>
     <string name="whodidit_quickstart_goal">Use the clues to fill in the grid until every suspect is matched up. A complete grid cracks the case.</string>
+    <string name="whodidit_tryit_step_x">Read the clue. Tap the faded square once to mark X: not a match.</string>
+    <string name="whodidit_tryit_step_circle">Each row has one match, so the other square is it. Tap it twice for a circle.</string>
+    <string name="whodidit_tryit_step_last">Each column has one match too. Circle the last one.</string>
     <string name="whodidit_quickstart_bullet_1">Tap a cell to cross it out, tap again to mark a match.</string>
     <string name="whodidit_quickstart_bullet_2">A match crosses out the rest of its row and column.</string>
     <string name="whodidit_quickstart_bullet_3">Read the clues carefully, each one narrows the case.</string>
@@ -1807,6 +1865,9 @@
     <string name="sequencememory_difficulty_desc_hard">6 pads and faster still. Repeat up to 14 steps.</string>
     <string name="sequencememory_difficulty_desc_expert">9 pads at full speed. Repeat up to 16 steps.</string>
     <string name="sequencememory_quickstart_goal">Watch the pads light up, then tap them back in the same order.</string>
+    <string name="sequencememory_tryit_step_watch">Watch the pads light up.</string>
+    <string name="sequencememory_tryit_step_repeat">Now tap them in the same order.</string>
+    <string name="sequencememory_tryit_wrong">Not that one. Watch again.</string>
     <string name="sequencememory_quickstart_bullet_1">Each round adds one more step to the end of the sequence.</string>
     <string name="sequencememory_quickstart_bullet_2">One wrong pad and the puzzle is lost.</string>
     <string name="sequencememory_quickstart_bullet_3">Repeat the full sequence length to solve the puzzle.</string>
@@ -1843,6 +1904,8 @@
     <string name="hashi_difficulty_desc_hard">A bigger map with a few moves to think through</string>
     <string name="hashi_difficulty_desc_expert">A large map full of deep what-if chains</string>
     <string name="hashi_quickstart_goal">Connect every island with bridges so each one has exactly its number.</string>
+    <string name="hashi_tryit_step_single">Each number says how many bridges touch that island. Swipe from the 1 to the 3 to build one.</string>
+    <string name="hashi_tryit_step_double">Two islands can share two bridges. Swipe from the 3 to the 2 twice.</string>
     <string name="hashi_quickstart_bullet_1">Tap an island, then tap a neighbour to add a bridge.</string>
     <string name="hashi_quickstart_bullet_2">Tap the neighbour again for a double bridge, a third time to clear it.</string>
     <string name="hashi_quickstart_bullet_3">Bridges run straight and can't cross each other.</string>
@@ -1868,6 +1931,8 @@
     <string name="circuit_difficulty_desc_hard">Wires wrap around the edges, so there's no border to lean on</string>
     <string name="circuit_difficulty_desc_expert">A large wrapping grid full of what-if chains</string>
     <string name="circuit_quickstart_goal">Turn the tiles so every wire joins into one network.</string>
+    <string name="circuit_tryit_step_join">Tap the glowing tile to turn it until it joins the lit wire.</string>
+    <string name="circuit_tryit_step_last">Now turn the last tile so no wire end is left loose.</string>
     <string name="circuit_quickstart_bullet_1">Tap a tile to turn it a quarter clockwise.</string>
     <string name="circuit_quickstart_bullet_2">Press and hold a tile to lock it in place.</string>
     <string name="circuit_quickstart_bullet_3">Wires light up once they reach the power tile.</string>
@@ -1903,6 +1968,8 @@
     <string name="killersudoku_difficulty_desc_hard">Sums that only work across several rows or columns.</string>
     <string name="killersudoku_difficulty_desc_expert">Big cages, no free digits and long chains of sum logic.</string>
     <string name="killersudoku_quickstart_goal">Fill every cell 1-9. There are no starting digits.</string>
+    <string name="killersudoku_tryit_step_cage">The small number is the total of its cage. Tap the number that's missing.</string>
+    <string name="killersudoku_tryit_step_again">Numbers never repeat in a cage, row, column or box. One more.</string>
     <string name="killersudoku_quickstart_bullet_1">Each row, column and box has every digit once.</string>
     <string name="killersudoku_quickstart_bullet_2">The digits in each dashed cage add up to its small number, with no repeats.</string>
     <string name="killersudoku_quickstart_hook">Every row, column and box adds up to 45. Use it.</string>
@@ -1945,6 +2012,8 @@
     <string name="links_difficulty_desc_hard">A 9 x 9 grid where you test routes to rule them out</string>
     <string name="links_difficulty_desc_expert">An 11 x 11 grid that needs long chains of reasoning</string>
     <string name="links_quickstart_goal">Connect each pair of matching dots with a pipe and fill every cell.</string>
+    <string name="links_tryit_step_connect">Drag from one A to the other A.</string>
+    <string name="links_tryit_step_fill">Now link the two B dots. Every cell must be filled, so take the long way.</string>
     <string name="links_quickstart_bullet_1">Drag from a dot to draw a pipe to its twin.</string>
     <string name="links_quickstart_bullet_2">Drag back over a pipe to shorten it, or drag through another pipe to cut it.</string>
     <string name="links_quickstart_bullet_3">Each time you switch to a different color counts as a move.</string>
@@ -2225,6 +2294,8 @@
     <string name="blockescape_difficulty_desc_hard">Needs 18 to 26 moves and some backing up</string>
     <string name="blockescape_difficulty_desc_expert">30 moves or more, with long chains of blocks to clear</string>
     <string name="blockescape_quickstart_goal">Slide the other blocks out of the way and move the coral block out through the exit.</string>
+    <string name="blockescape_tryit_step_clear">The tall block is in the way. Drag it up to the faded spot.</string>
+    <string name="blockescape_tryit_step_exit">The way is clear. Drag the coral block to the exit on the right.</string>
     <string name="blockescape_quickstart_bullet_1">Drag a block to slide it. Flat blocks move left and right, tall blocks move up and down.</string>
     <string name="blockescape_quickstart_bullet_2">Blocks can't jump, turn or pass through each other.</string>
     <string name="blockescape_quickstart_bullet_3">Each slide counts as one move, however far it goes.</string>
@@ -2250,6 +2321,10 @@
     <string name="wordswap_difficulty_desc_hard">5 by 5 and 6 by 6 grids, solved in 16 to 20 swaps</string>
     <string name="wordswap_difficulty_desc_expert">6 by 6 grids that take 21 swaps or more</string>
     <string name="wordswap_quickstart_goal">Swap the letter tiles until every word in the list sits in its place on the grid.</string>
+    <string name="wordswap_tryit_word_1">CAT</string>
+    <string name="wordswap_tryit_word_2">DOG</string>
+    <string name="wordswap_tryit_step_first">Tap one glowing tile, then the other, to swap them.</string>
+    <string name="wordswap_tryit_step_last">That word is done. One more swap fixes the other.</string>
     <string name="wordswap_quickstart_bullet_1">Tap a tile, then tap another tile to swap them.</string>
     <string name="wordswap_quickstart_bullet_2">Every line of three or more tiles across or down is a word from the list. Some grids also hide words on a diagonal.</string>
     <string name="wordswap_quickstart_bullet_3">A finished word lights up. Try to solve the puzzle in the fewest swaps.</string>
@@ -2289,6 +2364,9 @@
     <string name="matchingpairs_difficulty_desc_hard">Pattern cards, each with a near twin. 12 or 15 pairs.</string>
     <string name="matchingpairs_difficulty_desc_expert">One-colour dot patterns, one dot apart. 15 or 18 pairs.</string>
     <string name="matchingpairs_quickstart_goal">Flip two cards at a time and find every pair.</string>
+    <string name="matchingpairs_tryit_step_find">Tap two cards to turn them over. Find the two that match.</string>
+    <string name="matchingpairs_tryit_step_last">A pair! Now find the other one.</string>
+    <string name="matchingpairs_tryit_wrong">Not a pair. Remember them and try again.</string>
     <string name="matchingpairs_quickstart_bullet_1">Two cards with the same face stay open.</string>
     <string name="matchingpairs_quickstart_bullet_2">Cards that don't match turn back over.</string>
     <string name="matchingpairs_quickstart_bullet_3">Missing a pair you had already seen counts as a mistake.</string>

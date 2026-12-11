@@ -58,4 +58,5 @@ val WordGuessQuickStart = QuickStartContent(
         QuickRule(Res.string.wordguess_quickrule_present) { WordGuessQuickRulePicture("LIT", 1, LetterState.PRESENT) },
         QuickRule(Res.string.wordguess_quickrule_absent) { WordGuessQuickRulePicture("BRO", 0, LetterState.ABSENT) },
     ),
+    tryIt = WordGuessTryIt,
 )

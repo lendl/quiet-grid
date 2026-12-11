@@ -38,4 +38,5 @@ val HashiQuickStart = QuickStartContent(
         QuickRule(Res.string.hashi_rule_2_title) { HashiStraightLinesPicture() },
         QuickRule(Res.string.hashi_rule_3_title) { HashiNoCrossingsPicture() },
     ),
+    tryIt = HashiTryIt,
 )

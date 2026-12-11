@@ -33,4 +33,5 @@ val SudokuQuickStart = QuickStartContent(
         QuickRule(Res.string.sudoku_quickrule_column) { SudokuColumnRulePicture(first = 6, middle = 1) },
         QuickRule(Res.string.sudoku_quickrule_box) { SudokuBoxRulePicture(boxRows = 3, boxCols = 3, digit = 5) },
     ),
+    tryIt = SudokuTryIt,
 )

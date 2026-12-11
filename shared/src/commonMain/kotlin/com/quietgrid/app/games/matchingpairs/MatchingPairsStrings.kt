@@ -38,4 +38,5 @@ val MatchingPairsQuickStart = QuickStartContent(
         QuickRule(Res.string.matchingpairs_rule_2_title) { MatchingPairsMatchPicture() },
         QuickRule(Res.string.matchingpairs_rule_3_title) { MatchingPairsRememberPicture() },
     ),
+    tryIt = MatchingPairsTryIt,
 )

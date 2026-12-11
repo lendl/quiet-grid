@@ -4,6 +4,7 @@ import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.games.sudoku.SudokuBoxRulePicture
 import com.quietgrid.app.games.sudoku.SudokuColumnRulePicture
 import com.quietgrid.app.games.sudoku.SudokuRowRulePicture
+import com.quietgrid.app.games.sudoku.SudokuTryIt
 import com.quietgrid.app.ui.components.QuickRule
 import com.quietgrid.app.ui.components.QuickStartContent
 import com.quietgrid.shared.resources.Res
@@ -36,4 +37,5 @@ val MiniSudokuQuickStart = QuickStartContent(
         QuickRule(Res.string.sudoku_quickrule_column) { SudokuColumnRulePicture(first = 3, middle = 1) },
         QuickRule(Res.string.sudoku_quickrule_box) { SudokuBoxRulePicture(boxRows = 2, boxCols = 3, digit = 5) },
     ),
+    tryIt = SudokuTryIt,
 )

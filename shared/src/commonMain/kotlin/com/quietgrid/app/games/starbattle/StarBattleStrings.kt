@@ -42,6 +42,7 @@ val StarBattleQuickStart = QuickStartContent(
         QuickRule(Res.string.starbattle_rule_3_title) { PlacementRegionPicture(StarBattleQuickRuleMarker) },
         QuickRule(Res.string.starbattle_rule_4_title) { PlacementNoTouchPicture(StarBattleQuickRuleMarker) },
     ),
+    tryIt = StarBattleTryIt,
 )
 
 private val StarBattleQuickRuleMarker: PlacementMarker = { modifier -> StarBattleStarIcon(modifier) }

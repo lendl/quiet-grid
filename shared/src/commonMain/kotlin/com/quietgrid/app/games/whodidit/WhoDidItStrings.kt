@@ -49,4 +49,5 @@ val WhoDidItQuickStart = QuickStartContent(
         QuickRule(Res.string.whodidit_rule_2_title) { WhoDidItCluesPicture() },
         QuickRule(Res.string.whodidit_rule_4_title) { WhoDidItCulpritPicture() },
     ),
+    tryIt = WhoDidItTryIt,
 )

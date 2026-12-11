@@ -38,7 +38,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.pointerInput
@@ -51,6 +53,7 @@ import com.quietgrid.app.ui.theme.LocalIsPencilTheme
 import kotlin.math.floor
 
 private const val DOUBLE_TAP_WINDOW_MS = 300L
+private val TARGET_STROKE_WIDTH = 3.dp
 
 private fun offsetToCell(offset: Offset, cellSizePx: Float, size: Int): Pair<Int, Int>? {
     val col = floor(offset.x / cellSizePx).toInt()
@@ -67,9 +70,11 @@ fun StarBattleGrid(
     onCellTap: (Int, Int) -> Unit,
     onCellDrag: (markAll: Boolean, visited: List<Pair<Int, Int>>) -> Unit,
     onCellDoubleTap: (Int, Int) -> Unit,
+    targetCell: Pair<Int, Int>? = null,
 ) {
     val isPencilTheme = LocalIsPencilTheme.current
     val regionColors = rememberAnimalDokuRegionColors(regions)
+    val targetColor = MaterialTheme.colorScheme.tertiary
 
     BoxWithConstraints(contentAlignment = Alignment.Center) {
         val cellSize = min(maxWidth / size, maxHeight / size)
@@ -150,6 +155,15 @@ fun StarBattleGrid(
                                 }
                             }
                         }
+                    }
+                    targetCell?.let { (row, col) ->
+                        val inset = TARGET_STROKE_WIDTH.toPx() / 2
+                        drawRect(
+                            color = targetColor,
+                            topLeft = Offset(cellSizePx * col + inset, cellSizePx * row + inset),
+                            size = Size(cellSizePx - inset * 2, cellSizePx - inset * 2),
+                            style = Stroke(width = TARGET_STROKE_WIDTH.toPx()),
+                        )
                     }
                 },
         ) {

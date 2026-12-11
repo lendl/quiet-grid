@@ -65,6 +65,7 @@ val GuessByNumbersQuickStart = QuickStartContent(
         QuickRule(Res.string.guessbynumbers_rule_2_title) { GuessByNumbersNumberChip(stringResource(Res.string.guessbynumbers_exact_label), 2) },
         QuickRule(Res.string.guessbynumbers_rule_3_title) { GuessByNumbersTenGuessesPicture() },
     ),
+    tryIt = GuessByNumbersTryIt,
 )
 
 @Composable

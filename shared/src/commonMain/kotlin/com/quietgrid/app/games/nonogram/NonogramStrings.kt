@@ -38,4 +38,5 @@ val NonogramQuickStart = QuickStartContent(
         QuickRule(Res.string.nonogram_rule_2_title) { NonogramCluePicture(clue = "4", cells = ".###.") },
         QuickRule(Res.string.nonogram_rule_3_title) { NonogramCluePicture(clue = "2", cells = "##xxx") },
     ),
+    tryIt = NonogramTryIt,
 )

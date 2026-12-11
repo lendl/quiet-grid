@@ -38,4 +38,5 @@ val WordSwapQuickStart = QuickStartContent(
         QuickRule(Res.string.wordswap_rule_2_title) { WordSwapCrossingPicture() },
         QuickRule(Res.string.wordswap_rule_3_title) { WordSwapFewestPicture() },
     ),
+    tryIt = WordSwapTryIt,
 )

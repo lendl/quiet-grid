@@ -40,6 +40,7 @@ val Game2048QuickStart = QuickStartContent(
         QuickRule(Res.string.game2048_rule_2_title) { Game2048MergePicture() },
         QuickRule(Res.string.game2048_rule_3_title) { Game2048OneMergePicture() },
     ),
+    tryIt = Game2048TryIt,
 )
 
 val Game2048EndlessQuickStart = Game2048QuickStart.copy(

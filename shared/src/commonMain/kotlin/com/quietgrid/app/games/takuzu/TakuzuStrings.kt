@@ -38,4 +38,5 @@ val TakuzuQuickStart = QuickStartContent(
         QuickRule(Res.string.takuzu_rule_2_title) { TakuzuEqualHalvesPicture() },
         QuickRule(Res.string.takuzu_rule_3_title) { TakuzuUniqueLinesPicture() },
     ),
+    tryIt = TakuzuTryIt,
 )

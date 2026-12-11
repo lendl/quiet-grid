@@ -33,4 +33,5 @@ val KillerSudokuQuickStart = QuickStartContent(
         QuickRule(Res.string.killersudoku_rule_2_title) { KillerCageSumPicture() },
         QuickRule(Res.string.killersudoku_rule_3_title) { KillerCageRepeatPicture() },
     ),
+    tryIt = KillerSudokuTryIt,
 )

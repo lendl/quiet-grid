@@ -38,4 +38,5 @@ val SequenceMemoryQuickStart = QuickStartContent(
         QuickRule(Res.string.sequencememory_rule_2_title) { SequenceRepeatPicture() },
         QuickRule(Res.string.sequencememory_rule_3_title) { SequenceGrowPicture() },
     ),
+    tryIt = SequenceMemoryTryIt,
 )
