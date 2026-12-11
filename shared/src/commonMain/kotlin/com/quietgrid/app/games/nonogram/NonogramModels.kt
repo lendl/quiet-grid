@@ -21,6 +21,7 @@ data class NonogramSession(
     val board: NonogramGrid,
     val solution: List<List<Boolean>>,
     val hintsUsed: Int = 0,
+    val inputMode: NonogramInputMode = NonogramInputMode.FILL,
 )
 
 @Serializable
@@ -28,6 +29,7 @@ data class NonogramPersistedSession(
     val entry: NonogramPuzzleEntry,
     val board: List<Int?>,
     val hintsUsed: Int = 0,
+    val inputMode: NonogramInputMode = NonogramInputMode.FILL,
 )
 
 enum class NonogramInputMode { FILL, CROSS }

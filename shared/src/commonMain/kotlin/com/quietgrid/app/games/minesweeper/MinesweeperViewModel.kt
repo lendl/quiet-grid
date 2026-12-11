@@ -51,7 +51,7 @@ private class MinesweeperPuzzleAdapter(
         val persisted = runCatching { json.decodeFromString<MinesweeperPersistedSession>(payload) }.getOrNull()
             ?: return null
         if (persisted.board.status != MinesweeperStatus.PLAYING) return null
-        return MinesweeperSession(puzzle = persisted.puzzle, board = persisted.board, hintsUsed = persisted.hintsUsed)
+        return MinesweeperSession(puzzle = persisted.puzzle, board = persisted.board, hintsUsed = persisted.hintsUsed, inputMode = persisted.inputMode)
     }
 
     override fun difficultyOf(session: MinesweeperSession): Difficulty = Difficulty.fromKey(session.puzzle.difficulty)
@@ -60,7 +60,9 @@ private class MinesweeperPuzzleAdapter(
         minesweeperHasMeaningfulProgress(session)
 
     override fun encode(session: MinesweeperSession): String =
-        json.encodeToString(MinesweeperPersistedSession(puzzle = session.puzzle, board = session.board, hintsUsed = session.hintsUsed))
+        json.encodeToString(
+            MinesweeperPersistedSession(puzzle = session.puzzle, board = session.board, hintsUsed = session.hintsUsed, inputMode = session.inputMode),
+        )
 
     override fun badgeFacts(session: MinesweeperSession): BadgeFacts =
         BadgeFacts(hintsUsed = session.hintsUsed, allMinesFlagged = minesweeperAllMinesFlagged(session.board))
@@ -112,8 +114,7 @@ class MinesweeperPlayViewModel(
         private set
     var isComputingHint by mutableStateOf(false)
         private set
-    var inputMode by mutableStateOf(MinesweeperInputMode.REVEAL)
-        private set
+    val inputMode: MinesweeperInputMode get() = session?.inputMode ?: MinesweeperInputMode.REVEAL
 
     var hintDispatcher: CoroutineDispatcher = Dispatchers.Default
     private var hintJob: Job? = null
@@ -132,7 +133,9 @@ class MinesweeperPlayViewModel(
     }
 
     fun selectInputMode(mode: MinesweeperInputMode) {
-        inputMode = mode
+        val current = session ?: return
+        if (current.inputMode == mode) return
+        controller.updateSession(current.copy(inputMode = mode))
     }
 
     fun onCellPress(row: Int, col: Int, longPress: Boolean) {
@@ -150,7 +153,8 @@ class MinesweeperPlayViewModel(
         }
         generationJob = viewModelScope.launch {
             val nextBoard = withContext(generationDispatcher) { revealMinesweeperCell(current.board, current.puzzle, row, col) }
-            if (!controller.isFinalized && session == current) commitBoard(current, nextBoard)
+            val latest = session
+            if (!controller.isFinalized && latest?.board == current.board) commitBoard(latest, nextBoard)
         }
     }
 
@@ -177,9 +181,10 @@ class MinesweeperPlayViewModel(
         hintJob = viewModelScope.launch {
             val hint = withContext(hintDispatcher) { getMinesweeperNextMoveHint(current.board) }
             isComputingHint = false
-            if (!controller.isFinalized && session == current) {
+            val latest = session
+            if (!controller.isFinalized && latest?.board == current.board) {
                 nextMoveHint = hint
-                if (hint != null) controller.updateSession(minesweeperRecordHint(current))
+                if (hint != null) controller.updateSession(minesweeperRecordHint(latest))
             }
         }
     }

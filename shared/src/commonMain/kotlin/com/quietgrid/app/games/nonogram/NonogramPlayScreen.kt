@@ -118,7 +118,7 @@ fun NonogramPlayScreen(
             NonogramModeDock(
                 sizeClass = sizeClass,
                 mode = viewModel.inputMode,
-                onModeChange = { viewModel.inputMode = it },
+                onModeChange = viewModel::selectInputMode,
                 canUndo = viewModel.canUndo,
                 onUndo = { haptics.tapFeedback(); viewModel.onUndo() },
             )

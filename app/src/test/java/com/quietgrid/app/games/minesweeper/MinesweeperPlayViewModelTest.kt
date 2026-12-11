@@ -29,7 +29,7 @@ class MinesweeperPlayViewModelTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    private fun resumedOnSingleMineBoard(): MinesweeperPlayViewModel {
+    private fun singleMineBoardStore(): FakeSessionStore {
         val cells = List(3) { r ->
             List(3) { c ->
                 MinesweeperCell(isMine = r == 0 && c == 0, adjacentMines = if (r <= 1 && c <= 1 && !(r == 0 && c == 0)) 1 else 0)
@@ -37,7 +37,7 @@ class MinesweeperPlayViewModelTest {
         }
         val board = MinesweeperBoard(rows = 3, cols = 3, mines = 1, generated = true, cells = cells, status = MinesweeperStatus.PLAYING)
         val puzzle = MinesweeperPuzzle(difficulty = Difficulty.EASY.key, profileId = "test", rows = 3, cols = 3, mines = 1)
-        val store = FakeSessionStore().apply {
+        return FakeSessionStore().apply {
             preload(
                 ActiveSessionEnvelope(
                     gameId = GameId.MINESWEEPER.key,
@@ -46,7 +46,19 @@ class MinesweeperPlayViewModelTest {
                 ),
             )
         }
-        return MinesweeperPlayViewModel(store, FakeStatsStore(), FakeHistoryStore(), FakeBadgeStore(), AppForeground { false }, MotionSettings { false }, Difficulty.EASY, resume = true)
+    }
+
+    private fun resumedOnSingleMineBoard(store: FakeSessionStore = singleMineBoardStore()): MinesweeperPlayViewModel =
+        MinesweeperPlayViewModel(store, FakeStatsStore(), FakeHistoryStore(), FakeBadgeStore(), AppForeground { false }, MotionSettings { false }, Difficulty.EASY, resume = true)
+
+    @Test
+    fun `flag mode picked mid-puzzle is still picked after resuming`() {
+        val store = singleMineBoardStore()
+        resumedOnSingleMineBoard(store).selectInputMode(MinesweeperInputMode.FLAG)
+
+        val resumed = resumedOnSingleMineBoard(store)
+
+        assertEquals(MinesweeperInputMode.FLAG, resumed.inputMode)
     }
 
     @Test

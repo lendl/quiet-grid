@@ -42,6 +42,43 @@ class NonogramPlayViewModelTest {
     private fun newViewModel(sessionStore: FakeSessionStore = FakeSessionStore(), statsStore: FakeStatsStore = FakeStatsStore()) =
         NonogramPlayViewModel(mockk<BundledFiles>(relaxed = true), sessionStore, statsStore, FakeHistoryStore(), FakeJourneyStore(), FakeBadgeStore(), AppForeground { false }, MotionSettings { false }, Difficulty.EASY, resume = false, journey = null, puzzles = puzzles)
 
+    private val twoLineEntry = NonogramPuzzleEntry(
+        id = "two-line-nonogram",
+        difficulty = Difficulty.EASY.key,
+        rows = 2,
+        cols = 3,
+        solution = listOf(listOf(true, true, false), listOf(true, false, false)),
+    )
+
+    private fun twoLineViewModel(sessionStore: FakeSessionStore, resume: Boolean) = NonogramPlayViewModel(
+        mockk<BundledFiles>(relaxed = true), sessionStore, FakeStatsStore(), FakeHistoryStore(), FakeJourneyStore(), FakeBadgeStore(),
+        AppForeground { false }, MotionSettings { false }, Difficulty.EASY, resume = resume, journey = null,
+        puzzles = FakeNonogramPuzzles(random = listOf(twoLineEntry)),
+    )
+
+    @Test
+    fun `cross mode picked mid-puzzle is still picked after resuming`() {
+        val store = FakeSessionStore()
+        val first = twoLineViewModel(store, resume = false)
+        first.onCellTap(0, 0)
+        first.selectInputMode(NonogramInputMode.CROSS)
+
+        val resumed = twoLineViewModel(store, resume = true)
+
+        assertEquals(NonogramInputMode.CROSS, resumed.inputMode)
+    }
+
+    @Test
+    fun `undo keeps the picked input mode`() {
+        val viewModel = twoLineViewModel(FakeSessionStore(), resume = false)
+        viewModel.onCellTap(0, 0)
+        viewModel.selectInputMode(NonogramInputMode.CROSS)
+
+        viewModel.onUndo()
+
+        assertEquals(NonogramInputMode.CROSS, viewModel.inputMode)
+    }
+
     @Test
     fun `starting fresh loads the mocked puzzle with an empty board`() {
         val viewModel = newViewModel()

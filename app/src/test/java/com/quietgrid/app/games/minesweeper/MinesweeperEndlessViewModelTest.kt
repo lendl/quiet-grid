@@ -248,6 +248,17 @@ class MinesweeperEndlessViewModelTest {
     }
 
     @Test
+    fun `flag mode picked mid-run is still picked after resuming`() {
+        val (world, _) = worldWithOpenMine()
+        val store = storeWith(world)
+        viewModel(store, resume = true).selectInputMode(MinesweeperInputMode.FLAG)
+
+        val resumed = viewModel(store, resume = true)
+
+        assertEquals(MinesweeperInputMode.FLAG, resumed.inputMode)
+    }
+
+    @Test
     fun `in flag mode a tap flags a hidden cell`() {
         val (world, mine) = worldWithOpenMine()
         val viewModel = viewModel(storeWith(world), resume = true)

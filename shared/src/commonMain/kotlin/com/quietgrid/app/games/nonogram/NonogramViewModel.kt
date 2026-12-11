@@ -75,6 +75,7 @@ class NonogramPuzzleAdapter(
             board = List(persisted.entry.rows) { r -> List(cols) { c -> persisted.board[r * cols + c] } },
             solution = persisted.entry.solution,
             hintsUsed = persisted.hintsUsed,
+            inputMode = persisted.inputMode,
         )
     }
 
@@ -90,7 +91,9 @@ class NonogramPuzzleAdapter(
             cols = session.puzzle.cols,
             solution = session.solution,
         )
-        return json.encodeToString(NonogramPersistedSession(entry = entry, board = session.board.flatten(), hintsUsed = session.hintsUsed))
+        return json.encodeToString(
+            NonogramPersistedSession(entry = entry, board = session.board.flatten(), hintsUsed = session.hintsUsed, inputMode = session.inputMode),
+        )
     }
 
     override fun puzzleIdOf(session: NonogramSession): String? = session.puzzle.id
@@ -145,7 +148,7 @@ class NonogramPlayViewModel(
     val finishing = controller.finishing
     val restarts = controller.restarts
 
-    var inputMode by mutableStateOf(NonogramInputMode.FILL)
+    val inputMode: NonogramInputMode get() = session?.inputMode ?: NonogramInputMode.FILL
     var nextMoveHint by mutableStateOf<NonogramNextMoveHint?>(null)
         private set
     var nextMoveHintActive by mutableStateOf(false)
@@ -180,6 +183,12 @@ class NonogramPlayViewModel(
         nextMoveHint = null
     }
 
+    fun selectInputMode(mode: NonogramInputMode) {
+        val current = session ?: return
+        if (controller.isFinalized || current.inputMode == mode) return
+        controller.updateSession(current.copy(inputMode = mode))
+    }
+
     fun onCellTap(row: Int, col: Int) {
         val current = session ?: return
         val updated = applyNonogramTap(current, row, col, inputMode) ?: return
@@ -201,7 +210,7 @@ class NonogramPlayViewModel(
         canUndo = undoHistory.isNotEmpty
         clearHint()
         mistakeNotice = null
-        controller.updateSession(previous.copy(hintsUsed = current.hintsUsed))
+        controller.updateSession(previous.copy(hintsUsed = current.hintsUsed, inputMode = current.inputMode))
     }
 
     private fun commitMove(current: NonogramSession, updated: NonogramSession, lastCell: Pair<Int, Int>) {
@@ -231,9 +240,10 @@ class NonogramPlayViewModel(
         hintJob = viewModelScope.launch {
             val hint = withContext(hintDispatcher) { getNonogramNextMoveHint(current.puzzle, current.board, current.solution) }
             isComputingHint = false
-            if (!controller.isFinalized && session == current && nextMoveHintActive) {
+            val latest = session
+            if (!controller.isFinalized && latest?.board == current.board && nextMoveHintActive) {
                 nextMoveHint = hint
-                if (hint != null) controller.updateSession(current.copy(hintsUsed = current.hintsUsed + 1))
+                if (hint != null) controller.updateSession(latest.copy(hintsUsed = latest.hintsUsed + 1))
             }
         }
     }
