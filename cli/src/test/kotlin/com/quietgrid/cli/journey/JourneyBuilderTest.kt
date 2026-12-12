@@ -159,6 +159,31 @@ class JourneyBuilderTest {
     }
 
     @Test
+    fun `a rebuilt stop takes the place of the old stop at the same chapter and position`() {
+        val previous = buildJourney("g", uniform(500, "old"), target)
+        val rebuilt = rebuildJourneyKeepingPlaces(previous, uniform(500, "old") + uniform(500, "new"), target)
+        val oldPlaces = previous.chapters.flatMap { chapter -> chapter.stops.mapIndexed { position, stop -> (chapter.index to position) to stop.puzzleId } }
+        val carried = rebuilt.chapters.flatMap { chapter -> chapter.stops.mapIndexed { position, stop -> (chapter.index to position) to stop.replaces } }.toMap()
+        oldPlaces.forEach { (place, oldId) -> assertEquals("$place", oldId, carried[place]) }
+    }
+
+    @Test
+    fun `a rebuilt journey uses none of the old stops`() {
+        val previous = buildJourney("g", uniform(500, "old"), target)
+        val rebuilt = rebuildJourneyKeepingPlaces(previous, uniform(500, "old") + uniform(500, "new"), target)
+        assertTrue(allIds(rebuilt).none { it in allIds(previous).toSet() })
+    }
+
+    @Test
+    fun `rebuilt stops past the end of the old chapter take no old place`() {
+        val previous = buildJourney("g", (0 until 10).map { RatedPuzzle("old$it", "easy", 100 + it) }, target)
+        val rebuilt = rebuildJourneyKeepingPlaces(previous, (0 until 30).map { RatedPuzzle("new$it", "easy", 100 + it) }, target)
+        val stops = rebuilt.chapters.single().stops
+        assertEquals(30, stops.size)
+        assertEquals(List(20) { null }, stops.drop(10).map { it.replaces })
+    }
+
+    @Test
     fun `validate rejects a missing id`() {
         val puzzles = uniform(100)
         val file = buildJourney("g", puzzles, target)

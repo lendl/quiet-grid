@@ -1,5 +1,6 @@
 package com.quietgrid.cli
 
+import kotlin.test.assertFailsWith
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -61,5 +62,18 @@ class ArgsTest {
             com.quietgrid.cli.journey.JourneyArgs("animaldoku", "shared/src/commonMain/composeResources/files", "cli/src/main/resources/journey_rating_scales.json"),
             com.quietgrid.cli.journey.parseJourneyArgs(arrayOf("journey", "--game", "animaldoku")),
         )
+    }
+
+    @Test
+    fun `parses the old journey file to keep places from`() {
+        val journey = com.quietgrid.cli.journey.parseJourneyArgs(arrayOf("journey", "--game", "starbattle", "--keep-places-from", "old.json"))
+        assertEquals("old.json", journey.keepPlacesFrom)
+    }
+
+    @Test
+    fun `keeping places needs a single game`() {
+        assertFailsWith<IllegalArgumentException> {
+            com.quietgrid.cli.journey.parseJourneyArgs(arrayOf("journey", "--game", "all", "--keep-places-from", "old.json"))
+        }
     }
 }

@@ -109,6 +109,23 @@ fun mergeJourney(
     return existing.copy(chapters = merged + chaptersFor(bands, above, top.index + 1, target, keepSiblings))
 }
 
+fun rebuildJourneyKeepingPlaces(
+    previous: JourneyFile,
+    puzzles: List<RatedPuzzle>,
+    target: JourneyTargetSeconds,
+    keepSiblings: Boolean = false,
+): JourneyFile {
+    val previousStops = previous.chapters.associate { it.index to it.stops }
+    val previousIds = previousStops.values.flatten().mapTo(HashSet()) { it.puzzleId }
+    val fresh = buildJourney(previous.game, puzzles.filter { it.id !in previousIds }, target, keepSiblings)
+    return fresh.copy(
+        chapters = fresh.chapters.map { chapter ->
+            val old = previousStops[chapter.index].orEmpty()
+            chapter.copy(stops = chapter.stops.mapIndexed { position, stop -> stop.copy(replaces = old.getOrNull(position)?.puzzleId) })
+        },
+    )
+}
+
 const val JOURNEY_REPLAY_RATING_TOLERANCE = 0.05
 
 fun allowedReplayTransforms(candidates: List<GridTransform>, stopRating: Int, rate: (GridTransform) -> Int?): List<Int> =

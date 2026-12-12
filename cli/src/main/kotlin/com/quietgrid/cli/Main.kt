@@ -181,7 +181,7 @@ fun main(args: Array<String>) {
 
     if (args.getOrNull(0) == "journey") {
         val journey = com.quietgrid.cli.journey.parseJourneyArgs(args)
-        com.quietgrid.cli.journey.runJourney(journey.game, journey.outDir, journey.scalesPath)
+        com.quietgrid.cli.journey.runJourney(journey.game, journey.outDir, journey.scalesPath, journey.keepPlacesFrom)
         return
     }
 

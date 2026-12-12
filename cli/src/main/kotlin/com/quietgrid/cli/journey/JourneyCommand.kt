@@ -11,18 +11,23 @@ import java.io.File
 
 const val DEFAULT_JOURNEY_SCALES = "cli/src/main/resources/journey_rating_scales.json"
 
-data class JourneyArgs(val game: String, val outDir: String, val scalesPath: String)
+data class JourneyArgs(val game: String, val outDir: String, val scalesPath: String, val keepPlacesFrom: String? = null)
 
 private val journeyJson = Json { ignoreUnknownKeys = true }
 
 fun parseJourneyArgs(args: Array<String>): JourneyArgs {
-    require(args.firstOrNull() == "journey") { "Usage: journey --game <id|wordswap_<locale>|all> [--out <dir>] [--scales <path>]" }
+    require(args.firstOrNull() == "journey") {
+        "Usage: journey --game <id|wordswap_<locale>|all> [--out <dir>] [--scales <path>] [--keep-places-from <old journey file>]"
+    }
     fun flag(name: String): String? = args.indexOf(name).takeIf { it != -1 && it + 1 < args.size }?.let { args[it + 1] }
-    return JourneyArgs(
+    val journey = JourneyArgs(
         game = requireNotNull(flag("--game")) { "Missing required flag --game" },
         outDir = flag("--out") ?: ASSETS_DIR,
         scalesPath = flag("--scales") ?: DEFAULT_JOURNEY_SCALES,
+        keepPlacesFrom = flag("--keep-places-from"),
     )
+    require(journey.keepPlacesFrom == null || journey.game != "all") { "--keep-places-from needs a single --game" }
+    return journey
 }
 
 @Suppress("UNCHECKED_CAST")
@@ -32,15 +37,15 @@ fun replayTransformCheck(game: String, outDir: String, scale: JourneyRatingScale
     return { id, transform -> bank.replayRating(byId.getValue(id), transform, scale) }
 }
 
-fun runJourney(game: String, outDir: String, scalesPath: String) {
+fun runJourney(game: String, outDir: String, scalesPath: String, keepPlacesFrom: String? = null) {
     if (game == "all") {
         JOURNEY_TRACKS.forEach { runJourney(it, outDir, scalesPath) }
         return
     }
-    runJourneyFor(journeyBank(game), outDir, scalesPath)
+    runJourneyFor(journeyBank(game), outDir, scalesPath, keepPlacesFrom)
 }
 
-private fun <T> runJourneyFor(bank: JourneyBank<T>, outDir: String, scalesPath: String) {
+private fun <T> runJourneyFor(bank: JourneyBank<T>, outDir: String, scalesPath: String, keepPlacesFrom: String?) {
     val scales = readJourneyScales(scalesPath)
     val stored = scales[bank.scale] ?: error("$scalesPath has no entry for ${bank.scale}")
     val files = bank.files.associateWith { readPuzzleEntries("$outDir/$it", bank.serializer) }
@@ -64,9 +69,14 @@ private fun <T> runJourneyFor(bank: JourneyBank<T>, outDir: String, scalesPath: 
 
     val puzzles = rated.values.flatten().map { RatedPuzzle(bank.id(it), bank.difficulty(it), bank.rating(it)!!) }
     val journeyFile = File("$outDir/journey_${bank.game}.json")
+    val previous = keepPlacesFrom?.let { journeyJson.decodeFromString(JourneyFile.serializer(), File(it).readText()) }
+    check(previous == null || previous.game == bank.game) { "$keepPlacesFrom is the ${previous?.game} journey, not ${bank.game}" }
     val existing = journeyFile.takeIf { it.exists() }?.let { journeyJson.decodeFromString(JourneyFile.serializer(), it.readText()) }
-    val journey = existing?.let { mergeJourney(it, puzzles, newIds, gameScale.targetSeconds, bank.keepSiblings) }
-        ?: buildJourney(bank.game, puzzles, gameScale.targetSeconds, bank.keepSiblings)
+    val journey = when {
+        previous != null -> rebuildJourneyKeepingPlaces(previous, puzzles, gameScale.targetSeconds, bank.keepSiblings)
+        existing != null -> mergeJourney(existing, puzzles, newIds, gameScale.targetSeconds, bank.keepSiblings)
+        else -> buildJourney(bank.game, puzzles, gameScale.targetSeconds, bank.keepSiblings)
+    }
     validateJourney(journey, puzzles.map { it.id }.toSet())
     val entryById = entries.associateBy(bank.id)
     val replayById = journey.chapters.flatMap { it.stops }.parallelStream().map { stop ->
