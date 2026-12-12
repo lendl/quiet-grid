@@ -16,6 +16,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.quietgrid.app.ui.minesweeper.MinesweeperFlagGlyph
+import com.quietgrid.app.ui.minesweeper.minesweeperPaletteFor
 import com.quietgrid.app.ui.theme.LocalIsPencilTheme
 
 private val MINI_CELL_SIZE = 16.dp

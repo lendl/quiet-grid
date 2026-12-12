@@ -1,8 +1,14 @@
 package com.quietgrid.engine.minesweeper
 
-fun isMinesweeperSolvableWithoutGuessing(rows: Int, cols: Int, mines: BooleanArray, start: Int): Boolean {
+fun isMinesweeperSolvableWithoutGuessing(
+    rows: Int,
+    cols: Int,
+    mines: BooleanArray,
+    start: Int,
+    shape: MinesweeperGridShape = MinesweeperGridShape.SQUARE,
+): Boolean {
     if (mines[start]) return false
-    val state = MinesweeperSolverState(rows, cols, mines.count { it })
+    val state = MinesweeperSolverState(rows, cols, mines.count { it }, shape)
     val numbers = IntArray(state.size) { cell -> state.neighbors[cell].count { mines[it] } }
     val stack = ArrayDeque<Int>()
 
@@ -30,8 +36,14 @@ fun isMinesweeperSolvableWithoutGuessing(rows: Int, cols: Int, mines: BooleanArr
     return true
 }
 
-fun findMinesweeperSafeDeduction(rows: Int, cols: Int, totalMines: Int, view: IntArray): MinesweeperDeduction? {
-    val state = MinesweeperSolverState(rows, cols, totalMines)
+fun findMinesweeperSafeDeduction(
+    rows: Int,
+    cols: Int,
+    totalMines: Int,
+    view: IntArray,
+    shape: MinesweeperGridShape = MinesweeperGridShape.SQUARE,
+): MinesweeperDeduction? {
+    val state = MinesweeperSolverState(rows, cols, totalMines, shape)
     for (cell in view.indices) if (view[cell] != MINESWEEPER_HIDDEN) state.open(cell, view[cell])
     while (true) {
         val deductions = nextMinesweeperDeductions(state)

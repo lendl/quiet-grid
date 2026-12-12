@@ -11,6 +11,7 @@ import com.quietgrid.app.games.circuit.CircuitDefinition
 import com.quietgrid.app.games.game2048.Game2048Definition
 import com.quietgrid.app.games.guessbynumbers.GuessByNumbersDefinition
 import com.quietgrid.app.games.hashi.HashiDefinition
+import com.quietgrid.app.games.hexminesweeper.HexMinesweeperDefinition
 import com.quietgrid.app.games.killersudoku.KillerSudokuDefinition
 import com.quietgrid.app.games.links.LinksDefinition
 import com.quietgrid.app.games.matchingpairs.MatchingPairsDefinition
@@ -56,6 +57,7 @@ object GameRegistry {
         WordSwapDefinition,
         CircuitDefinition,
         MatchingPairsDefinition,
+        HexMinesweeperDefinition,
     )
 
     private val byId: Map<GameId, GameDefinition> = all.associateBy { it.id }

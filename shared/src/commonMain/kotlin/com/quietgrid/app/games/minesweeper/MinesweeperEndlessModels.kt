@@ -1,5 +1,6 @@
 package com.quietgrid.app.games.minesweeper
 
+import com.quietgrid.app.ui.minesweeper.MinesweeperInputMode
 import com.quietgrid.engine.minesweeper.endless.EndlessWorld
 import com.quietgrid.engine.minesweeper.endless.decodeEndlessSections
 import com.quietgrid.engine.minesweeper.endless.encodeEndlessSections

@@ -711,6 +711,16 @@
     <string name="minesweeper_loss_rule_failure_title">Puzzle lost</string>
     <string name="minesweeper_loss_rule_failure_body">This puzzle ended when a mine was opened. A fresh puzzle is ready when you want one.</string>
 
+    <!-- Hex Minesweeper -->
+    <string name="hexminesweeper_title">Hex Minesweeper</string>
+    <string name="hexminesweeper_tagline">Six sides, same mines.</string>
+    <string name="hexminesweeper_difficulty_desc_easy">Few mines and a wide first opening to learn six-sided clues.</string>
+    <string name="hexminesweeper_difficulty_desc_medium">More mines and a smaller first opening.</string>
+    <string name="hexminesweeper_difficulty_desc_hard">A dense field that starts from a small pocket.</string>
+    <string name="hexminesweeper_difficulty_desc_expert">The densest field, with very little room from the start.</string>
+    <string name="hexminesweeper_quickstart_bullet_2">Numbers show how many of the six touching cells hide a mine.</string>
+    <string name="hexminesweeper_rule_2_body">Each revealed number shows how many of its six neighbors hide a mine.</string>
+
     <!-- 2048 -->
     <string name="game2048_title">2048</string>
     <string name="game2048_tagline">Merge tiles to reach 2048.</string>

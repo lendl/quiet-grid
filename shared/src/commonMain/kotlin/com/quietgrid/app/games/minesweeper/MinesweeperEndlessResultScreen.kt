@@ -10,6 +10,7 @@ import androidx.compose.ui.unit.dp
 import com.quietgrid.app.ui.components.EndlessResultCopy
 import com.quietgrid.app.ui.components.EndlessResultScreen
 import com.quietgrid.app.ui.components.EndlessResultStat
+import com.quietgrid.app.ui.minesweeper.drawMinesweeperMine
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.minesweeper_endless_back
 import com.quietgrid.shared.resources.minesweeper_endless_label

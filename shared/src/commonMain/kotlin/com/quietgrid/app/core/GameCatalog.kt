@@ -26,6 +26,8 @@ import com.quietgrid.shared.resources.guessbynumbers_tagline
 import com.quietgrid.shared.resources.guessbynumbers_title
 import com.quietgrid.shared.resources.hashi_tagline
 import com.quietgrid.shared.resources.hashi_title
+import com.quietgrid.shared.resources.hexminesweeper_tagline
+import com.quietgrid.shared.resources.hexminesweeper_title
 import com.quietgrid.shared.resources.killersudoku_tagline
 import com.quietgrid.shared.resources.killersudoku_title
 import com.quietgrid.shared.resources.links_tagline
@@ -87,6 +89,7 @@ enum class GameId(val key: String) {
     WORDSWAP("wordswap"),
     CIRCUIT("circuit"),
     MATCHINGPAIRS("matchingpairs"),
+    HEXMINESWEEPER("hexminesweeper"),
 }
 
 enum class GameCategory(val labelRes: StringResource) {
@@ -132,6 +135,7 @@ object GameCatalog {
         GameMeta(GameId.CIRCUIT, Res.string.circuit_title, Res.string.circuit_tagline, setOf(GameCategory.LOGIC, GameCategory.SPATIAL)),
         GameMeta(GameId.KILLERSUDOKU, Res.string.killersudoku_title, Res.string.killersudoku_tagline, setOf(GameCategory.LOGIC)),
         GameMeta(GameId.MATCHINGPAIRS, Res.string.matchingpairs_title, Res.string.matchingpairs_tagline, setOf(GameCategory.MEMORY), isNew = true),
+        GameMeta(GameId.HEXMINESWEEPER, Res.string.hexminesweeper_title, Res.string.hexminesweeper_tagline, setOf(GameCategory.LOGIC), beta = true),
     )
 
     fun get(id: GameId): GameMeta = games.first { it.id == id }

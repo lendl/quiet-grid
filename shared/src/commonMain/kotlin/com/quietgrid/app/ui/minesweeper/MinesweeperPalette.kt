@@ -1,4 +1,4 @@
-package com.quietgrid.app.games.minesweeper
+package com.quietgrid.app.ui.minesweeper
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance

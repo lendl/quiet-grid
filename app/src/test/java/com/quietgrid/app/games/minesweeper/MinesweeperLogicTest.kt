@@ -1,6 +1,8 @@
 package com.quietgrid.app.games.minesweeper
 
 import com.quietgrid.app.core.Difficulty
+import com.quietgrid.app.ui.minesweeper.MinesweeperInputMode
+import com.quietgrid.app.ui.minesweeper.minesweeperPressFlags
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals

@@ -35,6 +35,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import com.quietgrid.app.ui.components.rememberReduceMotion
+import com.quietgrid.app.ui.minesweeper.drawMinesweeperFlag
+import com.quietgrid.app.ui.minesweeper.drawMinesweeperMine
+import com.quietgrid.app.ui.minesweeper.minesweeperPaletteFor
 import com.quietgrid.app.ui.theme.LocalIsPencilTheme
 import com.quietgrid.engine.minesweeper.endless.ENDLESS_SECTION_SIZE
 import com.quietgrid.engine.minesweeper.endless.ENDLESS_START_SECTION

@@ -149,6 +149,7 @@ import com.quietgrid.shared.resources.guessbynumbers_rule_3_title
 import com.quietgrid.shared.resources.guessbynumbers_rule_4_body
 import com.quietgrid.shared.resources.guessbynumbers_rule_4_title
 import com.quietgrid.shared.resources.hashi_how_to_play_controls
+import com.quietgrid.shared.resources.hexminesweeper_rule_2_body
 import com.quietgrid.shared.resources.hashi_how_to_play_goal
 import com.quietgrid.shared.resources.hashi_how_to_play_scoring
 import com.quietgrid.shared.resources.hashi_how_to_play_wrong_move
@@ -443,6 +444,7 @@ fun HowToPlayScreen(gameId: GameId) {
             GameId.KILLERSUDOKU -> KillerSudokuHowToPlay()
             GameId.MINISUDOKU -> SudokuHowToPlay(goalRes = Res.string.minisudoku_how_to_play_goal)
             GameId.MATCHINGPAIRS -> MatchingPairsHowToPlay()
+            GameId.HEXMINESWEEPER -> MinesweeperHowToPlay(numbersBodyRes = Res.string.hexminesweeper_rule_2_body)
         }
 
         HorizontalDivider(Modifier.padding(vertical = 20.dp))
@@ -637,7 +639,7 @@ private fun NonogramHowToPlay() {
 }
 
 @Composable
-private fun MinesweeperHowToPlay() {
+private fun MinesweeperHowToPlay(numbersBodyRes: StringResource = Res.string.minesweeper_rule_2_body) {
     SectionHeader(Icons.Outlined.EmojiEvents, stringResource(Res.string.how_to_play_goal_title))
     BodyText(stringResource(Res.string.minesweeper_how_to_play_goal))
 
@@ -654,7 +656,7 @@ private fun MinesweeperHowToPlay() {
     HorizontalDivider(Modifier.padding(vertical = 20.dp))
     SectionHeader(Icons.Outlined.Description, stringResource(Res.string.how_to_play_rules_title))
     RuleRow(1, Res.string.minesweeper_rule_1_title, Res.string.minesweeper_rule_1_body)
-    RuleRow(2, Res.string.minesweeper_rule_2_title, Res.string.minesweeper_rule_2_body)
+    RuleRow(2, Res.string.minesweeper_rule_2_title, numbersBodyRes)
     RuleRow(3, Res.string.minesweeper_rule_3_title, Res.string.minesweeper_rule_3_body)
     RuleRow(4, Res.string.minesweeper_rule_4_title, Res.string.minesweeper_rule_4_body)
 

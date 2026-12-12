@@ -16,6 +16,7 @@ import com.quietgrid.app.ui.components.CollectPuzzleResult
 import com.quietgrid.app.ui.components.LogoGridLoader
 import com.quietgrid.app.ui.components.PuzzleBoardContainer
 import com.quietgrid.app.ui.components.rememberHapticController
+import com.quietgrid.app.ui.minesweeper.MinesweeperInputMode
 import com.quietgrid.app.ui.play.GamePlayScaffold
 import com.quietgrid.app.ui.play.InfoItem
 import com.quietgrid.app.ui.play.PlayTimer

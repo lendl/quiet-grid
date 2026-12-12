@@ -2,6 +2,7 @@ package com.quietgrid.app.games.minesweeper
 
 import androidx.compose.runtime.Composable
 import com.quietgrid.app.ui.components.GroupedButtonOption
+import com.quietgrid.app.ui.minesweeper.MinesweeperInputMode
 import com.quietgrid.app.ui.play.PlayModeDock
 import com.quietgrid.app.ui.play.PlaySizeClass
 import com.quietgrid.shared.resources.Res

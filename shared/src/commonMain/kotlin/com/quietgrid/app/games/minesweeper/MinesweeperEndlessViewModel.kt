@@ -12,6 +12,8 @@ import com.quietgrid.app.data.SESSION_MODE_ENDLESS
 import com.quietgrid.app.data.SessionStore
 import com.quietgrid.app.data.StatsStore
 import com.quietgrid.app.session.AppForeground
+import com.quietgrid.app.ui.minesweeper.MinesweeperInputMode
+import com.quietgrid.app.ui.minesweeper.minesweeperPressFlags
 import com.quietgrid.engine.minesweeper.endless.ENDLESS_START_SECTION
 import com.quietgrid.engine.minesweeper.endless.EndlessCellState
 import com.quietgrid.engine.minesweeper.endless.EndlessWorld
