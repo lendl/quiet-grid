@@ -213,6 +213,8 @@ fun generateKillerSudokuBatch(
     count: Int,
     threads: Int,
     maxAttempts: Int,
+    onAttempt: () -> Unit = {},
+    onAccepted: (KillerGenerationResult) -> Unit = {},
     isNew: (KillerSudokuPuzzleEntry) -> Boolean = { true },
 ): List<KillerGenerationResult> {
     val accepted = mutableListOf<KillerGenerationResult>()
@@ -234,9 +236,11 @@ fun generateKillerSudokuBatch(
         while (pending > 0) {
             val result = completion.take().get()
             pending -= 1
+            onAttempt()
             if (result != null && accepted.size < count && result.entry.id !in acceptedIds && isNew(result.entry)) {
                 accepted += result
                 acceptedIds += result.entry.id
+                onAccepted(result)
             }
             if (accepted.size < count && submitted < maxAttempts) submitNext()
         }

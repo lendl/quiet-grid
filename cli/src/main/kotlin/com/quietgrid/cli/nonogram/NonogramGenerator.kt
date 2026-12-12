@@ -11,8 +11,6 @@ import com.quietgrid.engine.nonogram.analyzeNonogramDifficulty
 import com.quietgrid.engine.nonogram.buildNonogramClues
 import com.quietgrid.engine.nonogram.classifyNonogramDifficulty
 import com.quietgrid.engine.nonogram.isDegenerateNonogramPuzzle
-import java.util.concurrent.ConcurrentHashMap
-import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
@@ -157,31 +155,35 @@ fun generateNonogramBatch(
     threads: Int,
     state: GenerationState,
     maxAttempts: Int = count * 2000,
+    onAttempt: () -> Unit = {},
+    onAccepted: (NonogramPuzzleEntry) -> Unit = {},
 ): List<NonogramPuzzleEntry> {
     val sizes = nonogramSizesForDifficulty(difficulty)
-    val found = ConcurrentLinkedQueue<Picture>()
-    val seen = ConcurrentHashMap.newKeySet<String>()
+    val accepted = mutableListOf<NonogramPuzzleEntry>()
+    val seen = HashSet<String>()
     val attempts = AtomicInteger()
     val pool = Executors.newFixedThreadPool(threads)
     val seeds = List(threads) { Random.Default.nextLong() }
     seeds.forEach { seed ->
         pool.submit {
             val random = Random(seed)
-            while (found.size < count && attempts.getAndIncrement() < maxAttempts) {
+            while (synchronized(accepted) { accepted.size } < count && attempts.getAndIncrement() < maxAttempts) {
+                onAttempt()
                 val (rows, cols) = sizes.random(random)
                 val picture = generateNonogramPicture(rows, cols, difficulty, random) ?: continue
                 val key = picture.toString()
-                if (!state.hasTried(key) && seen.add(key)) {
-                    found.add(picture)
-                    System.err.println("nonogram $difficulty ${rows}x$cols ${found.size}/$count")
+                synchronized(accepted) {
+                    if (accepted.size < count && !state.hasTried(key) && seen.add(key)) {
+                        state.recordTried(key, "valid")
+                        val entry = nonogramEntry(picture, difficulty, state)
+                        accepted += entry
+                        onAccepted(entry)
+                    }
                 }
             }
         }
     }
     pool.shutdown()
     pool.awaitTermination(7, TimeUnit.DAYS)
-    return found.take(count).map { picture ->
-        state.recordTried(picture.toString(), "valid")
-        nonogramEntry(picture, difficulty, state)
-    }
+    return accepted.toList()
 }

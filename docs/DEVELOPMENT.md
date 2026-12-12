@@ -32,6 +32,9 @@ Puzzle banks are generated offline by the `:cli` module (backed by shared rules 
 | `--locale` | no | `en` | `wordsearch`, `wordguess` and `themeclear` only — `en`, `nl`, `de`, `fr`, `es`, `it`, `pl`, `pt` |
 | `--fill-to` | no | — | `wordsearch` only — tops up every theme of `--locale` to at least this many puzzles for the difficulty (ignores `--count`) |
 | `--threads` | no | all cores | `wordsearch` only — parallel generation attempts |
+| `--save-interval` | no | `30` | seconds between bank writes while a run is going; `0` writes every puzzle as soon as it is found |
+
+Every run prints a line per puzzle found (count, attempt, elapsed time, estimated time left), a status line after each minute without news (attempts so far, time since the last puzzle, rejection reasons), and a summary at the end. Puzzles are merged into the bank at most `--save-interval` seconds after they are found, so stopping a long run keeps everything found up to the last save.
 
 `nonogram` requires existing seed puzzles already present in `<out>/nonogram_puzzles.json` (variants are generated from those seeds). Generation is deduplicated per game (and per locale, for `wordsearch`/`wordguess`) via state files under `<out>/.generation-state/`.
 

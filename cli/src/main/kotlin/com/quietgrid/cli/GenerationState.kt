@@ -30,24 +30,28 @@ class GenerationState(private val statePath: String) {
         GenerationStateFile()
     }
 
+    @Synchronized
     fun hasTried(dedupeKey: String): Boolean = state.triedKeys.containsKey(dedupeKey)
 
+    @Synchronized
     fun recordTried(dedupeKey: String, status: String) {
         state.triedKeys[dedupeKey] = status
     }
 
+    @Synchronized
     fun recordDifficultyAudit(entry: DifficultyAuditEntry) {
         state.difficultyAudit.add(entry)
     }
 
+    @Synchronized
     fun nextPuzzleId(prefix: String): String {
         val id = "$prefix-${state.nextPuzzleSequence}"
         state.nextPuzzleSequence += 1
         return id
     }
 
+    @Synchronized
     fun save() {
-        file.parentFile?.mkdirs()
-        file.writeText(json.encodeToString(GenerationStateFile.serializer(), state))
+        writeFileAtomically(file, json.encodeToString(GenerationStateFile.serializer(), state))
     }
 }

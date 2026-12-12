@@ -23,6 +23,8 @@ fun generateWordSearchForQuotas(
     maxAttempts: Int,
     themes: Map<String, List<ThemeClearTheme>> = loadSharedThemes(),
     random: Random = Random.Default,
+    onAttempt: () -> Unit = {},
+    onAccepted: (WordSearchPuzzleEntry) -> Unit = {},
     isNew: (WordSearchPuzzleEntry) -> Boolean = { true },
 ): List<WordSearchPuzzleEntry> {
     val knownThemeIds = themes.getValue(locale).map { it.themeId }.toSet()
@@ -51,10 +53,12 @@ fun generateWordSearchForQuotas(
         while (pending > 0) {
             val entry = completion.take().get()
             pending -= 1
+            onAttempt()
             val stillNeeded = entry != null && (remaining[entry.themeId] ?: 0) > 0
             if (entry != null && stillNeeded && entry.id !in acceptedIds && isNew(entry)) {
                 accepted += entry
                 acceptedIds += entry.id
+                onAccepted(entry)
                 val left = remaining.getValue(entry.themeId) - 1
                 if (left == 0) remaining.remove(entry.themeId) else remaining[entry.themeId] = left
             }

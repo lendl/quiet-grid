@@ -45,6 +45,7 @@ import com.quietgrid.engine.themeclear.toBankEntry
 import com.quietgrid.engine.whodidit.WhoDidItPuzzleEntry
 import com.quietgrid.engine.wordsearch.toBankEntry
 import com.quietgrid.engine.wordsearch.toPuzzleEntry
+import kotlinx.serialization.KSerializer
 import kotlin.random.Random
 
 data class GenerateCommand(
@@ -60,6 +61,27 @@ data class GenerateCommand(
     val season: String? = null,
     val size: Int? = null,
     val stars: Int? = null,
+    val saveIntervalSeconds: Long = DEFAULT_SAVE_INTERVAL_SECONDS,
+)
+
+private fun <T> GenerateCommand.generationRun(
+    difficulty: Difficulty,
+    bankPath: String,
+    serializer: KSerializer<T>,
+    target: Int = count,
+    maxAttempts: Int? = null,
+    state: GenerationState? = null,
+    variant: String? = null,
+    dedupeKey: (T) -> String,
+) = GenerationRun(
+    label = listOfNotNull(game, difficulty.key, variant).joinToString(" "),
+    target = target,
+    bankPath = bankPath,
+    serializer = serializer,
+    maxAttempts = maxAttempts,
+    state = state,
+    saveIntervalSeconds = saveIntervalSeconds,
+    dedupeKey = dedupeKey,
 )
 
 private fun requireFlag(args: Array<String>, flag: String): String {
@@ -75,7 +97,7 @@ private fun optionalFlag(args: Array<String>, flag: String, default: String): St
 
 fun parseArgs(args: Array<String>): GenerateCommand {
     require(args.isNotEmpty() && args[0] == "generate") {
-        "Usage: generate --game <id> --difficulty <d> [--count <n>] [--out <dir>] [--locale <l>] [--fill-to <n>] [--threads <n>] [--theme <id>] [--shape <id|all>] [--season <id>] [--size <n>] [--stars <n>]"
+        "Usage: generate --game <id> --difficulty <d> [--count <n>] [--out <dir>] [--locale <l>] [--fill-to <n>] [--threads <n>] [--theme <id>] [--shape <id|all>] [--season <id>] [--size <n>] [--stars <n>] [--save-interval <seconds>]"
     }
     return GenerateCommand(
         game = requireFlag(args, "--game"),
@@ -90,6 +112,7 @@ fun parseArgs(args: Array<String>): GenerateCommand {
         season = optionalFlag(args, "--season", "").ifEmpty { null },
         size = optionalFlag(args, "--size", "").toIntOrNull(),
         stars = optionalFlag(args, "--stars", "").toIntOrNull(),
+        saveIntervalSeconds = optionalFlag(args, "--save-interval", "$DEFAULT_SAVE_INTERVAL_SECONDS").toLong(),
     )
 }
 
@@ -178,73 +201,67 @@ fun main(args: Array<String>) {
     when (command.game) {
         "takuzu" -> {
             val state = GenerationState("${command.outDir}/.generation-state/takuzu.json")
-            val entries = (1..command.count).mapNotNull {
-                val candidate = generateTakuzuPuzzle(size = 6, targetDifficulty = difficulty, idPrefix = "t6") ?: return@mapNotNull null
-                if (state.hasTried(candidate.solution)) return@mapNotNull null
-                state.recordTried(candidate.solution, "valid")
-                candidate
+            command.generationRun(difficulty, "${command.outDir}/takuzu_puzzles.json", TakuzuPuzzleEntry.serializer(), maxAttempts = command.count, state = state) { it.solution }.execute {
+                while (nextAttempt()) {
+                    val candidate = generateTakuzuPuzzle(size = 6, targetDifficulty = difficulty, idPrefix = "t6") ?: run { reject("generator gave up"); continue }
+                    if (claim(candidate.solution)) accept(candidate)
+                }
             }
-            state.save()
-            appendPuzzleEntries("${command.outDir}/takuzu_puzzles.json", entries, TakuzuPuzzleEntry.serializer()) { it.solution }
-            println("Generated ${entries.size}/${command.count} takuzu puzzles at $difficulty into ${command.outDir}/takuzu_puzzles.json")
         }
         "nonogram" -> {
             val state = GenerationState("${command.outDir}/.generation-state/nonogram.json")
-            val entries = com.quietgrid.cli.nonogram.generateNonogramBatch(difficulty, command.count, command.threads, state)
-            state.save()
-            appendPuzzleEntries("${command.outDir}/nonogram_puzzles.json", entries, com.quietgrid.engine.nonogram.NonogramPuzzleEntry.serializer()) { it.solution.toString() }
-            println("Generated ${entries.size}/${command.count} nonogram puzzles at $difficulty into ${command.outDir}/nonogram_puzzles.json")
+            command.generationRun(difficulty, "${command.outDir}/nonogram_puzzles.json", com.quietgrid.engine.nonogram.NonogramPuzzleEntry.serializer(), state = state) { it.solution.toString() }.execute {
+                com.quietgrid.cli.nonogram.generateNonogramBatch(difficulty, command.count, command.threads, state, onAttempt = { countAttempt() }) {
+                    accept(it, "${it.rows}x${it.cols}")
+                }
+            }
         }
         "sudoku" -> {
             val state = GenerationState("${command.outDir}/.generation-state/sudoku.json")
-            val entries = (1..command.count).mapNotNull {
-                val candidate = generateSudokuPuzzle(difficulty, idPrefix = "s9") ?: return@mapNotNull null
-                val dedupeKey = candidate.givens.toString()
-                if (state.hasTried(dedupeKey)) return@mapNotNull null
-                state.recordTried(dedupeKey, "valid")
-                candidate
+            command.generationRun(difficulty, "${command.outDir}/sudoku_puzzles.json", SudokuPuzzleEntry.serializer(), maxAttempts = command.count, state = state) { it.givens.toString() }.execute {
+                while (nextAttempt()) {
+                    val candidate = generateSudokuPuzzle(difficulty, idPrefix = "s9") ?: run { reject("generator gave up"); continue }
+                    if (claim(candidate.givens.toString())) accept(candidate)
+                }
             }
-            state.save()
-            appendPuzzleEntries("${command.outDir}/sudoku_puzzles.json", entries, SudokuPuzzleEntry.serializer()) { it.givens.toString() }
-            println("Generated ${entries.size}/${command.count} sudoku puzzles at $difficulty into ${command.outDir}/sudoku_puzzles.json")
         }
         "killersudoku" -> {
             val state = GenerationState("${command.outDir}/.generation-state/killersudoku.json")
             val outFile = "${command.outDir}/killersudoku_puzzles.json"
             val existingIds = readPuzzleEntries(outFile, KillerSudokuPuzzleEntry.serializer()).map { it.id }.toSet()
-            val startedAt = System.currentTimeMillis()
-            val results = generateKillerSudokuBatch(difficulty, command.count, command.threads, maxAttempts = command.count * 60) {
-                it.id !in existingIds && !state.hasTried(it.id)
+            val maxAttempts = command.count * 60
+            command.generationRun(difficulty, outFile, KillerSudokuPuzzleEntry.serializer(), maxAttempts = maxAttempts, state = state) { it.id }.execute {
+                generateKillerSudokuBatch(
+                    difficulty,
+                    command.count,
+                    command.threads,
+                    maxAttempts = maxAttempts,
+                    onAttempt = { countAttempt() },
+                    onAccepted = { result ->
+                        state.recordTried(result.entry.id, "valid")
+                        state.recordDifficultyAudit(
+                            DifficultyAuditEntry(
+                                dedupeKey = result.entry.id,
+                                difficulty = difficulty.key,
+                                hardestTechnique = result.metrics.hardestTechnique?.name,
+                                stepCount = result.metrics.stepCount,
+                                score = result.metrics.score,
+                                generatedAt = java.time.Instant.now().toString(),
+                            ),
+                        )
+                        accept(result.entry)
+                    },
+                ) { it.id !in existingIds && !state.hasTried(it.id) }
             }
-            results.forEach { result ->
-                state.recordTried(result.entry.id, "valid")
-                state.recordDifficultyAudit(
-                    DifficultyAuditEntry(
-                        dedupeKey = result.entry.id,
-                        difficulty = difficulty.key,
-                        hardestTechnique = result.metrics.hardestTechnique?.name,
-                        stepCount = result.metrics.stepCount,
-                        score = result.metrics.score,
-                        generatedAt = java.time.Instant.now().toString(),
-                    ),
-                )
-            }
-            state.save()
-            appendPuzzleEntries(outFile, results.map { it.entry }, KillerSudokuPuzzleEntry.serializer()) { it.id }
-            println("Generated ${results.size}/${command.count} killersudoku puzzles at $difficulty in ${System.currentTimeMillis() - startedAt}ms into $outFile")
         }
         "minisudoku" -> {
             val state = GenerationState("${command.outDir}/.generation-state/minisudoku.json")
-            val entries = (1..command.count).mapNotNull {
-                val candidate = generateMiniSudokuPuzzle(difficulty) ?: return@mapNotNull null
-                val dedupeKey = candidate.givens.toString()
-                if (state.hasTried(dedupeKey)) return@mapNotNull null
-                state.recordTried(dedupeKey, "valid")
-                candidate
+            command.generationRun(difficulty, "${command.outDir}/minisudoku_puzzles.json", SudokuPuzzleEntry.serializer(), maxAttempts = command.count, state = state) { it.givens.toString() }.execute {
+                while (nextAttempt()) {
+                    val candidate = generateMiniSudokuPuzzle(difficulty) ?: run { reject("generator gave up"); continue }
+                    if (claim(candidate.givens.toString())) accept(candidate)
+                }
             }
-            state.save()
-            appendPuzzleEntries("${command.outDir}/minisudoku_puzzles.json", entries, SudokuPuzzleEntry.serializer()) { it.givens.toString() }
-            println("Generated ${entries.size}/${command.count} mini sudoku puzzles at $difficulty into ${command.outDir}/minisudoku_puzzles.json")
         }
         "wordsearch" -> {
             val locale = command.locale
@@ -261,15 +278,25 @@ fun main(args: Array<String>) {
             val stateName = if (season != null) "wordsearch-$season-$locale" else "wordsearch-$locale"
             val state = GenerationState("${command.outDir}/.generation-state/$stateName.json")
             val existingIds = bank.map { it.id }.toSet()
-            val startedAt = System.currentTimeMillis()
-            val entries = com.quietgrid.cli.wordsearch.generateWordSearchForQuotas(difficulty, locale, quotas, command.threads, maxAttempts = requested * 30, themes = themes) {
-                !state.hasTried(it.id) && it.id !in existingIds
+            val maxAttempts = requested * 30
+            val entries = mutableListOf<com.quietgrid.engine.wordsearch.WordSearchPuzzleEntry>()
+            val variant = listOfNotNull(locale, season).joinToString(" ")
+            command.generationRun(difficulty, outFile, serializer, target = requested, maxAttempts = maxAttempts, state = state, variant = variant) { it.id }.execute {
+                entries += com.quietgrid.cli.wordsearch.generateWordSearchForQuotas(
+                    difficulty,
+                    locale,
+                    quotas,
+                    command.threads,
+                    maxAttempts = maxAttempts,
+                    themes = themes,
+                    onAttempt = { countAttempt() },
+                    onAccepted = { entry ->
+                        state.recordTried(entry.id, "valid")
+                        accept(entry.toBankEntry(), "${entry.themeId} ${entry.rows}x${entry.cols}")
+                    },
+                ) { !state.hasTried(it.id) && it.id !in existingIds }
             }
-            entries.forEach { state.recordTried(it.id, "valid") }
-            state.save()
-            appendPuzzleEntries(outFile, entries.map { it.toBankEntry() }, serializer) { it.id }
             val shortfall = quotas.mapValues { (themeId, quota) -> quota - entries.count { it.themeId == themeId } }.filterValues { it > 0 }
-            println("Generated ${entries.size}/$requested wordsearch puzzles ($locale/$difficulty) in ${System.currentTimeMillis() - startedAt}ms into $outFile")
             if (shortfall.isNotEmpty()) println("Themes still short: $shortfall")
         }
         "wordguess" -> {
@@ -303,39 +330,41 @@ fun main(args: Array<String>) {
             val tiers6 = com.quietgrid.cli.wordguess.buildWordGuessTiers(raw, wordLength = 6)
             val state = GenerationState("${command.outDir}/.generation-state/wordguess-$locale.json")
 
-            val answerEntries = com.quietgrid.cli.wordguess.generateWordGuessAnswerEntries(locale, difficulty, tiers5, tiers6, command.count, state)
-            state.save()
-            appendPuzzleEntries(
+            command.generationRun(
+                difficulty,
                 "${command.outDir}/wordguess_puzzles.json",
-                answerEntries,
                 com.quietgrid.engine.wordguess.WordGuessPuzzleEntry.serializer(),
-            ) { "${it.locale}:${it.difficulty}:${it.word}" }
+                state = state,
+                variant = locale,
+            ) { "${it.locale}:${it.difficulty}:${it.word}" }.execute {
+                com.quietgrid.cli.wordguess.generateWordGuessAnswerEntries(locale, difficulty, tiers5, tiers6, command.count, state).forEach {
+                    countAttempt()
+                    accept(it, it.word)
+                }
+            }
 
             val dictionaryWords = com.quietgrid.cli.wordguess.buildWordGuessTiers(hunspellWords, wordLength = 5).dictionary +
                 com.quietgrid.cli.wordguess.buildWordGuessTiers(hunspellWords, wordLength = 6).dictionary
             com.quietgrid.cli.wordguess.appendWordGuessDictionary("${command.outDir}/wordguess_dictionary.json", locale, dictionaryWords)
-
-            println("Generated ${answerEntries.size}/${command.count} wordguess answers ($locale/$difficulty) + ${dictionaryWords.size} dictionary words into ${command.outDir}")
+            println("Wrote ${dictionaryWords.size} wordguess dictionary words ($locale) into ${command.outDir}/wordguess_dictionary.json")
         }
         "animaldoku" -> {
             val sizes = ANIMALDOKU_SIZES_BY_DIFFICULTY.getValue(difficulty)
             val state = GenerationState("${command.outDir}/.generation-state/animaldoku.json")
-            val maxTotalAttempts = command.count * 30
-            val entries = mutableListOf<AnimalDokuPuzzleEntry>()
-            var attempts = 0
-            while (entries.size < command.count && attempts < maxTotalAttempts) {
-                attempts++
-                val size = sizes.random()
-                val solution = generateSolutionPermutation(size) ?: continue
-                val solutionKey = "$size:$difficulty:${solution.joinToString(",")}"
-                if (state.hasTried(solutionKey)) continue
-                val candidate = generateAnimalDokuPuzzleForSolution(size, solution, difficulty, idPrefix = "ad$size")
-                state.recordTried(solutionKey, if (candidate != null) "valid" else "failed")
-                if (candidate != null) entries += candidate
+            command.generationRun(difficulty, "${command.outDir}/animaldoku_puzzles.json", AnimalDokuPuzzleEntry.serializer(), maxAttempts = command.count * 30, state = state) { it.id }.execute {
+                while (nextAttempt()) {
+                    val size = sizes.random()
+                    val solution = generateSolutionPermutation(size) ?: run { reject("no solution"); continue }
+                    val solutionKey = "$size:$difficulty:${solution.joinToString(",")}"
+                    if (state.hasTried(solutionKey)) {
+                        reject("already tried")
+                        continue
+                    }
+                    val candidate = generateAnimalDokuPuzzleForSolution(size, solution, difficulty, idPrefix = "ad$size")
+                    state.recordTried(solutionKey, if (candidate != null) "valid" else "failed")
+                    if (candidate != null) accept(candidate, "${size}x$size") else reject("missed the difficulty")
+                }
             }
-            state.save()
-            appendPuzzleEntries("${command.outDir}/animaldoku_puzzles.json", entries, AnimalDokuPuzzleEntry.serializer()) { it.id }
-            println("Generated ${entries.size}/${command.count} animaldoku puzzles at $difficulty into ${command.outDir}/animaldoku_puzzles.json")
         }
         "arrowescape" -> {
             val sizes = arrowEscapeSizesForDifficulty(difficulty)
@@ -348,169 +377,149 @@ fun main(args: Array<String>) {
             val season = silhouettes?.mapNotNull { it.season }?.distinct()?.singleOrNull()
             val bankFile = "${command.outDir}/${if (season != null) "arrowescape_${season}_puzzles" else "arrowescape_puzzles_${difficulty.key}"}.json"
             val state = GenerationState("${command.outDir}/.generation-state/arrowescape.json")
-            val maxTotalAttempts = command.count * 30
-            val entries = mutableListOf<ArrowEscapePuzzleEntry>()
-            var attempts = 0
-            while (entries.size < command.count && attempts < maxTotalAttempts) {
-                attempts++
-                val silhouette = silhouettes?.random()
-                val generated = if (silhouette != null) {
-                    generateArrowEscapeSilhouettePuzzle(silhouette, difficulty) ?: continue
-                } else {
-                    val size = sizes.random()
-                    generateArrowEscapePuzzle(size, size, difficulty) ?: continue
+            command.generationRun(difficulty, bankFile, ArrowEscapePuzzleEntry.serializer(), maxAttempts = command.count * 30, state = state, variant = command.shape) { it.id }.execute {
+                while (nextAttempt()) {
+                    val silhouette = silhouettes?.random()
+                    val generated = when (silhouette) {
+                        null -> sizes.random().let { size -> generateArrowEscapePuzzle(size, size, difficulty) }
+                        else -> generateArrowEscapeSilhouettePuzzle(silhouette, difficulty)
+                    } ?: run { reject("generator gave up"); continue }
+                    if (!claim(generated.dedupeKey)) continue
+                    val profile = generated.profile
+                    println("arrowescape audit: difficulty=$difficulty pieces=${profile.pieceCount} rounds=${profile.rounds} freeShare=${"%.2f".format(profile.freeShare)} trailShare=${"%.2f".format(profile.trailShare)} borderExitShare=${"%.2f".format(profile.borderExitShare)}")
+                    val idPrefix = generated.shape?.let { "ae-$it-${generated.rows}x${generated.cols}" } ?: "ae${generated.rows}"
+                    accept(toEntry("$idPrefix-$found-${System.nanoTime()}", generated), "${generated.rows}x${generated.cols}")
                 }
-                if (state.hasTried(generated.dedupeKey)) continue
-                state.recordTried(generated.dedupeKey, "valid")
-                val profile = generated.profile
-                println("arrowescape audit: difficulty=$difficulty pieces=${profile.pieceCount} rounds=${profile.rounds} freeShare=${"%.2f".format(profile.freeShare)} trailShare=${"%.2f".format(profile.trailShare)} borderExitShare=${"%.2f".format(profile.borderExitShare)}")
-                val idPrefix = generated.shape?.let { "ae-$it-${generated.rows}x${generated.cols}" } ?: "ae${generated.rows}"
-                entries += toEntry("$idPrefix-${entries.size}-${System.nanoTime()}", generated)
             }
-            state.save()
-            appendPuzzleEntries(bankFile, entries, ArrowEscapePuzzleEntry.serializer()) { it.id }
-            println("Generated ${entries.size}/${command.count} arrowescape puzzles at $difficulty into $bankFile")
         }
         "starbattle" -> {
-            val entries = mutableListOf<StarBattlePuzzleEntry>()
             val stars = command.stars ?: STARBATTLE_STARS
-            var attempts = 0
-            val maxAttempts = command.count * 30
-            while (entries.size < command.count && attempts < maxAttempts) {
-                attempts++
-                val size = command.size ?: starBattleSizesFor(stars, difficulty.key).random()
-                val solution = generateStarBattleSolution(size, stars) ?: continue
-                val initialRegions = growStarBattleRegions(size, solution) ?: continue
-                val repaired = repairStarBattleRegionsTowardUniqueSolution(size, stars, solution, initialRegions, maxRepairAttempts = 400) ?: continue
-                var puzzle = repaired
-                val rank = starBattleGradeRank(classifyStarBattleGrade(puzzle.solveResult))
-                if (rank > starBattleGradeRank(difficulty.key)) {
-                    puzzle = softenStarBattleTowardGrade(size, stars, solution, puzzle.regions, puzzle.solveResult, difficulty.key)
-                } else if (rank < starBattleGradeRank(difficulty.key)) {
-                    puzzle = hardenStarBattleTowardGrade(size, stars, solution, puzzle, difficulty.key)
+            command.generationRun(difficulty, "${command.outDir}/starbattle_puzzles.json", StarBattlePuzzleEntry.serializer(), maxAttempts = command.count * 30, variant = "$stars-star") { it.id }.execute {
+                while (nextAttempt()) {
+                    val size = command.size ?: starBattleSizesFor(stars, difficulty.key).random()
+                    val solution = generateStarBattleSolution(size, stars) ?: run { reject("no star layout"); continue }
+                    val initialRegions = growStarBattleRegions(size, solution) ?: run { reject("regions did not grow"); continue }
+                    val repaired = repairStarBattleRegionsTowardUniqueSolution(size, stars, solution, initialRegions, maxRepairAttempts = 400)
+                        ?: run { reject("no unique solution"); continue }
+                    var puzzle = repaired
+                    val rank = starBattleGradeRank(classifyStarBattleGrade(puzzle.solveResult))
+                    if (rank > starBattleGradeRank(difficulty.key)) {
+                        puzzle = softenStarBattleTowardGrade(size, stars, solution, puzzle.regions, puzzle.solveResult, difficulty.key)
+                    } else if (rank < starBattleGradeRank(difficulty.key)) {
+                        puzzle = hardenStarBattleTowardGrade(size, stars, solution, puzzle, difficulty.key)
+                    }
+                    val grade = classifyStarBattlePuzzle(size, stars, puzzle.regions, puzzle.solveResult)
+                    if (grade != difficulty.key) {
+                        reject("ended up ${grade ?: "ungraded"}")
+                        continue
+                    }
+                    val finalRegions = puzzle.regions
+                    val entry = StarBattlePuzzleEntry(
+                        id = "sbk$stars$size-${solution.joinToString("_") { it.joinToString(",") }}-${finalRegions.joinToString("") { row -> row.joinToString("") { it.toString(36) } }}",
+                        size = size,
+                        difficulty = difficulty.key,
+                        k = stars,
+                        regions = finalRegions,
+                        solution = solution,
+                    )
+                    accept(entry, "${size}x$size")
                 }
-                if (classifyStarBattlePuzzle(size, stars, puzzle.regions, puzzle.solveResult) != difficulty.key) continue
-                val finalRegions = puzzle.regions
-                entries += StarBattlePuzzleEntry(
-                    id = "sbk$stars$size-${solution.joinToString("_") { it.joinToString(",") }}-${finalRegions.joinToString("") { row -> row.joinToString("") { it.toString(36) } }}",
-                    size = size,
-                    difficulty = difficulty.key,
-                    k = stars,
-                    regions = finalRegions,
-                    solution = solution,
-                )
             }
-            appendPuzzleEntries("${command.outDir}/starbattle_puzzles.json", entries, StarBattlePuzzleEntry.serializer()) { it.id }
-            println("Generated ${entries.size}/${command.count} starbattle puzzles at $difficulty into ${command.outDir}/starbattle_puzzles.json")
         }
         "hashi" -> {
             val state = GenerationState("${command.outDir}/.generation-state/hashi.json")
-            val entries = mutableListOf<HashiPuzzleEntry>()
-            var attempts = 0
-            while (entries.size < command.count && attempts < command.count * 10) {
-                attempts++
-                val candidate = generateHashiPuzzle(difficulty) ?: continue
-                if (state.hasTried(candidate.id)) continue
-                state.recordTried(candidate.id, "valid")
-                entries += candidate
+            command.generationRun(difficulty, "${command.outDir}/hashi_puzzles.json", HashiPuzzleEntry.serializer(), maxAttempts = command.count * 10, state = state) { it.id }.execute {
+                while (nextAttempt()) {
+                    val candidate = generateHashiPuzzle(difficulty) ?: run { reject("generator gave up"); continue }
+                    if (claim(candidate.id)) accept(candidate)
+                }
             }
-            state.save()
-            appendPuzzleEntries("${command.outDir}/hashi_puzzles.json", entries, HashiPuzzleEntry.serializer()) { it.id }
-            println("Generated ${entries.size}/${command.count} hashi puzzles at $difficulty into ${command.outDir}/hashi_puzzles.json")
         }
         "wordswap" -> {
             val outFile = "${command.outDir}/${com.quietgrid.cli.wordswap.wordSwapBankFile(command.locale)}"
             val existing = readPuzzleEntries(outFile, com.quietgrid.engine.wordswap.WordSwapPuzzleEntry.serializer())
             val seenSolutions = existing.mapTo(HashSet()) { it.solution }
             val requested = command.fillTo?.let { target -> maxOf(0, target - existing.count { it.difficulty == difficulty.key }) } ?: command.count
-            val entries = java.util.Collections.synchronizedList(mutableListOf<com.quietgrid.engine.wordswap.WordSwapPuzzleEntry>())
-            val attempts = java.util.concurrent.atomic.AtomicInteger()
-            val maxAttempts = requested * 400
-            val workers = (1..command.threads).map { worker ->
-                Thread {
-                    val random = Random(System.nanoTime() + worker)
-                    while (entries.size < requested && attempts.incrementAndGet() < maxAttempts) {
-                        val candidate = com.quietgrid.cli.wordswap.generateWordSwapPuzzle(difficulty, command.locale, random) ?: continue
-                        synchronized(seenSolutions) {
-                            if (entries.size < requested && seenSolutions.add(candidate.solution)) entries += candidate
+            command.generationRun(
+                difficulty,
+                outFile,
+                com.quietgrid.engine.wordswap.WordSwapPuzzleEntry.serializer(),
+                target = requested,
+                maxAttempts = requested * 400,
+                variant = command.locale,
+            ) { it.id }.execute {
+                val workers = (1..command.threads).map { worker ->
+                    Thread {
+                        val random = Random(System.nanoTime() + worker)
+                        while (nextAttempt()) {
+                            val candidate = com.quietgrid.cli.wordswap.generateWordSwapPuzzle(difficulty, command.locale, random)
+                                ?: run { reject("generator gave up"); continue }
+                            val fresh = synchronized(seenSolutions) { seenSolutions.add(candidate.solution) }
+                            if (fresh) accept(candidate) else reject("duplicate solution")
                         }
-                    }
-                }.also { it.start() }
+                    }.also { it.start() }
+                }
+                workers.forEach { it.join() }
             }
-            workers.forEach { it.join() }
-            appendPuzzleEntries(outFile, entries.toList(), com.quietgrid.engine.wordswap.WordSwapPuzzleEntry.serializer()) { it.id }
-            println("Generated ${entries.size}/$requested wordswap puzzles at $difficulty into $outFile (${attempts.get()} attempts)")
         }
         "circuit" -> {
             val state = GenerationState("${command.outDir}/.generation-state/circuit.json")
             val outFile = "${command.outDir}/circuit_puzzles.json"
             val existing = readPuzzleEntries(outFile, CircuitPuzzleEntry.serializer())
-            val existingIds = existing.map { it.id }.toSet()
             val requested = command.fillTo?.let { target -> maxOf(0, target - existing.count { it.difficulty == difficulty.key }) } ?: command.count
             val sizes = com.quietgrid.engine.circuit.CIRCUIT_TIERS.getValue(difficulty).sizes
             command.size?.let { require(it in sizes) { "Circuit $difficulty boards are ${sizes.first} to ${sizes.last} tiles wide, not $it" } }
-            val entries = mutableListOf<CircuitPuzzleEntry>()
-            val attempts = java.util.concurrent.atomic.AtomicInteger()
-            val workers = (1..command.threads).map {
-                Thread {
-                    while (synchronized(entries) { entries.size } < requested && attempts.incrementAndGet() <= requested * 10) {
-                        val candidate = generateCircuitPuzzle(difficulty, size = command.size) ?: continue
-                        synchronized(entries) {
-                            if (entries.size >= requested || candidate.id in existingIds || state.hasTried(candidate.id)) return@synchronized
-                            state.recordTried(candidate.id, "valid")
-                            entries += candidate
-                            appendPuzzleEntries(outFile, listOf(candidate), CircuitPuzzleEntry.serializer()) { it.id }
-                            state.save()
-                            println("circuit $difficulty ${candidate.rows}x${candidate.cols}: ${entries.size}/$requested")
+            command.generationRun(
+                difficulty,
+                outFile,
+                CircuitPuzzleEntry.serializer(),
+                target = requested,
+                maxAttempts = requested * 10,
+                state = state,
+                variant = command.size?.let { "${it}x$it" },
+            ) { it.id }.execute {
+                val workers = (1..command.threads).map {
+                    Thread {
+                        while (nextAttempt()) {
+                            val candidate = generateCircuitPuzzle(difficulty, size = command.size) ?: run { reject("generator gave up"); continue }
+                            if (claim(candidate.id)) accept(candidate, "${candidate.rows}x${candidate.cols}")
                         }
-                    }
-                }.also { it.start() }
+                    }.also { it.start() }
+                }
+                workers.forEach { it.join() }
             }
-            workers.forEach { it.join() }
-            println("Generated ${entries.size}/$requested circuit puzzles at $difficulty into $outFile")
         }
         "links" -> {
             val state = GenerationState("${command.outDir}/.generation-state/links.json")
             val outFile = "${command.outDir}/links_puzzles.json"
             val existing = readPuzzleEntries(outFile, LinksPuzzleEntry.serializer())
-            val existingIds = existing.map { it.id }.toSet()
             val requested = command.fillTo?.let { target -> maxOf(0, target - existing.count { it.difficulty == difficulty.key }) } ?: command.count
-            val entries = mutableListOf<LinksPuzzleEntry>()
-            var attempts = 0
-            while (entries.size < requested && attempts < requested * 10) {
-                attempts++
-                val candidate = generateLinksPuzzle(difficulty) ?: continue
-                if (candidate.id in existingIds || state.hasTried(candidate.id)) continue
-                state.recordTried(candidate.id, "valid")
-                entries += candidate
+            command.generationRun(difficulty, outFile, LinksPuzzleEntry.serializer(), target = requested, maxAttempts = requested * 10, state = state) { it.id }.execute {
+                while (nextAttempt()) {
+                    val candidate = generateLinksPuzzle(difficulty) ?: run { reject("generator gave up"); continue }
+                    if (claim(candidate.id)) accept(candidate)
+                }
             }
-            state.save()
-            appendPuzzleEntries(outFile, entries, LinksPuzzleEntry.serializer()) { it.id }
-            println("Generated ${entries.size}/$requested links puzzles at $difficulty into $outFile")
         }
         "matchingpairs" -> {
             val outFile = "${command.outDir}/matchingpairs_puzzles.json"
-            val existingIds = readPuzzleEntries(outFile, MatchingPairsPuzzleEntry.serializer()).map { it.id }.toSet()
-            val entries = generateMatchingPairsBatch(difficulty, command.count, command.size, Random.Default)
-                .filter { it.id !in existingIds }
-            appendPuzzleEntries(outFile, entries, MatchingPairsPuzzleEntry.serializer()) { it.id }
-            println("Generated ${entries.size}/${command.count} matchingpairs puzzles at $difficulty into $outFile")
+            command.generationRun(difficulty, outFile, MatchingPairsPuzzleEntry.serializer()) { it.id }.execute {
+                generateMatchingPairsBatch(difficulty, command.count, command.size, Random.Default).forEach {
+                    countAttempt()
+                    accept(it)
+                }
+            }
         }
         "blockescape" -> {
             val outFile = "${command.outDir}/blockescape_puzzles.json"
             val existing = readPuzzleEntries(outFile, BlockEscapePuzzleEntry.serializer())
-            val existingIds = existing.map { it.id }.toMutableSet()
             val requested = command.fillTo?.let { target -> maxOf(0, target - existing.count { it.difficulty == difficulty.key }) } ?: command.count
-            val entries = mutableListOf<BlockEscapePuzzleEntry>()
-            var attempts = 0
-            while (entries.size < requested && attempts < requested * 10) {
-                attempts++
-                val candidate = generateBlockEscapeEntry(difficulty) ?: continue
-                if (!existingIds.add(candidate.id)) continue
-                entries += candidate
+            command.generationRun(difficulty, outFile, BlockEscapePuzzleEntry.serializer(), target = requested, maxAttempts = requested * 10) { it.id }.execute {
+                while (nextAttempt()) {
+                    val candidate = generateBlockEscapeEntry(difficulty) ?: run { reject("generator gave up"); continue }
+                    accept(candidate)
+                }
             }
-            appendPuzzleEntries(outFile, entries, BlockEscapePuzzleEntry.serializer()) { it.id }
-            println("Generated ${entries.size}/$requested blockescape puzzles at $difficulty into $outFile")
         }
         "themeclear" -> {
             val locale = command.locale
@@ -528,24 +537,25 @@ fun main(args: Array<String>) {
                 ?: mapOf(null to command.count)
             val requested = quotas.values.sum()
             val entries = mutableListOf<com.quietgrid.engine.themeclear.ThemeClearPuzzleEntry>()
-            val startedAt = System.currentTimeMillis()
-            for ((themeId, quota) in quotas) {
-                var added = 0
-                var attempts = 0
-                while (added < quota && attempts < quota * 5) {
-                    attempts++
-                    val generated = generator.generate(difficulty, locale, themeId) ?: continue
-                    if ((perTheme[generated.themeId] ?: 0) >= com.quietgrid.cli.themeclear.THEMECLEAR_MAX_PUZZLES_PER_THEME) continue
-                    if (state.hasTried(generated.id)) continue
-                    state.recordTried(generated.id, "valid")
-                    entries += generated
-                    perTheme.merge(generated.themeId, 1, Int::plus)
-                    added++
+            command.generationRun(difficulty, outFile, serializer, target = requested, state = state, variant = locale) { it.id }.execute {
+                for ((themeId, quota) in quotas) {
+                    var added = 0
+                    var themeAttempts = 0
+                    while (added < quota && themeAttempts < quota * 5) {
+                        themeAttempts++
+                        countAttempt()
+                        val generated = generator.generate(difficulty, locale, themeId) ?: run { reject("generator gave up"); continue }
+                        if ((perTheme[generated.themeId] ?: 0) >= com.quietgrid.cli.themeclear.THEMECLEAR_MAX_PUZZLES_PER_THEME) {
+                            reject("theme full")
+                            continue
+                        }
+                        if (!claim(generated.id) || !accept(generated.toBankEntry(), generated.themeId)) continue
+                        entries += generated
+                        perTheme.merge(generated.themeId, 1, Int::plus)
+                        added++
+                    }
                 }
             }
-            state.save()
-            appendPuzzleEntries(outFile, entries.map { it.toBankEntry() }, serializer) { it.id }
-            println("Generated ${entries.size}/$requested themeclear puzzles ($locale/$difficulty) in ${System.currentTimeMillis() - startedAt}ms into $outFile")
             val shortfall = quotas.filterKeys { it != null }
                 .mapValues { (themeId, quota) -> quota - entries.count { it.themeId == themeId } }
                 .filterValues { it > 0 }
@@ -554,19 +564,12 @@ fun main(args: Array<String>) {
         "whodidit" -> {
             val state = GenerationState("${command.outDir}/.generation-state/whodidit.json")
             val outFile = "${command.outDir}/whodidit_puzzles.json"
-            val startedAt = System.currentTimeMillis()
-            val entries = mutableListOf<WhoDidItPuzzleEntry>()
-            var attempts = 0
-            while (entries.size < command.count && attempts < command.count * 5) {
-                attempts++
-                val candidate = generateWhoDidItPuzzle(difficulty, command.theme, Random.Default) ?: continue
-                if (state.hasTried(candidate.id)) continue
-                state.recordTried(candidate.id, "valid")
-                entries += candidate
+            command.generationRun(difficulty, outFile, WhoDidItPuzzleEntry.serializer(), maxAttempts = command.count * 5, state = state, variant = command.theme) { it.id }.execute {
+                while (nextAttempt()) {
+                    val candidate = generateWhoDidItPuzzle(difficulty, command.theme, Random.Default) ?: run { reject("generator gave up"); continue }
+                    if (claim(candidate.id)) accept(candidate, candidate.theme)
+                }
             }
-            state.save()
-            appendPuzzleEntries(outFile, entries, WhoDidItPuzzleEntry.serializer()) { it.id }
-            println("Generated ${entries.size}/${command.count} whodidit puzzles at ${difficulty.key} in ${System.currentTimeMillis() - startedAt}ms into $outFile")
         }
         else -> error("Unknown or not-yet-wired game '${command.game}'.")
     }

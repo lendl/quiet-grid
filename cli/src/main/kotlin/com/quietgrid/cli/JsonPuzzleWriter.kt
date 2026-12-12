@@ -7,6 +7,8 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.builtins.ListSerializer
 import java.io.File
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 
 private val json = Json { ignoreUnknownKeys = true }
 
@@ -25,7 +27,13 @@ fun <T> appendPuzzleEntries(path: String, newEntries: List<T>, serializer: KSeri
 }
 
 fun <T> writePuzzleEntries(path: String, entries: List<T>, serializer: KSerializer<T>) {
-    val file = File(path)
-    file.parentFile?.mkdirs()
-    file.writeText(json.encodeToString(ListSerializer(serializer), entries))
+    writeFileAtomically(File(path), json.encodeToString(ListSerializer(serializer), entries))
+}
+
+internal fun writeFileAtomically(file: File, text: String) {
+    val target = file.absoluteFile
+    target.parentFile?.mkdirs()
+    val temp = File(target.parentFile, ".${target.name}.tmp")
+    temp.writeText(text)
+    Files.move(temp.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
 }
