@@ -1,9 +1,11 @@
 package com.quietgrid.app.games.minesweeper
 
 import com.quietgrid.app.core.Difficulty
+import com.quietgrid.engine.minesweeper.countMinesweeperPairSteps
 import com.quietgrid.engine.minesweeper.isMinesweeperSolvableWithoutGuessing
 import kotlin.math.ceil
 import kotlin.random.Random
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -237,6 +239,18 @@ class MinesweeperRulesTest {
 
         val mines = BooleanArray(board.rows * board.cols) { board.cells[it / board.cols][it % board.cols].isMine }
         assertTrue(isMinesweeperSolvableWithoutGuessing(board.rows, board.cols, mines, start = 0))
+    }
+
+    @Test
+    fun `with beta games the first Expert reveal deals a board that gets stuck on single clues at least ten times`() {
+        val dealt = createMinesweeperPuzzle(Difficulty.EXPERT, betaGamesEnabled = true)
+        val start = (dealt.rows / 2) to (dealt.cols / 2)
+
+        val board = revealMinesweeperCell(createMinesweeperBoard(dealt), dealt, row = start.first, col = start.second, random = Random(7))
+
+        val mines = BooleanArray(board.rows * board.cols) { board.cells[it / board.cols][it % board.cols].isMine }
+        val pairSteps = assertNotNull(countMinesweeperPairSteps(board.rows, board.cols, mines, start.first * board.cols + start.second))
+        assertTrue(pairSteps >= 10)
     }
 
     @Test

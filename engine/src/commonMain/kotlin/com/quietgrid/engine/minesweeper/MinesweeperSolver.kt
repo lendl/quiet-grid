@@ -1,16 +1,13 @@
 package com.quietgrid.engine.minesweeper
 
-fun isMinesweeperSolvableWithoutGuessing(
-    rows: Int,
-    cols: Int,
-    mines: BooleanArray,
-    start: Int,
-    shape: MinesweeperGridShape = MinesweeperGridShape.SQUARE,
-): Boolean {
-    if (mines[start]) return false
+private val SINGLE_CLUES = setOf(MinesweeperTechnique.CLUE_COUNT)
+private val MINES_LEFT = setOf(MinesweeperTechnique.MINE_COUNT)
+
+private class MinesweeperReplay(rows: Int, cols: Int, private val mines: BooleanArray, shape: MinesweeperGridShape) {
     val state = MinesweeperSolverState(rows, cols, mines.count { it }, shape)
-    val numbers = IntArray(state.size) { cell -> state.neighbors[cell].count { mines[it] } }
-    val stack = ArrayDeque<Int>()
+    private val numbers = IntArray(state.size) { cell -> state.neighbors[cell].count { mines[it] } }
+    private val stack = ArrayDeque<Int>()
+    val solved get() = state.openCount == state.size - state.totalMines
 
     fun reveal(cell: Int) {
         stack.add(cell)
@@ -22,18 +19,54 @@ fun isMinesweeperSolvableWithoutGuessing(
         }
     }
 
-    reveal(start)
-    val safeTotal = state.size - state.totalMines
-    while (state.openCount < safeTotal) {
-        val deductions = nextMinesweeperDeductions(state)
-        if (deductions.isEmpty()) return false
+    fun apply(deductions: List<MinesweeperDeduction>): Boolean {
         for (deduction in deductions) {
             if (deduction.safe.any { mines[it] } || deduction.mines.any { !mines[it] }) return false
             deduction.mines.forEach(state::markMine)
             deduction.safe.forEach(::reveal)
         }
+        return true
+    }
+}
+
+fun isMinesweeperSolvableWithoutGuessing(
+    rows: Int,
+    cols: Int,
+    mines: BooleanArray,
+    start: Int,
+    shape: MinesweeperGridShape = MinesweeperGridShape.SQUARE,
+): Boolean {
+    if (mines[start]) return false
+    val replay = MinesweeperReplay(rows, cols, mines, shape)
+    replay.reveal(start)
+    while (!replay.solved) {
+        val deductions = nextMinesweeperDeductions(replay.state)
+        if (deductions.isEmpty() || !replay.apply(deductions)) return false
     }
     return true
+}
+
+fun countMinesweeperPairSteps(
+    rows: Int,
+    cols: Int,
+    mines: BooleanArray,
+    start: Int,
+    shape: MinesweeperGridShape = MinesweeperGridShape.SQUARE,
+): Int? {
+    if (mines[start]) return null
+    val replay = MinesweeperReplay(rows, cols, mines, shape)
+    replay.reveal(start)
+    var pairSteps = 0
+    while (!replay.solved) {
+        var step = nextMinesweeperDeductions(replay.state, SINGLE_CLUES)
+        if (step.isEmpty()) {
+            step = listOfNotNull(firstCluePairDeduction(replay.state))
+            if (step.isNotEmpty()) pairSteps++
+        }
+        if (step.isEmpty()) step = nextMinesweeperDeductions(replay.state, MINES_LEFT)
+        if (step.isEmpty() || !replay.apply(step)) return null
+    }
+    return pairSteps
 }
 
 fun findMinesweeperSafeDeduction(

@@ -32,23 +32,27 @@ private fun clueCountDeductions(state: MinesweeperSolverState): List<Minesweeper
     return result
 }
 
-private fun cluePairDeductions(state: MinesweeperSolverState): List<MinesweeperDeduction> {
+private fun cluePairDeductions(state: MinesweeperSolverState): List<MinesweeperDeduction> =
+    cluePairSequence(state).toList()
+
+internal fun firstCluePairDeduction(state: MinesweeperSolverState): MinesweeperDeduction? =
+    cluePairSequence(state).firstOrNull()
+
+private fun cluePairSequence(state: MinesweeperSolverState): Sequence<MinesweeperDeduction> = sequence {
     val unknownAround = arrayOfNulls<List<Int>>(state.size)
     for (cell in 0 until state.size) {
         if (!state.isOpen(cell)) continue
         val unknown = state.unknownNeighbors(cell)
         if (unknown.isNotEmpty()) unknownAround[cell] = unknown
     }
-    val result = mutableListOf<MinesweeperDeduction>()
     for (a in 0 until state.size) {
         val unknownA = unknownAround[a] ?: continue
         for (b in state.nearby[a]) {
             if (b <= a) continue
             val unknownB = unknownAround[b] ?: continue
-            cluePairDeduction(state, a, b, unknownA, unknownB)?.let(result::add)
+            cluePairDeduction(state, a, b, unknownA, unknownB)?.let { yield(it) }
         }
     }
-    return result
 }
 
 private fun cluePairDeduction(

@@ -1,7 +1,9 @@
 package com.quietgrid.app.games.minesweeper
 
 import com.quietgrid.app.core.Difficulty
-import com.quietgrid.engine.minesweeper.isMinesweeperSolvableWithoutGuessing
+import com.quietgrid.engine.minesweeper.MinesweeperGridShape
+import com.quietgrid.engine.minesweeper.countMinesweeperPairSteps
+import com.quietgrid.engine.minesweeper.minesweeperNeighbors
 import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.max
@@ -32,6 +34,7 @@ private data class Config(
     val openingMinRatio: Double?,
     val openingMaxRatio: Double?,
     val retryLimit: Int,
+    val minPairSteps: Int,
 )
 
 private data class DifficultyRules(
@@ -42,6 +45,7 @@ private data class DifficultyRules(
     val openingMinRatio: Double?,
     val openingMaxRatio: Double?,
     val retryLimit: Int,
+    val minPairSteps: Int = 0,
 )
 
 private val DIFFICULTY_RULES = mapOf(
@@ -51,7 +55,7 @@ private val DIFFICULTY_RULES = mapOf(
     Difficulty.EXPERT to DifficultyRules(0.20, 0.25, 0.21, Distribution.CLUSTERED, 0.03, null, 500),
 )
 
-private val BETA_EXPERT_RULES = DifficultyRules(0.20, 0.25, 0.22, Distribution.CLUSTERED, 0.03, 0.10, 1500)
+private val BETA_EXPERT_RULES = DifficultyRules(0.20, 0.25, 0.22, Distribution.CLUSTERED, 0.03, 0.10, 4000, minPairSteps = 10)
 
 private fun rulesFor(difficulty: Difficulty, profileId: String): DifficultyRules =
     if (profileId == BETA_EXPERT_PROFILE.id) BETA_EXPERT_RULES else DIFFICULTY_RULES.getValue(difficulty)
@@ -67,6 +71,7 @@ private fun buildConfig(rules: DifficultyRules, rows: Int, cols: Int): Config {
         openingMinRatio = rules.openingMinRatio,
         openingMaxRatio = rules.openingMaxRatio,
         retryLimit = rules.retryLimit,
+        minPairSteps = rules.minPairSteps,
     )
 }
 
@@ -174,31 +179,17 @@ private fun revealSafeArea(board: WorkingBoard, startRow: Int, startCol: Int) {
     }
 }
 
-private fun countRevealedCells(board: WorkingBoard): Int =
-    board.cells.sumOf { row -> row.count { it.state == MinesweeperCellState.REVEALED } }
+private fun countAdjacentMinePairs(mines: BooleanArray, neighbors: Array<IntArray>): Int =
+    mines.indices.sumOf { cell -> if (mines[cell]) neighbors[cell].count { it > cell && mines[it] } else 0 }
 
-private fun countAdjacentMinePairs(board: WorkingBoard): Int {
-    var pairs = 0
-    for (row in 0 until board.rows) {
-        for (col in 0 until board.cols) {
-            if (!board.cells[row][col].isMine) continue
-            for ((nr, nc) in neighborCoords(board, row, col)) {
-                if (nr < row || (nr == row && nc <= col)) continue
-                if (board.cells[nr][nc].isMine) pairs++
-            }
-        }
-    }
-    return pairs
-}
-
-private fun getMaxWindowMineCount(board: WorkingBoard, windowRows: Int, windowCols: Int): Int {
+private fun getMaxWindowMineCount(mines: BooleanArray, rows: Int, cols: Int, windowRows: Int, windowCols: Int): Int {
     var maxCount = 0
-    for (row in 0..(board.rows - windowRows)) {
-        for (col in 0..(board.cols - windowCols)) {
+    for (row in 0..(rows - windowRows)) {
+        for (col in 0..(cols - windowCols)) {
             var count = 0
             for (rOff in 0 until windowRows) {
                 for (cOff in 0 until windowCols) {
-                    if (board.cells[row + rOff][col + cOff].isMine) count++
+                    if (mines[(row + rOff) * cols + col + cOff]) count++
                 }
             }
             maxCount = max(maxCount, count)
@@ -207,40 +198,25 @@ private fun getMaxWindowMineCount(board: WorkingBoard, windowRows: Int, windowCo
     return maxCount
 }
 
-private fun getProtectedIndexes(rows: Int, cols: Int, targetRow: Int, targetCol: Int): Set<Int> {
-    val protectedIndexes = mutableSetOf<Int>()
-    for (rOff in -1..1) {
-        for (cOff in -1..1) {
-            val row = targetRow + rOff
-            val col = targetCol + cOff
-            if (row in 0 until rows && col in 0 until cols) protectedIndexes.add(row * cols + col)
-        }
-    }
-    return protectedIndexes
-}
-
-private fun getRandomMineIndexes(rows: Int, cols: Int, mineCount: Int, protectedIndexes: Set<Int>, random: Random): Set<Int> {
-    val positions = (0 until rows * cols).filter { it !in protectedIndexes }.toMutableList()
+private fun dealMines(candidates: IntArray, mineCount: Int, cellCount: Int, random: Random): BooleanArray {
+    val positions = candidates.copyOf()
     for (i in positions.size - 1 downTo 1) {
         val j = (0..i).random(random)
         val tmp = positions[i]; positions[i] = positions[j]; positions[j] = tmp
     }
-    return positions.take(mineCount).toSet()
+    val mines = BooleanArray(cellCount)
+    for (i in 0 until mineCount) mines[positions[i]] = true
+    return mines
 }
 
-private fun createResolvedBoard(config: Config, mineIndexes: Set<Int>, mineCount: Int): WorkingBoard {
+private fun createResolvedBoard(config: Config, mines: BooleanArray, mineCount: Int): WorkingBoard {
     val board = WorkingBoard(
         rows = config.rows,
         cols = config.cols,
         mines = mineCount,
         generated = true,
         status = MinesweeperStatus.PLAYING,
-        cells = Array(config.rows) { r ->
-            Array(config.cols) { c ->
-                val flatIndex = r * config.cols + c
-                WorkingCell(isMine = mineIndexes.contains(flatIndex))
-            }
-        },
+        cells = Array(config.rows) { r -> Array(config.cols) { c -> WorkingCell(isMine = mines[r * config.cols + c]) } },
     )
     for (row in 0 until board.rows) {
         for (col in 0 until board.cols) {
@@ -251,11 +227,11 @@ private fun createResolvedBoard(config: Config, mineIndexes: Set<Int>, mineCount
     return board
 }
 
-private fun meetsDistributionRules(board: WorkingBoard, config: Config, mineCount: Int): Boolean {
+private fun meetsDistributionRules(mines: BooleanArray, neighbors: Array<IntArray>, config: Config, mineCount: Int): Boolean {
     if (config.distribution == Distribution.RANDOM || config.distribution == Distribution.CLUSTERED) return true
 
-    val adjacentPairs = countAdjacentMinePairs(board)
-    val maxWindowCount = getMaxWindowMineCount(board, 3, 3)
+    val adjacentPairs = countAdjacentMinePairs(mines, neighbors)
+    val maxWindowCount = getMaxWindowMineCount(mines, config.rows, config.cols, 3, 3)
 
     return if (config.distribution == Distribution.CLUSTER_LIMITED) {
         adjacentPairs <= floor(mineCount * 0.7).toInt() && maxWindowCount <= 3
@@ -264,48 +240,36 @@ private fun meetsDistributionRules(board: WorkingBoard, config: Config, mineCoun
     }
 }
 
-private fun meetsOpeningRules(board: WorkingBoard, row: Int, col: Int, config: Config): Boolean {
-    if (config.openingMinRatio == null && config.openingMaxRatio == null) return true
+private class Opening(val size: Int, val frontier: Int)
 
-    val simulated = board.deepCopy()
-    revealSafeArea(simulated, row, col)
-    val revealedCount = countRevealedCells(simulated)
-    val cellCount = board.rows * board.cols
+private fun openingFrom(mines: BooleanArray, neighbors: Array<IntArray>, start: Int): Opening {
+    val opened = BooleanArray(mines.size)
+    val stack = ArrayDeque<Int>()
+    stack.add(start)
+    var size = 0
+    while (stack.isNotEmpty()) {
+        val cell = stack.removeLast()
+        if (opened[cell] || mines[cell]) continue
+        opened[cell] = true
+        size++
+        if (neighbors[cell].none { mines[it] }) neighbors[cell].forEach(stack::add)
+    }
+    val frontier = mines.indices.count { cell ->
+        opened[cell] && neighbors[cell].any { mines[it] } && neighbors[cell].any { !opened[it] }
+    }
+    return Opening(size, frontier)
+}
+
+private fun meetsOpeningRules(opening: Opening, config: Config): Boolean {
+    val cellCount = config.rows * config.cols
     val min = config.openingMinRatio?.let { floor(cellCount * it).toInt() }
     val max = config.openingMaxRatio?.let { ceil(cellCount * it).toInt() }
 
-    if (min != null && revealedCount < min) return false
-    if (max != null && revealedCount > max) return false
+    if (min != null && opening.size < min) return false
+    if (max != null && opening.size > max) return false
+    if (config.distribution == Distribution.CLUSTERED && opening.frontier < 3) return false
     return true
 }
-
-private fun countOpeningFrontier(board: WorkingBoard): Int {
-    var frontier = 0
-    for (row in 0 until board.rows) {
-        for (col in 0 until board.cols) {
-            val cell = board.cells[row][col]
-            if (cell.state != MinesweeperCellState.REVEALED || cell.adjacentMines == 0) continue
-            val touchesHidden = neighborCoords(board, row, col).any { (nr, nc) -> board.cells[nr][nc].state == MinesweeperCellState.HIDDEN }
-            if (touchesHidden) frontier++
-        }
-    }
-    return frontier
-}
-
-private fun meetsOpeningQualityRules(board: WorkingBoard, row: Int, col: Int, config: Config): Boolean {
-    if (config.distribution != Distribution.CLUSTERED) return true
-    val simulated = board.deepCopy()
-    revealSafeArea(simulated, row, col)
-    return countOpeningFrontier(simulated) >= 3
-}
-
-private fun needsNoGuessing(board: WorkingBoard, mineIndexes: Set<Int>, row: Int, col: Int): Boolean =
-    isMinesweeperSolvableWithoutGuessing(
-        rows = board.rows,
-        cols = board.cols,
-        mines = BooleanArray(board.rows * board.cols) { it in mineIndexes },
-        start = row * board.cols + col,
-    )
 
 private fun WorkingBoard.keepFlagsFrom(previous: WorkingBoard): WorkingBoard {
     for (row in 0 until rows) {
@@ -322,20 +286,29 @@ private fun finalizeGeneratedBoard(board: WorkingBoard, puzzle: MinesweeperPuzzl
     val difficulty = Difficulty.fromKey(puzzle.difficulty)
     val config = buildConfig(rulesFor(difficulty, puzzle.profileId), board.rows, board.cols)
     val mineCount = board.mines
-    val protectedIndexes = getProtectedIndexes(board.rows, board.cols, row, col)
+    val cellCount = board.rows * board.cols
+    val neighbors = Array(cellCount) { minesweeperNeighbors(board.rows, board.cols, it, MinesweeperGridShape.SQUARE) }
+    val start = row * board.cols + col
+    val protectedCells = neighbors[start].toSet() + start
+    val candidates = (0 until cellCount).filter { it !in protectedCells }.toIntArray()
+    var bestBelowFloor: BooleanArray? = null
+    var bestBelowFloorSteps = -1
 
     repeat(config.retryLimit) {
-        val mineIndexes = getRandomMineIndexes(board.rows, board.cols, mineCount, protectedIndexes, random)
-        val candidate = createResolvedBoard(config, mineIndexes, mineCount)
+        val mines = dealMines(candidates, mineCount, cellCount, random)
 
-        if (!meetsDistributionRules(candidate, config, mineCount)) return@repeat
-        if (!meetsOpeningRules(candidate, row, col, config)) return@repeat
-        if (!meetsOpeningQualityRules(candidate, row, col, config)) return@repeat
-        if (!needsNoGuessing(candidate, mineIndexes, row, col)) return@repeat
+        if (!meetsDistributionRules(mines, neighbors, config, mineCount)) return@repeat
+        if (!meetsOpeningRules(openingFrom(mines, neighbors, start), config)) return@repeat
+        val pairSteps = countMinesweeperPairSteps(board.rows, board.cols, mines, start) ?: return@repeat
+        if (pairSteps >= config.minPairSteps) return createResolvedBoard(config, mines, mineCount).keepFlagsFrom(board)
 
-        return candidate.keepFlagsFrom(board)
+        if (pairSteps > bestBelowFloorSteps) {
+            bestBelowFloor = mines
+            bestBelowFloorSteps = pairSteps
+        }
     }
 
+    bestBelowFloor?.let { return createResolvedBoard(config, it, mineCount).keepFlagsFrom(board) }
     error("Unable to generate ${puzzle.difficulty} Minesweeper board within retry limit.")
 }
 
