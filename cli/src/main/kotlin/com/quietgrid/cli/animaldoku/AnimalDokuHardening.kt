@@ -11,20 +11,23 @@ import com.quietgrid.engine.core.Difficulty
 import kotlin.random.Random
 
 data class HardnessKey(
-    val hardestTechniqueOrdinal: Int,
-    val hardestTechniqueRepeatCount: Int,
-    val maxChainDepth: Int,
+    val tierRank: Int,
+    val maxWhatIfDepth: Int,
+    val tierRepeats: Int,
 ) : Comparable<HardnessKey> {
-    override fun compareTo(other: HardnessKey): Int {
-        hardestTechniqueOrdinal.compareTo(other.hardestTechniqueOrdinal).let { if (it != 0) return it }
-        hardestTechniqueRepeatCount.compareTo(other.hardestTechniqueRepeatCount).let { if (it != 0) return it }
-        return maxChainDepth.compareTo(other.maxChainDepth)
-    }
+    override fun compareTo(other: HardnessKey): Int =
+        compareValuesBy(this, other, { it.tierRank }, { it.maxWhatIfDepth }, { it.tierRepeats })
 }
 
 fun hardnessKeyOf(result: AnimalDokuSolveResult): HardnessKey {
     val profile = analyzeSolveResult(result)
-    return HardnessKey(profile.hardestTechnique.ordinal, profile.hardestTechniqueRepeats, profile.maxChainDepth)
+    val repeats = when (profile.tierRank) {
+        3 -> profile.expertRepeats
+        2 -> profile.hardRepeats
+        1 -> profile.mediumRepeats
+        else -> profile.coverRepeats
+    }
+    return HardnessKey(profile.tierRank, profile.maxWhatIfDepth, repeats)
 }
 
 fun isAcceptableHardeningCandidate(
@@ -34,7 +37,7 @@ fun isAcceptableHardeningCandidate(
     bestKey: HardnessKey,
     targetDifficulty: Difficulty,
 ): Boolean {
-    val candidateDifficulty = classifyAnimalDokuDifficulty(size, candidateResult)
+    val candidateDifficulty = classifyAnimalDokuDifficulty(candidateResult)
     if (candidateDifficulty != null && candidateDifficulty.ordinal > targetDifficulty.ordinal) return false
     return candidateKey >= bestKey
 }

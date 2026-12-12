@@ -35,13 +35,17 @@ fun regradeStarBattleBank(bank: List<StarBattlePuzzleEntry>): StarBattleRegradeR
 fun runStarBattleRegrade(path: String, write: Boolean) {
     val bank = readPuzzleEntries(path, StarBattlePuzzleEntry.serializer())
     val report = regradeStarBattleBank(bank)
-    Difficulty.entries.forEach { difficulty ->
-        val before = bank.count { it.difficulty == difficulty.key }
-        val after = report.kept.count { it.difficulty == difficulty.key }
-        println("${difficulty.key}: $before -> $after")
+    val starsOf = bank.associate { it.id to it.k }
+    bank.map { it.k }.distinct().sorted().forEach { stars ->
+        Difficulty.entries.forEach { difficulty ->
+            val before = bank.count { it.k == stars && it.difficulty == difficulty.key }
+            val after = report.kept.count { it.k == stars && it.difficulty == difficulty.key }
+            println("$stars stars, ${difficulty.key}: $before -> $after")
+        }
+        report.moved.filter { starsOf[it.id] == stars }.groupingBy { "${it.from} -> ${it.to}" }.eachCount()
+            .forEach { (move, count) -> println("$stars stars, moved $move: $count") }
+        println("$stars stars, dropped: ${report.untiered.count { starsOf[it] == stars }}")
     }
-    report.moved.groupingBy { "${it.from} -> ${it.to}" }.eachCount().forEach { (move, count) -> println("moved $move: $count") }
-    println("dropped: ${report.untiered.size}")
     if (!write) return
     writePuzzleEntries(path, report.kept, StarBattlePuzzleEntry.serializer())
     println("Wrote ${report.kept.size} puzzles to $path")

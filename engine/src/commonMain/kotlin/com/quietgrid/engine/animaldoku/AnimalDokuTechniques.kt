@@ -229,36 +229,10 @@ fun findPairing(state: AnimalDokuSolverState, k: Int): AnimalDokuStep.Eliminatio
     return null
 }
 
-private const val MAX_CHAIN_PROPAGATION_DEPTH = 10
-
-private fun propagateSingletons(state: AnimalDokuSolverState, maxDepth: Int): List<AnimalDokuStep.Placement> {
-    val forced = mutableListOf<AnimalDokuStep.Placement>()
-    while (forced.size < maxDepth) {
-        val move = findSingleton(state) ?: break
-        state.place(move.row, move.col)
-        forced.add(move)
-    }
-    return forced
-}
-
 private fun findEmptyUnit(state: AnimalDokuSolverState): AnimalDokuUnit? {
     for (region in 0 until state.size) if (!state.regionSolved[region] && state.candidatesInRegion(region).isEmpty()) return regionUnit(region)
     for (row in 0 until state.size) if (!state.rowSolved[row] && state.candidatesInRow(row).isEmpty()) return rowUnit(row)
     for (col in 0 until state.size) if (!state.colSolved[col] && state.candidatesInCol(col).isEmpty()) return columnUnit(col)
-    return null
-}
-
-fun findChainContradiction(state: AnimalDokuSolverState): AnimalDokuStep.Elimination? {
-    for (region in 0 until state.size) {
-        if (state.regionSolved[region]) continue
-        for ((row, col) in state.candidatesInRegion(region)) {
-            val hypothesis = state.copy()
-            hypothesis.place(row, col)
-            val forced = propagateSingletons(hypothesis, MAX_CHAIN_PROPAGATION_DEPTH)
-            val emptyUnit = findEmptyUnit(hypothesis)
-            if (emptyUnit != null) return chainElimination(row, col, forced, emptyUnit)
-        }
-    }
     return null
 }
 
@@ -312,13 +286,13 @@ private fun withoutIdleLinks(state: AnimalDokuSolverState, chain: AnimalDokuStep
     return chainElimination(row, col, kept, emptyUnit)
 }
 
-fun findShortestChainContradiction(state: AnimalDokuSolverState): AnimalDokuStep.Elimination? {
+fun findShortestChainContradiction(state: AnimalDokuSolverState, maxForced: Int): AnimalDokuStep.Elimination? {
     var best: AnimalDokuStep.Elimination? = null
     for (region in 0 until state.size) {
         if (state.regionSolved[region]) continue
         for ((row, col) in state.candidatesInRegion(region)) {
-            val maxForced = best?.let { it.forced.size - 1 } ?: MAX_CHAIN_PROPAGATION_DEPTH
-            val chain = traceUntilStuck(state, row, col, maxForced) ?: continue
+            val limit = best?.let { it.forced.size - 1 } ?: maxForced
+            val chain = traceUntilStuck(state, row, col, limit) ?: continue
             if (chain.forced.isEmpty()) return chain
             best = chain
         }

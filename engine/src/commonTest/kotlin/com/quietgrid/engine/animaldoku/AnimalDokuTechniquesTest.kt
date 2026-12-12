@@ -151,38 +151,9 @@ class AnimalDokuTechniquesTest {
     }
 
     @Test
-    fun `findChainContradiction finds depth 1 when a hypothesis directly empties another region`() {
-        val state = AnimalDokuSolverState(4, QUADRANT_REGIONS)
-        state.eliminated[0][3] = true
-        state.eliminated[1][2] = true
-        state.eliminated[1][3] = true
-        val move = findChainContradiction(state)
-        checkNotNull(move)
-        assertEquals(AnimalDokuTechnique.CHAIN, move.technique)
-        assertEquals(1, move.chainDepth)
-        assertEquals(listOf(0 to 0), move.cells)
-    }
-
-    @Test
-    fun `findChainContradiction returns null when no hypothesis leads to a contradiction`() {
-        val state = AnimalDokuSolverState(4, QUADRANT_REGIONS)
-        state.place(0, 1)
-        state.place(1, 3)
-        state.place(2, 0)
-        assertNull(findChainContradiction(state))
-    }
-
-    @Test
-    fun `findChainContradiction keeps the first chain it finds for grading`() {
-        val move = checkNotNull(findChainContradiction(chainState()))
-        assertEquals(listOf(0 to 0), move.cells)
-        assertEquals(6, move.chainDepth)
-    }
-
-    @Test
     fun `findShortestChainContradiction picks a shorter chain than the first one found`() {
         val state = chainState()
-        val move = checkNotNull(findShortestChainContradiction(state))
+        val move = checkNotNull(findShortestChainContradiction(state, maxForced = 5))
         assertEquals(AnimalDokuTechnique.CHAIN, move.technique)
         assertTrue(move.chainDepth <= 3)
         move.cells.forEach { (row, col) -> assertTrue(CHAIN_SOLUTION[row] != col) }
@@ -195,7 +166,7 @@ class AnimalDokuTechniquesTest {
         state.eliminated[0][3] = true
         state.eliminated[1][2] = true
         state.eliminated[1][3] = true
-        val move = checkNotNull(findShortestChainContradiction(state))
+        val move = checkNotNull(findShortestChainContradiction(state, maxForced = 5))
         assertEquals(1, move.chainDepth)
         assertTrue(move.forced.isEmpty())
         assertChainReplays(state, move)
@@ -207,6 +178,6 @@ class AnimalDokuTechniquesTest {
         state.place(0, 1)
         state.place(1, 3)
         state.place(2, 0)
-        assertNull(findShortestChainContradiction(state))
+        assertNull(findShortestChainContradiction(state, maxForced = 5))
     }
 }

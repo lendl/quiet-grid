@@ -24,105 +24,84 @@ private fun seededRepair(size: Int, seed: Int): SeededRepair {
     return SeededRepair(size, solution, repaired, random)
 }
 
-private fun chainResult(chains: Int, depth: Int, stepsBeforeFirstPlacement: Int): AnimalDokuSolveResult {
-    val steps = mutableListOf<AnimalDokuSolveStep>()
-    repeat(stepsBeforeFirstPlacement) { steps.add(AnimalDokuSolveStep(AnimalDokuTechnique.CHAIN, depth)) }
-    steps.add(AnimalDokuSolveStep(AnimalDokuTechnique.SINGLETON, 0))
-    repeat(chains - stepsBeforeFirstPlacement) { steps.add(AnimalDokuSolveStep(AnimalDokuTechnique.CHAIN, depth)) }
-    repeat(5) { steps.add(AnimalDokuSolveStep(AnimalDokuTechnique.SINGLETON, 0)) }
-    return AnimalDokuSolveResult(solved = true, steps = steps)
-}
+private fun whatIfResult(depth: Int, count: Int = 1): AnimalDokuSolveResult = AnimalDokuSolveResult(
+    solved = true,
+    steps = List(count) { AnimalDokuSolveStep(AnimalDokuTechnique.CHAIN, depth + 1) } + AnimalDokuSolveStep(AnimalDokuTechnique.SINGLETON, 0),
+)
 
 class AnimalDokuHardeningTest {
     @Test
-    fun `hardnessKeyOf reflects hardest technique its repeat count and max chain depth`() {
+    fun `hardnessKeyOf reflects the tier the deepest what-if and the steps at that tier`() {
         val result = AnimalDokuSolveResult(
             solved = true,
             steps = listOf(
                 AnimalDokuSolveStep(AnimalDokuTechnique.CONFINEMENT, 0),
+                AnimalDokuSolveStep(AnimalDokuTechnique.CHAIN, 3),
                 AnimalDokuSolveStep(AnimalDokuTechnique.CHAIN, 4),
-                AnimalDokuSolveStep(AnimalDokuTechnique.CHAIN, 6),
             ),
         )
-        val key = hardnessKeyOf(result)
-        assertEquals(AnimalDokuTechnique.CHAIN.ordinal, key.hardestTechniqueOrdinal)
-        assertEquals(2, key.hardestTechniqueRepeatCount)
-        assertEquals(6, key.maxChainDepth)
+        assertEquals(HardnessKey(tierRank = 2, maxWhatIfDepth = 3, tierRepeats = 2), hardnessKeyOf(result))
     }
 
     @Test
-    fun `HardnessKey compares lexicographically by technique ordinal first`() {
-        val weakerTechnique = HardnessKey(hardestTechniqueOrdinal = 1, hardestTechniqueRepeatCount = 99, maxChainDepth = 99)
-        val strongerTechnique = HardnessKey(hardestTechniqueOrdinal = 2, hardestTechniqueRepeatCount = 0, maxChainDepth = 0)
-        assertTrue(strongerTechnique > weakerTechnique)
+    fun `HardnessKey compares by tier first`() {
+        val lowerTier = HardnessKey(tierRank = 1, maxWhatIfDepth = 9, tierRepeats = 99)
+        val higherTier = HardnessKey(tierRank = 2, maxWhatIfDepth = 0, tierRepeats = 0)
+        assertTrue(higherTier > lowerTier)
     }
 
     @Test
-    fun `HardnessKey compares by repeat count when technique ordinal ties`() {
-        val fewerRepeats = HardnessKey(hardestTechniqueOrdinal = 3, hardestTechniqueRepeatCount = 2, maxChainDepth = 0)
-        val moreRepeats = HardnessKey(hardestTechniqueOrdinal = 3, hardestTechniqueRepeatCount = 5, maxChainDepth = 0)
-        assertTrue(moreRepeats > fewerRepeats)
-    }
-
-    @Test
-    fun `HardnessKey compares by chain depth when technique and repeat count tie`() {
-        val shallower = HardnessKey(hardestTechniqueOrdinal = 5, hardestTechniqueRepeatCount = 2, maxChainDepth = 3)
-        val deeper = HardnessKey(hardestTechniqueOrdinal = 5, hardestTechniqueRepeatCount = 2, maxChainDepth = 6)
+    fun `HardnessKey compares by what-if depth when the tier ties`() {
+        val shallower = HardnessKey(tierRank = 2, maxWhatIfDepth = 1, tierRepeats = 9)
+        val deeper = HardnessKey(tierRank = 2, maxWhatIfDepth = 3, tierRepeats = 1)
         assertTrue(deeper > shallower)
     }
 
     @Test
+    fun `HardnessKey compares by steps at the tier when tier and depth tie`() {
+        val fewer = HardnessKey(tierRank = 2, maxWhatIfDepth = 3, tierRepeats = 2)
+        val more = HardnessKey(tierRank = 2, maxWhatIfDepth = 3, tierRepeats = 5)
+        assertTrue(more > fewer)
+    }
+
+    @Test
     fun `expert has no ceiling so a candidate that already classifies as expert is still acceptable`() {
-        val size = 10
-        val candidateResult = chainResult(chains = 10, depth = 6, stepsBeforeFirstPlacement = 8)
-        assertEquals(Difficulty.EXPERT, classifyAnimalDokuDifficulty(size, candidateResult))
-        val best = HardnessKey(hardestTechniqueOrdinal = AnimalDokuTechnique.PAIRING_3.ordinal, hardestTechniqueRepeatCount = 1, maxChainDepth = 0)
-        val candidate = hardnessKeyOf(candidateResult)
-        assertTrue(isAcceptableHardeningCandidate(size, candidateResult, candidate, best, Difficulty.EXPERT))
+        val candidateResult = whatIfResult(depth = 5)
+        assertEquals(Difficulty.EXPERT, classifyAnimalDokuDifficulty(candidateResult))
+        val best = HardnessKey(tierRank = 2, maxWhatIfDepth = 0, tierRepeats = 1)
+        assertTrue(isAcceptableHardeningCandidate(10, candidateResult, hardnessKeyOf(candidateResult), best, Difficulty.EXPERT))
     }
 
     @Test
     fun `hard rejects a candidate that would already classify as expert`() {
-        val size = 9
-        val candidateResult = chainResult(chains = 10, depth = 6, stepsBeforeFirstPlacement = 8)
-        assertEquals(Difficulty.EXPERT, classifyAnimalDokuDifficulty(size, candidateResult))
-        val best = HardnessKey(hardestTechniqueOrdinal = AnimalDokuTechnique.PAIRING_3.ordinal, hardestTechniqueRepeatCount = 1, maxChainDepth = 0)
-        val candidate = hardnessKeyOf(candidateResult)
-        assertFalse(isAcceptableHardeningCandidate(size, candidateResult, candidate, best, Difficulty.HARD))
+        val candidateResult = whatIfResult(depth = 4)
+        assertEquals(Difficulty.EXPERT, classifyAnimalDokuDifficulty(candidateResult))
+        val best = HardnessKey(tierRank = 2, maxWhatIfDepth = 0, tierRepeats = 1)
+        assertFalse(isAcceptableHardeningCandidate(9, candidateResult, hardnessKeyOf(candidateResult), best, Difficulty.HARD))
     }
 
     @Test
-    fun `hard accepts a candidate with a shallow chain that still classifies as hard`() {
-        val size = 8
-        val candidateResult = chainResult(chains = 3, depth = 3, stepsBeforeFirstPlacement = 3)
-        assertEquals(Difficulty.HARD, classifyAnimalDokuDifficulty(size, candidateResult))
-        val best = HardnessKey(hardestTechniqueOrdinal = AnimalDokuTechnique.PAIRING_3.ordinal, hardestTechniqueRepeatCount = 1, maxChainDepth = 0)
-        val candidate = hardnessKeyOf(candidateResult)
-        assertTrue(isAcceptableHardeningCandidate(size, candidateResult, candidate, best, Difficulty.HARD))
+    fun `hard accepts a candidate with a shallow what-if that still classifies as hard`() {
+        val candidateResult = whatIfResult(depth = 2, count = 3)
+        assertEquals(Difficulty.HARD, classifyAnimalDokuDifficulty(candidateResult))
+        val best = HardnessKey(tierRank = 2, maxWhatIfDepth = 0, tierRepeats = 1)
+        assertTrue(isAcceptableHardeningCandidate(8, candidateResult, hardnessKeyOf(candidateResult), best, Difficulty.HARD))
     }
 
     @Test
     fun `a candidate that would score lower than the current best is rejected regardless of tier`() {
-        val size = 8
-        val worseResult = AnimalDokuSolveResult(
-            solved = true,
-            steps = listOf(AnimalDokuSolveStep(AnimalDokuTechnique.PAIRING_2, 0)),
-        )
-        val best = HardnessKey(hardestTechniqueOrdinal = AnimalDokuTechnique.PAIRING_3.ordinal, hardestTechniqueRepeatCount = 4, maxChainDepth = 0)
+        val worseResult = AnimalDokuSolveResult(solved = true, steps = listOf(AnimalDokuSolveStep(AnimalDokuTechnique.PAIRING_2, 0)))
+        val best = HardnessKey(tierRank = 2, maxWhatIfDepth = 0, tierRepeats = 4)
         val worse = hardnessKeyOf(worseResult)
-        assertFalse(isAcceptableHardeningCandidate(size, worseResult, worse, best, Difficulty.HARD))
-        assertFalse(isAcceptableHardeningCandidate(size, worseResult, worse, best, Difficulty.EXPERT))
+        assertFalse(isAcceptableHardeningCandidate(8, worseResult, worse, best, Difficulty.HARD))
+        assertFalse(isAcceptableHardeningCandidate(8, worseResult, worse, best, Difficulty.EXPERT))
     }
 
     @Test
     fun `an equal candidate counts as acceptable a plateau not a regression`() {
-        val size = 8
-        val sameResult = AnimalDokuSolveResult(
-            solved = true,
-            steps = List(4) { AnimalDokuSolveStep(AnimalDokuTechnique.PAIRING_3, 0) },
-        )
+        val sameResult = AnimalDokuSolveResult(solved = true, steps = List(4) { AnimalDokuSolveStep(AnimalDokuTechnique.PAIRING_3, 0) })
         val best = hardnessKeyOf(sameResult)
-        assertTrue(isAcceptableHardeningCandidate(size, sameResult, best, best, Difficulty.HARD))
+        assertTrue(isAcceptableHardeningCandidate(8, sameResult, best, best, Difficulty.HARD))
     }
 
     @Test
@@ -143,23 +122,23 @@ class AnimalDokuHardeningTest {
     @Test
     fun `hardenTowardDifficulty for hard never lets the result classify as expert`() {
         val start = seededRepair(9, seed = 2)
-        assertNotEquals(Difficulty.EXPERT, classifyAnimalDokuDifficulty(9, start.repaired.solveResult))
+        assertNotEquals(Difficulty.EXPERT, classifyAnimalDokuDifficulty(start.repaired.solveResult))
 
         val hardened = hardenTowardDifficulty(
             9, start.solution, start.repaired.regions, start.repaired.solveResult, Difficulty.HARD,
             maxStallMutations = 300, random = start.random,
         )
 
-        assertNotEquals(Difficulty.EXPERT, classifyAnimalDokuDifficulty(9, hardened.solveResult))
+        assertNotEquals(Difficulty.EXPERT, classifyAnimalDokuDifficulty(hardened.solveResult))
     }
 
     @Test
     fun `hardenTowardDifficulty leaves a puzzle that already reaches the target tier alone`() {
         val start = seededRepair(6, seed = 2)
-        assertEquals(Difficulty.MEDIUM, classifyAnimalDokuDifficulty(6, start.repaired.solveResult))
+        assertEquals(Difficulty.EASY, classifyAnimalDokuDifficulty(start.repaired.solveResult))
 
         val hardened = hardenTowardDifficulty(
-            6, start.solution, start.repaired.regions, start.repaired.solveResult, Difficulty.MEDIUM,
+            6, start.solution, start.repaired.regions, start.repaired.solveResult, Difficulty.EASY,
             maxStallMutations = 500, random = start.random,
         )
 

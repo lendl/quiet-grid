@@ -7,16 +7,21 @@ import com.quietgrid.engine.starbattle.starBattleGradeRank
 import com.quietgrid.engine.starbattle.solveStarBattle
 import kotlin.random.Random
 
-data class StarBattleHardnessKey(val chainRepeats: Int, val touchRepeats: Int) : Comparable<StarBattleHardnessKey> {
-    override fun compareTo(other: StarBattleHardnessKey): Int {
-        chainRepeats.compareTo(other.chainRepeats).let { if (it != 0) return it }
-        return touchRepeats.compareTo(other.touchRepeats)
-    }
+data class StarBattleHardnessKey(
+    val tierRank: Int,
+    val maxChainDepth: Int,
+    val expertRepeats: Int,
+    val hardRepeats: Int,
+    val touchRepeats: Int,
+) : Comparable<StarBattleHardnessKey> {
+    override fun compareTo(other: StarBattleHardnessKey): Int = compareValuesBy(
+        this, other, { it.tierRank }, { it.maxChainDepth }, { it.expertRepeats }, { it.hardRepeats }, { it.touchRepeats },
+    )
 }
 
 fun starBattleHardnessKeyOf(result: StarBattleSolveResult): StarBattleHardnessKey {
     val profile = analyzeStarBattleSolveResult(result)
-    return StarBattleHardnessKey(profile.chainRepeats, profile.touchRepeats)
+    return StarBattleHardnessKey(profile.tierRank, profile.maxChainDepth, profile.expertRepeats, profile.hardRepeats, profile.touchRepeats)
 }
 
 fun isAcceptableSofteningCandidate(

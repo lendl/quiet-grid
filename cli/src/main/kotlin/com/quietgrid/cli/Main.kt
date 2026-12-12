@@ -173,6 +173,7 @@ fun main(args: Array<String>) {
             "wordswap" -> com.quietgrid.cli.wordswap.runWordSwapRegrade(path, write = "--write" in args)
             "circuit" -> com.quietgrid.cli.circuit.runCircuitRegrade(path, write = "--write" in args)
             "starbattle" -> com.quietgrid.cli.starbattle.runStarBattleRegrade(path, write = "--write" in args)
+            "animaldoku" -> com.quietgrid.cli.animaldoku.runAnimalDokuRegrade(path, write = "--write" in args)
             else -> error("Regrade not implemented for game '$game'")
         }
         return

@@ -265,7 +265,7 @@ fun generateAnimalDokuPuzzleForSolution(
         var finalRegions = repaired.regions
         var finalSolveResult = repaired.solveResult
 
-        if (targetDifficulty == Difficulty.HARD || targetDifficulty == Difficulty.EXPERT) {
+        if (targetDifficulty != Difficulty.EASY) {
             val hardened = hardenTowardDifficulty(size, solution, finalRegions, finalSolveResult, targetDifficulty, random = random)
             finalRegions = hardened.regions
             finalSolveResult = hardened.solveResult

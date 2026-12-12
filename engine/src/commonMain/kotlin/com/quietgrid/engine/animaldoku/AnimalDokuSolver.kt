@@ -4,11 +4,19 @@ data class AnimalDokuSolveStep(val technique: AnimalDokuTechnique, val chainDept
 
 data class AnimalDokuSolveResult(val solved: Boolean, val steps: List<AnimalDokuSolveStep>, val remainingCandidates: Int = 0)
 
-fun nextAnimalDokuStep(state: AnimalDokuSolverState, maxPairingK: Int = 4, shortestChain: Boolean = false): AnimalDokuStep? =
+const val ANIMALDOKU_HARD_MAX_WHAT_IF_DEPTH = 3
+const val ANIMALDOKU_EXPERT_MAX_WHAT_IF_DEPTH = 5
+const val ANIMALDOKU_HARD_MAX_PAIRING = 3
+const val ANIMALDOKU_EXPERT_MAX_PAIRING = 6
+
+fun nextAnimalDokuStep(state: AnimalDokuSolverState): AnimalDokuStep? =
     findSingleton(state)
         ?: findConfinement(state)
-        ?: (2..maxPairingK).asSequence().mapNotNull { k -> findPairing(state, k) }.firstOrNull()
-        ?: if (shortestChain) findShortestChainContradiction(state) else findChainContradiction(state)
+        ?: findShortestChainContradiction(state, maxForced = 0)
+        ?: (2..ANIMALDOKU_HARD_MAX_PAIRING).firstNotNullOfOrNull { findPairing(state, it) }
+        ?: findShortestChainContradiction(state, ANIMALDOKU_HARD_MAX_WHAT_IF_DEPTH)
+        ?: (ANIMALDOKU_HARD_MAX_PAIRING + 1..ANIMALDOKU_EXPERT_MAX_PAIRING).firstNotNullOfOrNull { findPairing(state, it) }
+        ?: findShortestChainContradiction(state, ANIMALDOKU_EXPERT_MAX_WHAT_IF_DEPTH)
 
 fun AnimalDokuSolverState.apply(step: AnimalDokuStep) {
     when (step) {
@@ -17,12 +25,12 @@ fun AnimalDokuSolverState.apply(step: AnimalDokuStep) {
     }
 }
 
-fun solveAnimalDoku(size: Int, regionOf: List<List<Int>>, maxPairingK: Int = 4): AnimalDokuSolveResult {
+fun solveAnimalDoku(size: Int, regionOf: List<List<Int>>): AnimalDokuSolveResult {
     val state = AnimalDokuSolverState(size, regionOf)
     val steps = mutableListOf<AnimalDokuSolveStep>()
 
     while (!state.isSolved()) {
-        val step = nextAnimalDokuStep(state, maxPairingK)
+        val step = nextAnimalDokuStep(state)
             ?: return AnimalDokuSolveResult(solved = false, steps = steps, remainingCandidates = state.candidateCount())
         state.apply(step)
         steps.add(AnimalDokuSolveStep(step.technique, (step as? AnimalDokuStep.Elimination)?.chainDepth ?: 0))

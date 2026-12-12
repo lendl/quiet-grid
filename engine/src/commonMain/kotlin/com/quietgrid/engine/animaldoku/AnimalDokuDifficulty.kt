@@ -4,73 +4,62 @@ package com.quietgrid.engine.animaldoku
 import com.quietgrid.engine.core.Difficulty
 
 val ANIMALDOKU_SIZES_BY_DIFFICULTY: Map<Difficulty, List<Int>> = mapOf(
-    Difficulty.EASY to listOf(4, 5),
-    Difficulty.MEDIUM to listOf(4, 5, 6),
+    Difficulty.EASY to listOf(4, 5, 6),
+    Difficulty.MEDIUM to listOf(7, 8),
     Difficulty.HARD to listOf(8, 9),
     Difficulty.EXPERT to listOf(9, 10),
 )
 
-const val ANIMALDOKU_HARD_MIN_CHAINS = 3
-const val ANIMALDOKU_HARD_MIN_STEPS_BEFORE_FIRST_PLACEMENT = 3
 const val ANIMALDOKU_HARD_MIN_REGION_SIZE = 3
-
-const val ANIMALDOKU_EXPERT_MIN_CHAINS = 10
-const val ANIMALDOKU_EXPERT_MIN_CHAIN_DEPTH = 6
-const val ANIMALDOKU_EXPERT_MIN_STEPS_BEFORE_FIRST_PLACEMENT = 8
 const val ANIMALDOKU_EXPERT_MIN_REGION_SIZE = 4
 const val ANIMALDOKU_EXPERT_MIN_LARGEST_REGION_SHARE = 0.25
 
+private val ANIMALDOKU_TIERS = listOf(Difficulty.EASY, Difficulty.MEDIUM, Difficulty.HARD, Difficulty.EXPERT)
+
 data class AnimalDokuSolveProfile(
-    val hardestTechnique: AnimalDokuTechnique,
-    val hardestTechniqueRepeats: Int,
-    val maxChainDepth: Int,
-    val chainRepeats: Int,
+    val tierRank: Int,
+    val maxWhatIfDepth: Int,
+    val expertRepeats: Int,
+    val hardRepeats: Int,
+    val mediumRepeats: Int,
+    val coverRepeats: Int,
     val confinementRepeats: Int,
     val stepsBeforeFirstPlacement: Int,
 )
 
+fun animalDokuWhatIfDepth(step: AnimalDokuSolveStep): Int =
+    if (step.technique == AnimalDokuTechnique.CHAIN) step.chainDepth - 1 else 0
+
+fun animalDokuStepTier(step: AnimalDokuSolveStep): Int = when (step.technique) {
+    AnimalDokuTechnique.SINGLETON, AnimalDokuTechnique.STRUCTURAL_CONFINEMENT, AnimalDokuTechnique.CONFINEMENT -> 0
+    AnimalDokuTechnique.PAIRING_2 -> 1
+    AnimalDokuTechnique.PAIRING_3 -> 2
+    AnimalDokuTechnique.PAIRING_4_PLUS -> 3
+    AnimalDokuTechnique.CHAIN -> when (animalDokuWhatIfDepth(step)) {
+        0 -> 0
+        in 1..ANIMALDOKU_HARD_MAX_WHAT_IF_DEPTH -> 2
+        else -> 3
+    }
+}
+
 fun analyzeSolveResult(result: AnimalDokuSolveResult): AnimalDokuSolveProfile {
-    val hardestTechnique = result.steps.maxByOrNull { it.technique.ordinal }?.technique ?: AnimalDokuTechnique.SINGLETON
-    val chainSteps = result.steps.filter { it.technique == AnimalDokuTechnique.CHAIN }
-    val maxChainDepth = chainSteps.maxOfOrNull { it.chainDepth } ?: 0
-    val hardestTechniqueRepeats = result.steps.count { it.technique == hardestTechnique }
-    val confinementRepeats = result.steps.count { it.technique == AnimalDokuTechnique.CONFINEMENT }
+    val tiers = result.steps.map(::animalDokuStepTier)
     val firstPlacement = result.steps.indexOfFirst { it.technique == AnimalDokuTechnique.SINGLETON }
-    val stepsBeforeFirstPlacement = if (firstPlacement == -1) result.steps.size else firstPlacement
     return AnimalDokuSolveProfile(
-        hardestTechnique,
-        hardestTechniqueRepeats,
-        maxChainDepth,
-        chainSteps.size,
-        confinementRepeats,
-        stepsBeforeFirstPlacement,
+        tierRank = tiers.maxOrNull() ?: 0,
+        maxWhatIfDepth = result.steps.maxOfOrNull(::animalDokuWhatIfDepth) ?: 0,
+        expertRepeats = tiers.count { it == 3 },
+        hardRepeats = tiers.count { it == 2 },
+        mediumRepeats = tiers.count { it == 1 },
+        coverRepeats = result.steps.count { it.technique == AnimalDokuTechnique.CHAIN && animalDokuWhatIfDepth(it) == 0 },
+        confinementRepeats = result.steps.count { it.technique == AnimalDokuTechnique.CONFINEMENT },
+        stepsBeforeFirstPlacement = if (firstPlacement == -1) result.steps.size else firstPlacement,
     )
 }
 
-fun isExpertGradeChain(profile: AnimalDokuSolveProfile): Boolean =
-    profile.chainRepeats >= ANIMALDOKU_EXPERT_MIN_CHAINS &&
-        profile.maxChainDepth >= ANIMALDOKU_EXPERT_MIN_CHAIN_DEPTH &&
-        profile.stepsBeforeFirstPlacement >= ANIMALDOKU_EXPERT_MIN_STEPS_BEFORE_FIRST_PLACEMENT
-
-fun isHardGradeChain(profile: AnimalDokuSolveProfile): Boolean =
-    profile.chainRepeats >= ANIMALDOKU_HARD_MIN_CHAINS &&
-        profile.stepsBeforeFirstPlacement >= ANIMALDOKU_HARD_MIN_STEPS_BEFORE_FIRST_PLACEMENT
-
-private fun Difficulty.allowsSize(size: Int): Boolean = size in ANIMALDOKU_SIZES_BY_DIFFICULTY.getValue(this)
-
-fun classifyAnimalDokuDifficulty(size: Int, result: AnimalDokuSolveResult): Difficulty? {
+fun classifyAnimalDokuDifficulty(result: AnimalDokuSolveResult): Difficulty? {
     if (!result.solved) return null
-    val profile = analyzeSolveResult(result)
-    val totalSteps = result.steps.size
-
-    if (isExpertGradeChain(profile)) return if (Difficulty.EXPERT.allowsSize(size)) Difficulty.EXPERT else null
-    if (isHardGradeChain(profile)) return if (Difficulty.HARD.allowsSize(size)) Difficulty.HARD else null
-
-    return when {
-        size in 4..5 && profile.hardestTechnique.ordinal <= AnimalDokuTechnique.STRUCTURAL_CONFINEMENT.ordinal && totalSteps in 4..6 -> Difficulty.EASY
-        size in 4..6 && profile.hardestTechnique.ordinal <= AnimalDokuTechnique.CONFINEMENT.ordinal && totalSteps in 6..9 -> Difficulty.MEDIUM
-        else -> null
-    }
+    return ANIMALDOKU_TIERS[analyzeSolveResult(result).tierRank]
 }
 
 fun animalDokuRegionSizes(size: Int, regions: List<List<Int>>): IntArray {
@@ -96,6 +85,6 @@ fun minAnimalDokuRegionSize(difficulty: Difficulty): Int = when (difficulty) {
 }
 
 fun classifyAnimalDokuPuzzle(size: Int, regions: List<List<Int>>, result: AnimalDokuSolveResult): Difficulty? {
-    val difficulty = classifyAnimalDokuDifficulty(size, result) ?: return null
+    val difficulty = classifyAnimalDokuDifficulty(result) ?: return null
     return if (meetsAnimalDokuRegionShape(difficulty, size, regions)) difficulty else null
 }

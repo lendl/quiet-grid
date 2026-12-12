@@ -8,13 +8,14 @@ fun animalDokuRawScore(entry: AnimalDokuPuzzleEntry): Long {
     val result = solveAnimalDoku(entry.size, entry.regions)
     val profile = analyzeSolveResult(result)
     val fine = packRawScore(
-        profile.chainRepeats to 3,
-        profile.hardestTechnique.ordinal to 1,
+        profile.maxWhatIfDepth to 1,
+        profile.expertRepeats to 2,
+        profile.hardRepeats to 2,
+        profile.mediumRepeats to 2,
         entry.size to 2,
-        profile.maxChainDepth to 2,
-        profile.confinementRepeats to 2,
+        profile.coverRepeats to 2,
         profile.stepsBeforeFirstPlacement to 2,
-        result.steps.size to 3,
+        result.steps.size to 2,
     )
     return tieredRawScore(entry.difficulty, fine)
 }

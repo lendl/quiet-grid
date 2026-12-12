@@ -13,9 +13,9 @@ Each tier is defined by one imagined solver who:
 
 | Tier | What the solver does |
 |---|---|
-| Easy | Looks at one row, column or region (or line, cage, clue) at a time. Every move is visible in that unit alone. |
-| Medium | Also uses checks that span units: "a piece here would leave that region with no room". No counting of several units together, no what-ifs. |
-| Hard | Also counts several units together (pairing, blocks, fixed totals) and uses what-ifs up to depth 3. |
+| Easy | Looks at one row, column or region (or line, cage, clue) at a time, plus the cover check: "a piece here would cover every open cell of that region". Every move is visible by looking at one unit. |
+| Medium | Also checks room ("a piece here leaves that region space for one star, and it needs two", including two neighbouring rows or columns together) and pairs two units ("these two regions fill these two rows"). No what-ifs. |
+| Hard | Also counts three units together, uses blocks and fixed totals, and uses what-ifs up to depth 3. |
 | Expert | Knows every technique in the game's table, including the rare ones, and uses what-ifs up to depth 5. |
 
 A puzzle that the Expert solver cannot finish is not Expert. It is rejected.
@@ -37,7 +37,7 @@ Why 3 and 5: a person holds about four things in mind at once (Cowan, "The magic
 1. **Grade by the hardest thing the puzzle requires.** The tier comes from the hardest technique the reference solver must use and the deepest what-if they must follow. How often a technique is used does not raise the tier. Counts may order puzzles inside a tier (Journey ratings), never move them between tiers.
 2. **Size is not difficulty.** A bigger board has more steps, not harder ones. Any tier may use any size the game allows. A tier may set a size range for layout reasons, never to stand in for difficulty.
 3. **The grader must know every technique in the game's table.** A grader that lacks a technique falls back to a what-if or a deeper search, and overrates the puzzle. Before a tier boundary depends on a what-if, the techniques below it must all be implemented.
-4. **Easy and simple checks must not count as what-ifs.** If a test breaks at depth 0, it is a cross-unit check (Medium), not a what-if.
+4. **Easy and simple checks must not count as what-ifs.** If a test breaks at depth 0, it is a cover check (Easy) or a room check (Medium), not a what-if.
 5. **Prefer the easiest route.** At every step the grader uses the easiest technique available, so a puzzle is never rated by a harder path than a solver would take.
 6. **Every puzzle has one solution** and is solvable by its tier's reference solver from start to end. Uniqueness may be checked with a fast exact counter, but the tier always comes from the technique solver.
 7. **Search width orders puzzles inside a tier.** When a what-if is needed, the number of cells a solver could reasonably try at that point (the open cells in the smallest unit that still needs a piece) is recorded. Fewer choices means easier to find. This orders the Journey; it does not move tiers.
@@ -53,20 +53,19 @@ Each game lists its techniques from easiest to hardest and the first tier that m
 | Forced star | A row, column or region has exactly as many open cells as stars it still needs. | Easy | `FORCED_PLACEMENT` |
 | Structural confinement | A region lies in one row or column, so the rest of that line is out. | Easy | `STRUCTURAL_CONFINEMENT` |
 | Confinement | A region's open cells lie in one row or column (or a line's open cells in one region). | Easy | `CONFINEMENT` |
-| Cross-unit check | A star here would leave a row, column or region without room for its stars. | Medium | `TOUCH` |
-| Band check | A star here would leave two neighbouring rows or columns without room for their stars. | Medium | `TOUCH` |
-| Pairing, 2 to 3 units | 2 or 3 regions fill exactly 2 or 3 rows or columns. | Hard | `PAIRING` |
-| 2×2 blocks | A region (or band) whose open cells fit in exactly as many 2×2 squares as stars it needs holds one star per square. Cells that touch a whole square are out. | Hard | Missing |
-| What-if, depth 1 to 3 | | Hard | `CHAIN` (depth = `chainDepth - 1`) |
-| Pairing, 4 to 6 units | 4 to 6 regions fill exactly that many rows or columns. | Expert | `PAIRING` up to 4 only |
-| Mixed counting | Regions and lines counted together to a fixed total. | Expert | Missing |
-| What-if, depth 4 to 5 | | Expert | `CHAIN`, but allows up to depth 10 today |
+| Cover check | A star here would leave a row, column or region with fewer open cells than stars it needs. | Easy | `COVER` |
+| Room check | A star here would leave a row, column, region or two neighbouring rows or columns without room for their stars, once no-touching is counted. | Medium | `TOUCH` |
+| Pairing, 2 units | 2 regions fill exactly 2 rows or columns (or the reverse). | Medium | `PAIRING` |
+| Pairing, 3 units | 3 regions fill exactly 3 rows or columns. | Hard | `TRIPLE_PAIRING` |
+| 2×2 blocks | A region, line or pair of lines whose open cells fit in exactly as many 2×2 squares as stars it needs holds one star per square. Cells that touch a whole square, other cells in a square, and cells shared by two squares are out. | Hard | `BLOCKS` |
+| What-if, depth 1 to 3 | | Hard | `CHAIN` (`chainDepth` = depth) |
+| Pairing, 4 to 6 units | 4 to 6 regions fill exactly that many rows or columns. | Expert | `LARGE_PAIRING` |
+| Mixed counting | A band of rows (or columns) holds some regions whole; the stars left over must come from the regions that cross it, so a region that has to spend all its stars there loses its cells outside. | Expert | `MIXED_COUNTING` |
+| What-if, depth 4 to 5 | | Expert | `CHAIN` |
 
-Known gaps against this page (today's grader):
+The grader follows this page since the change that added it: tiers come from the hardest step (`starBattleStepTier`), what-ifs stop at depth 5 and always take the shallowest one available, and every tier may use any board size the game allows (9 to 10 for two stars, 13 for three stars). Known gaps:
 
-- Tiers use counts (`STARBATTLE_MEDIUM_MIN_TOUCHES`, `STARBATTLE_HARD_MIN_TOUCHES`, `STARBATTLE_EXPERT_MIN_CHAINS`), which breaks rule 1 and makes big boards look hard (rule 2). Most 3-star Hard boards need no what-if at all.
-- 2×2 blocks and mixed counting are missing, and pairing stops at 4 units, so some what-ifs stand in for techniques a solver would use (rule 3).
-- `MAX_CHAIN_PROPAGATION_DEPTH = 10` allows what-ifs deeper than 5.
+- No three-star board solves without room checks, so three-star Easy is empty. Three-star Hard and Expert boards are slow to generate.
 
 ### Animal Doku (one queen per row, column and region, no touching)
 
@@ -75,17 +74,14 @@ Known gaps against this page (today's grader):
 | Single | A row, column or region has one open cell. | Easy | `SINGLETON` |
 | Structural confinement | A region lies in one row or column. | Easy | `STRUCTURAL_CONFINEMENT` |
 | Confinement | A region's open cells lie in one row or column (or the reverse). | Easy | `CONFINEMENT` |
-| Cross-unit check | A queen here would leave a row, column or region with no open cell. | Medium | Missing (counted as a `CHAIN`) |
-| Pairing, 2 to 3 units | 2 or 3 regions fill exactly 2 or 3 rows or columns. | Hard | `PAIRING_2`, `PAIRING_3` |
+| Cover check | A queen here would leave a row, column or region with no open cell. | Easy | `CHAIN` with no forced queens (`chainDepth` 1) |
+| Pairing, 2 units | | Medium | `PAIRING_2` |
+| Pairing, 3 units | | Hard | `PAIRING_3` |
 | What-if, depth 1 to 3 | | Hard | `CHAIN` (depth = `chainDepth - 1`) |
-| Pairing, 4+ units | | Expert | `PAIRING_4_PLUS` |
-| What-if, depth 4 to 5 | | Expert | `CHAIN`, but allows up to depth 10 today |
+| Pairing, 4 to 6 units | | Expert | `PAIRING_4_PLUS` |
+| What-if, depth 4 to 5 | | Expert | `CHAIN` |
 
-Known gaps against this page:
-
-- The cross-unit check is missing, so every "a queen here empties that region" counts as a chain. Re-solving the old one-star Star Battle Hard boards (Animal Doku Expert boards) with that check added took the median chain count from 15 to 0, so many Animal Doku Hard and Expert boards are likely overrated.
-- Hard and Expert need minimum chain counts (`ANIMALDOKU_HARD_MIN_CHAINS`, `ANIMALDOKU_EXPERT_MIN_CHAINS`), which breaks rule 1.
-- Easy and Medium are tied to step counts and to 4 to 6 cell boards, which breaks rule 2.
+The grader follows this page (`animalDokuStepTier`). Board sizes per tier (`ANIMALDOKU_SIZES_BY_DIFFICULTY`) only steer the generator; the tier itself never depends on size. With one queen per unit there is no room check beyond the cover check, so Medium starts at pairing.
 
 ### Other games
 

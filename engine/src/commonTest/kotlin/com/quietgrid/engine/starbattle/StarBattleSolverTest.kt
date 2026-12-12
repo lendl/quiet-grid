@@ -19,7 +19,7 @@ class StarBattleSolverTest {
     }
 
     @Test
-    fun `a touch step resolves a puzzle forced placement confinement and pairing alone cannot`() {
+    fun `a cover step resolves a puzzle forced placement and confinement alone cannot`() {
         val regions = listOf(
             listOf(3, 3, 3, 3, 0),
             listOf(3, 4, 4, 4, 0),
@@ -29,7 +29,7 @@ class StarBattleSolverTest {
         )
         val result = solveStarBattle(5, 1, regions)
         assertTrue(result.solved)
-        assertTrue(result.steps.any { it.technique == StarBattleTechnique.TOUCH })
+        assertTrue(result.steps.any { it.technique == StarBattleTechnique.COVER })
         assertTrue(result.steps.none { it.technique == StarBattleTechnique.CHAIN })
     }
 

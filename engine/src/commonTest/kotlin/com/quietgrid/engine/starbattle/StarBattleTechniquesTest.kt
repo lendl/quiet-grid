@@ -3,6 +3,8 @@ package com.quietgrid.engine.starbattle
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlin.test.assertNotNull
+import kotlin.test.assertIs
 import kotlin.test.Test
 import kotlin.test.assertFalse
 
@@ -207,5 +209,38 @@ class StarBattleTechniquesTest {
         val band = (0..1).flatMap { row -> (0..4).map { col -> row to col } }
         assertTrue(canHoldStars(band, 3))
         assertFalse(canHoldStars(band, 4))
+    }
+
+    @Test
+    fun `a cover check rules out a star that touches every open cell of the next row`() {
+        val state = StarBattleSolverState(4, 1, List(4) { row -> List(4) { row } })
+        state.eliminated[1][0] = true
+        state.eliminated[1][3] = true
+        val move = assertNotNull(findCoverElimination(state))
+        assertEquals(StarBattleTechnique.COVER, move.technique)
+        assertEquals(listOf(0 to 1), move.cells)
+    }
+
+    @Test
+    fun `two by two blocks rule out the cells that touch a whole block`() {
+        val state = StarBattleSolverState(8, 2, List(8) { row -> List(8) { row } })
+        listOf(2, 3, 6, 7).forEach { col -> state.eliminated[0][col] = true }
+        val move = assertIs<StarBattleStep.Elimination>(findBlocks(state))
+        assertEquals(StarBattleTechnique.BLOCKS, move.technique)
+        assertEquals(setOf(1 to 0, 1 to 1, 1 to 4, 1 to 5), move.cells.toSet())
+    }
+
+    @Test
+    fun `mixed counting keeps a region's star inside two rows that one other region fills`() {
+        val regions = listOf(
+            listOf(0, 0, 0, 1, 1),
+            listOf(0, 0, 1, 1, 1),
+            listOf(2, 2, 1, 3, 3),
+            listOf(2, 2, 4, 4, 3),
+            listOf(2, 4, 4, 4, 3),
+        )
+        val move = assertNotNull(findMixedCounting(StarBattleSolverState(5, 1, regions)))
+        assertEquals(StarBattleTechnique.MIXED_COUNTING, move.technique)
+        assertEquals(listOf(2 to 2), move.cells)
     }
 }

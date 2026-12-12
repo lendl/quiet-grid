@@ -4,6 +4,7 @@ import com.quietgrid.cli.ASSETS_DIR
 import com.quietgrid.engine.core.Difficulty
 import com.quietgrid.engine.journey.gridTransformsFor
 import com.quietgrid.engine.journey.mapCell
+import com.quietgrid.engine.starbattle.STARBATTLE_THREE_STAR_SIZE
 import com.quietgrid.engine.starbattle.STARBATTLE_STAR_COUNTS
 import com.quietgrid.engine.starbattle.StarBattlePuzzleEntry
 import com.quietgrid.engine.starbattle.classifyStarBattlePuzzle
@@ -61,9 +62,9 @@ class StarBattleBankVerificationTest {
     }
 
     @Test
-    fun `three-star puzzles sit only in hard and expert`() {
-        val misplaced = bank.filter { it.k == 3 && it.difficulty != Difficulty.HARD.key && it.difficulty != Difficulty.EXPERT.key }
-        assertEquals("three-star puzzles outside hard and expert", emptyList<String>(), misplaced.map { it.id })
+    fun `three-star puzzles are 13x13`() {
+        val misplaced = bank.filter { it.k == 3 && it.size != STARBATTLE_THREE_STAR_SIZE }
+        assertEquals("three-star puzzles of another size", emptyList<String>(), misplaced.map { it.id })
     }
 
     @Test

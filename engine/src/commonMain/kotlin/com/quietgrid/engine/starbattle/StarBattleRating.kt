@@ -8,11 +8,11 @@ fun starBattleRawScore(entry: StarBattlePuzzleEntry): Long {
     val result = solveStarBattle(entry.size, entry.k, entry.regions)
     val profile = analyzeStarBattleSolveResult(result)
     val fine = packRawScore(
-        profile.chainRepeats to 2,
-        profile.maxChainDepth to 2,
+        profile.maxChainDepth to 1,
+        profile.expertRepeats to 2,
+        profile.hardRepeats to 2,
+        profile.maxSearchWidth to 2,
         profile.touchRepeats to 2,
-        entry.size to 2,
-        profile.confinementRepeats to 2,
         profile.stepsBeforeFirstPlacement to 2,
         result.steps.size to 3,
     )

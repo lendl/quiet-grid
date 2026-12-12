@@ -20,7 +20,6 @@ fun findAnimalDokuHint(
     puzzle: AnimalDokuPuzzleEntry,
     placed: Set<Pair<Int, Int>>,
     excluded: Set<Pair<Int, Int>>,
-    maxPairingK: Int = 4,
 ): AnimalDokuHint? {
     val size = puzzle.size
     val wrongMark = (0 until size).map { row -> row to puzzle.solution[row] }.firstOrNull { it in excluded && it !in placed }
@@ -33,7 +32,7 @@ fun findAnimalDokuHint(
     correct.forEach { (row, col) -> state.place(row, col) }
     excluded.forEach { (row, col) -> state.eliminated[row][col] = true }
 
-    val step = nextAnimalDokuStep(state, maxPairingK, shortestChain = true)
+    val step = nextAnimalDokuStep(state)
     if (step != null) {
         val chain = (step as? AnimalDokuStep.Elimination)?.takeIf { it.technique == AnimalDokuTechnique.CHAIN }
         val chainUnits = chain?.let { it.forced.map { link -> link.unit } + it.sources }.orEmpty()

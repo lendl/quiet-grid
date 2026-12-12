@@ -8,8 +8,8 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import org.junit.Test
 
-private const val SOFTENING_SEED = 2
-private const val HARDENING_SEED = 3
+private const val SOFTENING_SEED = 5
+private const val HARDENING_SEED = 6
 
 private class RepairedK2Puzzle(val size: Int, val solution: List<List<Int>>, val repaired: StarBattleRepairedPuzzle, val random: Random)
 
