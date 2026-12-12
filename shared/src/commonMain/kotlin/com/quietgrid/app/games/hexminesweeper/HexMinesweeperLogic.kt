@@ -1,6 +1,7 @@
 package com.quietgrid.app.games.hexminesweeper
 
 import com.quietgrid.app.core.Difficulty
+import com.quietgrid.app.ui.minesweeper.MinesweeperInputMode
 import kotlin.math.max
 import kotlin.math.roundToInt
 
@@ -14,9 +15,12 @@ private val TIME_TO_ZERO_SECONDS = mapOf(
     Difficulty.EXPERT to 900,
 )
 
-fun createHexMinesweeperSession(difficulty: Difficulty): HexMinesweeperSession {
+fun createHexMinesweeperSession(
+    difficulty: Difficulty,
+    inputMode: MinesweeperInputMode = MinesweeperInputMode.REVEAL,
+): HexMinesweeperSession {
     val puzzle = createHexMinesweeperPuzzle(difficulty)
-    return HexMinesweeperSession(puzzle = puzzle, board = createHexMinesweeperBoard(puzzle))
+    return HexMinesweeperSession(puzzle = puzzle, board = createHexMinesweeperBoard(puzzle), inputMode = inputMode)
 }
 
 fun hexMinesweeperScore(difficulty: Difficulty, timeSeconds: Int): Int {

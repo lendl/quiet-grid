@@ -13,6 +13,7 @@ import com.quietgrid.app.ui.components.GlyphPath
 import com.quietgrid.app.ui.components.GlyphRect
 import com.quietgrid.app.ui.components.GlyphShape
 import com.quietgrid.app.ui.components.GlyphText
+import com.quietgrid.app.ui.minesweeper.MINESWEEPER_START_INPUT_MODES
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.minesweeper_loss_rule_failure_body
 import com.quietgrid.shared.resources.minesweeper_loss_rule_failure_eyebrow
@@ -45,6 +46,7 @@ object HexMinesweeperDefinition : GameDefinition {
         Res.string.minesweeper_loss_rule_failure_body,
     )
     override val quickStart = HexMinesweeperQuickStart
+    override val startInputModes = MINESWEEPER_START_INPUT_MODES
     override val iconHue = Color(0xFF5F8288)
     override val iconGlyph: List<GlyphShape> = listOf(
         iconHex(8.88f, 6.6f, GlyphPaint.EMPTY),

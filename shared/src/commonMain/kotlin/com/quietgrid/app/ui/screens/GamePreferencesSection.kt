@@ -42,6 +42,8 @@ import com.quietgrid.shared.resources.game_settings_play_off
 import com.quietgrid.shared.resources.game_settings_play_on
 import com.quietgrid.shared.resources.game_settings_play_portrait_only
 import com.quietgrid.shared.resources.game_settings_play_reset
+import com.quietgrid.shared.resources.game_settings_play_start_mode_detail
+import com.quietgrid.shared.resources.game_settings_play_start_mode_label
 import com.quietgrid.shared.resources.game_settings_play_title
 import com.quietgrid.shared.resources.settings_confirm_end_detail
 import com.quietgrid.shared.resources.settings_confirm_end_label
@@ -147,6 +149,22 @@ fun GamePreferencesSection(gameId: GameId, modifier: Modifier = Modifier) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(bottom = 4.dp),
         )
+
+        val startModes = GameRegistry.of(gameId).startInputModes
+        if (startModes.isNotEmpty()) {
+            val startModeLabels = startModes.associate { it.key to stringResource(it.labelRes) }
+            val selectedKey = current.startInputMode?.takeIf { it in startModeLabels } ?: startModes.first().key
+            PreferenceChoiceRow(
+                label = stringResource(Res.string.game_settings_play_start_mode_label),
+                detail = stringResource(Res.string.game_settings_play_start_mode_detail),
+                value = startModeLabels.getValue(selectedKey),
+                options = startModes.mapIndexed { index, mode ->
+                    PreferenceOption(startModeLabels.getValue(mode.key), mode.key == selectedKey) {
+                        scope.launch { gamePreferences.setStartInputMode(gameId, if (index == 0) null else mode.key) }
+                    }
+                },
+            )
+        }
 
         togglesFor(gameId).forEach { toggle ->
             val override = current.toggles[toggle]

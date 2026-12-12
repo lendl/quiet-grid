@@ -62,6 +62,16 @@ class HexMinesweeperPlayViewModelTest {
     }
 
     @Test
+    fun `a new puzzle starts in the start mode picked in settings`() {
+        val viewModel = HexMinesweeperPlayViewModel(
+            FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), FakeBadgeStore(), AppForeground { false }, MotionSettings { false },
+            Difficulty.EASY, resume = false, startInputMode = { MinesweeperInputMode.FLAG },
+        )
+
+        assertEquals(MinesweeperInputMode.FLAG, viewModel.inputMode)
+    }
+
+    @Test
     fun `in flag mode a tap flags a hidden cell`() {
         val viewModel = viewModel(singleMineBoardStore(), resume = true)
         viewModel.selectInputMode(MinesweeperInputMode.FLAG)

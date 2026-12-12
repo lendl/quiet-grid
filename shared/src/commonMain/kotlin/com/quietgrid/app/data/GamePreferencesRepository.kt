@@ -9,6 +9,7 @@ import com.quietgrid.app.core.GameId
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 
@@ -29,8 +30,9 @@ enum class GameToggle(val keySuffix: String) {
 data class GamePreferenceOverrides(
     val toggles: Map<GameToggle, Boolean> = emptyMap(),
     val rotation: ScreenRotation? = null,
+    val startInputMode: String? = null,
 ) {
-    val isEmpty: Boolean get() = toggles.isEmpty() && rotation == null
+    val isEmpty: Boolean get() = toggles.isEmpty() && rotation == null && startInputMode == null
 }
 
 data class GamePlayPreferences(
@@ -81,13 +83,18 @@ class GamePreferencesRepository(private val dataStore: DataStore<Preferences>) {
 
     private fun rotationKey(gameId: GameId) = stringPreferencesKey("game_pref_${gameId.key}_rotation")
 
+    private fun startInputModeKey(gameId: GameId) = stringPreferencesKey("game_pref_${gameId.key}_start_input_mode")
+
     private fun overridesIn(prefs: Preferences, gameId: GameId) = GamePreferenceOverrides(
         toggles = GameToggle.entries.mapNotNull { toggle -> prefs[toggleKey(gameId, toggle)]?.let { toggle to it } }.toMap(),
         rotation = prefs[rotationKey(gameId)]?.let { runCatching { ScreenRotation.valueOf(it) }.getOrNull() },
+        startInputMode = prefs[startInputModeKey(gameId)],
     )
 
     fun overrides(gameId: GameId): Flow<GamePreferenceOverrides> =
         dataStore.data.map { overridesIn(it, gameId) }.distinctUntilChanged()
+
+    suspend fun startInputMode(gameId: GameId): String? = overrides(gameId).first().startInputMode
 
     val allOverrides: Flow<Map<GameId, GamePreferenceOverrides>> = dataStore.data.map { prefs ->
         GameId.entries.associateWith { overridesIn(prefs, it) }.filterValues { !it.isEmpty }
@@ -105,10 +112,17 @@ class GamePreferencesRepository(private val dataStore: DataStore<Preferences>) {
         }
     }
 
+    suspend fun setStartInputMode(gameId: GameId, mode: String?) {
+        dataStore.edit { prefs ->
+            if (mode == null) prefs.remove(startInputModeKey(gameId)) else prefs[startInputModeKey(gameId)] = mode
+        }
+    }
+
     suspend fun clear(gameId: GameId) {
         dataStore.edit { prefs ->
             GameToggle.entries.forEach { prefs.remove(toggleKey(gameId, it)) }
             prefs.remove(rotationKey(gameId))
+            prefs.remove(startInputModeKey(gameId))
         }
     }
 }

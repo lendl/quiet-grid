@@ -13,6 +13,7 @@ import com.quietgrid.app.ui.components.GlyphPath
 import com.quietgrid.app.ui.components.GlyphRect
 import com.quietgrid.app.ui.components.GlyphShape
 import com.quietgrid.app.ui.components.GlyphText
+import com.quietgrid.app.ui.minesweeper.MINESWEEPER_START_INPUT_MODES
 import com.quietgrid.app.ui.screens.EndlessModeCopy
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.minesweeper_endless_best_value
@@ -33,6 +34,7 @@ object MinesweeperDefinition : GameDefinition {
     )
     override val abandonedCopy = LossCopy(Res.string.minesweeper_loss_rule_failure_eyebrow, Res.string.minesweeper_loss_rule_failure_title, Res.string.minesweeper_loss_rule_failure_body)
     override val quickStart = MinesweeperQuickStart
+    override val startInputModes = MINESWEEPER_START_INPUT_MODES
     override val endlessCopy = EndlessModeCopy(
         label = Res.string.minesweeper_endless_label,
         description = Res.string.minesweeper_endless_description,

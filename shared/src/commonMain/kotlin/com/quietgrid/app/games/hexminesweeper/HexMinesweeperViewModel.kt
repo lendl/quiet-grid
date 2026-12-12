@@ -39,10 +39,13 @@ data class HexMinesweeperResult(
     val isNewHighScore: Boolean = false,
 )
 
-private object HexMinesweeperPuzzleAdapter : PuzzleAdapter<HexMinesweeperSession, HexMinesweeperResult> {
+private class HexMinesweeperPuzzleAdapter(
+    private val startInputMode: suspend () -> MinesweeperInputMode,
+) : PuzzleAdapter<HexMinesweeperSession, HexMinesweeperResult> {
     override val gameId: GameId = GameId.HEXMINESWEEPER
 
-    override suspend fun freshSession(difficulty: Difficulty): HexMinesweeperSession = createHexMinesweeperSession(difficulty)
+    override suspend fun freshSession(difficulty: Difficulty): HexMinesweeperSession =
+        createHexMinesweeperSession(difficulty, startInputMode())
 
     override suspend fun restoreSession(payload: String, elapsedSeconds: Double): HexMinesweeperSession? {
         val persisted = runCatching { json.decodeFromString(HexMinesweeperPersistedSession.serializer(), payload) }.getOrNull()
@@ -88,6 +91,7 @@ class HexMinesweeperPlayViewModel(
     motion: MotionSettings,
     requestedDifficulty: Difficulty,
     resume: Boolean,
+    startInputMode: suspend () -> MinesweeperInputMode = { MinesweeperInputMode.REVEAL },
 ) : ViewModel() {
 
     private val controller = PuzzleSessionController(
@@ -95,7 +99,7 @@ class HexMinesweeperPlayViewModel(
         sessionStore = sessionRepository,
         statsStore = statsRepository,
         historyStore = historyRepository,
-        adapter = HexMinesweeperPuzzleAdapter,
+        adapter = HexMinesweeperPuzzleAdapter(startInputMode),
         isAppForeground = appForeground::isForeground,
         animationsEnabled = motion::animationsEnabled,
         badgeStore = badgeStore,

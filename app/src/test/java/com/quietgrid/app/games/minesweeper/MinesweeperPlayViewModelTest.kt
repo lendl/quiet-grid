@@ -63,6 +63,26 @@ class MinesweeperPlayViewModelTest {
     }
 
     @Test
+    fun `a new puzzle starts in the start mode picked in settings`() {
+        val viewModel = MinesweeperPlayViewModel(
+            FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), FakeBadgeStore(), AppForeground { false }, MotionSettings { false },
+            Difficulty.EASY, resume = false, startInputMode = { MinesweeperInputMode.FLAG },
+        )
+
+        assertEquals(MinesweeperInputMode.FLAG, viewModel.inputMode)
+    }
+
+    @Test
+    fun `a resumed puzzle keeps its own mode over the start mode picked in settings`() {
+        val viewModel = MinesweeperPlayViewModel(
+            singleMineBoardStore(), FakeStatsStore(), FakeHistoryStore(), FakeBadgeStore(), AppForeground { false }, MotionSettings { false },
+            Difficulty.EASY, resume = true, startInputMode = { MinesweeperInputMode.FLAG },
+        )
+
+        assertEquals(MinesweeperInputMode.REVEAL, viewModel.inputMode)
+    }
+
+    @Test
     fun `in flag mode a tap flags a cell before the first cell is revealed`() {
         val viewModel = MinesweeperPlayViewModel(FakeSessionStore(), FakeStatsStore(), FakeHistoryStore(), FakeBadgeStore(), AppForeground { false }, MotionSettings { false }, Difficulty.EASY, resume = false)
         viewModel.selectInputMode(MinesweeperInputMode.FLAG)

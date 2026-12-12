@@ -39,6 +39,8 @@ private val SHARED_ABANDONED_COPY = LossCopy(
     Res.string.loss_abandoned_body,
 )
 
+data class InputModeOption(val key: String, val labelRes: StringResource)
+
 data class ChallengerEndCopy(val titleRes: StringResource, val bodyRes: StringResource)
 
 class ChallengerSpec(
@@ -65,6 +67,8 @@ interface GameDefinition {
         get() = null
     val analyzerScreen: (@Composable (snapshot: String?) -> Unit)?
         get() = null
+    val startInputModes: List<InputModeOption>
+        get() = emptyList()
 
     fun lossCopy(reason: LossReason): LossCopy =
         if (reason == LossReason.ABANDONED) abandonedCopy else ruleFailureCopy ?: abandonedCopy

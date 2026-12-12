@@ -2,6 +2,7 @@ package com.quietgrid.app.data
 
 import com.quietgrid.app.core.GameId
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
@@ -55,6 +56,16 @@ class GamePreferencesRepositoryTest {
     }
 
     @Test
+    fun `a picked start mode is saved for that game only`() = runTest {
+        val repository = GamePreferencesRepository(newDataStore(backgroundScope))
+
+        repository.setStartInputMode(GameId.MINESWEEPER, "FLAG")
+
+        assertEquals("FLAG", repository.startInputMode(GameId.MINESWEEPER))
+        assertNull(repository.startInputMode(GameId.HEXMINESWEEPER))
+    }
+
+    @Test
     fun `clearing an override returns to the default`() = runTest {
         val repository = GamePreferencesRepository(newDataStore(backgroundScope))
 
@@ -71,6 +82,7 @@ class GamePreferencesRepositoryTest {
         repository.setToggle(GameId.HASHI, GameToggle.HINTS, false)
         repository.setToggle(GameId.HASHI, GameToggle.HAPTICS, true)
         repository.setRotation(GameId.HASHI, ScreenRotation.PORTRAIT)
+        repository.setStartInputMode(GameId.HASHI, "FLAG")
         repository.setToggle(GameId.SUDOKU, GameToggle.TIMER, false)
         repository.clear(GameId.HASHI)
 

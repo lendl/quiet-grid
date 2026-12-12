@@ -1303,6 +1303,8 @@
     <string name="game_settings_play_off">Off</string>
     <string name="game_settings_play_reset">Use defaults</string>
     <string name="game_settings_play_portrait_only">Always upright on phones.</string>
+    <string name="game_settings_play_start_mode_label">Start new puzzles in</string>
+    <string name="game_settings_play_start_mode_detail">You can still switch while you play.</string>
     <string name="game_settings_themes_title">Themes</string>
     <string name="game_settings_themes_all">All themes</string>
     <string name="game_settings_themes_selected">%1$d of %2$d selected</string>

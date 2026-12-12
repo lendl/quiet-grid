@@ -13,6 +13,7 @@ import com.quietgrid.app.core.GameId
 import com.quietgrid.app.ui.components.CollectPuzzleResult
 import com.quietgrid.app.ui.components.PuzzleBoardContainer
 import com.quietgrid.app.ui.components.rememberHapticController
+import com.quietgrid.app.ui.minesweeper.minesweeperInputModeOf
 import com.quietgrid.app.ui.play.GamePlayScaffold
 import com.quietgrid.app.ui.play.InfoItem
 import com.quietgrid.app.ui.play.PlayHintAction
@@ -54,6 +55,7 @@ fun HexMinesweeperPlayScreen(
             graph.motionSettings,
             difficulty,
             resume,
+            startInputMode = { minesweeperInputModeOf(graph.gamePreferencesRepository.startInputMode(GameId.HEXMINESWEEPER)) },
         )
     }
     CollectPuzzleResult(viewModel.result, onFinished)

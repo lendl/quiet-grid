@@ -43,11 +43,12 @@ data class MinesweeperResult(
 
 private class MinesweeperPuzzleAdapter(
     private val betaGamesEnabled: suspend () -> Boolean,
+    private val startInputMode: suspend () -> MinesweeperInputMode,
 ) : PuzzleAdapter<MinesweeperSession, MinesweeperResult> {
     override val gameId: GameId = GameId.MINESWEEPER
 
     override suspend fun freshSession(difficulty: Difficulty): MinesweeperSession =
-        createMinesweeperSession(difficulty, betaGamesEnabled())
+        createMinesweeperSession(difficulty, betaGamesEnabled(), startInputMode())
 
     override suspend fun restoreSession(payload: String, elapsedSeconds: Double): MinesweeperSession? {
         val persisted = runCatching { json.decodeFromString<MinesweeperPersistedSession>(payload) }.getOrNull()
@@ -94,6 +95,7 @@ class MinesweeperPlayViewModel(
     requestedDifficulty: Difficulty,
     resume: Boolean,
     betaGamesEnabled: suspend () -> Boolean = { false },
+    startInputMode: suspend () -> MinesweeperInputMode = { MinesweeperInputMode.REVEAL },
 ) : ViewModel() {
 
     private val controller = PuzzleSessionController(
@@ -101,7 +103,7 @@ class MinesweeperPlayViewModel(
         sessionStore = sessionRepository,
         statsStore = statsRepository,
         historyStore = historyRepository,
-        adapter = MinesweeperPuzzleAdapter(betaGamesEnabled),
+        adapter = MinesweeperPuzzleAdapter(betaGamesEnabled, startInputMode),
         isAppForeground = appForeground::isForeground,
         animationsEnabled = motion::animationsEnabled,
         badgeStore = badgeStore,
