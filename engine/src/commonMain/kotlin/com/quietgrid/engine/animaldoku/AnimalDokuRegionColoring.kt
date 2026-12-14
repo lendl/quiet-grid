@@ -17,17 +17,27 @@ fun assignRegionColors(
             ?: reuseColorsAcrossDistantRegions(neighbors, paletteSize) { _, _ -> false }
             ?: indexColors
     }
-    fun candidateOrder(region: Int): List<Int> = listOf(region % paletteSize) + (0 until paletteSize).filter { it != region % paletteSize }
+    val neighborIndices = neighbors.map { it.toIntArray() }
+    val clashTable = Array(paletteSize) { colorA -> BooleanArray(paletteSize) { colorB -> clashes(colorA, colorB) } }
+    val candidateOrders = List(regionCount) { region ->
+        (listOf(region % paletteSize) + (0 until paletteSize).filter { it != region % paletteSize }).toIntArray()
+    }
 
     val colors = IntArray(regionCount) { -1 }
     val used = BooleanArray(paletteSize)
 
-    fun addedClashes(region: Int, color: Int): Int =
-        neighbors[region].count { neighbor -> colors[neighbor] >= 0 && clashes(color, colors[neighbor]) }
+    fun addedClashes(region: Int, color: Int): Int {
+        var count = 0
+        for (neighbor in neighborIndices[region]) {
+            val neighborColor = colors[neighbor]
+            if (neighborColor >= 0 && clashTable[color][neighborColor]) count++
+        }
+        return count
+    }
 
     fun assignWithoutClashes(region: Int): Boolean {
         if (region == regionCount) return true
-        for (color in candidateOrder(region)) {
+        for (color in candidateOrders[region]) {
             if (used[color] || addedClashes(region, color) > 0) continue
             colors[region] = color
             used[color] = true
@@ -50,7 +60,7 @@ fun assignRegionColors(
             bestClashes = clashesSoFar
             return
         }
-        for (color in candidateOrder(region)) {
+        for (color in candidateOrders[region]) {
             if (used[color]) continue
             val added = addedClashes(region, color)
             colors[region] = color
