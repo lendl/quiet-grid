@@ -697,6 +697,10 @@
     <string name="minesweeper_hint_title_mines_left">Mine count</string>
     <string name="minesweeper_hint_clue_pair_body">Reveal highlighted %1$s. Read %2$s together with %3$s: every way their mines can fit leaves the highlighted %1$s empty.</string>
     <string name="minesweeper_hint_mines_left_body">Reveal highlighted %1$s. Every mine is already pinned down elsewhere, so nothing is left to hide under the highlighted %1$s.</string>
+    <string name="minesweeper_hint_title_forced_mines">No room left but mines</string>
+    <string name="minesweeper_hint_forced_mines_body">Flag highlighted %1$s. This clue still needs exactly as many mines as it has hidden tiles left, so every one of them is a mine.</string>
+    <string name="minesweeper_hint_clue_pair_mines_body">Flag highlighted %1$s. Read %2$s together with %3$s: every way their mines can fit puts a mine under the highlighted %1$s.</string>
+    <string name="minesweeper_hint_mines_left_mines_body">Flag highlighted %1$s. The mines still to find match the hidden tiles left, so every one of them is a mine.</string>
     <string name="minesweeper_how_to_play_scoring">Starts at 10,000 and drops while the timer runs. Finishing faster keeps more score.</string>
     <string name="minesweeper_tip_1_title">Start from openings</string>
     <string name="minesweeper_tip_1_body">Large empty openings reveal several safe cells at once and often expose the first strong clues.</string>

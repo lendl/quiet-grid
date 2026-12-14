@@ -16,6 +16,9 @@ class MinesweeperHexTest {
     private fun deduce(board: TestLayout, view: IntArray) =
         findMinesweeperSafeDeduction(board.rows, board.cols, board.mineCount, view, MinesweeperGridShape.HEX)
 
+    private fun hintStep(board: TestLayout, view: IntArray, flagged: Set<Int>) =
+        findMinesweeperHintStep(board.rows, board.cols, board.mineCount, view, flagged, MinesweeperGridShape.HEX)
+
     private fun openedView(board: TestLayout, row: Int, col: Int): IntArray =
         board.hiddenView().also { board.reveal(it, board.index(row, col)) }
 
@@ -64,6 +67,57 @@ class MinesweeperHexTest {
         assertEquals(MinesweeperTechnique.CLUE_COUNT, deduction.technique)
         assertEquals(listOf(board.index(1, 0)), deduction.clues)
         assertEquals(listOf(board.index(0, 0)), deduction.safe)
+    }
+
+    @Test
+    fun `a hint step flags an unflagged mine before using it to clear a tile`() {
+        val board = hexLayout(
+            ".*..",
+            "....",
+            "....",
+        )
+
+        val step = assertNotNull(hintStep(board, openedView(board, 2, 3), flagged = emptySet()))
+
+        assertTrue(step.flagsMines)
+        assertEquals(listOf(board.index(0, 1)), step.deduction.mines)
+    }
+
+    @Test
+    fun `a hint step clears a tile once the mine it relies on is flagged`() {
+        val board = hexLayout(
+            ".*..",
+            "....",
+            "....",
+        )
+
+        val step = assertNotNull(hintStep(board, openedView(board, 2, 3), flagged = setOf(board.index(0, 1))))
+
+        assertFalse(step.flagsMines)
+        assertEquals(listOf(board.index(0, 0)), step.deduction.safe)
+        assertEquals(listOf(board.index(0, 1)), step.knownMines)
+    }
+
+    @Test
+    fun `following hint steps clears a no-guess hex board without leaning on unflagged mines`() {
+        val random = Random(1)
+        val start = random.nextInt(11 * 18)
+        val board = randomLayout(18, 11, 36, start, random, MinesweeperGridShape.HEX)
+        val view = board.hiddenView()
+        val flagged = mutableSetOf<Int>()
+        board.reveal(view, start)
+        while (!board.isCleared(view)) {
+            val step = assertNotNull(hintStep(board, view, flagged), "ran out of hint steps")
+            assertTrue(step.knownMines.all { it in flagged })
+            for (cell in step.deduction.mines) {
+                assertTrue(board.mines[cell], "flagged the safe tile $cell")
+                flagged.add(cell)
+            }
+            for (cell in step.deduction.safe) {
+                assertFalse(board.mines[cell], "deduced the mine at $cell as safe")
+                board.reveal(view, cell)
+            }
+        }
     }
 
     @Test

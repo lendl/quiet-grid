@@ -85,3 +85,45 @@ fun findMinesweeperSafeDeduction(
         for (deduction in deductions) deduction.mines.forEach(state::markMine)
     }
 }
+
+data class MinesweeperHintStep(
+    val deduction: MinesweeperDeduction,
+    val knownMines: List<Int>,
+) {
+    val flagsMines: Boolean get() = deduction.safe.isEmpty()
+}
+
+fun findMinesweeperHintStep(
+    rows: Int,
+    cols: Int,
+    totalMines: Int,
+    view: IntArray,
+    flagged: Set<Int>,
+    shape: MinesweeperGridShape = MinesweeperGridShape.SQUARE,
+): MinesweeperHintStep? {
+    val state = MinesweeperSolverState(rows, cols, totalMines, shape)
+    for (cell in view.indices) if (view[cell] != MINESWEEPER_HIDDEN) state.open(cell, view[cell])
+    val producedBy = HashMap<Int, MinesweeperHintStep>()
+
+    fun reliedOn(deduction: MinesweeperDeduction): List<Int> =
+        if (deduction.clues.isEmpty()) (0 until state.size).filter(state::isMine)
+        else deduction.clues.flatMap { clue -> state.neighbors[clue].filter(state::isMine) }.distinct().sorted()
+
+    fun unflagged(step: MinesweeperHintStep) = step.knownMines.firstOrNull { it !in flagged }
+
+    fun firstVisibleStep(step: MinesweeperHintStep): MinesweeperHintStep {
+        var current = step
+        while (true) current = producedBy[unflagged(current) ?: return current] ?: return current
+    }
+
+    while (true) {
+        val steps = nextMinesweeperDeductions(state).map { MinesweeperHintStep(it, reliedOn(it)) }
+        if (steps.isEmpty()) return null
+        val safeSteps = steps.filter { it.deduction.safe.isNotEmpty() }
+        if (safeSteps.isNotEmpty()) return safeSteps.firstOrNull { unflagged(it) == null } ?: firstVisibleStep(safeSteps.first())
+        for (step in steps) for (mine in step.deduction.mines) {
+            if (state.isUnknown(mine)) producedBy[mine] = step
+            state.markMine(mine)
+        }
+    }
+}

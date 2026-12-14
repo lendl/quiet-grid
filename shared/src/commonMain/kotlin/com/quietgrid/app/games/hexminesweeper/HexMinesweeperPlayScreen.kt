@@ -24,15 +24,19 @@ import com.quietgrid.engine.minesweeper.MinesweeperTechnique
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.minesweeper_hint_cell
 import com.quietgrid.shared.resources.minesweeper_hint_clue_pair_body
+import com.quietgrid.shared.resources.minesweeper_hint_clue_pair_mines_body
+import com.quietgrid.shared.resources.minesweeper_hint_forced_mines_body
 import com.quietgrid.shared.resources.minesweeper_hint_full_clue_resolution_body
 import com.quietgrid.shared.resources.minesweeper_hint_guess_body
 import com.quietgrid.shared.resources.minesweeper_hint_guess_title
 import com.quietgrid.shared.resources.minesweeper_hint_hide
 import com.quietgrid.shared.resources.minesweeper_hint_mines_left_body
+import com.quietgrid.shared.resources.minesweeper_hint_mines_left_mines_body
 import com.quietgrid.shared.resources.minesweeper_hint_show
 import com.quietgrid.shared.resources.minesweeper_hint_tile_one
 import com.quietgrid.shared.resources.minesweeper_hint_tile_other
 import com.quietgrid.shared.resources.minesweeper_hint_title_clue_pair
+import com.quietgrid.shared.resources.minesweeper_hint_title_forced_mines
 import com.quietgrid.shared.resources.minesweeper_hint_title_full_clue_resolution
 import com.quietgrid.shared.resources.minesweeper_hint_title_mines_left
 import com.quietgrid.shared.resources.minesweeper_mines_left_count
@@ -124,19 +128,27 @@ private fun hexMinesweeperHintText(hint: HexMinesweeperHint): Pair<String, Strin
         return stringResource(Res.string.minesweeper_hint_guess_title) to stringResource(Res.string.minesweeper_hint_guess_body)
     }
     val tiles = stringResource(if (hint.targetCells.size == 1) Res.string.minesweeper_hint_tile_one else Res.string.minesweeper_hint_tile_other)
+    val pairArgs = arrayOf(tiles, hexMinesweeperCellLabel(hint.clueCell), hexMinesweeperCellLabel(hint.secondClueCell))
     return when (hint.technique) {
         MinesweeperTechnique.CLUE_COUNT ->
-            stringResource(Res.string.minesweeper_hint_title_full_clue_resolution) to
-                stringResource(Res.string.minesweeper_hint_full_clue_resolution_body, tiles)
+            if (hint.flagsMines) {
+                stringResource(Res.string.minesweeper_hint_title_forced_mines) to
+                    stringResource(Res.string.minesweeper_hint_forced_mines_body, tiles)
+            } else {
+                stringResource(Res.string.minesweeper_hint_title_full_clue_resolution) to
+                    stringResource(Res.string.minesweeper_hint_full_clue_resolution_body, tiles)
+            }
         MinesweeperTechnique.CLUE_PAIR ->
             stringResource(Res.string.minesweeper_hint_title_clue_pair) to
                 stringResource(
-                    Res.string.minesweeper_hint_clue_pair_body,
-                    tiles,
-                    hexMinesweeperCellLabel(hint.clueCell),
-                    hexMinesweeperCellLabel(hint.secondClueCell),
+                    if (hint.flagsMines) Res.string.minesweeper_hint_clue_pair_mines_body else Res.string.minesweeper_hint_clue_pair_body,
+                    *pairArgs,
                 )
         MinesweeperTechnique.MINE_COUNT ->
-            stringResource(Res.string.minesweeper_hint_title_mines_left) to stringResource(Res.string.minesweeper_hint_mines_left_body, tiles)
+            stringResource(Res.string.minesweeper_hint_title_mines_left) to
+                stringResource(
+                    if (hint.flagsMines) Res.string.minesweeper_hint_mines_left_mines_body else Res.string.minesweeper_hint_mines_left_body,
+                    tiles,
+                )
     }
 }
