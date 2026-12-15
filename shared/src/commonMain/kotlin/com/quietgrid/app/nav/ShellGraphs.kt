@@ -45,23 +45,25 @@ fun NavGraphBuilder.gamePageGraph(navigator: AppNavigator, sharedScope: SharedTr
             LocalSharedTransitionScope provides sharedScope,
             LocalAnimatedVisibilityScope provides this,
         ) {
-            PuzzlePickerScreen(
-                gameId = gameId,
-                onPickDifficulty = { difficulty ->
-                    navigator.clearMix()
-                    navigator.navigate(PlayRoute.of(gameId, difficulty, resume = false))
-                },
-                onResumeActiveGame = { activeGameId -> navigator.resumeActiveGame(activeGameId) },
-                onStartChallenger = {
-                    navigator.clearMix()
-                    navigator.navigate(ChallengerRoute(gameId))
-                },
-                onStartEndless = {
-                    navigator.clearMix()
-                    navigator.navigate(EndlessRoute(gameId, resume = false))
-                },
-                onOpenJourney = { chapter -> navigator.openJourney(gameId, chapter) },
-            )
+            ProvideGamePlayPreferences(navigator.playPreferencesFor(gameId)) {
+                PuzzlePickerScreen(
+                    gameId = gameId,
+                    onPickDifficulty = { difficulty ->
+                        navigator.clearMix()
+                        navigator.navigate(PlayRoute.of(gameId, difficulty, resume = false))
+                    },
+                    onResumeActiveGame = { activeGameId -> navigator.resumeActiveGame(activeGameId) },
+                    onStartChallenger = {
+                        navigator.clearMix()
+                        navigator.navigate(ChallengerRoute(gameId))
+                    },
+                    onStartEndless = {
+                        navigator.clearMix()
+                        navigator.navigate(EndlessRoute(gameId, resume = false))
+                    },
+                    onOpenJourney = { chapter -> navigator.openJourney(gameId, chapter) },
+                )
+            }
         }
     }
 }

@@ -157,7 +157,6 @@
 
     <!-- quick start bottom sheet (shown once per game, first picker visit) -->
     <string name="quick_start_title">Comment jouer</string>
-    <string name="quick_start_examples_title">Exemples</string>
 
     <string name="chimp_quickstart_goal">Touche les chiffres dans le bon ordre.</string>
     <string name="chimp_quickstart_bullet_1">Une erreur et c'est fini.</string>
@@ -167,12 +166,6 @@
     <string name="wordguess_quickstart_goal">Six essais pour trouver le mot secret.</string>
     <string name="wordguess_quickstart_bullet_1">Chaque essai doit être un mot valide.</string>
     <string name="wordguess_quickstart_bullet_2">La couleur des tuiles montre si tu t'en approches.</string>
-    <string name="wordguess_quickstart_example_1_word">COLOR</string>
-    <string name="wordguess_quickstart_example_1_hint">R est la bonne lettre au bon endroit</string>
-    <string name="wordguess_quickstart_example_2_word">LIGHT</string>
-    <string name="wordguess_quickstart_example_2_hint">I est dans le mot, au mauvais endroit</string>
-    <string name="wordguess_quickstart_example_3_word">BROWN</string>
-    <string name="wordguess_quickstart_example_3_hint">W n'est pas du tout dans le mot</string>
     <string name="wordguess_quickstart_hook">Moins d'essais et une résolution plus rapide donnent un meilleur score.</string>
 
     <string name="takuzu_quickstart_goal">Remplis la grille avec des 0 et des 1.</string>
@@ -202,8 +195,6 @@
     <string name="wordsearch_quickstart_bullet_1">Glisse sur les lettres pour sélectionner un mot.</string>
     <string name="wordsearch_quickstart_bullet_2">Les mots vont dans toutes les directions, y compris à l'envers.</string>
     <string name="wordsearch_quickstart_bullet_3">Les lettres restantes, lues de gauche à droite et de haut en bas, forment le mot caché.</string>
-    <string name="wordsearch_quickstart_example_1_word">OTTER</string>
-    <string name="wordsearch_quickstart_example_1_hint">caché en diagonale, du haut à gauche vers le bas à droite</string>
     <string name="wordsearch_quickstart_hook">Trouve tous les mots vite, puis devine le mot caché pour des points bonus.</string>
 
     <string name="blockfill_quickstart_goal">Pose des pièces pour vider des lignes.</string>
@@ -233,8 +224,6 @@
     <string name="guessbynumbers_quickstart_goal">Dix essais pour trouver le mot secret — pas d'indices de couleur, juste deux nombres.</string>
     <string name="guessbynumbers_quickstart_bullet_1">Chaque essai doit être un mot valide.</string>
     <string name="guessbynumbers_quickstart_bullet_2">Correspondances compte les lettres partagées. Exact compte les lettres au bon endroit.</string>
-    <string name="guessbynumbers_quickstart_example_1_word">WRONG</string>
-    <string name="guessbynumbers_quickstart_example_1_hint">La cible est BROWN : 4 lettres partagées, 2 au bon endroit</string>
     <string name="guessbynumbers_quickstart_hook">Moins d'essais et une résolution plus rapide donnent un meilleur score.</string>
     <string name="starbattle_stars_per_group">%1$d par ligne, colonne, région</string>
 

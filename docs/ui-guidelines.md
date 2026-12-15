@@ -144,7 +144,14 @@ The play screen never shows the difficulty when the player just picked it. It sh
 - The ? button toggles a card that drops down under the top bar (beside the rail when sideways). The board and dock behind it dim. Any tap or Back closes it.
 - The card shows the game's picture rules side by side: a small drawing of each rule with a short title, separated by thin dividers, then a "Full rules" button that opens the game's Rules page (`Routes.RULES`, the same content as the Rules tab, with a back arrow to the puzzle). It deliberately isn't the game page itself: its Play tab could start or resume a second copy of the running puzzle.
 - Picture rules come from `QuickStartContent.rules` (`QuickRule(titleRes) { drawing }`). Draw each one with the game's own cell colors, about 40 high. Games without picture rules fall back to the quick-start text (goal, bullets, tip).
-- Every new game sets `quickStart` on its `GameDefinition` (`games/<id>/<Name>Definition.kt`, registered in `games/GameRegistry.kt`) and should get 2 or 3 picture rules.
+- Every new game sets `quickStart` on its `GameDefinition` (`games/<id>/<Name>Definition.kt`, registered in `games/GameRegistry.kt`) and should get 2 or 3 picture rules, plus 1 to 3 first-open steps (below).
+
+#### First-open quick start
+
+- The first time a player opens a game's page, `QuickStartSheet` (`ui/components/QuickStartSheet.kt`) shows the game's `QuickStartContent.steps`: 1 to 3 steps the player pages through with a swipe or Back and Next, with step dots under them. On the last step, Next becomes Quick Play, which starts an Easy puzzle. Closing the sheet in any way marks it as seen (`quickStartSeenGameIds`), so it never comes back by itself.
+- Each step (`QuickStep(titleRes, bodyRes) { drawing }`) is a picture, a bold title and one or two short sentences. The picture is one of the game's rule drawings (about 40 high), and the sheet scales it up. Draw a new one in the game's `QuickRules` file, in the same style, only when no rule picture fits.
+- Teach only what the first puzzle needs, in the order the player meets it. The last step says how the puzzle is solved or won.
+- No try-it boards, bullet lists or examples in the sheet.
 
 ### 11.6 Dock types
 
@@ -208,7 +215,7 @@ Timer, hint button, screen rotation, keep screen awake, vibration, check lines a
 ### A new or changed play screen
 
 - [ ] Uses `GamePlayScaffold`, with no custom header, timer, end button or end dialog.
-- [ ] Has `QuickStartContent` set as `quickStart` on its `GameDefinition`, with 2 or 3 picture rules in `rules`.
+- [ ] Has `QuickStartContent` set as `quickStart` on its `GameDefinition`, with 2 or 3 picture rules in `rules` and 1 to 3 first-open steps in `steps`.
 - [ ] Passes `difficulty` from the session. The strip shows only game state, never the title.
 - [ ] The hint, if the game has one, uses `hint` / `hintMessage`, and its `GameDefinition` sets `capabilities = GameCapabilities(hints = true)` so its Settings tab offers the hint preference. Likewise set `pinchZoom = true` if its board is zoomable and `mistakeCheck = true` if it flags wrong lines.
 - [ ] The dock type fits how the player uses it.

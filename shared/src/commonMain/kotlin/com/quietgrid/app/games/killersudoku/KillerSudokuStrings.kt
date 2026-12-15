@@ -3,6 +3,7 @@ package com.quietgrid.app.games.killersudoku
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.ui.components.QuickRule
 import com.quietgrid.app.ui.components.QuickStartContent
+import com.quietgrid.app.ui.components.QuickStep
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.killersudoku_difficulty_desc_easy
 import com.quietgrid.shared.resources.killersudoku_difficulty_desc_expert
@@ -12,6 +13,10 @@ import com.quietgrid.shared.resources.killersudoku_quickstart_bullet_1
 import com.quietgrid.shared.resources.killersudoku_quickstart_bullet_2
 import com.quietgrid.shared.resources.killersudoku_quickstart_goal
 import com.quietgrid.shared.resources.killersudoku_quickstart_hook
+import com.quietgrid.shared.resources.killersudoku_quickstep_1_body
+import com.quietgrid.shared.resources.killersudoku_quickstep_1_title
+import com.quietgrid.shared.resources.killersudoku_quickstep_2_body
+import com.quietgrid.shared.resources.killersudoku_quickstep_2_title
 import com.quietgrid.shared.resources.killersudoku_rule_1_title
 import com.quietgrid.shared.resources.killersudoku_rule_2_title
 import com.quietgrid.shared.resources.killersudoku_rule_3_title
@@ -33,5 +38,8 @@ val KillerSudokuQuickStart = QuickStartContent(
         QuickRule(Res.string.killersudoku_rule_2_title) { KillerCageSumPicture() },
         QuickRule(Res.string.killersudoku_rule_3_title) { KillerCageRepeatPicture() },
     ),
-    tryIt = KillerSudokuTryIt,
+    steps = listOf(
+        QuickStep(Res.string.killersudoku_quickstep_1_title, Res.string.killersudoku_quickstep_1_body) { KillerClassicRulesPicture() },
+        QuickStep(Res.string.killersudoku_quickstep_2_title, Res.string.killersudoku_quickstep_2_body) { KillerCageSumPicture() },
+    ),
 )

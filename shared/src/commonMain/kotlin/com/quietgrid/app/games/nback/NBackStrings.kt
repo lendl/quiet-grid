@@ -3,6 +3,7 @@ package com.quietgrid.app.games.nback
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.ui.components.QuickRule
 import com.quietgrid.app.ui.components.QuickStartContent
+import com.quietgrid.app.ui.components.QuickStep
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.nback_difficulty_desc_easy
 import com.quietgrid.shared.resources.nback_difficulty_desc_expert
@@ -13,6 +14,10 @@ import com.quietgrid.shared.resources.nback_quickstart_bullet_2
 import com.quietgrid.shared.resources.nback_quickstart_bullet_3
 import com.quietgrid.shared.resources.nback_quickstart_goal
 import com.quietgrid.shared.resources.nback_quickstart_hook
+import com.quietgrid.shared.resources.nback_quickstep_1_body
+import com.quietgrid.shared.resources.nback_quickstep_1_title
+import com.quietgrid.shared.resources.nback_quickstep_2_body
+import com.quietgrid.shared.resources.nback_quickstep_3_body
 import com.quietgrid.shared.resources.nback_rule_1_title
 import com.quietgrid.shared.resources.nback_rule_2_title
 import com.quietgrid.shared.resources.nback_rule_3_title
@@ -38,5 +43,9 @@ val NBackQuickStart = QuickStartContent(
         QuickRule(Res.string.nback_rule_2_title) { NBackStepsBackPicture() },
         QuickRule(Res.string.nback_rule_3_title) { NBackMatchPicture() },
     ),
-    tryIt = NBackTryIt,
+    steps = listOf(
+        QuickStep(Res.string.nback_quickstep_1_title, Res.string.nback_quickstep_1_body) { NBackOneSquarePicture() },
+        QuickStep(Res.string.nback_rule_2_title, Res.string.nback_quickstep_2_body) { NBackStepsBackPicture() },
+        QuickStep(Res.string.nback_rule_3_title, Res.string.nback_quickstep_3_body) { NBackMatchPicture() },
+    ),
 )

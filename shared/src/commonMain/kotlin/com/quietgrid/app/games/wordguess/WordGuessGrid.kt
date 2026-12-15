@@ -24,6 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -34,6 +35,7 @@ import kotlinx.coroutines.delay
 private const val WORD_GUESS_TILE_STAGGER_MS = 60L
 private val MAX_TILE_SIZE = 48.dp
 private val TILE_GAP = 6.dp
+private val TILE_ICON_SIZE = 12.dp
 
 @Composable
 fun WordGuessTile(
@@ -43,6 +45,8 @@ fun WordGuessTile(
     animateOnReveal: Boolean,
     revealDelayMs: Long,
     tileSize: Dp = MAX_TILE_SIZE,
+    letterStyle: TextStyle = MaterialTheme.typography.titleLarge,
+    iconSize: Dp = TILE_ICON_SIZE,
 ) {
     var revealed by remember { mutableStateOf(false) }
     val scale = remember { Animatable(1f) }
@@ -75,7 +79,7 @@ fun WordGuessTile(
         if (letter != null) {
             Text(
                 text = letter.uppercaseChar().toString(),
-                style = MaterialTheme.typography.titleLarge,
+                style = letterStyle,
                 fontWeight = FontWeight.Bold,
                 color = foreground,
             )
@@ -87,8 +91,8 @@ fun WordGuessTile(
                 tint = foreground,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
-                    .padding(2.dp)
-                    .size(12.dp),
+                    .padding(iconSize / 6)
+                    .size(iconSize),
             )
         }
     }

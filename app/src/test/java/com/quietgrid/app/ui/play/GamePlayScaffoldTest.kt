@@ -227,6 +227,7 @@ class GamePlayScaffoldTest {
                         goalRes = Res.string.minesweeper_quickstart_goal,
                         bulletRes = listOf(Res.string.minesweeper_quickstart_bullet_1),
                         hookRes = Res.string.minesweeper_quickstart_hook,
+                        steps = emptyList(),
                     ),
                     board = { Box(Modifier.fillMaxSize()) },
                 )

@@ -3,6 +3,7 @@ package com.quietgrid.app.games.links
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.ui.components.QuickRule
 import com.quietgrid.app.ui.components.QuickStartContent
+import com.quietgrid.app.ui.components.QuickStep
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.links_difficulty_desc_easy
 import com.quietgrid.shared.resources.links_difficulty_desc_expert
@@ -13,6 +14,8 @@ import com.quietgrid.shared.resources.links_quickstart_bullet_2
 import com.quietgrid.shared.resources.links_quickstart_bullet_3
 import com.quietgrid.shared.resources.links_quickstart_goal
 import com.quietgrid.shared.resources.links_quickstart_hook
+import com.quietgrid.shared.resources.links_quickstep_1_body
+import com.quietgrid.shared.resources.links_quickstep_2_body
 import com.quietgrid.shared.resources.links_rule_1_title
 import com.quietgrid.shared.resources.links_rule_2_title
 import com.quietgrid.shared.resources.links_rule_3_title
@@ -38,5 +41,8 @@ val LinksQuickStart = QuickStartContent(
         QuickRule(Res.string.links_rule_2_title) { LinksNoCrossingPicture() },
         QuickRule(Res.string.links_rule_3_title) { LinksFillEveryCellPicture() },
     ),
-    tryIt = LinksTryIt,
+    steps = listOf(
+        QuickStep(Res.string.links_rule_1_title, Res.string.links_quickstep_1_body) { LinksConnectPairsPicture() },
+        QuickStep(Res.string.links_rule_3_title, Res.string.links_quickstep_2_body) { LinksFillEveryCellPicture() },
+    ),
 )

@@ -3,6 +3,7 @@ package com.quietgrid.app.games.blockescape
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.ui.components.QuickRule
 import com.quietgrid.app.ui.components.QuickStartContent
+import com.quietgrid.app.ui.components.QuickStep
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.blockescape_difficulty_desc_easy
 import com.quietgrid.shared.resources.blockescape_difficulty_desc_expert
@@ -13,6 +14,9 @@ import com.quietgrid.shared.resources.blockescape_quickstart_bullet_2
 import com.quietgrid.shared.resources.blockescape_quickstart_bullet_3
 import com.quietgrid.shared.resources.blockescape_quickstart_goal
 import com.quietgrid.shared.resources.blockescape_quickstart_hook
+import com.quietgrid.shared.resources.blockescape_quickstep_1_body
+import com.quietgrid.shared.resources.blockescape_quickstep_1_title
+import com.quietgrid.shared.resources.blockescape_quickstep_2_body
 import com.quietgrid.shared.resources.blockescape_rule_1_title
 import com.quietgrid.shared.resources.blockescape_rule_2_title
 import com.quietgrid.shared.resources.blockescape_rule_3_title
@@ -38,5 +42,8 @@ val BlockEscapeQuickStart = QuickStartContent(
         QuickRule(Res.string.blockescape_rule_2_title) { BlockEscapeNoPassingPicture() },
         QuickRule(Res.string.blockescape_rule_3_title) { BlockEscapeExitPicture() },
     ),
-    tryIt = BlockEscapeTryIt,
+    steps = listOf(
+        QuickStep(Res.string.blockescape_quickstep_1_title, Res.string.blockescape_quickstep_1_body) { BlockEscapeExitPicture() },
+        QuickStep(Res.string.blockescape_rule_2_title, Res.string.blockescape_quickstep_2_body) { BlockEscapeNoPassingPicture() },
+    ),
 )

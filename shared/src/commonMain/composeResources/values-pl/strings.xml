@@ -160,7 +160,6 @@
 
     <!-- quick start bottom sheet (shown once per game, first picker visit) -->
     <string name="quick_start_title">Jak grać</string>
-    <string name="quick_start_examples_title">Przykłady</string>
 
     <string name="chimp_quickstart_goal">Klikaj liczby we właściwej kolejności.</string>
     <string name="chimp_quickstart_bullet_1">Jeden błąd i odpadasz.</string>
@@ -170,12 +169,6 @@
     <string name="wordguess_quickstart_goal">Sześć prób na odgadnięcie ukrytego słowa.</string>
     <string name="wordguess_quickstart_bullet_1">Każde wpisane słowo musi istnieć w słowniku.</string>
     <string name="wordguess_quickstart_bullet_2">Kolor kafelka pokazuje, jak blisko jesteś celu.</string>
-    <string name="wordguess_quickstart_example_1_word">KOLOR</string>
-    <string name="wordguess_quickstart_example_1_hint">R to właściwa litera na właściwym miejscu</string>
-    <string name="wordguess_quickstart_example_2_word">WIDOK</string>
-    <string name="wordguess_quickstart_example_2_hint">I znajduje się w słowie, ale na złym miejscu</string>
-    <string name="wordguess_quickstart_example_3_word">BRĄZY</string>
-    <string name="wordguess_quickstart_example_3_hint">Z w ogóle nie występuje w tym słowie</string>
     <string name="wordguess_quickstart_hook">Mniej prób i szybsze rozwiązanie oznaczają więcej punktów.</string>
 
     <string name="takuzu_quickstart_goal">Wypełnij siatkę zerami i jedynkami.</string>
@@ -211,8 +204,6 @@
     <string name="wordsearch_quickstart_bullet_1">Przeciągaj palcem po literach, aby zaznaczyć słowo.</string>
     <string name="wordsearch_quickstart_bullet_2">Słowa mogą być ukryte w każdym kierunku, również wspak.</string>
     <string name="wordsearch_quickstart_bullet_3">Pozostałe litery, czytane od lewej do prawej i z góry na dół, tworzą ukryte słowo.</string>
-    <string name="wordsearch_quickstart_example_1_word">WYDRA</string>
-    <string name="wordsearch_quickstart_example_1_hint">ukryte po przekątnej, od lewej góry do prawego dołu</string>
     <string name="wordsearch_quickstart_hook">Znajdź szybko wszystkie słowa, a potem odgadnij ukryte hasło, by zdobyć bonus.</string>
 
     <string name="blockfill_quickstart_goal">Upuszczaj klocki, aby oczyszczać linie.</string>
@@ -242,8 +233,6 @@
     <string name="guessbynumbers_quickstart_goal">Dziesięć prób na odgadnięcie ukrytego słowa — żadnych kolorowych wskazówek, tylko dwie liczby.</string>
     <string name="guessbynumbers_quickstart_bullet_1">Każde wpisane słowo musi istnieć w słowniku.</string>
     <string name="guessbynumbers_quickstart_bullet_2">Trafienia liczą wspólne litery. Dokładne liczą litery na właściwym miejscu.</string>
-    <string name="guessbynumbers_quickstart_example_1_word">TARAN</string>
-    <string name="guessbynumbers_quickstart_example_1_hint">Cel to RATAN: 5 wspólnych liter, 3 na właściwym miejscu</string>
     <string name="guessbynumbers_quickstart_hook">Mniej prób i szybsze rozwiązanie oznaczają więcej punktów.</string>
     <string name="starbattle_stars_per_group">%1$d na wiersz, kolumnę, obszar</string>
 

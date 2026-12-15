@@ -152,7 +152,6 @@
 
     <!-- quick start bottom sheet (shown once per game, first picker visit) -->
     <string name="quick_start_title">Hoe te spelen</string>
-    <string name="quick_start_examples_title">Voorbeelden</string>
 
     <string name="chimp_quickstart_goal">Tik de cijfers in de juiste volgorde aan.</string>
     <string name="chimp_quickstart_bullet_1">Eén fout en je bent uitgeschakeld.</string>
@@ -162,12 +161,6 @@
     <string name="wordguess_quickstart_goal">Zes pogingen om het geheime woord te vinden.</string>
     <string name="wordguess_quickstart_bullet_1">Elke poging moet een geldig woord zijn.</string>
     <string name="wordguess_quickstart_bullet_2">De kleur van de tegels toont hoe dicht je erbij zat.</string>
-    <string name="wordguess_quickstart_example_1_word">COLOR</string>
-    <string name="wordguess_quickstart_example_1_hint">R is de juiste letter op de juiste plek</string>
-    <string name="wordguess_quickstart_example_2_word">LIGHT</string>
-    <string name="wordguess_quickstart_example_2_hint">I zit in het woord, maar op de verkeerde plek</string>
-    <string name="wordguess_quickstart_example_3_word">BROWN</string>
-    <string name="wordguess_quickstart_example_3_hint">W zit helemaal niet in het woord</string>
     <string name="wordguess_quickstart_hook">Minder pogingen en een snellere oplossing geven een hogere score.</string>
 
     <string name="takuzu_quickstart_goal">Vul het rooster met 0'en en 1'en.</string>
@@ -197,8 +190,6 @@
     <string name="wordsearch_quickstart_bullet_1">Sleep over letters om een woord te selecteren.</string>
     <string name="wordsearch_quickstart_bullet_2">Woorden lopen in elke richting, ook achterstevoren.</string>
     <string name="wordsearch_quickstart_bullet_3">De overgebleven letters, van links naar rechts en van boven naar beneden gelezen, vormen het verborgen woord.</string>
-    <string name="wordsearch_quickstart_example_1_word">OTTER</string>
-    <string name="wordsearch_quickstart_example_1_hint">diagonaal verstopt, van linksboven naar rechtsonder</string>
     <string name="wordsearch_quickstart_hook">Vind alle woorden snel en los daarna het verborgen woord op voor bonuspunten.</string>
 
     <string name="blockfill_quickstart_goal">Laat stukken zakken om lijnen leeg te maken.</string>
@@ -954,8 +945,6 @@
     <string name="guessbynumbers_quickstart_goal">Tien pogingen om het geheime woord te vinden — geen kleurhints, alleen twee getallen.</string>
     <string name="guessbynumbers_quickstart_bullet_1">Elke invoer moet een echt woord zijn.</string>
     <string name="guessbynumbers_quickstart_bullet_2">Overeenkomsten telt gedeelde letters. Exact telt letters op de juiste plek.</string>
-    <string name="guessbynumbers_quickstart_example_1_word">WRONG</string>
-    <string name="guessbynumbers_quickstart_example_1_hint">Doelwoord is BROWN: 4 gedeelde letters, 2 op de juiste plek</string>
     <string name="guessbynumbers_quickstart_hook">Minder pogingen en een snellere oplossing geven een hogere score.</string>
     <string name="starbattle_stars_per_group">%1$d per rij, kolom, regio</string>
     <string name="guessbynumbers_rule_1_title">Overeenkomsten</string>

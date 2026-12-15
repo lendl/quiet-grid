@@ -3,6 +3,7 @@ package com.quietgrid.app.games.matchingpairs
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.ui.components.QuickRule
 import com.quietgrid.app.ui.components.QuickStartContent
+import com.quietgrid.app.ui.components.QuickStep
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.matchingpairs_difficulty_desc_easy
 import com.quietgrid.shared.resources.matchingpairs_difficulty_desc_expert
@@ -13,6 +14,8 @@ import com.quietgrid.shared.resources.matchingpairs_quickstart_bullet_2
 import com.quietgrid.shared.resources.matchingpairs_quickstart_bullet_3
 import com.quietgrid.shared.resources.matchingpairs_quickstart_goal
 import com.quietgrid.shared.resources.matchingpairs_quickstart_hook
+import com.quietgrid.shared.resources.matchingpairs_quickstep_1_body
+import com.quietgrid.shared.resources.matchingpairs_quickstep_2_body
 import com.quietgrid.shared.resources.matchingpairs_rule_1_title
 import com.quietgrid.shared.resources.matchingpairs_rule_2_title
 import com.quietgrid.shared.resources.matchingpairs_rule_3_title
@@ -38,5 +41,8 @@ val MatchingPairsQuickStart = QuickStartContent(
         QuickRule(Res.string.matchingpairs_rule_2_title) { MatchingPairsMatchPicture() },
         QuickRule(Res.string.matchingpairs_rule_3_title) { MatchingPairsRememberPicture() },
     ),
-    tryIt = MatchingPairsTryIt,
+    steps = listOf(
+        QuickStep(Res.string.matchingpairs_rule_1_title, Res.string.matchingpairs_quickstep_1_body) { MatchingPairsFlipPicture() },
+        QuickStep(Res.string.matchingpairs_rule_3_title, Res.string.matchingpairs_quickstep_2_body) { MatchingPairsRememberPicture() },
+    ),
 )

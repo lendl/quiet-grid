@@ -14,7 +14,7 @@ import androidx.compose.ui.unit.dp
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.ui.components.QuickRule
 import com.quietgrid.app.ui.components.QuickStartContent
-import com.quietgrid.app.ui.components.QuickStartExample
+import com.quietgrid.app.ui.components.QuickStep
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.guessbynumbers_difficulty_desc_easy
 import com.quietgrid.shared.resources.guessbynumbers_difficulty_desc_expert
@@ -24,10 +24,10 @@ import com.quietgrid.shared.resources.guessbynumbers_exact_label
 import com.quietgrid.shared.resources.guessbynumbers_matches_label
 import com.quietgrid.shared.resources.guessbynumbers_quickstart_bullet_1
 import com.quietgrid.shared.resources.guessbynumbers_quickstart_bullet_2
-import com.quietgrid.shared.resources.guessbynumbers_quickstart_example_1_hint
-import com.quietgrid.shared.resources.guessbynumbers_quickstart_example_1_word
 import com.quietgrid.shared.resources.guessbynumbers_quickstart_goal
 import com.quietgrid.shared.resources.guessbynumbers_quickstart_hook
+import com.quietgrid.shared.resources.guessbynumbers_quickstep_1_body
+import com.quietgrid.shared.resources.guessbynumbers_quickstep_2_body
 import com.quietgrid.shared.resources.guessbynumbers_rule_1_title
 import com.quietgrid.shared.resources.guessbynumbers_rule_2_title
 import com.quietgrid.shared.resources.guessbynumbers_rule_3_title
@@ -41,31 +41,23 @@ fun guessByNumbersDifficultyDescriptionRes(difficulty: Difficulty): StringResour
     Difficulty.EXPERT -> Res.string.guessbynumbers_difficulty_desc_expert
 }
 
-private val guessByNumbersExampleVisual: @Composable () -> Unit = {
-    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        "wrong".forEach { letter -> GuessByNumbersLetterTile(letter = letter, isActiveRow = false) }
-        GuessByNumbersNumberChip(stringResource(Res.string.guessbynumbers_matches_label), 4)
-        GuessByNumbersNumberChip(stringResource(Res.string.guessbynumbers_exact_label), 2)
-    }
-}
-
 val GuessByNumbersQuickStart = QuickStartContent(
     goalRes = Res.string.guessbynumbers_quickstart_goal,
     bulletRes = listOf(Res.string.guessbynumbers_quickstart_bullet_1, Res.string.guessbynumbers_quickstart_bullet_2),
-    examples = listOf(
-        QuickStartExample(
-            Res.string.guessbynumbers_quickstart_example_1_word,
-            Res.string.guessbynumbers_quickstart_example_1_hint,
-            visual = guessByNumbersExampleVisual,
-        ),
-    ),
     hookRes = Res.string.guessbynumbers_quickstart_hook,
     rules = listOf(
         QuickRule(Res.string.guessbynumbers_rule_1_title) { GuessByNumbersNumberChip(stringResource(Res.string.guessbynumbers_matches_label), 4) },
         QuickRule(Res.string.guessbynumbers_rule_2_title) { GuessByNumbersNumberChip(stringResource(Res.string.guessbynumbers_exact_label), 2) },
         QuickRule(Res.string.guessbynumbers_rule_3_title) { GuessByNumbersTenGuessesPicture() },
     ),
-    tryIt = GuessByNumbersTryIt,
+    steps = listOf(
+        QuickStep(Res.string.guessbynumbers_rule_1_title, Res.string.guessbynumbers_quickstep_1_body) {
+            GuessByNumbersNumberChip(stringResource(Res.string.guessbynumbers_matches_label), 4)
+        },
+        QuickStep(Res.string.guessbynumbers_rule_2_title, Res.string.guessbynumbers_quickstep_2_body) {
+            GuessByNumbersNumberChip(stringResource(Res.string.guessbynumbers_exact_label), 2)
+        },
+    ),
 )
 
 @Composable

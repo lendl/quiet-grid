@@ -161,7 +161,6 @@
 
     <!-- quick start bottom sheet (shown once per game, first picker visit) -->
     <string name="quick_start_title">Come si gioca</string>
-    <string name="quick_start_examples_title">Esempi</string>
 
     <string name="chimp_quickstart_goal">Tocca i numeri nella sequenza corretta.</string>
     <string name="chimp_quickstart_bullet_1">Un solo errore e sei fuori.</string>
@@ -171,12 +170,6 @@
     <string name="wordguess_quickstart_goal">Sei tentativi per trovare la parola segreta.</string>
     <string name="wordguess_quickstart_bullet_1">Ogni tentativo deve essere una parola reale.</string>
     <string name="wordguess_quickstart_bullet_2">Il colore delle caselle indica quanto ti sei avvicinato.</string>
-    <string name="wordguess_quickstart_example_1_word">COLOR</string>
-    <string name="wordguess_quickstart_example_1_hint">R è la lettera giusta al posto giusto</string>
-    <string name="wordguess_quickstart_example_2_word">LIGHT</string>
-    <string name="wordguess_quickstart_example_2_hint">I è nella parola, ma al posto sbagliato</string>
-    <string name="wordguess_quickstart_example_3_word">BROWN</string>
-    <string name="wordguess_quickstart_example_3_hint">W non è per niente nella parola</string>
     <string name="wordguess_quickstart_hook">Meno tentativi e una soluzione più rapida danno un punteggio più alto.</string>
 
     <string name="takuzu_quickstart_goal">Riempi la griglia con 0 e 1.</string>
@@ -212,8 +205,6 @@
     <string name="wordsearch_quickstart_bullet_1">Trascina sulle lettere per selezionare una parola.</string>
     <string name="wordsearch_quickstart_bullet_2">Le parole vanno in qualsiasi direzione, anche al contrario.</string>
     <string name="wordsearch_quickstart_bullet_3">Le lettere avanzate, lette da sinistra a destra e dall'alto in basso, formano la parola nascosta.</string>
-    <string name="wordsearch_quickstart_example_1_word">OTTER</string>
-    <string name="wordsearch_quickstart_example_1_hint">nascosta in diagonale, dall'alto a sinistra al basso a destra</string>
     <string name="wordsearch_quickstart_hook">Trova tutte le parole in fretta, poi indovina la parola nascosta per punti bonus.</string>
 
     <string name="blockfill_quickstart_goal">Posiziona i pezzi per liberare le linee.</string>
@@ -243,8 +234,6 @@
     <string name="guessbynumbers_quickstart_goal">Dieci tentativi per trovare la parola segreta: niente colori, solo due numeri.</string>
     <string name="guessbynumbers_quickstart_bullet_1">Ogni tentativo deve essere una parola reale.</string>
     <string name="guessbynumbers_quickstart_bullet_2">Comuni conta le lettere in comune. Esatte conta le lettere al posto giusto.</string>
-    <string name="guessbynumbers_quickstart_example_1_word">WRONG</string>
-    <string name="guessbynumbers_quickstart_example_1_hint">La parola è BROWN: 4 lettere in comune, 2 al posto giusto</string>
     <string name="guessbynumbers_quickstart_hook">Meno tentativi e una soluzione più rapida danno un punteggio più alto.</string>
 
     <string name="nback_quickstart_goal">Tocca Uguale quando il quadrato acceso ripete la posizione di N passi prima.</string>

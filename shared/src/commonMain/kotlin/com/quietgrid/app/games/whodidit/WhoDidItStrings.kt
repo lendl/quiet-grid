@@ -3,6 +3,7 @@ package com.quietgrid.app.games.whodidit
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.ui.components.QuickRule
 import com.quietgrid.app.ui.components.QuickStartContent
+import com.quietgrid.app.ui.components.QuickStep
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.whodidit_difficulty_desc_easy
 import com.quietgrid.shared.resources.whodidit_difficulty_desc_expert
@@ -17,6 +18,8 @@ import com.quietgrid.shared.resources.whodidit_quickstart_bullet_2
 import com.quietgrid.shared.resources.whodidit_quickstart_bullet_3
 import com.quietgrid.shared.resources.whodidit_quickstart_goal
 import com.quietgrid.shared.resources.whodidit_quickstart_hook
+import com.quietgrid.shared.resources.whodidit_quickstep_1_body
+import com.quietgrid.shared.resources.whodidit_quickstep_2_body
 import com.quietgrid.shared.resources.whodidit_rule_1_title
 import com.quietgrid.shared.resources.whodidit_rule_2_title
 import com.quietgrid.shared.resources.whodidit_rule_4_title
@@ -49,5 +52,8 @@ val WhoDidItQuickStart = QuickStartContent(
         QuickRule(Res.string.whodidit_rule_2_title) { WhoDidItCluesPicture() },
         QuickRule(Res.string.whodidit_rule_4_title) { WhoDidItCulpritPicture() },
     ),
-    tryIt = WhoDidItTryIt,
+    steps = listOf(
+        QuickStep(Res.string.whodidit_rule_2_title, Res.string.whodidit_quickstep_1_body) { WhoDidItCluesPicture() },
+        QuickStep(Res.string.whodidit_rule_1_title, Res.string.whodidit_quickstep_2_body) { WhoDidItOneMatchPicture() },
+    ),
 )

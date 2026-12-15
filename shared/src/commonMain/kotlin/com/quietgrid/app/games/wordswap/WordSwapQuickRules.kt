@@ -16,12 +16,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.quietgrid.engine.wordswap.WORDSWAP_HOLE
 
 private val MINI_TILE = 16.dp
+private val MINI_BOARD_TILE = 12.dp
 private val MINI_GAP = 2.dp
+private val MINI_LETTER = 9.sp
+private val MINI_BOARD_LETTER = 7.sp
 
 private enum class MiniState { PLAIN, SELECTED, DONE }
 
@@ -60,9 +65,14 @@ private fun MiniBoard(rows: List<String>, done: Set<Int>) {
             Row(horizontalArrangement = Arrangement.spacedBy(MINI_GAP)) {
                 line.forEachIndexed { c, letter ->
                     if (letter == WORDSWAP_HOLE) {
-                        Box(Modifier.size(MINI_TILE))
+                        Box(Modifier.size(MINI_BOARD_TILE))
                     } else {
-                        MiniTile(letter, if (r * line.length + c in done) MiniState.DONE else MiniState.PLAIN)
+                        MiniTile(
+                            letter,
+                            if (r * line.length + c in done) MiniState.DONE else MiniState.PLAIN,
+                            MINI_BOARD_TILE,
+                            MINI_BOARD_LETTER,
+                        )
                     }
                 }
             }
@@ -71,7 +81,7 @@ private fun MiniBoard(rows: List<String>, done: Set<Int>) {
 }
 
 @Composable
-private fun MiniTile(letter: Char, state: MiniState) {
+private fun MiniTile(letter: Char, state: MiniState, size: Dp = MINI_TILE, letterSize: TextUnit = MINI_LETTER) {
     val colors = rememberWordSwapColors()
     val (fill, text) = when (state) {
         MiniState.PLAIN -> colors.tile to colors.onTile
@@ -79,9 +89,9 @@ private fun MiniTile(letter: Char, state: MiniState) {
         MiniState.DONE -> colors.done to colors.onDone
     }
     Box(
-        Modifier.size(MINI_TILE).background(fill, RoundedCornerShape(4.dp)),
+        Modifier.size(size).background(fill, RoundedCornerShape(4.dp)),
         contentAlignment = Alignment.Center,
     ) {
-        Text(letter.uppercaseChar().toString(), color = text, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+        Text(letter.uppercaseChar().toString(), color = text, fontSize = letterSize, lineHeight = letterSize, fontWeight = FontWeight.Bold)
     }
 }

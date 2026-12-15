@@ -3,6 +3,7 @@ package com.quietgrid.app.games.themeclear
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.ui.components.QuickRule
 import com.quietgrid.app.ui.components.QuickStartContent
+import com.quietgrid.app.ui.components.QuickStep
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.themeclear_difficulty_desc_easy
 import com.quietgrid.shared.resources.themeclear_difficulty_desc_expert
@@ -13,6 +14,10 @@ import com.quietgrid.shared.resources.themeclear_quickstart_bullet_2
 import com.quietgrid.shared.resources.themeclear_quickstart_bullet_3
 import com.quietgrid.shared.resources.themeclear_quickstart_goal
 import com.quietgrid.shared.resources.themeclear_quickstart_hook
+import com.quietgrid.shared.resources.themeclear_quickstep_1_body
+import com.quietgrid.shared.resources.themeclear_quickstep_1_title
+import com.quietgrid.shared.resources.themeclear_quickstep_2_body
+import com.quietgrid.shared.resources.themeclear_quickstep_2_title
 import com.quietgrid.shared.resources.themeclear_rule_1_title
 import com.quietgrid.shared.resources.themeclear_rule_2_title
 import com.quietgrid.shared.resources.themeclear_rule_3_title
@@ -46,5 +51,8 @@ val ThemeClearQuickStart = QuickStartContent(
         QuickRule(Res.string.themeclear_rule_2_title) { ThemeClearThemeWordPicture() },
         QuickRule(Res.string.themeclear_rule_3_title) { ThemeClearTakeBackPicture() },
     ),
-    tryIt = ThemeClearTryIt,
+    steps = listOf(
+        QuickStep(Res.string.themeclear_quickstep_1_title, Res.string.themeclear_quickstep_1_body) { ThemeClearAnyOrderPicture() },
+        QuickStep(Res.string.themeclear_quickstep_2_title, Res.string.themeclear_quickstep_2_body) { ThemeClearTakeBackPicture() },
+    ),
 )

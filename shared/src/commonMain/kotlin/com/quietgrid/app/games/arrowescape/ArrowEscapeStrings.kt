@@ -4,6 +4,7 @@ package com.quietgrid.app.games.arrowescape
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.ui.components.QuickRule
 import com.quietgrid.app.ui.components.QuickStartContent
+import com.quietgrid.app.ui.components.QuickStep
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.arrowescape_difficulty_desc_easy
 import com.quietgrid.shared.resources.arrowescape_difficulty_desc_expert
@@ -14,6 +15,8 @@ import com.quietgrid.shared.resources.arrowescape_quickstart_bullet_2
 import com.quietgrid.shared.resources.arrowescape_quickstart_bullet_3
 import com.quietgrid.shared.resources.arrowescape_quickstart_goal
 import com.quietgrid.shared.resources.arrowescape_quickstart_hook
+import com.quietgrid.shared.resources.arrowescape_quickstep_1_body
+import com.quietgrid.shared.resources.arrowescape_quickstep_2_body
 import com.quietgrid.shared.resources.arrowescape_rule_1_title
 import com.quietgrid.shared.resources.arrowescape_rule_2_title
 import com.quietgrid.shared.resources.arrowescape_rule_3_title
@@ -39,5 +42,8 @@ val ArrowEscapeQuickStart = QuickStartContent(
         QuickRule(Res.string.arrowescape_rule_2_title) { ArrowEscapeClearWayPicture() },
         QuickRule(Res.string.arrowescape_rule_3_title) { ArrowEscapeLivesPicture() },
     ),
-    tryIt = ArrowEscapeTryIt,
+    steps = listOf(
+        QuickStep(Res.string.arrowescape_rule_1_title, Res.string.arrowescape_quickstep_1_body) { ArrowEscapeOneDirectionPicture() },
+        QuickStep(Res.string.arrowescape_rule_2_title, Res.string.arrowescape_quickstep_2_body) { ArrowEscapeClearWayPicture() },
+    ),
 )

@@ -3,6 +3,7 @@ package com.quietgrid.app.games.wordswap
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.ui.components.QuickRule
 import com.quietgrid.app.ui.components.QuickStartContent
+import com.quietgrid.app.ui.components.QuickStep
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.wordswap_difficulty_desc_easy
 import com.quietgrid.shared.resources.wordswap_difficulty_desc_expert
@@ -13,6 +14,8 @@ import com.quietgrid.shared.resources.wordswap_quickstart_bullet_2
 import com.quietgrid.shared.resources.wordswap_quickstart_bullet_3
 import com.quietgrid.shared.resources.wordswap_quickstart_goal
 import com.quietgrid.shared.resources.wordswap_quickstart_hook
+import com.quietgrid.shared.resources.wordswap_quickstep_1_body
+import com.quietgrid.shared.resources.wordswap_quickstep_2_body
 import com.quietgrid.shared.resources.wordswap_rule_1_title
 import com.quietgrid.shared.resources.wordswap_rule_2_title
 import com.quietgrid.shared.resources.wordswap_rule_3_title
@@ -38,5 +41,8 @@ val WordSwapQuickStart = QuickStartContent(
         QuickRule(Res.string.wordswap_rule_2_title) { WordSwapCrossingPicture() },
         QuickRule(Res.string.wordswap_rule_3_title) { WordSwapFewestPicture() },
     ),
-    tryIt = WordSwapTryIt,
+    steps = listOf(
+        QuickStep(Res.string.wordswap_rule_1_title, Res.string.wordswap_quickstep_1_body) { WordSwapSwapPicture() },
+        QuickStep(Res.string.wordswap_rule_2_title, Res.string.wordswap_quickstep_2_body) { WordSwapCrossingPicture() },
+    ),
 )

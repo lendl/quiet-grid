@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
+import com.quietgrid.app.ui.components.QUICK_RULE_PICTURE_HEIGHT
 import com.quietgrid.app.ui.components.QuickRule
 import com.quietgrid.app.ui.components.QuickStartContent
 import com.quietgrid.shared.resources.Res
@@ -67,7 +68,6 @@ private val HINT_CARD_SHAPE = RoundedCornerShape(14.dp)
 val HINT_CARD_MIN_HEIGHT = 32.dp
 private val HINT_CARD_VERTICAL_INSET = 2.dp
 private val HINT_BODY_BOTTOM_PADDING = 8.dp
-private val QUICK_RULE_PICTURE_HEIGHT = 40.dp
 private const val RULES_SCRIM_ALPHA = 0.65f
 
 @Composable

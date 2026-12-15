@@ -3,6 +3,7 @@ package com.quietgrid.app.games.sequencememory
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.ui.components.QuickRule
 import com.quietgrid.app.ui.components.QuickStartContent
+import com.quietgrid.app.ui.components.QuickStep
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.sequencememory_difficulty_desc_easy
 import com.quietgrid.shared.resources.sequencememory_difficulty_desc_expert
@@ -13,6 +14,10 @@ import com.quietgrid.shared.resources.sequencememory_quickstart_bullet_2
 import com.quietgrid.shared.resources.sequencememory_quickstart_bullet_3
 import com.quietgrid.shared.resources.sequencememory_quickstart_goal
 import com.quietgrid.shared.resources.sequencememory_quickstart_hook
+import com.quietgrid.shared.resources.sequencememory_quickstep_1_body
+import com.quietgrid.shared.resources.sequencememory_quickstep_1_title
+import com.quietgrid.shared.resources.sequencememory_quickstep_2_body
+import com.quietgrid.shared.resources.sequencememory_quickstep_2_title
 import com.quietgrid.shared.resources.sequencememory_rule_1_title
 import com.quietgrid.shared.resources.sequencememory_rule_2_title
 import com.quietgrid.shared.resources.sequencememory_rule_3_title
@@ -38,5 +43,8 @@ val SequenceMemoryQuickStart = QuickStartContent(
         QuickRule(Res.string.sequencememory_rule_2_title) { SequenceRepeatPicture() },
         QuickRule(Res.string.sequencememory_rule_3_title) { SequenceGrowPicture() },
     ),
-    tryIt = SequenceMemoryTryIt,
+    steps = listOf(
+        QuickStep(Res.string.sequencememory_quickstep_1_title, Res.string.sequencememory_quickstep_1_body) { SequenceWatchPicture() },
+        QuickStep(Res.string.sequencememory_quickstep_2_title, Res.string.sequencememory_quickstep_2_body) { SequenceGrowPicture() },
+    ),
 )

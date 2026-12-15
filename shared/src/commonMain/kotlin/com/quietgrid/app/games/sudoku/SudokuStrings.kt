@@ -3,6 +3,7 @@ package com.quietgrid.app.games.sudoku
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.ui.components.QuickRule
 import com.quietgrid.app.ui.components.QuickStartContent
+import com.quietgrid.app.ui.components.QuickStep
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.sudoku_difficulty_desc_easy
 import com.quietgrid.shared.resources.sudoku_difficulty_desc_expert
@@ -15,6 +16,8 @@ import com.quietgrid.shared.resources.sudoku_quickstart_bullet_1
 import com.quietgrid.shared.resources.sudoku_quickstart_bullet_2
 import com.quietgrid.shared.resources.sudoku_quickstart_goal
 import com.quietgrid.shared.resources.sudoku_quickstart_hook
+import com.quietgrid.shared.resources.sudoku_quickstep_1_body
+import com.quietgrid.shared.resources.sudoku_quickstep_1_title
 import org.jetbrains.compose.resources.StringResource
 
 fun sudokuDifficultyDescriptionRes(difficulty: Difficulty): StringResource = when (difficulty) {
@@ -33,5 +36,9 @@ val SudokuQuickStart = QuickStartContent(
         QuickRule(Res.string.sudoku_quickrule_column) { SudokuColumnRulePicture(first = 6, middle = 1) },
         QuickRule(Res.string.sudoku_quickrule_box) { SudokuBoxRulePicture(boxRows = 3, boxCols = 3, digit = 5) },
     ),
-    tryIt = SudokuTryIt,
+    steps = listOf(
+        QuickStep(Res.string.sudoku_quickstep_1_title, Res.string.sudoku_quickstep_1_body) {
+            SudokuUnitsPicture(gridSize = 9, boxRows = 3, boxCols = 3)
+        },
+    ),
 )

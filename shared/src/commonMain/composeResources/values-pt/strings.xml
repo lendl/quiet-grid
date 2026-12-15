@@ -161,7 +161,6 @@
 
     <!-- quick start bottom sheet (shown once per game, first picker visit) -->
     <string name="quick_start_title">Como jogar</string>
-    <string name="quick_start_examples_title">Exemplos</string>
 
     <string name="chimp_quickstart_goal">Toque nos números na sequência correta.</string>
     <string name="chimp_quickstart_bullet_1">Um erro e você está fora.</string>
@@ -171,12 +170,6 @@
     <string name="wordguess_quickstart_goal">Seis tentativas para encontrar a palavra secreta.</string>
     <string name="wordguess_quickstart_bullet_1">Cada tentativa precisa ser uma palavra de verdade.</string>
     <string name="wordguess_quickstart_bullet_2">A cor das fichas mostra o quanto você chegou perto.</string>
-    <string name="wordguess_quickstart_example_1_word">COLOR</string>
-    <string name="wordguess_quickstart_example_1_hint">R é a letra certa, no lugar certo</string>
-    <string name="wordguess_quickstart_example_2_word">LIGHT</string>
-    <string name="wordguess_quickstart_example_2_hint">I está na palavra, no lugar errado</string>
-    <string name="wordguess_quickstart_example_3_word">BROWN</string>
-    <string name="wordguess_quickstart_example_3_hint">W não está na palavra de jeito nenhum</string>
     <string name="wordguess_quickstart_hook">Menos tentativas e uma resolução mais rápida rendem uma pontuação maior.</string>
 
     <string name="takuzu_quickstart_goal">Preencha a grade com 0s e 1s.</string>
@@ -212,8 +205,6 @@
     <string name="wordsearch_quickstart_bullet_1">Arraste sobre as letras para selecionar uma palavra.</string>
     <string name="wordsearch_quickstart_bullet_2">As palavras seguem qualquer direção, inclusive de trás para frente.</string>
     <string name="wordsearch_quickstart_bullet_3">As letras que sobram, lidas da esquerda para a direita e de cima para baixo, formam a palavra escondida.</string>
-    <string name="wordsearch_quickstart_example_1_word">OTTER</string>
-    <string name="wordsearch_quickstart_example_1_hint">escondida na diagonal, de cima à esquerda até embaixo à direita</string>
     <string name="wordsearch_quickstart_hook">Encontre todas as palavras rápido e depois acerte a palavra escondida para pontos bônus.</string>
 
     <string name="blockfill_quickstart_goal">Solte as peças para limpar linhas.</string>
@@ -243,8 +234,6 @@
     <string name="guessbynumbers_quickstart_goal">Dez tentativas para encontrar a palavra secreta — sem pistas de cor, só dois números.</string>
     <string name="guessbynumbers_quickstart_bullet_1">Cada tentativa precisa ser uma palavra de verdade.</string>
     <string name="guessbynumbers_quickstart_bullet_2">Coincidências conta letras compartilhadas. Exatas conta letras no lugar certo.</string>
-    <string name="guessbynumbers_quickstart_example_1_word">WRONG</string>
-    <string name="guessbynumbers_quickstart_example_1_hint">A palavra é BROWN: 4 letras compartilhadas, 2 no lugar certo</string>
     <string name="guessbynumbers_quickstart_hook">Menos tentativas e uma resolução mais rápida rendem uma pontuação maior.</string>
 
     <string name="nback_quickstart_goal">Toque em Bateu quando o quadrado aceso repetir a posição de N passos atrás.</string>

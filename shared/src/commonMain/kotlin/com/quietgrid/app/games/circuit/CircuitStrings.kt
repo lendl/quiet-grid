@@ -3,6 +3,7 @@ package com.quietgrid.app.games.circuit
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.ui.components.QuickRule
 import com.quietgrid.app.ui.components.QuickStartContent
+import com.quietgrid.app.ui.components.QuickStep
 import com.quietgrid.engine.circuit.CircuitHint
 import com.quietgrid.engine.circuit.CircuitTechnique
 import com.quietgrid.shared.resources.Res
@@ -23,6 +24,9 @@ import com.quietgrid.shared.resources.circuit_quickstart_bullet_2
 import com.quietgrid.shared.resources.circuit_quickstart_bullet_3
 import com.quietgrid.shared.resources.circuit_quickstart_goal
 import com.quietgrid.shared.resources.circuit_quickstart_hook
+import com.quietgrid.shared.resources.circuit_quickstep_1_body
+import com.quietgrid.shared.resources.circuit_quickstep_2_body
+import com.quietgrid.shared.resources.circuit_quickstep_2_title
 import com.quietgrid.shared.resources.circuit_rule_1_title
 import com.quietgrid.shared.resources.circuit_rule_2_title
 import com.quietgrid.shared.resources.circuit_rule_3_title
@@ -62,5 +66,8 @@ val CircuitQuickStart = QuickStartContent(
         QuickRule(Res.string.circuit_rule_2_title) { CircuitNoLooseEndsPicture() },
         QuickRule(Res.string.circuit_rule_3_title) { CircuitNoLoopsPicture() },
     ),
-    tryIt = CircuitTryIt,
+    steps = listOf(
+        QuickStep(Res.string.circuit_rule_1_title, Res.string.circuit_quickstep_1_body) { CircuitJoinPicture() },
+        QuickStep(Res.string.circuit_quickstep_2_title, Res.string.circuit_quickstep_2_body) { CircuitNoLooseEndsPicture() },
+    ),
 )

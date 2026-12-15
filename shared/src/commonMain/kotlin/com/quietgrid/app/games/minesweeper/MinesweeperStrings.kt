@@ -3,6 +3,7 @@ package com.quietgrid.app.games.minesweeper
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.ui.components.QuickRule
 import com.quietgrid.app.ui.components.QuickStartContent
+import com.quietgrid.app.ui.components.QuickStep
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.minesweeper_difficulty_desc_easy
 import com.quietgrid.shared.resources.minesweeper_difficulty_desc_expert
@@ -19,6 +20,9 @@ import com.quietgrid.shared.resources.minesweeper_quickstart_bullet_2
 import com.quietgrid.shared.resources.minesweeper_quickstart_bullet_3
 import com.quietgrid.shared.resources.minesweeper_quickstart_goal
 import com.quietgrid.shared.resources.minesweeper_quickstart_hook
+import com.quietgrid.shared.resources.minesweeper_quickstep_1_body
+import com.quietgrid.shared.resources.minesweeper_quickstep_2_body
+import com.quietgrid.shared.resources.minesweeper_quickstep_2_title
 import com.quietgrid.shared.resources.minesweeper_rule_1_title
 import com.quietgrid.shared.resources.minesweeper_rule_2_title
 import com.quietgrid.shared.resources.minesweeper_rule_3_title
@@ -44,7 +48,10 @@ val MinesweeperQuickStart = QuickStartContent(
         QuickRule(Res.string.minesweeper_rule_2_title) { MinesweeperNumbersPicture() },
         QuickRule(Res.string.minesweeper_rule_3_title) { MinesweeperFlagPicture() },
     ),
-    tryIt = MinesweeperTryIt,
+    steps = listOf(
+        QuickStep(Res.string.minesweeper_rule_2_title, Res.string.minesweeper_quickstep_1_body) { MinesweeperNumbersPicture() },
+        QuickStep(Res.string.minesweeper_quickstep_2_title, Res.string.minesweeper_quickstep_2_body) { MinesweeperFlagPicture() },
+    ),
 )
 
 val MinesweeperEndlessQuickStart = QuickStartContent(
@@ -56,5 +63,5 @@ val MinesweeperEndlessQuickStart = QuickStartContent(
         Res.string.minesweeper_how_to_play_chord,
     ),
     hookRes = Res.string.minesweeper_endless_rules_hook,
-    tryIt = MinesweeperTryIt,
+    steps = emptyList(),
 )

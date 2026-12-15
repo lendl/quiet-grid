@@ -13,6 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.quietgrid.app.ui.components.FeedbackText
 import com.quietgrid.app.ui.play.PlaySizeClass
 import com.quietgrid.engine.wordguess.LetterState
@@ -25,6 +26,8 @@ import org.jetbrains.compose.resources.stringResource
 private val MESSAGE_LINE_HEIGHT = 28.dp
 private val KEYBOARD_HEIGHT = 164.dp
 private val QUICK_RULE_TILE_SIZE = 18.dp
+private val QUICK_RULE_ICON_SIZE = 6.dp
+private val QUICK_RULE_LETTER_SIZE = 10.sp
 
 @Suppress("UNUSED_PARAMETER")
 fun wordGuessDockHeight(sizeClass: PlaySizeClass): Dp = MESSAGE_LINE_HEIGHT + KEYBOARD_HEIGHT
@@ -56,16 +59,29 @@ fun WordGuessDock(
 }
 
 @Composable
-fun WordGuessQuickRulePicture(word: String, highlightIndex: Int, highlightState: LetterState) {
+fun WordGuessQuickRulePicture(word: String, highlightIndex: Int, highlightState: LetterState) =
+    WordGuessMiniRow(word, word.indices.map { index -> if (index == highlightIndex) highlightState else null }, isActiveRow = false)
+
+@Composable
+fun WordGuessTypedRowPicture(word: String) = WordGuessMiniRow(word, word.map { null }, isActiveRow = true)
+
+@Composable
+fun WordGuessScoredRowPicture(word: String, states: List<LetterState>) = WordGuessMiniRow(word, states, isActiveRow = false)
+
+@Composable
+private fun WordGuessMiniRow(word: String, states: List<LetterState?>, isActiveRow: Boolean) {
+    val letterStyle = MaterialTheme.typography.titleLarge.copy(fontSize = QUICK_RULE_LETTER_SIZE, lineHeight = QUICK_RULE_LETTER_SIZE)
     Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
         word.forEachIndexed { index, letter ->
             WordGuessTile(
                 letter = letter,
-                state = if (index == highlightIndex) highlightState else null,
-                isActiveRow = false,
+                state = states[index],
+                isActiveRow = isActiveRow,
                 animateOnReveal = false,
                 revealDelayMs = 0L,
                 tileSize = QUICK_RULE_TILE_SIZE,
+                letterStyle = letterStyle,
+                iconSize = QUICK_RULE_ICON_SIZE,
             )
         }
     }

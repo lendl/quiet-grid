@@ -152,7 +152,6 @@
 
     <!-- quick start bottom sheet (shown once per game, first picker visit) -->
     <string name="quick_start_title">Spielanleitung</string>
-    <string name="quick_start_examples_title">Beispiele</string>
 
     <string name="chimp_quickstart_goal">Tippe die Zahlen in der richtigen Reihenfolge an.</string>
     <string name="chimp_quickstart_bullet_1">Ein Fehler und du bist raus.</string>
@@ -162,12 +161,6 @@
     <string name="wordguess_quickstart_goal">Errate das geheime Wort in sechs Versuchen.</string>
     <string name="wordguess_quickstart_bullet_1">Jede Eingabe muss ein gültiges Wort sein.</string>
     <string name="wordguess_quickstart_bullet_2">Die Farbe der Kacheln zeigt, wie nah du dran warst.</string>
-    <string name="wordguess_quickstart_example_1_word">COLOR</string>
-    <string name="wordguess_quickstart_example_1_hint">R ist der richtige Buchstabe an der richtigen Stelle</string>
-    <string name="wordguess_quickstart_example_2_word">LIGHT</string>
-    <string name="wordguess_quickstart_example_2_hint">I kommt im Wort vor, aber an der falschen Stelle</string>
-    <string name="wordguess_quickstart_example_3_word">BROWN</string>
-    <string name="wordguess_quickstart_example_3_hint">W kommt im Wort überhaupt nicht vor</string>
     <string name="wordguess_quickstart_hook">Weniger Versuche und eine schnellere Lösung bringen mehr Punkte.</string>
 
     <string name="takuzu_quickstart_goal">Fülle das Gitter mit 0en und 1en.</string>
@@ -197,8 +190,6 @@
     <string name="wordsearch_quickstart_bullet_1">Ziehe über Buchstaben, um ein Wort auszuwählen.</string>
     <string name="wordsearch_quickstart_bullet_2">Wörter verlaufen in jede Richtung, auch rückwärts.</string>
     <string name="wordsearch_quickstart_bullet_3">Die übrigen Buchstaben ergeben, von links nach rechts und von oben nach unten gelesen, das versteckte Wort.</string>
-    <string name="wordsearch_quickstart_example_1_word">OTTER</string>
-    <string name="wordsearch_quickstart_example_1_hint">diagonal versteckt, von oben links nach unten rechts</string>
     <string name="wordsearch_quickstart_hook">Finde alle Wörter schnell und knacke dann das versteckte Wort für Bonuspunkte.</string>
 
     <string name="blockfill_quickstart_goal">Lege Teile ab, um Linien zu räumen.</string>
@@ -995,8 +986,6 @@
     <string name="guessbynumbers_quickstart_goal">Zehn Versuche, um das geheime Wort zu finden — keine Farbhinweise, nur zwei Zahlen.</string>
     <string name="guessbynumbers_quickstart_bullet_1">Jede Eingabe muss ein gültiges Wort sein.</string>
     <string name="guessbynumbers_quickstart_bullet_2">Treffer zählt gemeinsame Buchstaben. Exakt zählt Buchstaben an der richtigen Stelle.</string>
-    <string name="guessbynumbers_quickstart_example_1_word">WRONG</string>
-    <string name="guessbynumbers_quickstart_example_1_hint">Zielwort ist BROWN: 4 gemeinsame Buchstaben, 2 an der richtigen Stelle</string>
     <string name="guessbynumbers_quickstart_hook">Weniger Versuche und eine schnellere Lösung bringen mehr Punkte.</string>
     <string name="starbattle_stars_per_group">%1$d pro Zeile, Spalte, Region</string>
 
