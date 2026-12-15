@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -27,7 +26,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -41,24 +39,23 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
+import com.quietgrid.app.ui.components.HINT_GHOST_ALPHA
+import com.quietgrid.app.ui.components.HintGhostOrderBadge
+import com.quietgrid.app.ui.components.drawHintSpotlight
+import com.quietgrid.app.ui.components.hintSpotlightColors
 import com.quietgrid.app.ui.theme.LocalIsPencilTheme
 import kotlinx.coroutines.delay
 import kotlin.math.floor
-import kotlin.math.roundToInt
 
 private const val DOUBLE_TAP_WINDOW_MS = 300L
-private const val HINT_GHOST_ALPHA = 0.5f
 
 private fun offsetToCell(offset: Offset, cellSizePx: Float, size: Int): Pair<Int, Int>? {
     val col = floor(offset.x / cellSizePx).toInt()
@@ -91,9 +88,7 @@ fun AnimalDokuGrid(
         val borderColor = MaterialTheme.colorScheme.outline
         val thinBorderStrokeWidth = 1.dp
         val thickBorderStrokeWidth = 5.dp
-        val hintScrimColor = if (isPencilTheme) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.surface
-        val hintContextAlpha = if (isPencilTheme) 0.08f else 0.35f
-        val hintDimmedAlpha = if (isPencilTheme) 0.18f else 0.65f
+        val spotlightColors = hintSpotlightColors()
 
         Box(
             Modifier
@@ -141,7 +136,7 @@ fun AnimalDokuGrid(
                 .drawWithContent {
                     drawContent()
                     if (hintHighlight != null) {
-                        drawHintScrim(hintHighlight, size, cellSizePx, hintScrimColor, hintContextAlpha, hintDimmedAlpha)
+                        drawHintSpotlight(size, cellSizePx, spotlightColors, hintHighlight::toneOf)
                     }
                     if (isPencilTheme) {
                         for (row in 0 until size) {
@@ -203,30 +198,13 @@ fun AnimalDokuGrid(
                             }
                             if (hintHighlight.numberedAnimals) {
                                 Box(cellModifier.padding(3.dp), contentAlignment = Alignment.BottomEnd) {
-                                    AnimalDokuGhostOrderBadge(animalIndex + 1, cellSize)
+                                    HintGhostOrderBadge(animalIndex + 1, cellSize)
                                 }
                             }
                         }
                     }
                 }
             }
-        }
-    }
-}
-
-private fun DrawScope.drawHintScrim(highlight: AnimalDokuHintHighlight, gridSize: Int, cellSizePx: Float, color: Color, contextAlpha: Float, dimmedAlpha: Float) {
-    for (row in 0 until gridSize) {
-        for (col in 0 until gridSize) {
-            val alpha = when (highlight.toneOf(row to col)) {
-                AnimalDokuHintTone.FOCUS -> continue
-                AnimalDokuHintTone.CONTEXT -> contextAlpha
-                AnimalDokuHintTone.DIMMED -> dimmedAlpha
-            }
-            val left = (cellSizePx * col).roundToInt().toFloat()
-            val top = (cellSizePx * row).roundToInt().toFloat()
-            val right = (cellSizePx * (col + 1)).roundToInt().toFloat()
-            val bottom = (cellSizePx * (row + 1)).roundToInt().toFloat()
-            drawRect(color.copy(alpha = alpha), Offset(left, top), Size(right - left, bottom - top))
         }
     }
 }
@@ -316,27 +294,6 @@ private fun AnimalDokuCorrectReveal(region: Int, cellSize: Dp, emojiPalette: Lis
         modifier = Modifier.size(cellSize * 0.7f).graphicsLayer(scaleX = scale.value, scaleY = scale.value),
         palette = emojiPalette,
     )
-}
-
-@Composable
-private fun AnimalDokuGhostOrderBadge(number: Int, cellSize: Dp) {
-    val badgeSize = cellSize * 0.34f
-    val fontSize = with(LocalDensity.current) { (badgeSize * 0.62f).toSp() }
-    Box(
-        Modifier
-            .size(badgeSize)
-            .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.9f)),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            number.toString(),
-            color = MaterialTheme.colorScheme.onSurface,
-            fontSize = fontSize,
-            fontWeight = FontWeight.Bold,
-            lineHeight = fontSize,
-        )
-    }
 }
 
 @Composable

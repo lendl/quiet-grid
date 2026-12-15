@@ -23,7 +23,13 @@ import com.quietgrid.app.session.PuzzleAdapter
 import com.quietgrid.app.session.PuzzleOutcome
 import com.quietgrid.app.session.PuzzleSessionController
 import com.quietgrid.engine.journey.gridTransformById
+import com.quietgrid.engine.starbattle.StarBattleHint
 import com.quietgrid.engine.starbattle.transformed
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -41,6 +47,7 @@ data class StarBattleResult(
     val lossReason: LossReason?,
     val isFirstSolve: Boolean = false,
     val isNewHighScore: Boolean = false,
+    val analyzerSnapshot: String? = null,
     val journeySignals: JourneySignals = JourneySignals(0, 0),
 )
 
@@ -53,7 +60,7 @@ fun starBattleScore(livesLeft: Int, elapsedSeconds: Int): Int = maxOf(
 
 private fun encodeCells(cells: List<List<StarBattleCellState>>): List<Int> = cells.flatten().map { it.ordinal }
 
-private fun decodeCells(flat: List<Int>, size: Int): List<List<StarBattleCellState>> {
+fun decodeStarBattleCells(flat: List<Int>, size: Int): List<List<StarBattleCellState>> {
     val states = StarBattleCellState.entries
     return List(size) { row -> List(size) { col -> states[flat[row * size + col]] } }
 }
@@ -75,16 +82,17 @@ class StarBattlePuzzleAdapter(
         puzzles.puzzleById(files, difficulty, puzzleId)?.transformed(gridTransformById(transform))?.let(::createStarBattleSession)
 
     override fun journeySignals(session: StarBattleSession): JourneySignals =
-        JourneySignals(0, STARBATTLE_STARTING_LIVES - session.lives)
+        JourneySignals(session.hintsUsed, STARBATTLE_STARTING_LIVES - session.lives)
 
     override suspend fun restoreSession(payload: String, elapsedSeconds: Double): StarBattleSession? = runCatching {
         val persisted = json.decodeFromString<StarBattlePersistedSession>(payload)
         if (persisted.status != StarBattleStatus.PLAYING.name) return@runCatching null
         StarBattleSession(
             puzzle = persisted.puzzle,
-            cells = decodeCells(persisted.cells, persisted.puzzle.size),
+            cells = decodeStarBattleCells(persisted.cells, persisted.puzzle.size),
             lives = persisted.lives,
             status = StarBattleStatus.valueOf(persisted.status),
+            hintsUsed = persisted.hintsUsed,
         )
     }.getOrNull()
 
@@ -99,6 +107,7 @@ class StarBattlePuzzleAdapter(
             cells = encodeCells(session.cells),
             lives = session.lives,
             status = session.status.name,
+            hintsUsed = session.hintsUsed,
         ),
     )
 
@@ -115,6 +124,7 @@ class StarBattlePuzzleAdapter(
         lossReason = outcome.lossReason,
         isFirstSolve = outcome.isFirstSolve,
         isNewHighScore = outcome.isNewHighScore,
+        analyzerSnapshot = session?.let { encode(it) },
         journeySignals = outcome.journeySignals,
     )
 }
@@ -156,6 +166,40 @@ class StarBattlePlayViewModel(
     var lastOpenEvent by mutableStateOf<StarBattleOpenEvent?>(null)
         private set
 
+    var hint by mutableStateOf<StarBattleHint?>(null)
+        private set
+
+    var isComputingHint by mutableStateOf(false)
+        private set
+
+    var hintDispatcher: CoroutineDispatcher = Dispatchers.Default
+
+    private var hintJob: Job? = null
+
+    private fun clearHint() {
+        hintJob?.cancel()
+        hintJob = null
+        isComputingHint = false
+        hint = null
+    }
+
+    fun toggleHint() {
+        if (controller.isFinalized || isComputingHint) return
+        if (hint != null) {
+            clearHint()
+            return
+        }
+        val current = session ?: return
+        isComputingHint = true
+        hintJob = viewModelScope.launch {
+            val next = withContext(hintDispatcher) { findStarBattleSessionHint(current) }
+            isComputingHint = false
+            if (controller.isFinalized || session != current) return@launch
+            hint = next
+            if (next != null) controller.updateSession(current.copy(hintsUsed = current.hintsUsed + 1))
+        }
+    }
+
     init {
         controller.start(requestedDifficulty, resume, journey = journey)
     }
@@ -164,6 +208,7 @@ class StarBattlePlayViewModel(
         if (controller.isFinalized) return
         val current = session ?: return
         val next = applyStarBattleTap(current, row, col) ?: return
+        clearHint()
         controller.updateSession(next)
     }
 
@@ -171,6 +216,7 @@ class StarBattlePlayViewModel(
         if (controller.isFinalized) return
         val current = session ?: return
         val next = applyStarBattleDrag(current, markAll, visited) ?: return
+        clearHint()
         controller.updateSession(next)
     }
 
@@ -178,6 +224,7 @@ class StarBattlePlayViewModel(
         if (controller.isFinalized) return
         val current = session ?: return
         val opened = applyStarBattleOpen(current, row, col) ?: return
+        clearHint()
         lastOpenEvent = StarBattleOpenEvent(row, col, opened.wasCorrect)
         val stillPlaying = opened.session.status == StarBattleStatus.PLAYING
         controller.updateSession(opened.session, persist = stillPlaying)
@@ -188,7 +235,13 @@ class StarBattlePlayViewModel(
         }
     }
 
-    fun endPuzzle() = controller.endPuzzle()
+    fun endPuzzle() {
+        clearHint()
+        controller.endPuzzle()
+    }
 
-    fun restartPuzzle() = controller.restartPuzzle()
+    fun restartPuzzle() {
+        clearHint()
+        controller.restartPuzzle()
+    }
 }

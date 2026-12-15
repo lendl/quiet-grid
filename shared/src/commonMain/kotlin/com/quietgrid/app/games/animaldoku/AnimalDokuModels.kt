@@ -1,6 +1,8 @@
 // app/src/main/java/com/quietgrid/app/games/animaldoku/AnimalDokuModels.kt
 package com.quietgrid.app.games.animaldoku
 
+import com.quietgrid.app.ui.components.HintSpotlightTone
+import com.quietgrid.app.ui.components.hintSpotlightTone
 import com.quietgrid.engine.animaldoku.AnimalDokuPuzzleEntry
 import com.quietgrid.engine.animaldoku.AnimalDokuUnit
 import kotlinx.serialization.Serializable
@@ -42,8 +44,6 @@ data class AnimalDokuHintCopy(
     val unitArgs: List<List<AnimalDokuUnit>> = emptyList(),
 )
 
-enum class AnimalDokuHintTone { FOCUS, CONTEXT, DIMMED }
-
 data class AnimalDokuHintHighlight(
     val focusCells: Set<Pair<Int, Int>>,
     val unitCells: Set<Pair<Int, Int>> = emptySet(),
@@ -51,9 +51,5 @@ data class AnimalDokuHintHighlight(
     val animalCells: List<Pair<Int, Int>> = emptyList(),
     val numberedAnimals: Boolean = false,
 ) {
-    fun toneOf(cell: Pair<Int, Int>): AnimalDokuHintTone = when (cell) {
-        in focusCells -> AnimalDokuHintTone.FOCUS
-        in unitCells -> AnimalDokuHintTone.CONTEXT
-        else -> AnimalDokuHintTone.DIMMED
-    }
+    fun toneOf(cell: Pair<Int, Int>): HintSpotlightTone = hintSpotlightTone(cell, focusCells, unitCells)
 }

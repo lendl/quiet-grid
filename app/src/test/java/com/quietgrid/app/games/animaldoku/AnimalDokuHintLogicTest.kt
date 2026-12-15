@@ -1,5 +1,6 @@
 package com.quietgrid.app.games.animaldoku
 
+import com.quietgrid.app.ui.components.HintSpotlightTone
 import com.quietgrid.engine.animaldoku.AnimalDokuHint
 import com.quietgrid.engine.animaldoku.AnimalDokuPuzzleEntry
 import com.quietgrid.engine.animaldoku.AnimalDokuStep
@@ -119,9 +120,9 @@ class AnimalDokuHintLogicTest {
         assertEquals(listOf(0 to 0), highlight.animalCells)
         assertTrue(highlight.numberedAnimals)
         assertTrue(highlight.crossCells.isEmpty())
-        assertEquals(AnimalDokuHintTone.FOCUS, highlight.toneOf(0 to 0))
-        assertEquals(AnimalDokuHintTone.CONTEXT, highlight.toneOf(2 to 1))
-        assertEquals(AnimalDokuHintTone.DIMMED, highlight.toneOf(4 to 4))
+        assertEquals(HintSpotlightTone.FOCUS, highlight.toneOf(0 to 0))
+        assertEquals(HintSpotlightTone.CONTEXT, highlight.toneOf(2 to 1))
+        assertEquals(HintSpotlightTone.DIMMED, highlight.toneOf(4 to 4))
     }
 
     @Test
@@ -129,10 +130,10 @@ class AnimalDokuHintLogicTest {
         val highlight = animalDokuChainFrameHighlight(CHAIN_HINT, HINT_PUZZLE.regions, 1)
         assertEquals(listOf(0 to 0, 2 to 3), highlight.animalCells)
         assertEquals(setOf(2 to 2, 2 to 4), highlight.crossCells)
-        assertEquals(AnimalDokuHintTone.FOCUS, highlight.toneOf(2 to 2))
-        assertEquals(AnimalDokuHintTone.FOCUS, highlight.toneOf(0 to 0))
-        assertEquals(AnimalDokuHintTone.CONTEXT, highlight.toneOf(2 to 0))
-        assertEquals(AnimalDokuHintTone.DIMMED, highlight.toneOf(3 to 2))
+        assertEquals(HintSpotlightTone.FOCUS, highlight.toneOf(2 to 2))
+        assertEquals(HintSpotlightTone.FOCUS, highlight.toneOf(0 to 0))
+        assertEquals(HintSpotlightTone.CONTEXT, highlight.toneOf(2 to 0))
+        assertEquals(HintSpotlightTone.DIMMED, highlight.toneOf(3 to 2))
     }
 
     @Test
@@ -140,7 +141,7 @@ class AnimalDokuHintLogicTest {
         val highlight = animalDokuChainFrameHighlight(CHAIN_HINT, HINT_PUZZLE.regions, 2)
         assertEquals(listOf(0 to 0, 2 to 3), highlight.animalCells)
         assertEquals(setOf(3 to 2, 3 to 3), highlight.crossCells)
-        assertEquals(AnimalDokuHintTone.FOCUS, highlight.toneOf(3 to 3))
+        assertEquals(HintSpotlightTone.FOCUS, highlight.toneOf(3 to 3))
     }
 
     @Test
@@ -155,8 +156,8 @@ class AnimalDokuHintLogicTest {
         val highlight = animalDokuHintHighlight(CHAIN_HINT, HINT_PUZZLE.regions)
         assertEquals(listOf(0 to 0), highlight.animalCells)
         assertTrue(highlight.crossCells.isEmpty())
-        assertEquals(AnimalDokuHintTone.FOCUS, highlight.toneOf(3 to 2))
-        assertEquals(AnimalDokuHintTone.FOCUS, highlight.toneOf(0 to 0))
+        assertEquals(HintSpotlightTone.FOCUS, highlight.toneOf(3 to 2))
+        assertEquals(HintSpotlightTone.FOCUS, highlight.toneOf(0 to 0))
     }
 
     @Test
@@ -189,11 +190,11 @@ class AnimalDokuHintLogicTest {
             setOf(3 to 4),
         )
         val highlight = animalDokuHintHighlight(hint, HINT_PUZZLE.regions)
-        assertEquals(AnimalDokuHintTone.FOCUS, highlight.toneOf(3 to 4))
-        assertEquals(AnimalDokuHintTone.FOCUS, highlight.toneOf(3 to 2))
-        assertEquals(AnimalDokuHintTone.CONTEXT, highlight.toneOf(4 to 4))
-        assertEquals(AnimalDokuHintTone.CONTEXT, highlight.toneOf(3 to 0))
-        assertEquals(AnimalDokuHintTone.DIMMED, highlight.toneOf(0 to 0))
+        assertEquals(HintSpotlightTone.FOCUS, highlight.toneOf(3 to 4))
+        assertEquals(HintSpotlightTone.FOCUS, highlight.toneOf(3 to 2))
+        assertEquals(HintSpotlightTone.CONTEXT, highlight.toneOf(4 to 4))
+        assertEquals(HintSpotlightTone.CONTEXT, highlight.toneOf(3 to 0))
+        assertEquals(HintSpotlightTone.DIMMED, highlight.toneOf(0 to 0))
         assertEquals(setOf(3 to 2, 3 to 3), highlight.crossCells)
     }
 
@@ -202,19 +203,19 @@ class AnimalDokuHintLogicTest {
         val hint = AnimalDokuHint.Deduction(AnimalDokuStep.Placement(2, 4, AnimalDokuTechnique.SINGLETON, column(4)), setOf(2 to 4))
         val highlight = animalDokuHintHighlight(hint, HINT_PUZZLE.regions)
         assertEquals(listOf(2 to 4), highlight.animalCells)
-        assertEquals(AnimalDokuHintTone.FOCUS, highlight.toneOf(2 to 4))
-        assertEquals(AnimalDokuHintTone.CONTEXT, highlight.toneOf(0 to 4))
-        assertEquals(AnimalDokuHintTone.DIMMED, highlight.toneOf(2 to 3))
+        assertEquals(HintSpotlightTone.FOCUS, highlight.toneOf(2 to 4))
+        assertEquals(HintSpotlightTone.CONTEXT, highlight.toneOf(0 to 4))
+        assertEquals(HintSpotlightTone.DIMMED, highlight.toneOf(2 to 3))
     }
 
     @Test
     fun `wrong mark and reveal highlights focus only their cell`() {
         val wrong = animalDokuHintHighlight(AnimalDokuHint.WrongMark(2, 4), HINT_PUZZLE.regions)
-        assertEquals(AnimalDokuHintTone.FOCUS, wrong.toneOf(2 to 4))
-        assertEquals(AnimalDokuHintTone.DIMMED, wrong.toneOf(2 to 3))
+        assertEquals(HintSpotlightTone.FOCUS, wrong.toneOf(2 to 4))
+        assertEquals(HintSpotlightTone.DIMMED, wrong.toneOf(2 to 3))
         val reveal = animalDokuHintHighlight(AnimalDokuHint.Reveal(1, 1), HINT_PUZZLE.regions)
         assertEquals(listOf(1 to 1), reveal.animalCells)
-        assertEquals(AnimalDokuHintTone.DIMMED, reveal.toneOf(0 to 0))
+        assertEquals(HintSpotlightTone.DIMMED, reveal.toneOf(0 to 0))
     }
 
     @Test

@@ -26,9 +26,12 @@ import com.quietgrid.app.ui.components.PuzzleBoardContainer
 import com.quietgrid.app.ui.components.rememberHapticController
 import com.quietgrid.app.ui.play.GamePlayScaffold
 import com.quietgrid.app.ui.play.InfoItem
+import com.quietgrid.app.ui.play.PlayHintAction
 import com.quietgrid.app.ui.play.PlayTimer
 import com.quietgrid.app.ui.play.heartsInfo
 import com.quietgrid.shared.resources.Res
+import com.quietgrid.shared.resources.starbattle_hint_hide
+import com.quietgrid.shared.resources.starbattle_hint_show
 import com.quietgrid.shared.resources.starbattle_stars_per_group
 import org.jetbrains.compose.resources.stringResource
 
@@ -77,6 +80,7 @@ fun StarBattlePlayScreen(
         }
     }
 
+    val hint = viewModel.hint
     GamePlayScaffold(
         gameId = GameId.STARBATTLE,
         timer = PlayTimer.Elapsed(viewModel.elapsedSeconds.toInt()),
@@ -88,6 +92,13 @@ fun StarBattlePlayScreen(
         onRestartPuzzle = if (journey != null) viewModel::restartPuzzle else null,
         restarting = viewModel.restarting,
         difficulty = session?.let { Difficulty.fromKey(it.puzzle.difficulty) },
+        hint = PlayHintAction(
+            active = hint != null,
+            busy = viewModel.isComputingHint,
+            contentDescription = stringResource(if (hint != null) Res.string.starbattle_hint_hide else Res.string.starbattle_hint_show),
+            onClick = viewModel::toggleHint,
+        ),
+        hintMessage = hint?.let { starBattleHintMessage(it) },
         info = if (session == null) {
             emptyList()
         } else {
@@ -108,6 +119,7 @@ fun StarBattlePlayScreen(
                         size = current.puzzle.size,
                         regions = current.puzzle.regions,
                         cells = current.cells,
+                        hintHighlight = hint?.let { starBattleHintHighlight(it, current.puzzle.regions) },
                         onCellTap = viewModel::onCellTap,
                         onCellDrag = viewModel::onCellDrag,
                         onCellDoubleTap = viewModel::onCellDoubleTap,

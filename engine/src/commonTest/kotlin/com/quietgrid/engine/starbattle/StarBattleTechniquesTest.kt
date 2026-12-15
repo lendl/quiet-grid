@@ -243,4 +243,142 @@ class StarBattleTechniquesTest {
         assertEquals(StarBattleTechnique.MIXED_COUNTING, move.technique)
         assertEquals(listOf(2 to 2), move.cells)
     }
+
+    @Test
+    fun `forced placement names the unit it fills`() {
+        val state = StarBattleSolverState(4, 1, List(4) { List(4) { col -> col } })
+        state.eliminated[1][0] = true
+        state.eliminated[2][0] = true
+        state.eliminated[3][0] = true
+        val move = assertNotNull(findForcedPlacement(state))
+        assertEquals(listOf(StarBattleUnit(StarBattleUnitKind.REGION, 0)), move.units)
+    }
+
+    @Test
+    fun `confinement names the region as source and the row as target`() {
+        val regions = listOf(
+            listOf(0, 0, 1, 1),
+            listOf(1, 1, 2, 2),
+            listOf(3, 3, 2, 2),
+            listOf(3, 3, 3, 3),
+        )
+        val move = assertNotNull(findConfinement(StarBattleSolverState(4, 1, regions)))
+        assertEquals(listOf(StarBattleUnit(StarBattleUnitKind.REGION, 0)), move.sources)
+        assertEquals(listOf(StarBattleUnit(StarBattleUnitKind.ROW, 0)), move.targets)
+    }
+
+    @Test
+    fun `pairing names the rows as sources and the regions they hold as targets`() {
+        val regions = listOf(
+            listOf(0, 0, 0, 1, 1, 1),
+            listOf(0, 0, 0, 1, 1, 1),
+            listOf(0, 2, 3, 4, 5, 1),
+            listOf(2, 2, 3, 4, 5, 5),
+            listOf(2, 3, 3, 4, 4, 5),
+            listOf(2, 3, 4, 4, 5, 5),
+        )
+        val move = assertNotNull(findPairing(StarBattleSolverState(6, 1, regions), 2))
+        assertEquals(listOf(StarBattleUnit(StarBattleUnitKind.ROW, 0), StarBattleUnit(StarBattleUnitKind.ROW, 1)), move.sources)
+        assertEquals(listOf(StarBattleUnit(StarBattleUnitKind.REGION, 0), StarBattleUnit(StarBattleUnitKind.REGION, 1)), move.targets)
+    }
+
+    @Test
+    fun `a cover check names the unit left with too few open cells`() {
+        val state = StarBattleSolverState(4, 1, List(4) { row -> List(4) { row } })
+        state.eliminated[1][0] = true
+        state.eliminated[1][3] = true
+        val move = assertNotNull(findCoverElimination(state))
+        val contradiction = assertNotNull(move.contradiction)
+        assertEquals(listOf(StarBattleUnit(StarBattleUnitKind.REGION, 1)), contradiction.units)
+        assertEquals(StarBattleContradictionKind.TOO_FEW_CELLS, contradiction.kind)
+        assertEquals(emptyList(), contradiction.openCells)
+    }
+
+    @Test
+    fun `a row whose two open cells touch has no room for two stars`() {
+        val state = StarBattleSolverState(6, 2, List(6) { List(6) { col -> col } })
+        listOf(0, 3, 4, 5).forEach { col -> state.eliminated[0][col] = true }
+        val contradiction = assertNotNull(findContradiction(state))
+        assertEquals(listOf(StarBattleUnit(StarBattleUnitKind.ROW, 0)), contradiction.units)
+        assertEquals(StarBattleContradictionKind.NO_ROOM, contradiction.kind)
+        assertEquals(listOf(0 to 1, 0 to 2), contradiction.openCells)
+    }
+
+    @Test
+    fun `two neighbouring rows that share three columns have no room for four stars`() {
+        val state = StarBattleSolverState(6, 2, List(6) { List(6) { col -> col } })
+        for (row in 0..1) for (col in 3..5) state.eliminated[row][col] = true
+        val contradiction = assertNotNull(findContradiction(state))
+        assertEquals(listOf(StarBattleUnit(StarBattleUnitKind.ROW, 0), StarBattleUnit(StarBattleUnitKind.ROW, 1)), contradiction.units)
+        assertEquals(StarBattleContradictionKind.NO_ROOM, contradiction.kind)
+    }
+
+    @Test
+    fun `two by two blocks list each square and what it rules out`() {
+        val state = StarBattleSolverState(8, 2, List(8) { row -> List(8) { row } })
+        listOf(2, 3, 6, 7).forEach { col -> state.eliminated[0][col] = true }
+        val move = assertIs<StarBattleStep.Elimination>(findBlocks(state))
+        val blocks = assertNotNull(move.blocks)
+        assertEquals(listOf(StarBattleUnit(StarBattleUnitKind.REGION, 0)), blocks.units)
+        assertEquals(listOf(0 to 0, 0 to 4), blocks.squares.map { it.top to it.left })
+        assertEquals(listOf(listOf(1 to 0, 1 to 1), listOf(1 to 4, 1 to 5)), blocks.squares.map { it.ruledOut })
+        assertEquals(emptyList(), blocks.shared)
+    }
+
+    @Test
+    fun `two by two blocks place the star of a square with one cell left`() {
+        val state = StarBattleSolverState(8, 2, List(8) { row -> List(8) { row } })
+        listOf(2, 3, 5, 6, 7).forEach { col -> state.eliminated[0][col] = true }
+        val move = assertIs<StarBattleStep.Placement>(findBlocks(state))
+        assertEquals(listOf(0 to 4), move.cells)
+        val blocks = assertNotNull(move.blocks)
+        assertEquals(listOf(null, 0 to 4), blocks.squares.map { it.star })
+    }
+
+    @Test
+    fun `mixed counting names the band, the whole regions and the crossing regions`() {
+        val regions = listOf(
+            listOf(0, 0, 0, 1, 1),
+            listOf(0, 0, 1, 1, 1),
+            listOf(2, 2, 1, 3, 3),
+            listOf(2, 2, 4, 4, 3),
+            listOf(2, 4, 4, 4, 3),
+        )
+        val move = assertNotNull(findMixedCounting(StarBattleSolverState(5, 1, regions)))
+        val band = assertNotNull(move.band)
+        assertEquals(move.sources, band.lines)
+        assertTrue(move.targets.all { it in band.crossingRegions })
+        assertTrue(band.wholeRegions.none { it in band.crossingRegions })
+    }
+
+    @Test
+    fun `a what-if chain lists each forced star and the unit that breaks`() {
+        val state = StarBattleSolverState(8, 1, CHAIN_REGIONS)
+        var chain: StarBattleStep.Elimination? = null
+        while (chain == null) {
+            val step = assertNotNull(nextStarBattleStep(state))
+            if (step.technique == StarBattleTechnique.CHAIN) chain = step as StarBattleStep.Elimination else state.apply(step)
+        }
+        assertEquals(chain.forced.size, chain.chainDepth)
+        val hypothesis = state.copy()
+        val (row, col) = chain.cells.single()
+        hypothesis.place(row, col)
+        chain.forced.forEach { link ->
+            assertEquals(link.unitOpenCells, hypothesis.candidatesIn(link.unit))
+            assertEquals(hypothesis.remainingIn(link.unit), link.unitOpenCells.size)
+            hypothesis.place(link.cell.first, link.cell.second)
+        }
+        assertEquals(chain.contradiction, findContradiction(hypothesis))
+    }
 }
+
+internal val CHAIN_REGIONS = listOf(
+    listOf(1, 1, 1, 0, 0, 2, 2, 2),
+    listOf(1, 1, 1, 0, 2, 2, 2, 4),
+    listOf(5, 1, 3, 2, 2, 4, 4, 4),
+    listOf(5, 1, 3, 3, 4, 4, 4, 7),
+    listOf(5, 4, 4, 4, 4, 6, 4, 7),
+    listOf(5, 4, 5, 5, 4, 6, 7, 7),
+    listOf(5, 5, 5, 5, 5, 6, 7, 7),
+    listOf(5, 5, 5, 5, 5, 7, 7, 7),
+)

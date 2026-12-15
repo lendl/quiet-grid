@@ -35,6 +35,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
@@ -49,6 +50,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import com.quietgrid.app.games.animaldoku.rememberAnimalDokuRegionColors
+import com.quietgrid.app.ui.components.HINT_GHOST_ALPHA
+import com.quietgrid.app.ui.components.HintGhostOrderBadge
+import com.quietgrid.app.ui.components.drawHintSpotlight
+import com.quietgrid.app.ui.components.hintSpotlightColors
 import com.quietgrid.app.ui.theme.LocalIsPencilTheme
 import kotlin.math.floor
 
@@ -70,11 +75,13 @@ fun StarBattleGrid(
     onCellTap: (Int, Int) -> Unit,
     onCellDrag: (markAll: Boolean, visited: List<Pair<Int, Int>>) -> Unit,
     onCellDoubleTap: (Int, Int) -> Unit,
+    hintHighlight: StarBattleHintHighlight? = null,
     targetCell: Pair<Int, Int>? = null,
 ) {
     val isPencilTheme = LocalIsPencilTheme.current
     val regionColors = rememberAnimalDokuRegionColors(regions)
     val targetColor = MaterialTheme.colorScheme.tertiary
+    val spotlightColors = hintSpotlightColors()
 
     BoxWithConstraints(contentAlignment = Alignment.Center) {
         val cellSize = min(maxWidth / size, maxHeight / size)
@@ -132,6 +139,9 @@ fun StarBattleGrid(
                 }
                 .drawWithContent {
                     drawContent()
+                    if (hintHighlight != null) {
+                        drawHintSpotlight(size, cellSizePx, spotlightColors, hintHighlight::toneOf)
+                    }
                     if (isPencilTheme) {
                         for (row in 0 until size) {
                             for (col in 0 until size) {
@@ -180,7 +190,31 @@ fun StarBattleGrid(
                         isPencilTheme = isPencilTheme,
                         modifier = Modifier.offset(x = cellSize * col, y = cellSize * row),
                     )
+                    if (hintHighlight != null && cellState == StarBattleCellState.EMPTY) {
+                        StarBattleHintGhost(hintHighlight, row to col, cellSize, isPencilTheme)
+                    }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun StarBattleHintGhost(highlight: StarBattleHintHighlight, cell: Pair<Int, Int>, cellSize: Dp, isPencilTheme: Boolean) {
+    val cellModifier = Modifier.offset(x = cellSize * cell.second, y = cellSize * cell.first).size(cellSize)
+    val ghostModifier = cellModifier.alpha(HINT_GHOST_ALPHA)
+    val starIndex = highlight.starCells.indexOf(cell)
+    if (cell in highlight.crossCells) {
+        Box(ghostModifier, contentAlignment = Alignment.Center) {
+            StarBattleXMark(cellSize, locked = false, isPencilTheme = isPencilTheme)
+        }
+    } else if (starIndex >= 0) {
+        Box(ghostModifier, contentAlignment = Alignment.Center) {
+            StarBattleStarIcon(modifier = Modifier.size(cellSize * 0.7f))
+        }
+        if (highlight.numberedStars) {
+            Box(cellModifier.padding(3.dp), contentAlignment = Alignment.BottomEnd) {
+                HintGhostOrderBadge(starIndex + 1, cellSize)
             }
         }
     }

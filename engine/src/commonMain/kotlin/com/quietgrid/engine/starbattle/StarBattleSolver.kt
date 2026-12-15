@@ -30,10 +30,7 @@ fun solveStarBattle(size: Int, k: Int, regionOf: List<List<Int>>): StarBattleSol
         val step = nextStarBattleStep(state)
             ?: return StarBattleSolveResult(solved = false, steps = steps, remainingCandidates = state.candidateCount())
         val width = if (step.technique == StarBattleTechnique.CHAIN) starBattleSearchWidth(state) else 0
-        when (step) {
-            is StarBattleStep.Placement -> step.cells.forEach { (r, c) -> state.place(r, c) }
-            is StarBattleStep.Elimination -> step.cells.forEach { (r, c) -> state.eliminated[r][c] = true }
-        }
+        state.apply(step)
         steps.add(StarBattleSolveStep(step.technique, (step as? StarBattleStep.Elimination)?.chainDepth ?: 0, width))
     }
 

@@ -6,14 +6,33 @@ enum class StarBattleTechnique {
 
 sealed class StarBattleStep {
     abstract val technique: StarBattleTechnique
+    abstract val cells: List<Pair<Int, Int>>
 
-    data class Placement(val cells: List<Pair<Int, Int>>, override val technique: StarBattleTechnique) : StarBattleStep()
+    data class Placement(
+        override val cells: List<Pair<Int, Int>>,
+        override val technique: StarBattleTechnique,
+        val units: List<StarBattleUnit>,
+        val blocks: StarBattleBlocks? = null,
+    ) : StarBattleStep()
 
     data class Elimination(
-        val cells: List<Pair<Int, Int>>,
+        override val cells: List<Pair<Int, Int>>,
         override val technique: StarBattleTechnique,
         val chainDepth: Int = 0,
+        val sources: List<StarBattleUnit> = emptyList(),
+        val targets: List<StarBattleUnit> = emptyList(),
+        val contradiction: StarBattleContradiction? = null,
+        val forced: List<StarBattleChainLink> = emptyList(),
+        val blocks: StarBattleBlocks? = null,
+        val band: StarBattleBand? = null,
     ) : StarBattleStep()
+}
+
+fun StarBattleSolverState.apply(step: StarBattleStep) {
+    when (step) {
+        is StarBattleStep.Placement -> step.cells.forEach { (r, c) -> place(r, c) }
+        is StarBattleStep.Elimination -> step.cells.forEach { (r, c) -> eliminated[r][c] = true }
+    }
 }
 
 fun findForcedPlacement(state: StarBattleSolverState): StarBattleStep.Placement? {
@@ -21,19 +40,19 @@ fun findForcedPlacement(state: StarBattleSolverState): StarBattleStep.Placement?
         val remaining = state.regionRemaining(region)
         if (remaining <= 0) continue
         val cells = state.candidatesInRegion(region)
-        if (cells.size == remaining) return StarBattleStep.Placement(cells, StarBattleTechnique.FORCED_PLACEMENT)
+        if (cells.size == remaining) return StarBattleStep.Placement(cells, StarBattleTechnique.FORCED_PLACEMENT, listOf(regionUnit(region)))
     }
     for (row in 0 until state.size) {
         val remaining = state.rowRemaining(row)
         if (remaining <= 0) continue
         val cells = state.candidatesInRow(row)
-        if (cells.size == remaining) return StarBattleStep.Placement(cells, StarBattleTechnique.FORCED_PLACEMENT)
+        if (cells.size == remaining) return StarBattleStep.Placement(cells, StarBattleTechnique.FORCED_PLACEMENT, listOf(rowUnit(row)))
     }
     for (col in 0 until state.size) {
         val remaining = state.colRemaining(col)
         if (remaining <= 0) continue
         val cells = state.candidatesInCol(col)
-        if (cells.size == remaining) return StarBattleStep.Placement(cells, StarBattleTechnique.FORCED_PLACEMENT)
+        if (cells.size == remaining) return StarBattleStep.Placement(cells, StarBattleTechnique.FORCED_PLACEMENT, listOf(columnUnit(col)))
     }
     return null
 }
@@ -62,7 +81,7 @@ fun findConfinement(state: StarBattleSolverState): StarBattleStep.Elimination? {
             if (toEliminate.isNotEmpty()) {
                 val structural = regionCellsRaw(state.regionOf, size, region).all { it.first == rows.first() }
                 val technique = if (structural) StarBattleTechnique.STRUCTURAL_CONFINEMENT else StarBattleTechnique.CONFINEMENT
-                return StarBattleStep.Elimination(toEliminate, technique)
+                return StarBattleStep.Elimination(toEliminate, technique, sources = listOf(regionUnit(region)), targets = listOf(rowUnit(rows.first())))
             }
         }
 
@@ -72,7 +91,7 @@ fun findConfinement(state: StarBattleSolverState): StarBattleStep.Elimination? {
             if (toEliminate.isNotEmpty()) {
                 val structural = regionCellsRaw(state.regionOf, size, region).all { it.second == cols.first() }
                 val technique = if (structural) StarBattleTechnique.STRUCTURAL_CONFINEMENT else StarBattleTechnique.CONFINEMENT
-                return StarBattleStep.Elimination(toEliminate, technique)
+                return StarBattleStep.Elimination(toEliminate, technique, sources = listOf(regionUnit(region)), targets = listOf(columnUnit(cols.first())))
             }
         }
     }
@@ -88,7 +107,7 @@ fun findConfinement(state: StarBattleSolverState): StarBattleStep.Elimination? {
             if (toEliminate.isNotEmpty()) {
                 val structural = rowIsMonochrome(state.regionOf, size, row)
                 val technique = if (structural) StarBattleTechnique.STRUCTURAL_CONFINEMENT else StarBattleTechnique.CONFINEMENT
-                return StarBattleStep.Elimination(toEliminate, technique)
+                return StarBattleStep.Elimination(toEliminate, technique, sources = listOf(rowUnit(row)), targets = listOf(regionUnit(regions.first())))
             }
         }
     }
@@ -104,7 +123,7 @@ fun findConfinement(state: StarBattleSolverState): StarBattleStep.Elimination? {
             if (toEliminate.isNotEmpty()) {
                 val structural = colIsMonochrome(state.regionOf, size, col)
                 val technique = if (structural) StarBattleTechnique.STRUCTURAL_CONFINEMENT else StarBattleTechnique.CONFINEMENT
-                return StarBattleStep.Elimination(toEliminate, technique)
+                return StarBattleStep.Elimination(toEliminate, technique, sources = listOf(columnUnit(col)), targets = listOf(regionUnit(regions.first())))
             }
         }
     }
@@ -171,12 +190,16 @@ fun findPairing(
         val rows = combo.fold(0) { mask, region -> mask or regionRows[region] }
         if (rows.countOneBits() <= groupSize && remainingIn(rows, state::rowRemaining) == need) {
             val toEliminate = candidatesWhere { row, col -> rows and (1 shl row) != 0 && regionMask and (1 shl state.regionOf[row][col]) == 0 }
-            if (toEliminate.isNotEmpty()) return StarBattleStep.Elimination(toEliminate, technique)
+            if (toEliminate.isNotEmpty()) {
+                return StarBattleStep.Elimination(toEliminate, technique, sources = combo.map(::regionUnit), targets = rows.maskIndices(size).map(::rowUnit))
+            }
         }
         val cols = combo.fold(0) { mask, region -> mask or regionCols[region] }
         if (cols.countOneBits() <= groupSize && remainingIn(cols, state::colRemaining) == need) {
             val toEliminate = candidatesWhere { row, col -> cols and (1 shl col) != 0 && regionMask and (1 shl state.regionOf[row][col]) == 0 }
-            if (toEliminate.isNotEmpty()) return StarBattleStep.Elimination(toEliminate, technique)
+            if (toEliminate.isNotEmpty()) {
+                return StarBattleStep.Elimination(toEliminate, technique, sources = combo.map(::regionUnit), targets = cols.maskIndices(size).map(::columnUnit))
+            }
         }
     }
 
@@ -185,7 +208,9 @@ fun findPairing(
         val regions = combo.fold(0) { mask, row -> mask or rowRegions[row] }
         if (regions.countOneBits() <= groupSize && remainingIn(regions, state::regionRemaining) == combo.sumOf { state.rowRemaining(it) }) {
             val toEliminate = candidatesWhere { row, col -> rowMask and (1 shl row) == 0 && regions and (1 shl state.regionOf[row][col]) != 0 }
-            if (toEliminate.isNotEmpty()) return StarBattleStep.Elimination(toEliminate, technique)
+            if (toEliminate.isNotEmpty()) {
+                return StarBattleStep.Elimination(toEliminate, technique, sources = combo.map(::rowUnit), targets = regions.maskIndices(size).map(::regionUnit))
+            }
         }
     }
     for (combo in (0 until size).filter { colRegions[it] != 0 && state.colRemaining(it) > 0 }.combinationsOfSize(groupSize)) {
@@ -193,12 +218,16 @@ fun findPairing(
         val regions = combo.fold(0) { mask, col -> mask or colRegions[col] }
         if (regions.countOneBits() <= groupSize && remainingIn(regions, state::regionRemaining) == combo.sumOf { state.colRemaining(it) }) {
             val toEliminate = candidatesWhere { row, col -> colMask and (1 shl col) == 0 && regions and (1 shl state.regionOf[row][col]) != 0 }
-            if (toEliminate.isNotEmpty()) return StarBattleStep.Elimination(toEliminate, technique)
+            if (toEliminate.isNotEmpty()) {
+                return StarBattleStep.Elimination(toEliminate, technique, sources = combo.map(::columnUnit), targets = regions.maskIndices(size).map(::regionUnit))
+            }
         }
     }
 
     return null
 }
+
+private fun Int.maskIndices(size: Int): List<Int> = (0 until size).filter { this and (1 shl it) != 0 }
 
 internal fun canHoldStars(cells: List<Pair<Int, Int>>, stars: Int): Boolean {
     if (stars <= 0) return true
@@ -224,7 +253,16 @@ private fun maskCanHoldStars(mask: Int, stars: Int): Boolean {
     return false
 }
 
-private fun hasContradiction(state: StarBattleSolverState): Boolean {
+private fun rowCellsOf(row: Int, mask: Int, size: Int): List<Pair<Int, Int>> = mask.maskIndices(size).map { col -> row to col }
+
+private fun colCellsOf(col: Int, mask: Int, size: Int): List<Pair<Int, Int>> = mask.maskIndices(size).map { row -> row to col }
+
+private fun contradictionOf(units: List<StarBattleUnit>, openCells: List<Pair<Int, Int>>, need: Int): StarBattleContradiction {
+    val kind = if (openCells.size < need) StarBattleContradictionKind.TOO_FEW_CELLS else StarBattleContradictionKind.NO_ROOM
+    return StarBattleContradiction(units, kind, openCells)
+}
+
+internal fun findContradiction(state: StarBattleSolverState): StarBattleContradiction? {
     val size = state.size
     val rowMasks = IntArray(size)
     val colMasks = IntArray(size)
@@ -237,30 +275,47 @@ private fun hasContradiction(state: StarBattleSolverState): Boolean {
     }
     for (region in 0 until size) {
         val remaining = state.regionRemaining(region)
-        if (remaining > 0 && !canHoldStars(regionCells[region], remaining)) return true
+        if (remaining > 0 && !canHoldStars(regionCells[region], remaining)) {
+            return contradictionOf(listOf(regionUnit(region)), regionCells[region], remaining)
+        }
     }
     for (line in 0 until size) {
-        if (!maskCanHoldStars(rowMasks[line], state.rowRemaining(line))) return true
-        if (!maskCanHoldStars(colMasks[line], state.colRemaining(line))) return true
+        if (!maskCanHoldStars(rowMasks[line], state.rowRemaining(line))) {
+            return contradictionOf(listOf(rowUnit(line)), rowCellsOf(line, rowMasks[line], size), state.rowRemaining(line))
+        }
+        if (!maskCanHoldStars(colMasks[line], state.colRemaining(line))) {
+            return contradictionOf(listOf(columnUnit(line)), colCellsOf(line, colMasks[line], size), state.colRemaining(line))
+        }
     }
     if (state.k >= 2) {
         for (line in 0 until size - 1) {
             val rowsNeed = state.rowRemaining(line) + state.rowRemaining(line + 1)
-            if (!maskCanHoldStars(rowMasks[line] or rowMasks[line + 1], rowsNeed)) return true
+            if (!maskCanHoldStars(rowMasks[line] or rowMasks[line + 1], rowsNeed)) {
+                val open = rowCellsOf(line, rowMasks[line], size) + rowCellsOf(line + 1, rowMasks[line + 1], size)
+                return contradictionOf(listOf(rowUnit(line), rowUnit(line + 1)), open, rowsNeed)
+            }
             val colsNeed = state.colRemaining(line) + state.colRemaining(line + 1)
-            if (!maskCanHoldStars(colMasks[line] or colMasks[line + 1], colsNeed)) return true
+            if (!maskCanHoldStars(colMasks[line] or colMasks[line + 1], colsNeed)) {
+                val open = colCellsOf(line, colMasks[line], size) + colCellsOf(line + 1, colMasks[line + 1], size)
+                return contradictionOf(listOf(columnUnit(line), columnUnit(line + 1)), open, colsNeed)
+            }
         }
     }
-    return false
+    return null
 }
 
-private fun leavesUnitShortOfCells(state: StarBattleSolverState): Boolean {
+private fun shortOfCells(state: StarBattleSolverState, unit: StarBattleUnit): StarBattleContradiction? {
+    val open = state.candidatesIn(unit)
+    return if (open.size < state.remainingIn(unit)) StarBattleContradiction(listOf(unit), StarBattleContradictionKind.TOO_FEW_CELLS, open) else null
+}
+
+private fun findUnitShortOfCells(state: StarBattleSolverState): StarBattleContradiction? {
     for (unit in 0 until state.size) {
-        if (state.candidatesInRegion(unit).size < state.regionRemaining(unit)) return true
-        if (state.candidatesInRow(unit).size < state.rowRemaining(unit)) return true
-        if (state.candidatesInCol(unit).size < state.colRemaining(unit)) return true
+        shortOfCells(state, regionUnit(unit))?.let { return it }
+        shortOfCells(state, rowUnit(unit))?.let { return it }
+        shortOfCells(state, columnUnit(unit))?.let { return it }
     }
-    return false
+    return null
 }
 
 fun findCoverElimination(state: StarBattleSolverState): StarBattleStep.Elimination? {
@@ -269,7 +324,9 @@ fun findCoverElimination(state: StarBattleSolverState): StarBattleStep.Eliminati
         for ((row, col) in state.candidatesInRegion(region)) {
             val hypothesis = state.copy()
             hypothesis.place(row, col)
-            if (leavesUnitShortOfCells(hypothesis)) return StarBattleStep.Elimination(listOf(row to col), StarBattleTechnique.COVER)
+            findUnitShortOfCells(hypothesis)?.let {
+                return StarBattleStep.Elimination(listOf(row to col), StarBattleTechnique.COVER, contradiction = it)
+            }
         }
     }
     return null
@@ -281,38 +338,75 @@ fun findTouchElimination(state: StarBattleSolverState): StarBattleStep.Eliminati
         for ((row, col) in state.candidatesInRegion(region)) {
             val hypothesis = state.copy()
             hypothesis.place(row, col)
-            if (hasContradiction(hypothesis)) return StarBattleStep.Elimination(listOf(row to col), StarBattleTechnique.TOUCH)
+            findContradiction(hypothesis)?.let {
+                return StarBattleStep.Elimination(listOf(row to col), StarBattleTechnique.TOUCH, contradiction = it)
+            }
         }
     }
     return null
 }
 
 fun findChainContradiction(state: StarBattleSolverState, maxDepth: Int): StarBattleStep.Elimination? {
-    var best: StarBattleStep.Elimination? = null
+    var bestCell: Pair<Int, Int>? = null
+    var bestDepth = maxDepth
     for (region in 0 until state.size) {
         if (state.regionRemaining(region) <= 0) continue
         for ((row, col) in state.candidatesInRegion(region)) {
-            val limit = best?.let { it.chainDepth - 1 } ?: maxDepth
+            val limit = if (bestCell == null) maxDepth else bestDepth - 1
             val depth = whatIfBreakDepth(state, row, col, limit) ?: continue
-            best = StarBattleStep.Elimination(listOf(row to col), StarBattleTechnique.CHAIN, chainDepth = depth)
-            if (depth <= 1) return best
+            bestCell = row to col
+            bestDepth = depth
+            if (depth <= 1) return traceChain(state, row to col, depth)
         }
     }
-    return best
+    return bestCell?.let { traceChain(state, it, bestDepth) }
 }
 
-private fun whatIfBreakDepth(state: StarBattleSolverState, row: Int, col: Int, maxDepth: Int): Int? {
+internal fun chainElimination(
+    tried: Pair<Int, Int>,
+    links: List<StarBattleChainLink>,
+    contradiction: StarBattleContradiction,
+): StarBattleStep.Elimination = StarBattleStep.Elimination(
+    listOf(tried),
+    StarBattleTechnique.CHAIN,
+    chainDepth = links.size,
+    contradiction = contradiction,
+    forced = links,
+)
+
+private fun traceChain(state: StarBattleSolverState, tried: Pair<Int, Int>, depth: Int): StarBattleStep.Elimination {
+    val links = mutableListOf<StarBattleChainLink>()
+    val broken = checkNotNull(followWhatIf(state, tried.first, tried.second, depth, links))
+    val contradiction = findContradiction(broken)
+        ?: links.last().let { StarBattleContradiction(listOf(it.unit), StarBattleContradictionKind.TOO_FEW_CELLS, broken.candidatesIn(it.unit)) }
+    return chainElimination(tried, links, contradiction)
+}
+
+private fun StarBattleSolverState.starsPlaced(): Int = rowCount.sum()
+
+private fun whatIfBreakDepth(state: StarBattleSolverState, row: Int, col: Int, maxDepth: Int): Int? =
+    followWhatIf(state, row, col, maxDepth, links = null)?.let { it.starsPlaced() - state.starsPlaced() - 1 }
+
+private fun followWhatIf(
+    state: StarBattleSolverState,
+    row: Int,
+    col: Int,
+    maxDepth: Int,
+    links: MutableList<StarBattleChainLink>?,
+): StarBattleSolverState? {
     val hypothesis = state.copy()
     hypothesis.place(row, col)
-    if (hasContradiction(hypothesis)) return 0
+    if (findContradiction(hypothesis) != null) return hypothesis
     var forced = 0
     while (forced < maxDepth) {
         val move = findForcedPlacement(hypothesis) ?: return null
+        val unit = move.units.single()
         for ((r, c) in move.cells) {
-            if (!hypothesis.isCandidate(r, c)) return forced
+            if (!hypothesis.isCandidate(r, c)) return hypothesis
+            links?.add(StarBattleChainLink(r to c, unit, hypothesis.candidatesIn(unit)))
             hypothesis.place(r, c)
             forced++
-            if (hasContradiction(hypothesis)) return forced
+            if (findContradiction(hypothesis) != null) return hypothesis
             if (forced >= maxDepth) return null
         }
     }
@@ -337,8 +431,30 @@ private data class BlockWindow(val top: Int, val left: Int) {
 private fun touchesAll(cell: Pair<Int, Int>, targets: List<Pair<Int, Int>>): Boolean =
     targets.all { (r, c) -> kotlin.math.abs(r - cell.first) <= 1 && kotlin.math.abs(c - cell.second) <= 1 }
 
+private fun squareRuledOut(
+    state: StarBattleSolverState,
+    window: BlockWindow,
+    unitSet: Set<Pair<Int, Int>>,
+    stars: List<Pair<Int, Int>>,
+): List<Pair<Int, Int>> {
+    val out = LinkedHashSet<Pair<Int, Int>>()
+    window.cells().filter { (r, c) -> r < state.size && c < state.size && state.isCandidate(r, c) && (r to c) !in unitSet }
+        .forEach { out.add(it) }
+    if (stars.isEmpty()) return out.toList()
+    for (r in (stars.minOf { it.first } - 1)..(stars.maxOf { it.first } + 1)) {
+        for (c in (stars.minOf { it.second } - 1)..(stars.maxOf { it.second } + 1)) {
+            if (r !in 0 until state.size || c !in 0 until state.size) continue
+            val cell = r to c
+            if (cell in stars || !state.isCandidate(r, c)) continue
+            if (touchesAll(cell, stars)) out.add(cell)
+        }
+    }
+    return out.toList()
+}
+
 private fun blockCoverDeduction(
     state: StarBattleSolverState,
+    units: List<StarBattleUnit>,
     unitCells: List<Pair<Int, Int>>,
     windows: List<BlockWindow>,
 ): StarBattleStep? {
@@ -346,32 +462,37 @@ private fun blockCoverDeduction(
     val exclusive = windows.map { window ->
         unitCells.filter { cell -> window.contains(cell) && windows.count { it.contains(cell) } == 1 }
     }
-    exclusive.firstOrNull { it.size == 1 }?.let { return StarBattleStep.Placement(it, StarBattleTechnique.BLOCKS) }
-    val out = LinkedHashSet<Pair<Int, Int>>()
-    unitCells.filter { cell -> windows.count { it.contains(cell) } > 1 }.forEach { out.add(it) }
-    windows.forEachIndexed { index, window ->
-        window.cells().filter { (r, c) -> r < state.size && c < state.size && state.isCandidate(r, c) && (r to c) !in unitSet }
-            .forEach { out.add(it) }
-        val stars = exclusive[index]
-        if (stars.isEmpty()) return@forEachIndexed
-        for (r in (stars.minOf { it.first } - 1)..(stars.maxOf { it.first } + 1)) {
-            for (c in (stars.minOf { it.second } - 1)..(stars.maxOf { it.second } + 1)) {
-                if (r !in 0 until state.size || c !in 0 until state.size) continue
-                val cell = r to c
-                if (cell in stars || !state.isCandidate(r, c)) continue
-                if (touchesAll(cell, stars)) out.add(cell)
-            }
-        }
+    val shared = unitCells.filter { cell -> windows.count { it.contains(cell) } > 1 }
+    fun square(index: Int, star: Pair<Int, Int>?, ruledOut: List<Pair<Int, Int>>): StarBattleSquare {
+        val window = windows[index]
+        return StarBattleSquare(window.top, window.left, unitCells.filter { window.contains(it) }, star, ruledOut)
     }
-    return if (out.isEmpty()) null else StarBattleStep.Elimination(out.toList(), StarBattleTechnique.BLOCKS)
+    val forcedIndex = exclusive.indexOfFirst { it.size == 1 }
+    if (forcedIndex >= 0) {
+        val star = exclusive[forcedIndex].single()
+        val squares = windows.indices.map { square(it, if (it == forcedIndex) star else null, emptyList()) }
+        return StarBattleStep.Placement(listOf(star), StarBattleTechnique.BLOCKS, units, StarBattleBlocks(units, squares, shared))
+    }
+    val ruledOut = windows.mapIndexed { index, window -> squareRuledOut(state, window, unitSet, exclusive[index]) }
+    val out = LinkedHashSet<Pair<Int, Int>>()
+    shared.forEach { out.add(it) }
+    ruledOut.forEach { out.addAll(it) }
+    if (out.isEmpty()) return null
+    val blocks = StarBattleBlocks(units, windows.indices.map { square(it, null, ruledOut[it]) }, shared)
+    return StarBattleStep.Elimination(out.toList(), StarBattleTechnique.BLOCKS, blocks = blocks)
 }
 
-private fun findBlockCover(state: StarBattleSolverState, unitCells: List<Pair<Int, Int>>, need: Int): StarBattleStep? {
+private fun findBlockCover(
+    state: StarBattleSolverState,
+    units: List<StarBattleUnit>,
+    unitCells: List<Pair<Int, Int>>,
+    need: Int,
+): StarBattleStep? {
     if (need <= 0 || unitCells.isEmpty() || unitCells.size > 4 * need) return null
     val chosen = mutableListOf<BlockWindow>()
     fun search(): StarBattleStep? {
         val uncovered = unitCells.firstOrNull { cell -> chosen.none { it.contains(cell) } }
-            ?: return if (chosen.size == need) blockCoverDeduction(state, unitCells, chosen) else null
+            ?: return if (chosen.size == need) blockCoverDeduction(state, units, unitCells, chosen) else null
         if (chosen.size == need) return null
         for (top in uncovered.first - 1..uncovered.first) {
             for (left in uncovered.second - 1..uncovered.second) {
@@ -390,17 +511,19 @@ private fun findBlockCover(state: StarBattleSolverState, unitCells: List<Pair<In
 fun findBlocks(state: StarBattleSolverState): StarBattleStep? {
     val size = state.size
     for (region in 0 until size) {
-        findBlockCover(state, state.candidatesInRegion(region), state.regionRemaining(region))?.let { return it }
+        findBlockCover(state, listOf(regionUnit(region)), state.candidatesInRegion(region), state.regionRemaining(region))?.let { return it }
     }
     for (line in 0 until size) {
-        findBlockCover(state, state.candidatesInRow(line), state.rowRemaining(line))?.let { return it }
-        findBlockCover(state, state.candidatesInCol(line), state.colRemaining(line))?.let { return it }
+        findBlockCover(state, listOf(rowUnit(line)), state.candidatesInRow(line), state.rowRemaining(line))?.let { return it }
+        findBlockCover(state, listOf(columnUnit(line)), state.candidatesInCol(line), state.colRemaining(line))?.let { return it }
     }
     for (line in 0 until size - 1) {
         val rows = state.candidatesInRow(line) + state.candidatesInRow(line + 1)
-        findBlockCover(state, rows, state.rowRemaining(line) + state.rowRemaining(line + 1))?.let { return it }
+        val rowUnits = listOf(rowUnit(line), rowUnit(line + 1))
+        findBlockCover(state, rowUnits, rows, state.rowRemaining(line) + state.rowRemaining(line + 1))?.let { return it }
         val cols = state.candidatesInCol(line) + state.candidatesInCol(line + 1)
-        findBlockCover(state, cols, state.colRemaining(line) + state.colRemaining(line + 1))?.let { return it }
+        val colUnits = listOf(columnUnit(line), columnUnit(line + 1))
+        findBlockCover(state, colUnits, cols, state.colRemaining(line) + state.colRemaining(line + 1))?.let { return it }
     }
     return null
 }
@@ -416,6 +539,7 @@ private fun findMixedCountInBand(state: StarBattleSolverState, first: Int, last:
     fun lineOf(cell: Pair<Int, Int>) = if (byRow) cell.first else cell.second
     val need = (first..last).sumOf { if (byRow) state.rowRemaining(it) else state.colRemaining(it) }
     var inside = 0
+    val whole = mutableListOf<Int>()
     val partial = mutableListOf<Int>()
     val regionCells = (0 until size).map { state.candidatesInRegion(it) }
     for (region in 0 until size) {
@@ -424,7 +548,10 @@ private fun findMixedCountInBand(state: StarBattleSolverState, first: Int, last:
         val inBand = cells.count { lineOf(it) in first..last }
         when (inBand) {
             0 -> Unit
-            cells.size -> inside += state.regionRemaining(region)
+            cells.size -> {
+                inside += state.regionRemaining(region)
+                whole += region
+            }
             else -> partial += region
         }
     }
@@ -434,13 +561,22 @@ private fun findMixedCountInBand(state: StarBattleSolverState, first: Int, last:
         starCapacity(regionCells[region].filter { lineOf(it) in first..last }, state.regionRemaining(region))
     }
     val out = mutableListOf<Pair<Int, Int>>()
+    val losing = mutableListOf<Int>()
     if (leftover == 0) {
-        partial.forEach { region -> out += regionCells[region].filter { lineOf(it) in first..last } }
+        partial.forEach { region ->
+            out += regionCells[region].filter { lineOf(it) in first..last }
+            losing += region
+        }
     } else if (maxIn.values.sum() == leftover) {
-        partial.filter { maxIn.getValue(it) == state.regionRemaining(it) }
-            .forEach { region -> out += regionCells[region].filter { lineOf(it) !in first..last } }
+        partial.filter { maxIn.getValue(it) == state.regionRemaining(it) }.forEach { region ->
+            out += regionCells[region].filter { lineOf(it) !in first..last }
+            losing += region
+        }
     }
-    return if (out.isEmpty()) null else StarBattleStep.Elimination(out, StarBattleTechnique.MIXED_COUNTING)
+    if (out.isEmpty()) return null
+    val lines = (first..last).map { if (byRow) rowUnit(it) else columnUnit(it) }
+    val band = StarBattleBand(lines, whole.map(::regionUnit), partial.map(::regionUnit), crossingFull = leftover != 0)
+    return StarBattleStep.Elimination(out, StarBattleTechnique.MIXED_COUNTING, sources = lines, targets = losing.map(::regionUnit), band = band)
 }
 
 fun findMixedCounting(state: StarBattleSolverState): StarBattleStep.Elimination? {

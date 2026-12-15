@@ -14,8 +14,12 @@ import com.quietgrid.app.testutil.FakeSessionStore
 import com.quietgrid.app.testutil.FakeStatsStore
 import com.quietgrid.engine.journey.GridTransform
 import com.quietgrid.engine.starbattle.StarBattlePuzzleEntry
+import com.quietgrid.engine.starbattle.findStarBattleHint
 import com.quietgrid.engine.starbattle.transformed
 import io.mockk.mockk
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -41,7 +45,58 @@ class StarBattleJourneyTest {
         FakeBadgeStore(),
         AppForeground { false }, MotionSettings { false }, Difficulty.MEDIUM, resume = false, journey = journey,
         puzzles = puzzles,
-    )
+    ).also { it.hintDispatcher = mainDispatcherRule.dispatcher }
+
+    private val adapter = StarBattlePuzzleAdapter(mockk<BundledFiles>(relaxed = true), FakeHistoryStore(), puzzles = puzzles)
+
+    @Test
+    fun `star battle hint counts once per shown hint and survives encode and restore`() {
+        val viewModel = newViewModel()
+        viewModel.toggleHint()
+        assertNotNull(viewModel.hint)
+        assertEquals(1, viewModel.session?.hintsUsed)
+
+        viewModel.toggleHint()
+        assertNull(viewModel.hint)
+        assertEquals(1, viewModel.session?.hintsUsed)
+
+        viewModel.toggleHint()
+        assertEquals(2, viewModel.session?.hintsUsed)
+
+        val session = assertNotNull(viewModel.session)
+        assertEquals(2, runBlocking { adapter.restoreSession(adapter.encode(session), 0.0) }?.hintsUsed)
+    }
+
+    @Test
+    fun `saved sessions from before hint counting restore with zero hints`() {
+        val encoded = adapter.encode(createStarBattleSession(JOURNEY_PUZZLE)).replace(",\"hintsUsed\":0", "")
+        assertEquals(0, runBlocking { adapter.restoreSession(encoded, 0.0) }?.hintsUsed)
+    }
+
+    @Test
+    fun `a move on the board hides the hint`() {
+        val viewModel = newViewModel()
+        viewModel.toggleHint()
+        assertNotNull(viewModel.hint)
+
+        viewModel.onCellTap(0, 0)
+
+        assertNull(viewModel.hint)
+    }
+
+    @Test
+    fun `hint on a transformed session is the hint for the transformed board`() {
+        val viewModel = newViewModel(JourneyRequest("journey-test", "journey-test", GridTransform.MIRROR_V.id))
+        viewModel.toggleHint()
+        val mirrored = JOURNEY_PUZZLE.transformed(GridTransform.MIRROR_V)
+        assertEquals(findStarBattleHint(mirrored, emptySet(), emptySet()), viewModel.hint)
+    }
+
+    @Test
+    fun `star battle signals count hints`() {
+        val session = createStarBattleSession(JOURNEY_PUZZLE).copy(hintsUsed = 2)
+        assertEquals(JourneySignals(hintsUsed = 2, mistakes = 0), adapter.journeySignals(session))
+    }
 
     @Test
     fun `journey start loads the stop puzzle by id`() {
@@ -59,7 +114,6 @@ class StarBattleJourneyTest {
 
     @Test
     fun `star battle signals count lost lives as mistakes`() {
-        val adapter = StarBattlePuzzleAdapter(mockk<BundledFiles>(relaxed = true), FakeHistoryStore(), puzzles = puzzles)
         val session = createStarBattleSession(JOURNEY_PUZZLE).copy(lives = STARBATTLE_STARTING_LIVES - 1)
         assertEquals(JourneySignals(hintsUsed = 0, mistakes = 1), adapter.journeySignals(session))
     }

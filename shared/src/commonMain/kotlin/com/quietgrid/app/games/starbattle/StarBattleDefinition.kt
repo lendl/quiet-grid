@@ -14,6 +14,7 @@ import com.quietgrid.app.ui.components.GlyphPaint
 import com.quietgrid.app.ui.components.GlyphPath
 import com.quietgrid.app.ui.components.GlyphRect
 import com.quietgrid.app.ui.components.GlyphShape
+import com.quietgrid.app.ui.screens.AnalyzerHandoff
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.starbattle_challenger_result_hearts_exhausted_body
 import com.quietgrid.shared.resources.starbattle_challenger_result_hearts_exhausted_title
@@ -23,7 +24,9 @@ import com.quietgrid.shared.resources.starbattle_loss_rule_failure_title
 
 object StarBattleDefinition : GameDefinition {
     override val id = GameId.STARBATTLE
-    override val capabilities = GameCapabilities()
+    override val capabilities = GameCapabilities(
+        hints = true,
+    )
     override val challenger = ChallengerSpec(
         config = STARBATTLE_CHALLENGER_CONFIG,
         endCopy = mapOf(
@@ -32,6 +35,7 @@ object StarBattleDefinition : GameDefinition {
         playScreen = { onFinished -> StarBattleChallengerPlayScreen(onFinished = onFinished) },
     )
     override val abandonedCopy = LossCopy(Res.string.starbattle_loss_rule_failure_eyebrow, Res.string.starbattle_loss_rule_failure_title, Res.string.starbattle_loss_rule_failure_body)
+    override val analyzerScreen: @Composable (String?) -> Unit = { snapshot -> StarBattleAnalyzerScreen(snapshot = snapshot) }
     override val quickStart = StarBattleQuickStart
     override val iconHue = Color(0xFF5653C2)
     override val iconGlyph: List<GlyphShape> = listOf(
@@ -57,6 +61,7 @@ object StarBattleDefinition : GameDefinition {
             onRestarted = request.onRestarted,
             onBack = request.onBack,
             onFinished = { result ->
+                if (!result.solved) AnalyzerHandoff.set(result.analyzerSnapshot)
                 request.onFinished(
                     GameFinish(
                         difficulty = result.difficulty,
