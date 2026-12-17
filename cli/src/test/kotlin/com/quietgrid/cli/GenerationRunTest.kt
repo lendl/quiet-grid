@@ -18,13 +18,14 @@ class GenerationRunTest {
 
     private val lines = mutableListOf<String>()
 
-    private fun newRun(target: Int = 5, maxAttempts: Int? = null, saveIntervalSeconds: Long = 30) = GenerationRun(
+    private fun newRun(target: Int = 5, maxAttempts: Int? = null, saveIntervalSeconds: Long = 30, stallMillis: Long? = null) = GenerationRun(
         label = "test",
         target = target,
         bankPath = bankPath,
         serializer = RunFixture.serializer(),
         maxAttempts = maxAttempts,
         saveIntervalSeconds = saveIntervalSeconds,
+        stallMillis = stallMillis,
         clock = { now },
         log = { lines += it },
     ) { it.id }
@@ -102,5 +103,38 @@ class GenerationRunTest {
         run.accept(RunFixture("a"))
 
         assertFalse(run.nextAttempt())
+    }
+
+    @Test
+    fun `nextAttempt stops once no puzzle came within the stall time`() {
+        val run = newRun(stallMillis = 60_000)
+        now = 59_999
+        val beforeStall = run.nextAttempt()
+
+        now = 60_000
+
+        assertEquals(listOf(true, false), listOf(beforeStall, run.nextAttempt()))
+    }
+
+    @Test
+    fun `an accepted puzzle restarts the stall time`() {
+        val run = newRun(stallMillis = 60_000)
+        now = 50_000
+        run.accept(RunFixture("a"))
+
+        now = 100_000
+
+        assertTrue(run.nextAttempt())
+    }
+
+    @Test
+    fun `the closing line says the run stopped on a stall`() {
+        val run = newRun(stallMillis = 60_000)
+        now = 60_000
+        run.nextAttempt()
+
+        run.finish()
+
+        assertTrue(lines.any { "Generated 0/5" in it && "no new puzzle for 1m00s" in it })
     }
 }

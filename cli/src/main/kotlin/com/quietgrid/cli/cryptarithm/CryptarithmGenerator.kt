@@ -35,6 +35,7 @@ data class CryptarithmTierUsage(
     }
 }
 
+const val CRYPTARITHM_VARIETY_MIN_TIER = 50
 private const val TRICK_SHARE = 0.3
 private const val TRICK_FREE_SHARE = 0.2
 
@@ -42,11 +43,11 @@ fun cryptarithmQuotaReason(
     difficulty: Difficulty,
     usage: CryptarithmTierUsage,
     trickTypes: Set<CryptarithmTechnique>,
-    finalTotal: Int,
 ): String? {
-    val trickCap = (finalTotal * TRICK_SHARE).toInt()
+    val tierSize = maxOf(usage.total + 1, CRYPTARITHM_VARIETY_MIN_TIER)
+    val trickCap = (tierSize * TRICK_SHARE).toInt()
     trickTypes.sortedBy { it.ordinal }.firstOrNull { (usage.trickCounts[it] ?: 0) + 1 > trickCap }?.let { return "quota $it" }
-    val trickFreeCap = (finalTotal * TRICK_FREE_SHARE).toInt()
+    val trickFreeCap = (tierSize * TRICK_FREE_SHARE).toInt()
     if (difficulty != Difficulty.EASY && trickTypes.isEmpty() && usage.trickFree + 1 > trickFreeCap) return "quota trick-free"
     return null
 }

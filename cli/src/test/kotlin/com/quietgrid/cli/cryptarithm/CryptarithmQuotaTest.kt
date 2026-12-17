@@ -17,23 +17,29 @@ class CryptarithmQuotaTest {
     )
 
     @Test
-    fun `a trick already at thirty percent of the run's tier is refused`() {
-        val reason = cryptarithmQuotaReason(Difficulty.MEDIUM, usage, setOf(CryptarithmTechnique.SQUARES), finalTotal = 50)
+    fun `a tier under fifty puzzles is capped as if it held fifty`() {
+        val reason = cryptarithmQuotaReason(Difficulty.MEDIUM, usage, setOf(CryptarithmTechnique.SQUARES))
         assertEquals("quota SQUARES", reason)
     }
 
     @Test
+    fun `a trick at thirty percent of the current tier is refused`() {
+        val grown = usage.copy(trickCounts = mapOf(CryptarithmTechnique.SQUARES to 30), total = 100, trickFree = 20)
+        assertEquals("quota SQUARES", cryptarithmQuotaReason(Difficulty.HARD, grown, setOf(CryptarithmTechnique.SQUARES)))
+    }
+
+    @Test
     fun `a trick-free medium puzzle past twenty percent is refused`() {
-        assertEquals("quota trick-free", cryptarithmQuotaReason(Difficulty.MEDIUM, usage, emptySet(), finalTotal = 50))
+        assertEquals("quota trick-free", cryptarithmQuotaReason(Difficulty.MEDIUM, usage, emptySet()))
     }
 
     @Test
     fun `a trick under its share is allowed`() {
-        assertNull(cryptarithmQuotaReason(Difficulty.MEDIUM, usage, setOf(CryptarithmTechnique.REVERSAL), finalTotal = 50))
+        assertNull(cryptarithmQuotaReason(Difficulty.MEDIUM, usage, setOf(CryptarithmTechnique.REVERSAL)))
     }
 
     @Test
     fun `a trick-free easy puzzle is allowed`() {
-        assertNull(cryptarithmQuotaReason(Difficulty.EASY, usage.copy(trickCounts = emptyMap(), trickFree = 40), emptySet(), finalTotal = 50))
+        assertNull(cryptarithmQuotaReason(Difficulty.EASY, usage.copy(trickCounts = emptyMap(), trickFree = 40), emptySet()))
     }
 }

@@ -33,6 +33,7 @@ Puzzle banks are generated offline by the `:cli` module (backed by shared rules 
 | `--fill-to` | no | — | `wordsearch` only — tops up every theme of `--locale` to at least this many puzzles for the difficulty (ignores `--count`) |
 | `--threads` | no | all cores | `wordsearch` only — parallel generation attempts |
 | `--save-interval` | no | `30` | seconds between bank writes while a run is going; `0` writes every puzzle as soon as it is found |
+| `--stall-minutes` | no | off (`cryptarithm`: `5`) | ends the run cleanly after this many minutes without a new puzzle, so its closing steps still run; `0` turns it off |
 
 Every run prints a line per puzzle found (count, attempt, elapsed time, estimated time left), a status line after each minute without news (attempts so far, time since the last puzzle, rejection reasons), and a summary at the end. Puzzles are merged into the bank at most `--save-interval` seconds after they are found, so stopping a long run keeps everything found up to the last save.
 

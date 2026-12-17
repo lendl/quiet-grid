@@ -63,6 +63,7 @@ data class GenerateCommand(
     val stars: Int? = null,
     val saveIntervalSeconds: Long = DEFAULT_SAVE_INTERVAL_SECONDS,
     val layout: String? = null,
+    val stallMinutes: Long? = null,
 )
 
 private fun <T> GenerateCommand.generationRun(
@@ -82,6 +83,7 @@ private fun <T> GenerateCommand.generationRun(
     maxAttempts = maxAttempts,
     state = state,
     saveIntervalSeconds = saveIntervalSeconds,
+    stallMillis = stallMinutes?.takeIf { it > 0 }?.let { it * 60_000 },
     dedupeKey = dedupeKey,
 )
 
@@ -98,7 +100,7 @@ private fun optionalFlag(args: Array<String>, flag: String, default: String): St
 
 fun parseArgs(args: Array<String>): GenerateCommand {
     require(args.isNotEmpty() && args[0] == "generate") {
-        "Usage: generate --game <id> --difficulty <d> [--count <n>] [--out <dir>] [--locale <l>] [--fill-to <n>] [--threads <n>] [--theme <id>] [--shape <id|all>] [--season <id>] [--size <n>] [--stars <n>] [--layout <lines|grid>] [--save-interval <seconds>]"
+        "Usage: generate --game <id> --difficulty <d> [--count <n>] [--out <dir>] [--locale <l>] [--fill-to <n>] [--threads <n>] [--theme <id>] [--shape <id|all>] [--season <id>] [--size <n>] [--stars <n>] [--layout <lines|grid>] [--save-interval <seconds>] [--stall-minutes <n>]"
     }
     return GenerateCommand(
         game = requireFlag(args, "--game"),
@@ -115,6 +117,7 @@ fun parseArgs(args: Array<String>): GenerateCommand {
         stars = optionalFlag(args, "--stars", "").toIntOrNull(),
         saveIntervalSeconds = optionalFlag(args, "--save-interval", "$DEFAULT_SAVE_INTERVAL_SECONDS").toLong(),
         layout = optionalFlag(args, "--layout", "").ifEmpty { null },
+        stallMinutes = optionalFlag(args, "--stall-minutes", "").toLongOrNull(),
     )
 }
 

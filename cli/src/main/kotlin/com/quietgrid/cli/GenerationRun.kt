@@ -21,6 +21,7 @@ class GenerationRun<T>(
     private val maxAttempts: Int? = null,
     private val state: GenerationState? = null,
     private val saveIntervalSeconds: Long = DEFAULT_SAVE_INTERVAL_SECONDS,
+    private val stallMillis: Long? = null,
     private val clock: () -> Long = System::currentTimeMillis,
     private val log: (String) -> Unit = ::println,
     private val dedupeKey: (T) -> String,
@@ -34,6 +35,7 @@ class GenerationRun<T>(
     private var lastLoggedAt = startedAt
     private var lastFoundAt: Long? = null
     private var finished = false
+    private var stalled = false
 
     @get:Synchronized
     var attempts = 0
@@ -46,12 +48,17 @@ class GenerationRun<T>(
     init {
         val cap = maxAttempts?.let { ", at most $it attempts" }.orEmpty()
         val saving = if (saveIntervalSeconds <= 0) "after every puzzle" else "every ${saveIntervalSeconds}s"
-        say(startedAt, "generating $target into $bankPath$cap, saving $saving")
+        val stopping = stallMillis?.let { ", stopping after ${formatDuration(it)} without a new puzzle" }.orEmpty()
+        say(startedAt, "generating $target into $bankPath$cap, saving $saving$stopping")
     }
 
     @Synchronized
     fun nextAttempt(): Boolean {
-        if (finished || found >= target || (maxAttempts != null && attempts >= maxAttempts)) return false
+        if (finished || stalled || found >= target || (maxAttempts != null && attempts >= maxAttempts)) return false
+        if (stallMillis != null && clock() - (lastFoundAt ?: startedAt) >= stallMillis) {
+            stalled = true
+            return false
+        }
         attempts++
         return true
     }
@@ -109,7 +116,11 @@ class GenerationRun<T>(
         finished = true
         val now = clock()
         if (unsaved.isNotEmpty()) save(now) else state?.save()
-        val capNote = if (found < target && maxAttempts != null && attempts >= maxAttempts) " (attempt cap reached)" else ""
+        val capNote = when {
+            stalled && stallMillis != null -> " (stopped: no new puzzle for ${formatDuration(stallMillis)})"
+            found < target && maxAttempts != null && attempts >= maxAttempts -> " (attempt cap reached)"
+            else -> ""
+        }
         say(now, "Generated $found/$target puzzles in ${formatDuration(now - startedAt)} over $attempts attempts$capNote into $bankPath")
         if (rejections.isNotEmpty()) say(now, "rejected: ${rejectionSummary()}")
         return found

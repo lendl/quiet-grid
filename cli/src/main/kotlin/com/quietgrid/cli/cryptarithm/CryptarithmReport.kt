@@ -12,7 +12,6 @@ import com.quietgrid.engine.cryptarithm.gradeCryptarithm
 import com.quietgrid.engine.cryptarithm.hasRoot
 import com.quietgrid.engine.cryptarithm.operators
 
-private const val VARIETY_MIN_TIER = 50
 private const val LAYOUT_LOW = 40.0
 private const val LAYOUT_HIGH = 60.0
 private const val TRICK_HIGH = 30.0
@@ -57,7 +56,7 @@ private fun percent(count: Int, total: Int): Double = count * 100.0 / total
 private fun formatPercent(value: Double): String = "%.0f%%".format(value)
 
 fun cryptarithmVarietyProblems(difficulty: String, report: CryptarithmTierReport, letterRange: IntRange): List<String> {
-    if (report.total < VARIETY_MIN_TIER) return emptyList()
+    if (report.total < CRYPTARITHM_VARIETY_MIN_TIER) return emptyList()
     val problems = mutableListOf<String>()
     val fromMedium = difficulty != Difficulty.EASY.key
     if (fromMedium) {

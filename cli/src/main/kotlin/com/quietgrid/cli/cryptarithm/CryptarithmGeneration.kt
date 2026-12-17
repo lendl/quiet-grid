@@ -12,6 +12,7 @@ import com.quietgrid.engine.cryptarithm.cryptarithmDedupKey
 import kotlin.random.Random
 
 private const val ATTEMPTS_PER_PUZZLE = 20_000
+private const val DEFAULT_STALL_MINUTES = 5L
 
 fun cryptarithmBankPath(outDir: String): String = "$outDir/cryptarithm_puzzles.json"
 
@@ -25,11 +26,18 @@ private fun chooseLayout(difficulty: Difficulty, requested: String?, usage: Cryp
 fun runCryptarithmGeneration(command: GenerateCommand, difficulty: Difficulty) {
     command.layout?.let { require(it == CRYPTARITHM_LAYOUT_LINES || it == CRYPTARITHM_LAYOUT_GRID) { "--layout must be lines or grid, not $it" } }
     val bankPath = cryptarithmBankPath(command.outDir)
+    try {
+        generateCryptarithmPuzzles(command, difficulty, bankPath)
+    } finally {
+        refreshCryptarithmFlags(bankPath)
+    }
+}
+
+private fun generateCryptarithmPuzzles(command: GenerateCommand, difficulty: Difficulty, bankPath: String) {
     val serializer = CryptarithmPuzzleEntry.serializer()
     val state = GenerationState("${command.outDir}/.generation-state/cryptarithm.json")
     val tierEntries = readPuzzleEntries(bankPath, serializer).filter { it.difficulty == difficulty.key }
     val requested = command.fillTo?.let { maxOf(0, it - tierEntries.size) } ?: command.count
-    val finalTotal = tierEntries.size + requested
     var usage = cryptarithmTierUsage(tierEntries)
     val lock = Any()
     val seeds = Random(System.nanoTime()).let { random -> List(maxOf(1, command.threads)) { random.nextLong() } }
@@ -41,6 +49,7 @@ fun runCryptarithmGeneration(command: GenerateCommand, difficulty: Difficulty) {
         maxAttempts = requested * ATTEMPTS_PER_PUZZLE,
         state = state,
         saveIntervalSeconds = command.saveIntervalSeconds,
+        stallMillis = (command.stallMinutes ?: DEFAULT_STALL_MINUTES).takeIf { it > 0 }?.let { it * 60_000 },
         dedupeKey = ::cryptarithmDedupKey,
     ).execute {
         val workers = seeds.map { seed ->
@@ -53,7 +62,7 @@ fun runCryptarithmGeneration(command: GenerateCommand, difficulty: Difficulty) {
                         is CryptarithmAttempt.Rejected -> reject(attempt.reason)
                         is CryptarithmAttempt.Accepted -> synchronized(lock) {
                             val profile = attempt.grading.profile
-                            val quota = cryptarithmQuotaReason(difficulty, usage, profile.trickTypes, finalTotal)
+                            val quota = cryptarithmQuotaReason(difficulty, usage, profile.trickTypes)
                             when {
                                 quota != null -> reject(quota)
                                 claim(attempt.key) -> {
@@ -70,5 +79,4 @@ fun runCryptarithmGeneration(command: GenerateCommand, difficulty: Difficulty) {
         }
         workers.forEach { it.join() }
     }
-    refreshCryptarithmFlags(bankPath)
 }
