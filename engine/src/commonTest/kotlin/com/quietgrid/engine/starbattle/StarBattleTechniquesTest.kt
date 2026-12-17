@@ -336,7 +336,7 @@ class StarBattleTechniquesTest {
     }
 
     @Test
-    fun `mixed counting names the band, the whole regions and the crossing regions`() {
+    fun `mixed counting names the band and the whole and crossing regions`() {
         val regions = listOf(
             listOf(0, 0, 0, 1, 1),
             listOf(0, 0, 1, 1, 1),
