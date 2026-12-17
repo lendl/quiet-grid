@@ -20,6 +20,7 @@ LOGIKPUSSEL
 • Takuzu (Binairo) — fyll rutnätet med nollor och ettor.
 • Nonogram (Hanjie) — avslöja en dold bild med hjälp av siffrorna vid varje rad och kolumn.
 • Minesweeper (Minröjning) — klassiska brädor kräver aldrig gissningar. Med Endless-läge.
+• Hex Minesweeper — Minesweeper på sexkantiga rutor.
 • Star Battle — stjärnor i varje rad, kolumn och region, som aldrig rör varandra.
 • Animal Doku — ett djur per rad, kolumn och färgad region.
 • Links — förbind varje par av prickar och fyll rutnätet.

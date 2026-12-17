@@ -20,6 +20,7 @@ LOGIC PUZZLES
 • Takuzu (Binairo) — Fill the grid with 0s and 1s. Equal counts, no three in a row, no identical rows.
 • Nonogram (Hanjie) — Reveal a hidden picture using the number clues on each row and column.
 • Minesweeper — Uncover every safe cell without hitting a mine. Classic boards never need a guess, and there's an Endless mode.
+• Hex Minesweeper — Minesweeper on six-sided cells.
 • Star Battle — Place stars in every row, column and region, with no two touching.
 • Animal Doku — One animal per row, column and colored region, never touching, not even diagonally.
 • Links — Join every pair of dots and fill the grid.

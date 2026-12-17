@@ -20,6 +20,7 @@ PUZZLE DI LOGICA
 • Takuzu (Binairo) — Riempi la griglia con 0 e 1, mai tre di fila né righe identiche.
 • Nonogram (Hanjie) — Svela un'immagine nascosta con gli indizi numerici di ogni riga e colonna.
 • Campo minato — Scopri le caselle sicure senza colpire una mina. Mai tirare a indovinare, e c'è una modalità infinita.
+• Campo minato esagonale — Campo minato su caselle a sei lati.
 • Battaglia di stelle — Metti le stelle in ogni riga, colonna e regione, senza che due si tocchino.
 • Animal Doku — Un animale per riga, colonna e regione colorata, mai a contatto, nemmeno in diagonale.
 • Collegamenti — Collega ogni coppia di punti e riempi la griglia.

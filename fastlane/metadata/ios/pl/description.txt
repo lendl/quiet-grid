@@ -20,6 +20,7 @@ UCZCIWE ŁAMIGŁÓWKI
 • Takuzu (Binairo) — Wypełnij siatkę zerami i jedynkami, bez trzech z rzędu i identycznych wierszy.
 • Nonogram (Hanjie) — Odkryj ukryty obrazek dzięki wskazówkom liczbowym przy każdym wierszu i kolumnie.
 • Saper — Odkryj bezpieczne pola, nie trafiając na minę. Bez zgadywania, z trybem bez końca.
+• Saper heksagonalny — Saper na sześciokątnych polach.
 • Bitwa gwiazd — Rozmieść gwiazdy w każdym wierszu, kolumnie i obszarze tak, aby żadne dwie się nie stykały.
 • Zwierzęce Doku — Jedno zwierzę w każdym wierszu, kolumnie i kolorowym obszarze, bez stykania się, nawet po przekątnej.
 • Połączenia — Połącz każdą parę kropek i wypełnij siatkę.

@@ -20,6 +20,7 @@ PUZZLES LOGIQUES
 • Takuzu (Binairo) — Remplissez la grille de 0 et de 1, sans trois à la suite ni lignes identiques.
 • Nonogramme (Hanjie) — Révélez une image cachée grâce aux indices chiffrés de chaque ligne et colonne.
 • Démineur — Découvrez les cases sûres sans toucher de mine. Jamais besoin de deviner, et un mode infini.
+• Démineur Hexagonal — Le Démineur sur des cases à six côtés.
 • Star Battle — Placez des étoiles dans chaque ligne, colonne et région, sans que deux se touchent.
 • Animal Doku — Un animal par ligne, colonne et région colorée, jamais en contact, même en diagonale.
 • Liaisons — Reliez chaque paire de points et remplissez la grille.

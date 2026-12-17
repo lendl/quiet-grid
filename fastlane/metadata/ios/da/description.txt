@@ -20,6 +20,7 @@ LOGIKSPIL
 • Takuzu (Binairo) — udfyld gitteret med nuller og ettaller.
 • Nonogram (Hanjie) — afslør et skjult billede ud fra tallene ved hver række og kolonne.
 • Minesweeper (Minestryger) — klassiske brætter kræver aldrig gæt. Med Endless-tilstand.
+• Hex Minesweeper — Minesweeper på sekskantede felter.
 • Star Battle — stjerner i hver række, kolonne og region, som aldrig rører hinanden.
 • Animal Doku — ét dyr per række, kolonne og farvet region.
 • Links — forbind hvert par prikker, og fyld gitteret.

@@ -23,6 +23,7 @@ Etene lukujen läpi pulmissa, jotka vaikeutuvat vähitellen, ja ansaitse jopa ko
 <li><b>Takuzu (Binairo)</b> — täytä ruudukko nollilla ja ykkösillä.</li>
 <li><b>Nonogram (Hanjie)</b> — paljasta piilotettu kuva rivien ja sarakkeiden numerovihjeistä.</li>
 <li><b>Minesweeper (Miinaharava)</b> — klassiset laudat eivät koskaan vaadi arvaamista. Mukana Endless-tila.</li>
+<li><b>Hex Minesweeper</b> — Minesweeper kuusikulmaisilla ruuduilla.</li>
 <li><b>Star Battle</b> — aseta tähdet jokaiseen riviin, sarakkeeseen ja alueeseen niin, etteivät ne kosketa toisiaan.</li>
 <li><b>Animal Doku</b> — yksi eläin jokaiseen riviin, sarakkeeseen ja värilliseen alueeseen.</li>
 <li><b>Links</b> — yhdistä jokainen pistepari ja täytä ruudukko.</li>

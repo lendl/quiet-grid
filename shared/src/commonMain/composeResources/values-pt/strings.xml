@@ -580,6 +580,24 @@
     <string name="minesweeper_hint_title_mines_left">Contagem de minas</string>
     <string name="minesweeper_hint_clue_pair_body">Revele as %1$s destacadas. Leia %2$s junto com %3$s: qualquer jeito de encaixar as minas deixa as %1$s destacadas vazias.</string>
     <string name="minesweeper_hint_mines_left_body">Revele as %1$s destacadas. Todas as minas já estão definidas em outro lugar, então não sobra nenhuma escondida sob as %1$s destacadas.</string>
+    <string name="minesweeper_hint_title_forced_mines">Só resta espaço para minas</string>
+    <string name="minesweeper_hint_forced_mines_body">Marque com bandeira as %1$s destacadas. Esta pista ainda precisa de exatamente tantas minas quanto as células ocultas que restam, então todas elas são minas.</string>
+    <string name="minesweeper_hint_clue_pair_mines_body">Marque com bandeira as %1$s destacadas. Leia %2$s junto com %3$s: qualquer jeito de encaixar as minas coloca uma mina sob as %1$s destacadas.</string>
+    <string name="minesweeper_hint_mines_left_mines_body">Marque com bandeira as %1$s destacadas. As minas que faltam encontrar são tantas quanto as células ocultas restantes, então todas elas são minas.</string>
+
+    <!-- Hex Minesweeper -->
+    <string name="hexminesweeper_title">Campo Minado Hexagonal</string>
+    <string name="hexminesweeper_tagline">Seis lados, as mesmas minas.</string>
+    <string name="hexminesweeper_difficulty_desc_easy">Poucas minas e uma primeira abertura ampla para aprender as pistas de seis lados.</string>
+    <string name="hexminesweeper_difficulty_desc_medium">Mais minas e uma primeira abertura menor.</string>
+    <string name="hexminesweeper_difficulty_desc_hard">Um campo denso que começa a partir de um pequeno espaço.</string>
+    <string name="hexminesweeper_difficulty_desc_expert">O campo mais denso, com muito pouco espaço desde o início.</string>
+    <string name="hexminesweeper_quickstart_bullet_2">Os números mostram quantas das seis células vizinhas escondem uma mina.</string>
+    <string name="hexminesweeper_rule_2_body">Cada número revelado mostra quantas das suas seis células vizinhas escondem uma mina.</string>
+    <string name="hexminesweeper_quickstep_1_body">Toque em uma célula para abri-la. Um número mostra quantas das 6 células ao redor escondem uma mina.</string>
+    <string name="minesweeper_quickstep_2_title">Encontre as minas</string>
+    <string name="minesweeper_quickstep_2_body">Encontre todas as minas sem detonar nenhuma. Pressione e segure uma célula para marcá-la com bandeira. O quebra-cabeça está resolvido quando todas as células seguras estão abertas.</string>
+
     <string name="minesweeper_how_to_play_scoring">Começa em 10.000 e cai enquanto o cronômetro corre. Terminar mais rápido preserva mais pontuação.</string>
     <string name="minesweeper_tip_1_title">Comece pelas aberturas</string>
     <string name="minesweeper_tip_1_body">Grandes aberturas vazias revelam várias células seguras de uma vez e costumam expor as primeiras pistas fortes.</string>

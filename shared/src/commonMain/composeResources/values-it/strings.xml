@@ -627,6 +627,24 @@
     <string name="minesweeper_hint_title_mines_left">Conteggio mine</string>
     <string name="minesweeper_hint_clue_pair_body">Scopri %1$s in evidenza. Leggi %2$s insieme a %3$s: comunque si dispongano le loro mine, nessuna cade in %1$s in evidenza.</string>
     <string name="minesweeper_hint_mines_left_body">Scopri %1$s in evidenza. Ogni mina è già fissata altrove, quindi non ne resta nessuna nascosta in %1$s in evidenza.</string>
+    <string name="minesweeper_hint_title_forced_mines">Resta posto solo per mine</string>
+    <string name="minesweeper_hint_forced_mines_body">Segna %1$s in evidenza. Questo indizio richiede ancora tante mine quante caselle nascoste gli restano, quindi sono tutte mine.</string>
+    <string name="minesweeper_hint_clue_pair_mines_body">Segna %1$s in evidenza. Leggi %2$s insieme a %3$s: comunque si dispongano le loro mine, una mina cade in %1$s in evidenza.</string>
+    <string name="minesweeper_hint_mines_left_mines_body">Segna %1$s in evidenza. Le mine ancora da trovare sono tante quante le caselle nascoste rimaste, quindi sono tutte mine.</string>
+
+    <!-- Hex Minesweeper -->
+    <string name="hexminesweeper_title">Campo minato esagonale</string>
+    <string name="hexminesweeper_tagline">Sei lati, le stesse mine.</string>
+    <string name="hexminesweeper_difficulty_desc_easy">Poche mine e una prima apertura ampia per imparare gli indizi a sei lati.</string>
+    <string name="hexminesweeper_difficulty_desc_medium">Più mine e una prima apertura più piccola.</string>
+    <string name="hexminesweeper_difficulty_desc_hard">Un campo denso che parte da un piccolo varco.</string>
+    <string name="hexminesweeper_difficulty_desc_expert">Il campo più denso, con pochissimo respiro fin dall'inizio.</string>
+    <string name="hexminesweeper_quickstart_bullet_2">I numeri indicano quante delle sei caselle vicine nascondono una mina.</string>
+    <string name="hexminesweeper_rule_2_body">Ogni numero scoperto indica quante delle sue sei caselle vicine nascondono una mina.</string>
+    <string name="hexminesweeper_quickstep_1_body">Tocca una casella per aprirla. Un numero indica quante delle 6 caselle intorno nascondono una mina.</string>
+    <string name="minesweeper_quickstep_2_title">Trova le mine</string>
+    <string name="minesweeper_quickstep_2_body">Trova tutte le mine senza farne esplodere nessuna. Tieni premuta una casella per segnarla. Il puzzle è risolto quando tutte le caselle sicure sono aperte.</string>
+
     <string name="minesweeper_how_to_play_scoring">Parte da 10.000 e scende mentre il timer scorre. Più finisci in fretta, più punti tieni.</string>
     <string name="minesweeper_tip_1_title">Parti dalle aperture</string>
     <string name="minesweeper_tip_1_body">Le grandi aperture vuote scoprono diverse caselle sicure in una volta e spesso rivelano i primi indizi forti.</string>

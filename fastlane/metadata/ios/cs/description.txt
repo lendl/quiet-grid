@@ -20,6 +20,7 @@ LOGICKÉ HLAVOLAMY
 • Takuzu (Binairo) — vyplňte mřížku nulami a jedničkami.
 • Nonogram (malovaná křížovka) — odhalte skrytý obrázek podle čísel u řádků a sloupců.
 • Minesweeper (Hledání min) — klasické plochy nikdy nevyžadují hádání. Včetně režimu Endless.
+• Hex Minesweeper — Minesweeper na šestiúhelníkových polích.
 • Star Battle — hvězdy v každém řádku, sloupci a oblasti, které se nikdy nedotýkají.
 • Animal Doku — jedno zvíře v každém řádku, sloupci a barevné oblasti.
 • Links — spojte každou dvojici teček a vyplňte mřížku.

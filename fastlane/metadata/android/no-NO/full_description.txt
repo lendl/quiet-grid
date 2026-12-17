@@ -23,6 +23,7 @@ Jobb deg gjennom kapitler med oppgaver som gradvis blir vanskeligere, og samle o
 <li><b>Takuzu (Binairo)</b> — fyll rutenettet med nuller og enere.</li>
 <li><b>Nonogram (Hanjie)</b> — avslør et skjult bilde ut fra tallene ved hver rad og kolonne.</li>
 <li><b>Minesweeper (Minesveiper)</b> — klassiske brett krever aldri gjetting. Med Endless-modus.</li>
+<li><b>Hex Minesweeper</b> — Minesweeper på sekskantede ruter.</li>
 <li><b>Star Battle</b> — stjerner i hver rad, kolonne og region, som aldri berører hverandre.</li>
 <li><b>Animal Doku</b> — ett dyr per rad, kolonne og farget region.</li>
 <li><b>Links</b> — koble sammen hvert par prikker og fyll rutenettet.</li>

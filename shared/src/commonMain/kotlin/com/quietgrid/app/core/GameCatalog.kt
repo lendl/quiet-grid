@@ -138,7 +138,7 @@ object GameCatalog {
         GameMeta(GameId.CIRCUIT, Res.string.circuit_title, Res.string.circuit_tagline, setOf(GameCategory.LOGIC, GameCategory.SPATIAL)),
         GameMeta(GameId.KILLERSUDOKU, Res.string.killersudoku_title, Res.string.killersudoku_tagline, setOf(GameCategory.LOGIC)),
         GameMeta(GameId.MATCHINGPAIRS, Res.string.matchingpairs_title, Res.string.matchingpairs_tagline, setOf(GameCategory.MEMORY), isNew = true),
-        GameMeta(GameId.HEXMINESWEEPER, Res.string.hexminesweeper_title, Res.string.hexminesweeper_tagline, setOf(GameCategory.LOGIC), beta = true),
+        GameMeta(GameId.HEXMINESWEEPER, Res.string.hexminesweeper_title, Res.string.hexminesweeper_tagline, setOf(GameCategory.LOGIC), isNew = true),
         GameMeta(GameId.CRYPTARITHM, Res.string.cryptarithm_title, Res.string.cryptarithm_tagline, setOf(GameCategory.LOGIC), beta = true),
     )
 

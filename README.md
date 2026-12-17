@@ -44,6 +44,7 @@
 - **Takuzu** — Fill grid with 0s and 1s using logic.
 - **Nonogram** — Fill cells to match the row and column clues.
 - **Minesweeper** — Clear grid without opening mine.
+- **Hex Minesweeper** — Six sides, same mines.
 - **Animal Doku** — Place one animal per row, column, and colored region.
 - **Star Battle** — Place your stars, keep them apart.
 - **Links** — Join every pair of dots and fill the grid.

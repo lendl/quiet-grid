@@ -20,6 +20,7 @@ LOGIIKKAPULMAT
 • Takuzu (Binairo) — täytä ruudukko nollilla ja ykkösillä.
 • Nonogram (Hanjie) — paljasta piilotettu kuva rivien ja sarakkeiden numerovihjeistä.
 • Minesweeper (Miinaharava) — klassiset laudat eivät koskaan vaadi arvaamista. Mukana Endless-tila.
+• Hex Minesweeper — Minesweeper kuusikulmaisilla ruuduilla.
 • Star Battle — aseta tähdet jokaiseen riviin, sarakkeeseen ja alueeseen niin, etteivät ne kosketa toisiaan.
 • Animal Doku — yksi eläin jokaiseen riviin, sarakkeeseen ja värilliseen alueeseen.
 • Links — yhdistä jokainen pistepari ja täytä ruudukko.

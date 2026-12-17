@@ -8,11 +8,11 @@ Attraversa capitoli di puzzle sempre più difficili e guadagna fino a tre stelle
 
 <p><b>PUZZLE LEALI</b></p>
 <ul>
-<li>Quattro livelli, da Facile a Esperto, classificati in base alla logica che ogni puzzle richiede, non a quante caselle sono vuote.</li>
+<li>Quattro livelli, da Facile a Esperto, classificati in base alla logica richiesta, non a quante caselle sono vuote.</li>
 <li>Serve un aiuto? Un suggerimento ti mostra il passo successivo.</li>
 <li>Modalità Challenger: risolvi più puzzle che puoi prima che scada il tempo.</li>
 <li>Crea Mix con i tuoi giochi e difficoltà preferiti e giocali uno dopo l'altro.</li>
-<li>Tieni traccia di vittorie, serie e punteggi per ogni gioco e difficoltà, con la cronologia completa.</li>
+<li>Tieni traccia di vittorie, serie e punteggi, con la cronologia di ogni puzzle.</li>
 </ul>
 
 <p><b>PUZZLE DI LOGICA</b></p>
@@ -21,8 +21,9 @@ Attraversa capitoli di puzzle sempre più difficili e guadagna fino a tre stelle
 <li><b>Killer Sudoku</b> — Nessuna cifra iniziale: le somme delle gabbie ti dicono cosa va dove.</li>
 <li><b>Mini Sudoku</b> — Sudoku veloci 4×4 e 6×6 per una breve pausa.</li>
 <li><b>Takuzu (Binairo)</b> — Riempi la griglia con 0 e 1, mai tre di fila né righe identiche.</li>
-<li><b>Nonogram (Hanjie)</b> — Svela un'immagine nascosta con gli indizi numerici di ogni riga e colonna.</li>
+<li><b>Nonogram (Hanjie)</b> — Svela un'immagine nascosta con gli indizi numerici.</li>
 <li><b>Campo minato</b> — Scopri le caselle sicure senza colpire una mina. Mai tirare a indovinare, e c'è una modalità infinita.</li>
+<li><b>Campo minato esagonale</b> — Campo minato su caselle a sei lati.</li>
 <li><b>Battaglia di stelle</b> — Metti le stelle in ogni riga, colonna e regione, senza che due si tocchino.</li>
 <li><b>Animal Doku</b> — Un animale per riga, colonna e regione colorata, mai a contatto, nemmeno in diagonale.</li>
 <li><b>Collegamenti</b> — Collega ogni coppia di punti e riempi la griglia.</li>
@@ -44,7 +45,7 @@ Attraversa capitoli di puzzle sempre più difficili e guadagna fino a tre stelle
 <li><b>Chimp Test</b> — Tocca i numeri in ordine prima che scompaiano.</li>
 <li><b>Memoria di sequenze</b> — Guarda le caselle illuminarsi, poi ripeti la sequenza che si allunga.</li>
 <li><b>2048</b> — Fai scorrere e unisci le tessere fino a raggiungere 2048.</li>
-<li><b>Block Fill</b> — Trascina i pezzi sulla griglia e libera righe e colonne complete. Con modalità infinita.</li>
+<li><b>Block Fill</b> — Trascina i pezzi e libera righe e colonne complete. Con modalità infinita.</li>
 <li><b>Fuga delle frecce</b> — Tocca una freccia: esce dalla griglia solo se niente le sbarra la strada.</li>
 <li><b>Fuga dei blocchi</b> — Sposta i blocchi e libera il blocco corallo.</li>
 <li><b>Trova le coppie</b> — Gira due carte alla volta e trova tutte le coppie.</li>

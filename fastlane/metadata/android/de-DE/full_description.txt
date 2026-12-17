@@ -11,7 +11,7 @@ Arbeite dich durch Kapitel mit Rätseln, die langsam schwerer werden, und hol di
 <li>Vier Stufen von Leicht bis Experte, eingestuft nach der Logik, die ein Rätsel verlangt, nicht nach der Zahl leerer Felder.</li>
 <li>Nicht weiter? Ein Hinweis zeigt dir den nächsten Schritt.</li>
 <li>Challenger-Modus: Löse so viele Rätsel wie möglich, bevor die Zeit abläuft.</li>
-<li>Stelle Mixe aus deinen Lieblingsspielen und Schwierigkeitsstufen zusammen und spiele sie nacheinander.</li>
+<li>Stelle Mixe aus Lieblingsspielen und Stufen zusammen und spiele sie nacheinander.</li>
 <li>Verfolge Siege, Streaks und Punkte für jedes Spiel und jede Stufe, mit Verlauf aller Rätsel.</li>
 </ul>
 
@@ -21,8 +21,9 @@ Arbeite dich durch Kapitel mit Rätseln, die langsam schwerer werden, und hol di
 <li><b>Killer Sudoku</b> — Keine Startziffern: Die Summen in den Käfigen zeigen, was wohin gehört.</li>
 <li><b>Mini Sudoku</b> — Schnelle 4×4- und 6×6-Sudokus für eine kurze Pause.</li>
 <li><b>Takuzu (Binairo)</b> — Fülle das Raster mit Nullen und Einsen, nie drei in Folge, keine gleichen Zeilen.</li>
-<li><b>Nonogramm (Hanjie)</b> — Decke mit den Zahlenhinweisen an jeder Zeile und Spalte ein verborgenes Bild auf.</li>
+<li><b>Nonogramm (Hanjie)</b> — Decke mit den Zahlenhinweisen ein verborgenes Bild auf.</li>
 <li><b>Minesweeper</b> — Decke alle sicheren Felder auf, ohne eine Mine zu treffen. Nie raten, plus Endlos-Modus.</li>
+<li><b>Hex-Minesweeper</b> — Minesweeper auf sechseckigen Feldern.</li>
 <li><b>Star Battle</b> — Setze Sterne in jede Zeile, Spalte und Region, ohne dass sich zwei berühren.</li>
 <li><b>Animal Doku</b> — Ein Tier pro Zeile, Spalte und farbiger Region, die sich nie berühren, auch nicht diagonal.</li>
 <li><b>Verbinden</b> — Verbinde jedes Punktepaar und fülle das Gitter.</li>

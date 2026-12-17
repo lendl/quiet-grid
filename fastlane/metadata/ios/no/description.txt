@@ -20,6 +20,7 @@ LOGIKKSPILL
 • Takuzu (Binairo) — fyll rutenettet med nuller og enere.
 • Nonogram (Hanjie) — avslør et skjult bilde ut fra tallene ved hver rad og kolonne.
 • Minesweeper (Minesveiper) — klassiske brett krever aldri gjetting. Med Endless-modus.
+• Hex Minesweeper — Minesweeper på sekskantede ruter.
 • Star Battle — stjerner i hver rad, kolonne og region, som aldri berører hverandre.
 • Animal Doku — ett dyr per rad, kolonne og farget region.
 • Links — koble sammen hvert par prikker og fyll rutenettet.

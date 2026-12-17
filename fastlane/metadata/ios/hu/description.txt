@@ -20,6 +20,7 @@ LOGIKAI FEJTÖRŐK
 • Takuzu (Binairo) — töltsd ki a rácsot nullákkal és egyesekkel.
 • Nonogram (japán rejtvény) — fedd fel a rejtett képet a sorok és oszlopok számaiból.
 • Minesweeper (Aknakereső) — a klasszikus táblákon soha nem kell találgatni. Endless móddal.
+• Hex Minesweeper — Minesweeper hatszögletű mezőkön.
 • Star Battle — csillagok minden sorban, oszlopban és területen, amelyek sosem érintkeznek.
 • Animal Doku — egy állat minden sorban, oszlopban és színes területen.
 • Links — kösd össze az összes pontpárt, és töltsd ki a rácsot.

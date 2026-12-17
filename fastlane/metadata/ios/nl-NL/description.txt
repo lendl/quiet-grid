@@ -20,6 +20,7 @@ LOGICAPUZZELS
 • Takuzu (Binairo) — Vul het raster met nullen en enen. Evenveel van elk, nooit drie op een rij, geen gelijke rijen.
 • Nonogram (Hanjie) — Onthul een verborgen afbeelding met de cijferhints bij elke rij en kolom.
 • Mijnenveger — Open elk veilig vakje zonder een mijn te raken. Nooit gokken, en een eindeloze modus.
+• Hex-Mijnenveger — Mijnenveger op zeshoekige vakjes.
 • Star Battle — Plaats sterren in elke rij, kolom en regio, zonder dat twee sterren elkaar raken.
 • Animal Doku — Eén dier per rij, kolom en gekleurde regio, nooit naast elkaar, ook niet diagonaal.
 • Verbinden — Verbind elk paar stippen en vul het raster.

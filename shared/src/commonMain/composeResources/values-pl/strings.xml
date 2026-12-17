@@ -573,6 +573,24 @@
     <string name="minesweeper_hint_title_mines_left">Liczba min</string>
     <string name="minesweeper_hint_clue_pair_body">Odkryj podświetlone %1$s. Przeanalizuj %2$s wraz z %3$s: przy każdym możliwym ułożeniu ich min podświetlone %1$s pozostają puste.</string>
     <string name="minesweeper_hint_mines_left_body">Odkryj podświetlone %1$s. Każda mina jest już ustalona gdzie indziej, więc podświetlone %1$s są bezpieczne.</string>
+    <string name="minesweeper_hint_title_forced_mines">Zostało miejsce tylko na miny</string>
+    <string name="minesweeper_hint_forced_mines_body">Oznacz flagą podświetlone %1$s. Ta wskazówka potrzebuje jeszcze dokładnie tylu min, ile zostało wokół niej zakrytych pól, więc każde z nich to mina.</string>
+    <string name="minesweeper_hint_clue_pair_mines_body">Oznacz flagą podświetlone %1$s. Przeanalizuj %2$s wraz z %3$s: przy każdym możliwym ułożeniu ich min podświetlone %1$s kryją minę.</string>
+    <string name="minesweeper_hint_mines_left_mines_body">Oznacz flagą podświetlone %1$s. Do znalezienia zostało tyle min, ile zakrytych pól, więc każde z nich to mina.</string>
+
+    <!-- Hex Minesweeper -->
+    <string name="hexminesweeper_title">Saper heksagonalny</string>
+    <string name="hexminesweeper_tagline">Sześć boków, te same miny.</string>
+    <string name="hexminesweeper_difficulty_desc_easy">Niewiele min i duży obszar na start, by poznać wskazówki na sześciokątach.</string>
+    <string name="hexminesweeper_difficulty_desc_medium">Więcej min i mniejszy obszar na start.</string>
+    <string name="hexminesweeper_difficulty_desc_hard">Gęste pole minowe z małym obszarem na start.</string>
+    <string name="hexminesweeper_difficulty_desc_expert">Najgęstsze pole, z bardzo małą ilością wolnego miejsca od samego początku.</string>
+    <string name="hexminesweeper_quickstart_bullet_2">Cyfry informują, ile z sześciu sąsiednich pól kryje minę.</string>
+    <string name="hexminesweeper_rule_2_body">Każda odkryta cyfra pokazuje, ile z sześciu sąsiednich pól kryje minę.</string>
+    <string name="hexminesweeper_quickstep_1_body">Stuknij pole, aby je odsłonić. Cyfra pokazuje, ile z 6 otaczających je pól kryje minę.</string>
+    <string name="minesweeper_quickstep_2_title">Znajdź miny</string>
+    <string name="minesweeper_quickstep_2_body">Znajdź wszystkie miny, nie detonując żadnej. Przytrzymaj pole, aby oznaczyć je flagą. Łamigłówka jest rozwiązana, gdy wszystkie bezpieczne pola są odkryte.</string>
+
     <string name="minesweeper_how_to_play_scoring">Wynik zaczyna się od 10 000 punktów i spada wraz z upływem czasu. Szybsze ukończenie pozwala zachować więcej punktów.</string>
     <string name="minesweeper_tip_1_title">Zaczynaj od otwartych obszarów</string>
     <string name="minesweeper_tip_1_body">Duże, puste obszary odkrywają wiele bezpiecznych pól naraz i często dają pierwsze solidne wskazówki do analizy.</string>

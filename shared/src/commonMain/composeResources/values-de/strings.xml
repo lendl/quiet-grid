@@ -559,6 +559,24 @@
     <string name="minesweeper_hint_title_mines_left">Minenzahl</string>
     <string name="minesweeper_hint_clue_pair_body">Decke die hervorgehobenen %1$s auf. Lies %2$s zusammen mit %3$s: Wie auch immer ihre Minen liegen, die hervorgehobenen %1$s bleiben frei.</string>
     <string name="minesweeper_hint_mines_left_body">Decke die hervorgehobenen %1$s auf. Jede Mine ist schon an anderer Stelle festgelegt, also bleiben die hervorgehobenen %1$s minenfrei.</string>
+    <string name="minesweeper_hint_title_forced_mines">Nur noch Platz für Minen</string>
+    <string name="minesweeper_hint_forced_mines_body">Markiere die hervorgehobenen %1$s. Dieser Hinweis braucht noch genau so viele Minen, wie er verborgene Felder übrig hat, also ist jedes davon eine Mine.</string>
+    <string name="minesweeper_hint_clue_pair_mines_body">Markiere die hervorgehobenen %1$s. Lies %2$s zusammen mit %3$s: Wie auch immer ihre Minen liegen, unter den hervorgehobenen %1$s liegt eine Mine.</string>
+    <string name="minesweeper_hint_mines_left_mines_body">Markiere die hervorgehobenen %1$s. Es fehlen noch genau so viele Minen, wie verborgene Felder übrig sind, also ist jedes davon eine Mine.</string>
+
+    <!-- Hex Minesweeper -->
+    <string name="hexminesweeper_title">Hex-Minesweeper</string>
+    <string name="hexminesweeper_tagline">Sechs Seiten, dieselben Minen.</string>
+    <string name="hexminesweeper_difficulty_desc_easy">Wenige Minen und eine große erste Öffnung, um sechsseitige Hinweise kennenzulernen.</string>
+    <string name="hexminesweeper_difficulty_desc_medium">Mehr Minen und eine kleinere erste Öffnung.</string>
+    <string name="hexminesweeper_difficulty_desc_hard">Ein dichtes Feld, das mit einer kleinen Öffnung beginnt.</string>
+    <string name="hexminesweeper_difficulty_desc_expert">Das dichteste Feld, mit von Anfang an sehr wenig Spielraum.</string>
+    <string name="hexminesweeper_quickstart_bullet_2">Zahlen zeigen, wie viele der sechs angrenzenden Felder eine Mine verbergen.</string>
+    <string name="hexminesweeper_rule_2_body">Jede aufgedeckte Zahl zeigt, wie viele ihrer sechs Nachbarfelder eine Mine verbergen.</string>
+    <string name="hexminesweeper_quickstep_1_body">Tippe auf ein Feld, um es aufzudecken. Eine Zahl zeigt, wie viele der 6 Felder darum herum eine Mine verbergen.</string>
+    <string name="minesweeper_quickstep_2_title">Finde die Minen</string>
+    <string name="minesweeper_quickstep_2_body">Finde jede Mine, ohne eine auszulösen. Halte ein Feld gedrückt, um es zu markieren. Das Rätsel ist gelöst, wenn jedes sichere Feld offen ist.</string>
+
     <string name="minesweeper_how_to_play_scoring">Startet bei 10.000 und sinkt, solange der Timer läuft. Schnelleres Lösen erhält mehr Punkte.</string>
     <string name="minesweeper_tip_1_title">Bei Öffnungen beginnen</string>
     <string name="minesweeper_tip_1_body">Große leere Öffnungen decken mehrere sichere Felder auf einmal auf und liefern oft die ersten starken Hinweise.</string>

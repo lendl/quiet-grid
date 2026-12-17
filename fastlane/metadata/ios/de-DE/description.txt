@@ -20,6 +20,7 @@ LOGIKRÄTSEL
 • Takuzu (Binairo) — Fülle das Raster mit Nullen und Einsen, nie drei in Folge, keine gleichen Zeilen.
 • Nonogramm (Hanjie) — Decke mit den Zahlenhinweisen an jeder Zeile und Spalte ein verborgenes Bild auf.
 • Minesweeper — Decke alle sicheren Felder auf, ohne eine Mine zu treffen. Nie raten, plus Endlos-Modus.
+• Hex-Minesweeper — Minesweeper auf sechseckigen Feldern.
 • Star Battle — Setze Sterne in jede Zeile, Spalte und Region, ohne dass sich zwei berühren.
 • Animal Doku — Ein Tier pro Zeile, Spalte und farbiger Region, die sich nie berühren, auch nicht diagonal.
 • Verbinden — Verbinde jedes Punktepaar und fülle das Gitter.

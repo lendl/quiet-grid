@@ -23,6 +23,7 @@ Work your way through chapters of puzzles that slowly get harder, and earn up to
 <li><b>Takuzu (Binairo)</b> — Fill the grid with 0s and 1s. Equal counts, no three in a row, no identical rows.</li>
 <li><b>Nonogram (Hanjie)</b> — Reveal a hidden picture using the number clues on each row and column.</li>
 <li><b>Minesweeper</b> — Uncover every safe cell without hitting a mine. Classic boards never need a guess, and there's an Endless mode.</li>
+<li><b>Hex Minesweeper</b> — Minesweeper on six-sided cells.</li>
 <li><b>Star Battle</b> — Place stars in every row, column and region, with no two touching.</li>
 <li><b>Animal Doku</b> — One animal per row, column and colored region, never touching, not even diagonally.</li>
 <li><b>Links</b> — Join every pair of dots and fill the grid.</li>

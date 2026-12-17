@@ -23,6 +23,7 @@ Projděte kapitolami hlavolamů, které jsou postupně těžší, a na každé z
 <li><b>Takuzu (Binairo)</b> — vyplňte mřížku nulami a jedničkami.</li>
 <li><b>Nonogram (malovaná křížovka)</b> — odhalte skrytý obrázek podle čísel u řádků a sloupců.</li>
 <li><b>Minesweeper (Hledání min)</b> — klasické plochy nikdy nevyžadují hádání. Včetně režimu Endless.</li>
+<li><b>Hex Minesweeper</b> — Minesweeper na šestiúhelníkových polích.</li>
 <li><b>Star Battle</b> — hvězdy v každém řádku, sloupci a oblasti, které se nikdy nedotýkají.</li>
 <li><b>Animal Doku</b> — jedno zvíře v každém řádku, sloupci a barevné oblasti.</li>
 <li><b>Links</b> — spojte každou dvojici teček a vyplňte mřížku.</li>

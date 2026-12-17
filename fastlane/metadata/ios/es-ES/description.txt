@@ -20,6 +20,7 @@ PUZZLES DE LÓGICA
 • Takuzu (Binairo) — Llena la cuadrícula con 0 y 1, sin tres seguidos ni filas idénticas.
 • Nonograma (Hanjie) — Descubre una imagen oculta con las pistas numéricas de cada fila y columna.
 • Buscaminas — Descubre las casillas seguras sin tocar ninguna mina. Nunca hay que adivinar, y hay un modo sin fin.
+• Buscaminas Hexagonal — Buscaminas en casillas de seis lados.
 • Batalla de Estrellas — Coloca estrellas en cada fila, columna y región, sin que dos se toquen.
 • Animal Doku — Un animal por fila, columna y región de color, sin tocarse nunca, ni siquiera en diagonal.
 • Enlaces — Une cada par de puntos y llena la cuadrícula.

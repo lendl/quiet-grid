@@ -541,6 +541,24 @@
     <string name="minesweeper_hint_title_mines_left">Aantal mijnen</string>
     <string name="minesweeper_hint_clue_pair_body">Open de gemarkeerde %1$s. Lees %2$s samen met %3$s: hoe hun mijnen ook liggen, de gemarkeerde %1$s blijven leeg.</string>
     <string name="minesweeper_hint_mines_left_body">Open de gemarkeerde %1$s. Elke mijn ligt al vast op een andere plek, dus onder de gemarkeerde %1$s zit niets meer verborgen.</string>
+    <string name="minesweeper_hint_title_forced_mines">Alleen nog plek voor mijnen</string>
+    <string name="minesweeper_hint_forced_mines_body">Zet een vlag op de gemarkeerde %1$s. Dit cijfer heeft nog precies zoveel mijnen nodig als het verborgen vakken over heeft, dus elk daarvan is een mijn.</string>
+    <string name="minesweeper_hint_clue_pair_mines_body">Zet een vlag op de gemarkeerde %1$s. Lees %2$s samen met %3$s: hoe hun mijnen ook liggen, onder de gemarkeerde %1$s zit een mijn.</string>
+    <string name="minesweeper_hint_mines_left_mines_body">Zet een vlag op de gemarkeerde %1$s. Er zijn nog evenveel mijnen te vinden als er verborgen vakken over zijn, dus elk daarvan is een mijn.</string>
+
+    <!-- Hex Minesweeper -->
+    <string name="hexminesweeper_title">Hex-Mijnenveger</string>
+    <string name="hexminesweeper_tagline">Zes zijden, dezelfde mijnen.</string>
+    <string name="hexminesweeper_difficulty_desc_easy">Weinig mijnen en een ruime eerste opening om zeszijdige aanwijzingen te leren.</string>
+    <string name="hexminesweeper_difficulty_desc_medium">Meer mijnen en een kleinere eerste opening.</string>
+    <string name="hexminesweeper_difficulty_desc_hard">Een dicht veld dat begint vanuit een kleine opening.</string>
+    <string name="hexminesweeper_difficulty_desc_expert">Het dichtste veld, met vanaf het begin heel weinig ruimte.</string>
+    <string name="hexminesweeper_quickstart_bullet_2">Cijfers tonen hoeveel van de zes aangrenzende vakken een mijn verbergen.</string>
+    <string name="hexminesweeper_rule_2_body">Elk zichtbaar cijfer toont hoeveel van zijn zes buurvakken een mijn verbergen.</string>
+    <string name="hexminesweeper_quickstep_1_body">Tik op een vak om het te openen. Een cijfer toont hoeveel van de 6 vakken eromheen een mijn verbergen.</string>
+    <string name="minesweeper_quickstep_2_title">Vind de mijnen</string>
+    <string name="minesweeper_quickstep_2_body">Vind elke mijn zonder er een te laten ontploffen. Houd een vak lang ingedrukt om er een vlag op te zetten. De puzzel is opgelost als elk veilig vak open is.</string>
+
     <string name="minesweeper_how_to_play_scoring">Start op 10.000 en daalt terwijl de timer loopt. Sneller oplossen houdt meer score over.</string>
     <string name="minesweeper_tip_1_title">Begin bij openingen</string>
     <string name="minesweeper_tip_1_body">Grote lege openingen onthullen meerdere veilige vakken tegelijk en tonen vaak de eerste sterke aanwijzingen.</string>

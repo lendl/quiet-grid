@@ -20,6 +20,7 @@ QUEBRA-CABEÇAS DE LÓGICA
 • Takuzu (Binairo) — Preencha a grade com 0 e 1, sem três seguidos nem linhas idênticas.
 • Nonograma (Hanjie) — Revele uma imagem escondida usando as pistas numéricas de cada linha e coluna.
 • Campo Minado — Descubra as casas seguras sem acertar uma mina. Nunca exige palpites, e há um modo infinito.
+• Campo Minado Hexagonal — Campo Minado em casas de seis lados.
 • Batalha de Estrelas — Coloque estrelas em cada linha, coluna e região, sem que duas se toquem.
 • Animal Doku — Um animal por linha, coluna e região colorida, sem nunca se tocarem, nem na diagonal.
 • Ligações — Ligue cada par de pontos e preencha a grade.

@@ -23,6 +23,7 @@ Arbejd dig gennem kapitler med opgaver, der langsomt bliver sværere, og optjen 
 <li><b>Takuzu (Binairo)</b> — udfyld gitteret med nuller og ettaller.</li>
 <li><b>Nonogram (Hanjie)</b> — afslør et skjult billede ud fra tallene ved hver række og kolonne.</li>
 <li><b>Minesweeper (Minestryger)</b> — klassiske brætter kræver aldrig gæt. Med Endless-tilstand.</li>
+<li><b>Hex Minesweeper</b> — Minesweeper på sekskantede felter.</li>
 <li><b>Star Battle</b> — stjerner i hver række, kolonne og region, som aldrig rører hinanden.</li>
 <li><b>Animal Doku</b> — ét dyr per række, kolonne og farvet region.</li>
 <li><b>Links</b> — forbind hvert par prikker, og fyld gitteret.</li>

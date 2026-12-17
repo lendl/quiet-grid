@@ -23,6 +23,7 @@ Ta dig igenom kapitel med pussel som sakta blir svårare, och samla upp till tre
 <li><b>Takuzu (Binairo)</b> — fyll rutnätet med nollor och ettor.</li>
 <li><b>Nonogram (Hanjie)</b> — avslöja en dold bild med hjälp av siffrorna vid varje rad och kolumn.</li>
 <li><b>Minesweeper (Minröjning)</b> — klassiska brädor kräver aldrig gissningar. Med Endless-läge.</li>
+<li><b>Hex Minesweeper</b> — Minesweeper på sexkantiga rutor.</li>
 <li><b>Star Battle</b> — stjärnor i varje rad, kolumn och region, som aldrig rör varandra.</li>
 <li><b>Animal Doku</b> — ett djur per rad, kolumn och färgad region.</li>
 <li><b>Links</b> — förbind varje par av prickar och fyll rutnätet.</li>

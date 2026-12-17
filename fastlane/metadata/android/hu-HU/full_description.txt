@@ -23,6 +23,7 @@ Haladj végig a fejezeteken, ahol a fejtörők fokozatosan nehezednek, és szere
 <li><b>Takuzu (Binairo)</b> — töltsd ki a rácsot nullákkal és egyesekkel.</li>
 <li><b>Nonogram (japán rejtvény)</b> — fedd fel a rejtett képet a sorok és oszlopok számaiból.</li>
 <li><b>Minesweeper (Aknakereső)</b> — a klasszikus táblákon soha nem kell találgatni. Endless móddal.</li>
+<li><b>Hex Minesweeper</b> — Minesweeper hatszögletű mezőkön.</li>
 <li><b>Star Battle</b> — csillagok minden sorban, oszlopban és területen, amelyek sosem érintkeznek.</li>
 <li><b>Animal Doku</b> — egy állat minden sorban, oszlopban és színes területen.</li>
 <li><b>Links</b> — kösd össze az összes pontpárt, és töltsd ki a rácsot.</li>

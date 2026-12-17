@@ -21,8 +21,9 @@ Przemierzaj rozdziały coraz trudniejszych łamigłówek i zdobywaj do trzech gw
 <li><b>Killer Sudoku</b> — Bez cyfr startowych: sumy w przerywanych klatkach podpowiadają, co gdzie wpisać.</li>
 <li><b>Mini Sudoku</b> — Szybkie sudoku 4×4 i 6×6 na krótką przerwę.</li>
 <li><b>Takuzu (Binairo)</b> — Wypełnij siatkę zerami i jedynkami, bez trzech z rzędu i identycznych wierszy.</li>
-<li><b>Nonogram (Hanjie)</b> — Odkryj ukryty obrazek dzięki wskazówkom liczbowym przy każdym wierszu i kolumnie.</li>
+<li><b>Nonogram (Hanjie)</b> — Odkryj ukryty obrazek dzięki wskazówkom liczbowym.</li>
 <li><b>Saper</b> — Odkryj bezpieczne pola, nie trafiając na minę. Bez zgadywania, z trybem bez końca.</li>
+<li><b>Saper heksagonalny</b> — Saper na sześciokątnych polach.</li>
 <li><b>Bitwa gwiazd</b> — Rozmieść gwiazdy w każdym wierszu, kolumnie i obszarze tak, aby żadne dwie się nie stykały.</li>
 <li><b>Zwierzęce Doku</b> — Jedno zwierzę w każdym wierszu, kolumnie i kolorowym obszarze, bez stykania się, nawet po przekątnej.</li>
 <li><b>Połączenia</b> — Połącz każdą parę kropek i wypełnij siatkę.</li>
@@ -54,4 +55,4 @@ Przemierzaj rozdziały coraz trudniejszych łamigłówek i zdobywaj do trzech gw
 Siedem motywów kolorystycznych, w tym Ołówek w szarościach jak papier, przyjazny dla osób z daltonizmem. Ulubione gry, ustawienia dla każdej gry i widżet na ekranie głównym. Graj w 8 językach, z osobnym językiem gier słownych.</p>
 
 <p><b>SPOKOJNIE, PRYWATNIE I OPEN SOURCE</b><br>
-Stworzone z myślą o spokojnym czasie z łamigłówkami: presja czasu pojawia się tylko, gdy samodzielnie włączysz tryb Pretendent. Bez reklam, bez śledzenia, bez konta i bez uprawnienia do internetu. Jedyne uprawnienie: powiadomienia, do opcjonalnych przypomnień. Open source na licencji GPLv3.</p>
+Stworzone z myślą o spokojnej grze: presja czasu pojawia się tylko, gdy samodzielnie włączysz tryb Pretendent. Bez reklam, bez śledzenia, bez konta i bez uprawnienia do internetu. Jedyne uprawnienie: powiadomienia, do opcjonalnych przypomnień. Open source na licencji GPLv3.</p>

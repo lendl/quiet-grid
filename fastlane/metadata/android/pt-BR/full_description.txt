@@ -8,7 +8,7 @@ Avance por capítulos de quebra-cabeças cada vez mais difíceis e ganhe até tr
 
 <p><b>QUEBRA-CABEÇAS JUSTOS</b></p>
 <ul>
-<li>Quatro níveis, de Fácil a Especialista, classificados pela lógica que cada quebra-cabeça exige, não pela quantidade de casas vazias.</li>
+<li>Quatro níveis, de Fácil a Especialista, classificados pela lógica exigida, não pela quantidade de casas vazias.</li>
 <li>Travou? Uma dica mostra o próximo passo.</li>
 <li>Modo Desafiante: resolva o máximo de quebra-cabeças possível antes que o tempo acabe.</li>
 <li>Monte Combinados com seus jogos e dificuldades favoritos e jogue um atrás do outro.</li>
@@ -21,8 +21,9 @@ Avance por capítulos de quebra-cabeças cada vez mais difíceis e ganhe até tr
 <li><b>Killer Sudoku</b> — Sem dígitos iniciais: as somas das gaiolas mostram o que vai onde.</li>
 <li><b>Mini Sudoku</b> — Sudokus rápidos de 4×4 e 6×6 para uma pausa curta.</li>
 <li><b>Takuzu (Binairo)</b> — Preencha a grade com 0 e 1, sem três seguidos nem linhas idênticas.</li>
-<li><b>Nonograma (Hanjie)</b> — Revele uma imagem escondida usando as pistas numéricas de cada linha e coluna.</li>
+<li><b>Nonograma (Hanjie)</b> — Revele uma imagem escondida usando as pistas numéricas.</li>
 <li><b>Campo Minado</b> — Descubra as casas seguras sem acertar uma mina. Nunca exige palpites, e há um modo infinito.</li>
+<li><b>Campo Minado Hexagonal</b> — Campo Minado em casas de seis lados.</li>
 <li><b>Batalha de Estrelas</b> — Coloque estrelas em cada linha, coluna e região, sem que duas se toquem.</li>
 <li><b>Animal Doku</b> — Um animal por linha, coluna e região colorida, sem nunca se tocarem, nem na diagonal.</li>
 <li><b>Ligações</b> — Ligue cada par de pontos e preencha a grade.</li>
@@ -45,7 +46,7 @@ Avance por capítulos de quebra-cabeças cada vez mais difíceis e ganhe até tr
 <li><b>Memória de Sequências</b> — Veja os quadrados acenderem e repita a sequência crescente.</li>
 <li><b>2048</b> — Deslize e junte peças até chegar a 2048.</li>
 <li><b>Block Fill</b> — Arraste peças para o tabuleiro e limpe linhas e colunas inteiras. Inclui modo infinito.</li>
-<li><b>Escape das Setas</b> — Toque em uma seta para tirá-la do tabuleiro. Ela só sai se nada bloquear o caminho.</li>
+<li><b>Escape das Setas</b> — Toque em uma seta: ela só sai se nada bloquear o caminho.</li>
 <li><b>Escape dos Blocos</b> — Afaste os blocos e liberte o bloco coral.</li>
 <li><b>Encontre os pares</b> — Vire duas cartas por vez e encontre todos os pares.</li>
 </ul>
