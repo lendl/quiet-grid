@@ -29,13 +29,21 @@ fun journeyBands(puzzleCount: Int): List<IntRange> {
 fun journeyStopCount(bandSize: Int, keepSiblings: Boolean): Int =
     minOf(JOURNEY_STOPS_PER_CHAPTER, if (keepSiblings) (bandSize + 1) / 2 else bandSize)
 
-private fun spreadStops(puzzles: List<RatedPuzzle>, keepSiblings: Boolean): List<RatedPuzzle> {
+private fun spreadEvenly(puzzles: List<RatedPuzzle>, count: Int): List<RatedPuzzle> {
     val sorted = puzzles.sortedWith(byRatingThenId)
-    val count = journeyStopCount(sorted.size, keepSiblings)
     if (count >= sorted.size) return sorted
     if (count == 1) return listOf(sorted[sorted.size / 2])
     val last = count - 1
     return (0..last).map { sorted[(it * (sorted.size - 1) / last.toDouble()).roundToInt()] }
+}
+
+private fun spreadStops(puzzles: List<RatedPuzzle>, keepSiblings: Boolean): List<RatedPuzzle> =
+    spreadEvenly(puzzles, journeyStopCount(puzzles.size, keepSiblings))
+
+fun capStopsByTier(puzzles: List<RatedPuzzle>, caps: Map<String, Int>): List<RatedPuzzle> {
+    if (caps.isEmpty()) return puzzles
+    val keptCapped = caps.flatMapTo(HashSet()) { (tier, cap) -> spreadEvenly(puzzles.filter { it.difficulty == tier }, cap).map { it.id } }
+    return puzzles.filter { it.difficulty !in caps || it.id in keptCapped }
 }
 
 private fun RatedPuzzle.toStop(target: JourneyTargetSeconds, replaces: String? = null): JourneyStop =

@@ -83,6 +83,38 @@ The grader follows this page since the change that added it: tiers come from the
 
 The grader follows this page (`animalDokuStepTier`). Board sizes per tier (`ANIMALDOKU_SIZES_BY_DIFFICULTY`) only steer the generator; the tier itself never depends on size. With one queen per unit there is no room check beyond the cover check, so Medium starts at pairing.
 
+### Cryptarithm (letter equations)
+
+Each letter keeps a list of candidate digits. Bookkeeping is not a step: given digits, a fixed digit leaving the other letters, and no leading 0. Within a tier, tricks are tried before the generic checks, so a case check never hides a trick. A trick (marked below) counts only when its derived equation removes a candidate right away.
+
+| Technique | What the solver sees | First tier | In grader |
+|---|---|---|---|
+| Only digit left | A letter has one candidate left. | Easy | `ONLY_DIGIT_LEFT` |
+| Only letter left | In a 10-letter puzzle, a digit fits only one letter. | Easy | `ONLY_LETTER_LEFT` |
+| Work it out | An equation with one open letter, or all open letters inside one number: compute it. | Easy | `WORK_IT_OUT` |
+| Column work-out | A column of a stacked sum with a known carry in and one open letter. | Easy | `COLUMN_WORK_OUT` |
+| Leading one | A sum of two numbers whose result is one digit longer: its first letter is 1. | Easy | `LEADING_ONE` |
+| Reversal (trick) | AB + BA = 11 × (A + B), AB − BA = 9 × (A − B), ABC − CBA = 99 × (A − C). | Medium | `REVERSAL` |
+| Zero and one (trick) | A + B = A gives B = 0, A × B = A gives B = 1. | Medium | `ZERO_AND_ONE` |
+| Squares (trick) | A × A, or the number under a root, is a square. | Medium | `SQUARES` |
+| Units digit (trick) | The last digit of a product depends only on the last digits. | Medium | `UNITS_DIGIT` |
+| Odd and even (trick) | A + A is even, odd × odd is odd. | Medium | `ODD_AND_EVEN` |
+| Letter pair | Two letters share the same two candidates: the other letters lose both. | Medium | `LETTER_PAIR` |
+| Carry cases | A column with an unknown carry in: its open letter is one of two digits. | Medium | `CARRY_CASES` |
+| Size check | A number is too big or too small for the other side. | Medium | `SIZE_CHECK` |
+| Small case check | An equation with 2 open letters (or 1) where at most 6 cases fit: drop digits in no case. | Medium | `CASE_CHECK` |
+| Same-digit numbers (trick) | CC = 11 × C, DDD = 111 × D. | Hard | `SAME_DIGIT_NUMBERS` |
+| Divisibility (trick) | The rules for 2, 3, 5, 9 and 11. | Hard | `DIVISIBILITY` |
+| Casting out nines (trick) | Digit sums agree modulo 9 on both sides of a sum. | Hard | `CASTING_OUT_NINES` |
+| What-if, depth 0 to 3 | | Hard | `WHAT_IF` (`whatIfDepth`) |
+| Carry chain (trick) | Carries reasoned across several columns from the left. | Expert | `CARRY_CHAIN` |
+| Power digits (trick) | Last digits of powers repeat. | Expert | `POWER_DIGITS` |
+| What-if, depth 4 to 5 | | Expert | `WHAT_IF` |
+
+The grader follows this page (`cryptarithmStepTier`, `classifyCryptarithmGrade`). It always solves the canonical form (the dedup key's line order and letter names), so renaming, reordering or transposing never changes a grade. Deviation from rule 4, on purpose: a test that breaks with no forced move on an equation with more than 6 fitting cases is a Hard what-if of depth 0, not a case check. The case-check cap is what keeps Medium free of trial and error. Easy and Medium puzzles may have several answers: when the solver stalls, every open digit must still lead to a full answer, and it then makes a free choice (at most 2 per puzzle, not counted as steps). Hard and Expert have exactly one answer.
+
+Values confirmed at the trace review (2026-12-16, 20 puzzles per tier): case-check cap 6 cases, power cap exponent 3 and result 999, minimum real steps 3/5/7/9, at most 2 free choices. Easy puzzles use 5 or 6 letters: with 2 givens, fewer letters can never reach 3 steps. Adjust these with play data.
+
 ### Other games
 
 Not audited yet. Each game gets its own table and gap list here before its grader changes.

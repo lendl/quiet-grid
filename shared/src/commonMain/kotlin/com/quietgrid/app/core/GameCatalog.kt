@@ -14,6 +14,8 @@ import com.quietgrid.shared.resources.chimp_tagline
 import com.quietgrid.shared.resources.chimp_title
 import com.quietgrid.shared.resources.circuit_tagline
 import com.quietgrid.shared.resources.circuit_title
+import com.quietgrid.shared.resources.cryptarithm_tagline
+import com.quietgrid.shared.resources.cryptarithm_title
 import com.quietgrid.shared.resources.game2048_tagline
 import com.quietgrid.shared.resources.game2048_title
 import com.quietgrid.shared.resources.game_nonogram_name
@@ -90,6 +92,7 @@ enum class GameId(val key: String) {
     CIRCUIT("circuit"),
     MATCHINGPAIRS("matchingpairs"),
     HEXMINESWEEPER("hexminesweeper"),
+    CRYPTARITHM("cryptarithm"),
 }
 
 enum class GameCategory(val labelRes: StringResource) {
@@ -136,6 +139,7 @@ object GameCatalog {
         GameMeta(GameId.KILLERSUDOKU, Res.string.killersudoku_title, Res.string.killersudoku_tagline, setOf(GameCategory.LOGIC)),
         GameMeta(GameId.MATCHINGPAIRS, Res.string.matchingpairs_title, Res.string.matchingpairs_tagline, setOf(GameCategory.MEMORY), isNew = true),
         GameMeta(GameId.HEXMINESWEEPER, Res.string.hexminesweeper_title, Res.string.hexminesweeper_tagline, setOf(GameCategory.LOGIC), beta = true),
+        GameMeta(GameId.CRYPTARITHM, Res.string.cryptarithm_title, Res.string.cryptarithm_tagline, setOf(GameCategory.LOGIC), beta = true),
     )
 
     fun get(id: GameId): GameMeta = games.first { it.id == id }

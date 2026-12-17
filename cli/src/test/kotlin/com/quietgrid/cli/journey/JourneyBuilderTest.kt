@@ -222,4 +222,18 @@ class JourneyBuilderTest {
         assertEquals(emptyList<Int>(), stop.replayTransforms)
         assertTrue("replayTransforms" !in Json.encodeToString(JourneyStop.serializer(), stop))
     }
+
+    @Test
+    fun `a tier cap keeps an even spread`() {
+        val easy = (0 until 100).map { RatedPuzzle("e%03d".format(it), "easy", 100 + it) }
+        val medium = (0 until 10).map { RatedPuzzle("m%02d".format(it), "medium", 300 + it) }
+
+        val capped = capStopsByTier(easy + medium, mapOf("easy" to 20))
+
+        val keptEasy = capped.filter { it.difficulty == "easy" }
+        assertEquals(20, keptEasy.size)
+        assertEquals(100, keptEasy.minOf { it.rating })
+        assertEquals(199, keptEasy.maxOf { it.rating })
+        assertEquals(medium, capped.filter { it.difficulty == "medium" })
+    }
 }

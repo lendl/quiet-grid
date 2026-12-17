@@ -37,6 +37,7 @@ class JourneyAssetsTest {
         "links" -> rows(journeyBank(game) as JourneyBank<com.quietgrid.engine.links.LinksPuzzleEntry>) { it.difficulty }
         "matchingpairs" -> rows(journeyBank(game) as JourneyBank<com.quietgrid.engine.matchingpairs.MatchingPairsPuzzleEntry>) { it.difficulty }
         "hashi" -> rows(journeyBank(game) as JourneyBank<com.quietgrid.engine.hashi.HashiPuzzleEntry>) { it.difficulty }
+        "cryptarithm" -> rows(journeyBank(game) as JourneyBank<com.quietgrid.engine.cryptarithm.CryptarithmPuzzleEntry>) { it.difficulty }
         else -> if (game.startsWith("wordswap")) {
             rows(journeyBank(game) as JourneyBank<com.quietgrid.engine.wordswap.WordSwapPuzzleEntry>) { it.difficulty }
         } else {

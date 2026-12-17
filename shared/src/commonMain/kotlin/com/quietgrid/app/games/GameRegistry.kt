@@ -8,6 +8,7 @@ import com.quietgrid.app.games.blockescape.BlockEscapeDefinition
 import com.quietgrid.app.games.blockfill.BlockFillDefinition
 import com.quietgrid.app.games.chimptest.ChimpTestDefinition
 import com.quietgrid.app.games.circuit.CircuitDefinition
+import com.quietgrid.app.games.cryptarithm.CryptarithmDefinition
 import com.quietgrid.app.games.game2048.Game2048Definition
 import com.quietgrid.app.games.guessbynumbers.GuessByNumbersDefinition
 import com.quietgrid.app.games.hashi.HashiDefinition
@@ -58,6 +59,7 @@ object GameRegistry {
         CircuitDefinition,
         MatchingPairsDefinition,
         HexMinesweeperDefinition,
+        CryptarithmDefinition,
     )
 
     private val byId: Map<GameId, GameDefinition> = all.associateBy { it.id }

@@ -20,6 +20,11 @@ import com.quietgrid.engine.circuit.circuitShapes
 import com.quietgrid.engine.circuit.solveCircuit
 import com.quietgrid.engine.circuit.toBoard
 import com.quietgrid.engine.core.Difficulty
+import com.quietgrid.engine.cryptarithm.CryptarithmPuzzleEntry
+import com.quietgrid.engine.cryptarithm.cryptarithmRawScore
+import com.quietgrid.engine.cryptarithm.cryptarithmReplayCandidates
+import com.quietgrid.engine.cryptarithm.gradeCryptarithm
+import com.quietgrid.engine.cryptarithm.transformed
 import com.quietgrid.engine.hashi.HashiPuzzleEntry
 import com.quietgrid.engine.hashi.hashiRawScore
 import com.quietgrid.engine.hashi.solveHashi
@@ -69,7 +74,7 @@ import kotlinx.serialization.KSerializer
 
 val JOURNEY_GAMES = listOf(
     "animaldoku", "arrowescape", "starbattle", "sudoku", "minisudoku", "killersudoku", "takuzu", "nonogram",
-    "blockescape", "circuit", "links", "wordswap", "matchingpairs", "hashi",
+    "blockescape", "circuit", "links", "wordswap", "matchingpairs", "hashi", "cryptarithm",
 )
 
 val JOURNEY_TRACKS: List<String> = JOURNEY_GAMES + WORDSWAP_LOCALES.filter { it != "en" }.map { "wordswap_$it" }
@@ -88,6 +93,7 @@ class JourneyBank<T>(
     val solves: (T) -> Boolean,
     val keepSiblings: Boolean,
     val scale: String = game,
+    val stopCapByTier: Map<String, Int> = emptyMap(),
 )
 
 fun <T> JourneyBank<T>.replayRating(entry: T, transform: GridTransform, scale: JourneyRatingScale): Int? {
@@ -285,6 +291,21 @@ private fun journeyGameBank(game: String): JourneyBank<*> = when (game) {
         transformed = { entry, _ -> entry },
         solves = { solveHashi(it.toBoard()).solved },
         keepSiblings = false,
+    )
+    "cryptarithm" -> JourneyBank(
+        game = game,
+        files = listOf("cryptarithm_puzzles.json"),
+        serializer = CryptarithmPuzzleEntry.serializer(),
+        id = { it.id },
+        difficulty = { it.difficulty },
+        rating = { it.rating },
+        withRating = { entry, rating -> entry.copy(rating = rating) },
+        rawScore = ::cryptarithmRawScore,
+        replayCandidates = ::cryptarithmReplayCandidates,
+        transformed = { entry, t -> entry.transformed(t) },
+        solves = { gradeCryptarithm(it).grade == it.difficulty },
+        keepSiblings = false,
+        stopCapByTier = mapOf("easy" to 20),
     )
     else -> error("No journey for game '$game'. Expected one of: ${JOURNEY_GAMES.joinToString()}")
 }

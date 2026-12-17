@@ -67,7 +67,7 @@ private fun <T> runJourneyFor(bank: JourneyBank<T>, outDir: String, scalesPath: 
     }
     rated.forEach { (file, list) -> if (list != files[file]) writePuzzleEntries("$outDir/$file", list, bank.serializer) }
 
-    val puzzles = rated.values.flatten().map { RatedPuzzle(bank.id(it), bank.difficulty(it), bank.rating(it)!!) }
+    val puzzles = capStopsByTier(rated.values.flatten().map { RatedPuzzle(bank.id(it), bank.difficulty(it), bank.rating(it)!!) }, bank.stopCapByTier)
     val journeyFile = File("$outDir/journey_${bank.game}.json")
     val previous = keepPlacesFrom?.let { journeyJson.decodeFromString(JourneyFile.serializer(), File(it).readText()) }
     check(previous == null || previous.game == bank.game) { "$keepPlacesFrom is the ${previous?.game} journey, not ${bank.game}" }

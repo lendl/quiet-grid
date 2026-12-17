@@ -62,6 +62,7 @@ import com.quietgrid.app.data.SESSION_MODE_ENDLESS
 import com.quietgrid.app.games.GameRegistry
 import com.quietgrid.app.games.animaldoku.animalDokuDifficultyDescriptionRes
 import com.quietgrid.app.games.circuit.circuitDifficultyDescriptionRes
+import com.quietgrid.app.games.cryptarithm.cryptarithmDifficultyDescriptionRes
 import com.quietgrid.app.games.gameDifficultyLabelRes
 import com.quietgrid.app.games.hashi.hashiDifficultyDescriptionRes
 import com.quietgrid.app.games.hexminesweeper.hexMinesweeperDifficultyDescriptionRes
@@ -296,6 +297,7 @@ private fun difficultyDescriptionRes(gameId: GameId, difficulty: Difficulty): St
     GameId.MINISUDOKU -> miniSudokuDifficultyDescriptionRes(difficulty)
     GameId.MATCHINGPAIRS -> matchingPairsDifficultyDescriptionRes(difficulty)
     GameId.HEXMINESWEEPER -> hexMinesweeperDifficultyDescriptionRes(difficulty)
+    GameId.CRYPTARITHM -> cryptarithmDifficultyDescriptionRes(difficulty)
 }
 
 @Composable

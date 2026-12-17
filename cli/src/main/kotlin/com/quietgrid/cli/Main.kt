@@ -62,6 +62,7 @@ data class GenerateCommand(
     val size: Int? = null,
     val stars: Int? = null,
     val saveIntervalSeconds: Long = DEFAULT_SAVE_INTERVAL_SECONDS,
+    val layout: String? = null,
 )
 
 private fun <T> GenerateCommand.generationRun(
@@ -97,7 +98,7 @@ private fun optionalFlag(args: Array<String>, flag: String, default: String): St
 
 fun parseArgs(args: Array<String>): GenerateCommand {
     require(args.isNotEmpty() && args[0] == "generate") {
-        "Usage: generate --game <id> --difficulty <d> [--count <n>] [--out <dir>] [--locale <l>] [--fill-to <n>] [--threads <n>] [--theme <id>] [--shape <id|all>] [--season <id>] [--size <n>] [--stars <n>] [--save-interval <seconds>]"
+        "Usage: generate --game <id> --difficulty <d> [--count <n>] [--out <dir>] [--locale <l>] [--fill-to <n>] [--threads <n>] [--theme <id>] [--shape <id|all>] [--season <id>] [--size <n>] [--stars <n>] [--layout <lines|grid>] [--save-interval <seconds>]"
     }
     return GenerateCommand(
         game = requireFlag(args, "--game"),
@@ -113,6 +114,7 @@ fun parseArgs(args: Array<String>): GenerateCommand {
         size = optionalFlag(args, "--size", "").toIntOrNull(),
         stars = optionalFlag(args, "--stars", "").toIntOrNull(),
         saveIntervalSeconds = optionalFlag(args, "--save-interval", "$DEFAULT_SAVE_INTERVAL_SECONDS").toLong(),
+        layout = optionalFlag(args, "--layout", "").ifEmpty { null },
     )
 }
 
@@ -174,7 +176,18 @@ fun main(args: Array<String>) {
             "circuit" -> com.quietgrid.cli.circuit.runCircuitRegrade(path, write = "--write" in args)
             "starbattle" -> com.quietgrid.cli.starbattle.runStarBattleRegrade(path, write = "--write" in args)
             "animaldoku" -> com.quietgrid.cli.animaldoku.runAnimalDokuRegrade(path, write = "--write" in args)
+            "cryptarithm" -> com.quietgrid.cli.cryptarithm.runCryptarithmRegrade(path, write = "--write" in args)
             else -> error("Regrade not implemented for game '$game'")
+        }
+        return
+    }
+
+    if (args.getOrNull(0) == "report") {
+        val game = requireFlag(args, "--game")
+        val path = optionalFlag(args, "--path", "$ASSETS_DIR/${game}_puzzles.json")
+        when (game) {
+            "cryptarithm" -> com.quietgrid.cli.cryptarithm.runCryptarithmReport(path)
+            else -> error("Report not implemented for game '$game'")
         }
         return
     }
@@ -427,6 +440,7 @@ fun main(args: Array<String>) {
                 }
             }
         }
+        "cryptarithm" -> com.quietgrid.cli.cryptarithm.runCryptarithmGeneration(command, difficulty)
         "hashi" -> {
             val state = GenerationState("${command.outDir}/.generation-state/hashi.json")
             command.generationRun(difficulty, "${command.outDir}/hashi_puzzles.json", HashiPuzzleEntry.serializer(), maxAttempts = command.count * 10, state = state) { it.id }.execute {

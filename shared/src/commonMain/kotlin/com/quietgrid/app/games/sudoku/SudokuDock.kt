@@ -1,12 +1,9 @@
 package com.quietgrid.app.games.sudoku
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,8 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Backspace
 import androidx.compose.material.icons.automirrored.outlined.Undo
@@ -24,14 +19,12 @@ import androidx.compose.material.icons.outlined.AutoFixHigh
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -43,6 +36,8 @@ import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
 import com.quietgrid.app.ui.components.GroupedButtonOption
 import com.quietgrid.app.ui.components.GroupedButtons
+import com.quietgrid.app.ui.play.DockTool
+import com.quietgrid.app.ui.play.PadKey
 import com.quietgrid.app.ui.play.PlaySizeClass
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.sudoku_auto_candidates
@@ -53,10 +48,8 @@ import com.quietgrid.shared.resources.sudoku_undo
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
-private val PAD_KEY_SHAPE = RoundedCornerShape(10.dp)
 private val SIDE_ROW_HEIGHT = 40.dp
 private val UPRIGHT_TOP_PADDING = 4.dp
-private val TOOL_MAX_WIDTH = 120.dp
 
 class SudokuEditControls(
     val noteMode: Boolean,
@@ -219,74 +212,42 @@ private fun SudokuToolsRow(model: SudokuDockModel, metrics: SudokuDockMetrics) {
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
     ) {
         if (edit != null) {
-            SudokuTool(Icons.AutoMirrored.Outlined.Undo, Res.string.sudoku_undo, metrics, enabled = edit.canUndo, onClick = edit.onUndo)
+            DockTool(
+                Icons.AutoMirrored.Outlined.Undo,
+                Res.string.sudoku_undo,
+                metrics.toolIconSize,
+                metrics.toolLabelSize,
+                enabled = edit.canUndo,
+                onClick = edit.onUndo,
+            )
         }
-        SudokuTool(Icons.AutoMirrored.Outlined.Backspace, Res.string.sudoku_clear_cell, metrics, enabled = model.clearEnabled, onClick = model.onClear)
+        DockTool(
+            Icons.AutoMirrored.Outlined.Backspace,
+            Res.string.sudoku_clear_cell,
+            metrics.toolIconSize,
+            metrics.toolLabelSize,
+            enabled = model.clearEnabled,
+            onClick = model.onClear,
+        )
         if (edit != null) {
-            SudokuTool(
+            DockTool(
                 Icons.Outlined.Edit,
                 Res.string.sudoku_candidate_mode_label,
-                metrics,
+                metrics.toolIconSize,
+                metrics.toolLabelSize,
                 checked = edit.noteMode,
                 enabled = !edit.autoCandidateMode,
                 onClick = edit.onToggleNoteMode,
             )
-            SudokuTool(
+            DockTool(
                 Icons.Outlined.AutoFixHigh,
                 Res.string.sudoku_auto_candidates,
-                metrics,
+                metrics.toolIconSize,
+                metrics.toolLabelSize,
                 checked = edit.autoCandidateMode,
                 onClick = edit.onToggleAutoCandidateMode,
             )
         }
-    }
-}
-
-@Composable
-private fun RowScope.SudokuTool(
-    icon: ImageVector,
-    labelRes: StringResource,
-    metrics: SudokuDockMetrics,
-    checked: Boolean? = null,
-    enabled: Boolean = true,
-    onClick: () -> Unit,
-) {
-    val active = checked == true
-    val contentColor = when {
-        !enabled -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
-        active -> MaterialTheme.colorScheme.primary
-        else -> MaterialTheme.colorScheme.onSurfaceVariant
-    }
-    val modifier = Modifier.weight(1f, fill = false).widthIn(max = TOOL_MAX_WIDTH).fillMaxWidth().fillMaxHeight()
-    val shape = RoundedCornerShape(14.dp)
-    val color = if (active) MaterialTheme.colorScheme.primaryContainer else Color.Transparent
-    val content: @Composable () -> Unit = {
-        Column(
-            verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Icon(icon, contentDescription = null, modifier = Modifier.size(metrics.toolIconSize))
-            Text(
-                stringResource(labelRes),
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = metrics.toolLabelSize, fontWeight = FontWeight.Medium),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-    }
-    if (checked == null) {
-        Surface(onClick = onClick, enabled = enabled, modifier = modifier, shape = shape, color = color, contentColor = contentColor, content = content)
-    } else {
-        Surface(
-            checked = checked,
-            onCheckedChange = { onClick() },
-            enabled = enabled,
-            modifier = modifier,
-            shape = shape,
-            color = color,
-            contentColor = contentColor,
-            content = content,
-        )
     }
 }
 
@@ -305,7 +266,7 @@ private fun SudokuModeSwitch(edit: SudokuEditControls, modifier: Modifier) {
 
 @Composable
 private fun SudokuSquareKey(icon: ImageVector, descriptionRes: StringResource, enabled: Boolean, onClick: () -> Unit) {
-    SudokuPadButton(active = false, enabled = enabled, onClick = onClick, modifier = Modifier.size(44.dp, SIDE_ROW_HEIGHT)) {
+    PadKey(active = false, enabled = enabled, onClick = onClick, modifier = Modifier.size(44.dp, SIDE_ROW_HEIGHT)) {
         Icon(icon, contentDescription = stringResource(descriptionRes), modifier = Modifier.size(20.dp))
     }
 }
@@ -326,7 +287,7 @@ private fun SudokuDigitGrid(model: SudokuDockModel, columns: Int, keyHeight: Dp,
 
 @Composable
 private fun SudokuDigitKey(digit: Int, model: SudokuDockModel, textSize: TextUnit, modifier: Modifier) {
-    SudokuPadButton(
+    PadKey(
         active = model.isDigitActive(digit),
         enabled = model.digitsEnabled,
         onClick = { model.onDigit(digit) },
@@ -336,33 +297,5 @@ private fun SudokuDigitKey(digit: Int, model: SudokuDockModel, textSize: TextUni
             digit.toString(),
             style = MaterialTheme.typography.titleMedium.copy(fontSize = textSize, lineHeight = textSize, fontWeight = FontWeight.Medium),
         )
-    }
-}
-
-@Composable
-fun SudokuPadButton(
-    active: Boolean,
-    enabled: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    content: @Composable () -> Unit,
-) {
-    val contentColor = when {
-        active -> MaterialTheme.colorScheme.onPrimary
-        enabled -> MaterialTheme.colorScheme.onSurface
-        else -> MaterialTheme.colorScheme.onSurfaceVariant
-    }
-    Surface(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = modifier,
-        shape = PAD_KEY_SHAPE,
-        color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
-        contentColor = contentColor,
-        border = if (active) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-    ) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            content()
-        }
     }
 }

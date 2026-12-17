@@ -9,6 +9,7 @@ import com.quietgrid.app.games.animaldoku.AnimalDokuPuzzleBank
 import com.quietgrid.app.games.arrowescape.ArrowEscapePuzzleBank
 import com.quietgrid.app.games.blockescape.BlockEscapePuzzleBank
 import com.quietgrid.app.games.circuit.CircuitPuzzleBank
+import com.quietgrid.app.games.cryptarithm.CryptarithmPuzzleBank
 import com.quietgrid.app.games.hashi.HashiPuzzleBank
 import com.quietgrid.app.games.killersudoku.KillerSudokuPuzzleBank
 import com.quietgrid.app.games.links.LinksPuzzleBank
@@ -33,6 +34,7 @@ import okio.IOException
 val JOURNEY_GAMES: Set<GameId> = setOf(
     GameId.ANIMALDOKU, GameId.ARROWESCAPE, GameId.STARBATTLE, GameId.SUDOKU, GameId.MINISUDOKU, GameId.KILLERSUDOKU, GameId.TAKUZU, GameId.NONOGRAM,
     GameId.BLOCKESCAPE, GameId.CIRCUIT, GameId.LINKS, GameId.WORDSWAP, GameId.MATCHINGPAIRS, GameId.HASHI,
+    GameId.CRYPTARITHM,
 )
 
 data class JourneyTrack(val gameId: GameId, val locale: String) {
@@ -81,6 +83,7 @@ suspend fun journeyRatedPool(files: BundledFiles, track: JourneyTrack, difficult
     GameId.WORDSWAP -> WordSwapPuzzleBank.ratedPool(files, track.locale, difficulty)
     GameId.MATCHINGPAIRS -> MatchingPairsPuzzleBank.ratedPool(files, difficulty)
     GameId.HASHI -> HashiPuzzleBank.ratedPool(files, difficulty)
+    GameId.CRYPTARITHM -> CryptarithmPuzzleBank.ratedPool(files, difficulty)
     else -> emptyList()
 }
 
