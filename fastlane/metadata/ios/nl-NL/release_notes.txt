@@ -1,10 +1,9 @@
-Versie 1.17.0
+Versie 1.18.0
 
-- Nieuwe spellen: Hashi en Paren zoeken, allebei met een Reis.
-- Nonogram: nieuw speelscherm met hintvoortgang, slepen over lijnen, ongedaan maken en zoom, plus nieuwe puzzels.
-- Stroomkring: grotere rasters.
-- Mijnenveger Eindeloos wordt sneller moeilijk.
-- Schonere antwoorden bij Woord Raden in alle talen.
-- Nieuwe spelicoontjes.
-- Kies de taal van de app direct in de Instellingen van de app.
+- Nieuw spel: Hex-Mijnenveger, met zeshoekige vakken.
+- Star Battle: twee of drie sterren per lijn, hints stap voor stap en de oplossing uitgelegd.
+- Star Battle en Animal Doku: de moeilijkheid volgt nu de lastigste stap. Je plek in de Reis blijft bewaard.
+- 2048: nieuwe modus Eindeloos.
+- Mijnenveger: start nieuwe puzzels in Onthullen of Vlag.
+- Stappen met plaatjes leggen elk spel uit als je het voor het eerst opent.
 - Bugfixes en stabiliteitsverbeteringen

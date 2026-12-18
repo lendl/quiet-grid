@@ -1,0 +1,9 @@
+Version 1.18.0
+
+- Nyt spil: Hex Minesweeper, Minesweeper med sekskantede felter.
+- Star Battle: to eller tre stjerner pr. linje, tips trin for trin og en gennemgang af løsningen.
+- Star Battle og Animal Doku: sværhedsgraden følger nu det sværeste trin, opgaven kræver. Din plads i Journey bevares.
+- 2048: ny Endless-tilstand.
+- Minesweeper: start nye opgaver i Reveal eller Flag.
+- Billedtrin forklarer hvert spil, første gang du åbner det.
+- Fejlrettelser og stabilitetsforbedringer

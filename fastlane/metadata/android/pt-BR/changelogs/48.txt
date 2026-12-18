@@ -1,0 +1,9 @@
+Versão 1.18.0
+
+- Novo jogo: Campo Minado Hexagonal, com células de seis lados.
+- Batalha de Estrelas: duas ou três estrelas por linha, dicas passo a passo e a solução explicada.
+- Batalha de Estrelas e Animal Doku: a dificuldade segue o passo mais difícil. Seu lugar na Jornada é mantido.
+- 2048: novo modo Infinito.
+- Campo Minado: comece novos quebra-cabeças em Revelar ou Bandeira.
+- Passos ilustrados explicam cada jogo ao abri-lo.
+- Correções de bugs e melhorias de estabilidade

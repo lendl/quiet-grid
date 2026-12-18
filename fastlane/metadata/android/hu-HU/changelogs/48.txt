@@ -1,0 +1,9 @@
+Verzió 1.18.0
+
+- Új játék: Hex Minesweeper hatszögletű mezőkkel.
+- Star Battle: soronként két vagy három csillag, lépésről lépésre haladó tippek és a megoldás bemutatása.
+- Star Battle és Animal Doku: a nehézség a legnehezebb szükséges lépéshez igazodik. A helyed a Journey-ben megmarad.
+- 2048: új Endless mód.
+- Minesweeper: az új fejtörőket Reveal vagy Flag módban kezdheted.
+- Képes lépések mutatják be minden játékot az első megnyitáskor.
+- Hibajavítások és stabilitási fejlesztések

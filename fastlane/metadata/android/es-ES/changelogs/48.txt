@@ -1,0 +1,9 @@
+Versión 1.18.0
+
+- Juego nuevo: Buscaminas Hexagonal, con casillas de seis lados.
+- Batalla de Estrellas: dos o tres estrellas por línea, pistas paso a paso y la solución explicada.
+- Batalla de Estrellas y Animal Doku: la dificultad sigue al paso más difícil. Conservas tu lugar en el Viaje.
+- 2048: nuevo modo Sin fin.
+- Buscaminas: empieza los puzzles nuevos en Revelar o Bandera.
+- Pasos con imágenes explican cada juego al abrirlo.
+- Corrección de errores y mejoras de estabilidad

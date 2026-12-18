@@ -1,10 +1,9 @@
-Versione 1.17.0
+Versione 1.18.0
 
-- Nuovi giochi: Hashi e Trova le coppie, ciascuno con il suo Viaggio.
-- Nonogram: nuova schermata di gioco con avanzamento degli indizi, trascinamento sulle righe, annulla e zoom, e nuovi puzzle.
-- Circuito: griglie più grandi.
-- Campo minato Infinito diventa difficile più in fretta.
-- Risposte più pulite in Indovina la parola, in tutte le lingue.
-- Nuove icone dei giochi.
-- Scegli la lingua dell'app direttamente nelle sue Impostazioni.
+- Nuovo gioco: Campo minato esagonale, con caselle a sei lati.
+- Battaglia di stelle: due o tre stelle per linea, suggerimenti passo passo e soluzione spiegata.
+- Battaglia di stelle e Animal Doku: la difficoltà segue il passo più difficile. Il tuo posto nel Viaggio resta.
+- 2048: nuova modalità Infinito.
+- Campo minato: inizia i nuovi puzzle in Scopri o Bandierina.
+- Passi illustrati spiegano ogni gioco alla prima apertura.
 - Correzioni e miglioramenti di stabilità

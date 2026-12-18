@@ -1,10 +1,9 @@
-Version 1.17.0
+Version 1.18.0
 
-- New games: Hashi and Matching Pairs, each with a Journey.
-- Nonogram: new play screen with clue progress, line drag, undo and zoom, and new puzzles.
-- Circuit: bigger grids.
-- Minesweeper Endless gets harder faster.
-- Cleaner Word Guess answers in every language.
-- New game icons.
-- Pick the app language right in the app's Settings.
+- New game: Hex Minesweeper, Minesweeper on six-sided cells.
+- Star Battle: two or three stars per line, step-by-step hints and a solve walkthrough.
+- Star Battle and Animal Doku: difficulty now follows the hardest step a puzzle needs. Your Journey place is kept.
+- 2048: new Endless mode.
+- Minesweeper: start new puzzles in Reveal or Flag.
+- Picture steps explain each game the first time you open it.
 - Bug fixes and stability improvements

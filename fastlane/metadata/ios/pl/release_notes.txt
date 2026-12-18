@@ -1,10 +1,9 @@
-Wersja 1.17.0
+Wersja 1.18.0
 
-- Nowe gry: Hashi i Znajdź pary, każda z własną Podróżą.
-- Nonogram: nowy ekran gry z postępem wskazówek, przeciąganiem po liniach, cofaniem i powiększeniem oraz nowe łamigłówki.
-- Obwód: większe siatki.
-- Saper Bez końca szybciej robi się trudny.
-- Czystsze odpowiedzi w Zgadnij słowo we wszystkich językach.
-- Nowe ikony gier.
-- Wybierz język aplikacji bezpośrednio w jej Ustawieniach.
+- Nowa gra: Saper heksagonalny na sześciokątnych polach.
+- Bitwa gwiazd: dwie lub trzy gwiazdy w linii, podpowiedzi krok po kroku i omówienie rozwiązania.
+- Bitwa gwiazd i Zwierzęce Doku: trudność zależy od najtrudniejszego potrzebnego kroku. Twoje miejsce w Podróży zostaje.
+- 2048: nowy tryb Bez końca.
+- Saper: nowe łamigłówki zaczynaj w trybie Odkryj lub Flaga.
+- Ilustrowane kroki objaśniają każdą grę przy pierwszym otwarciu.
 - Poprawki błędów i większa stabilność

@@ -1,10 +1,9 @@
-Versão 1.17.0
+Versão 1.18.0
 
-- Novos jogos: Hashi e Encontre os pares, cada um com sua Jornada.
-- Nonograma: nova tela de jogo com progresso das pistas, arrastar pelas linhas, desfazer e zoom, e novos quebra-cabeças.
-- Circuito: grades maiores.
-- Campo Minado Infinito fica difícil mais rápido.
-- Respostas mais limpas em Adivinhe a Palavra, em todos os idiomas.
-- Novos ícones de jogos.
-- Escolha o idioma do app direto nos Ajustes dele.
+- Novo jogo: Campo Minado Hexagonal, com células de seis lados.
+- Batalha de Estrelas: duas ou três estrelas por linha, dicas passo a passo e a solução explicada.
+- Batalha de Estrelas e Animal Doku: a dificuldade segue o passo mais difícil. Seu lugar na Jornada é mantido.
+- 2048: novo modo Infinito.
+- Campo Minado: comece novos quebra-cabeças em Revelar ou Bandeira.
+- Passos ilustrados explicam cada jogo ao abri-lo.
 - Correções de bugs e melhorias de estabilidade

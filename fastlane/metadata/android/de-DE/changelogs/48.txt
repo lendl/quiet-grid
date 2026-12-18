@@ -1,0 +1,9 @@
+Version 1.18.0
+
+- Neues Spiel: Hex-Minesweeper mit sechseckigen Feldern.
+- Star Battle: zwei oder drei Sterne pro Linie, Hinweise Schritt für Schritt und erklärter Lösungsweg.
+- Star Battle und Animal Doku: Die Schwierigkeit folgt dem schwersten nötigen Schritt. Dein Platz in der Reise bleibt.
+- 2048: neuer Modus Endlos.
+- Minesweeper: neue Rätsel in Aufdecken oder Flagge starten.
+- Bildschritte erklären jedes Spiel beim ersten Öffnen.
+- Fehlerbehebungen und Stabilitätsverbesserungen

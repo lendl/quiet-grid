@@ -1,0 +1,9 @@
+Versio 1.18.0
+
+- Uusi peli: Hex Minesweeper kuusikulmaisilla ruuduilla.
+- Star Battle: kaksi tai kolme tähteä riviä kohden, vaiheittaiset vihjeet ja ratkaisun läpikäynti.
+- Star Battle ja Animal Doku: vaikeustaso perustuu vaikeimpaan tarvittavaan vaiheeseen. Paikkasi Journeyssa säilyy.
+- 2048: uusi Endless-tila.
+- Minesweeper: aloita uudet pulmat Reveal- tai Flag-tilassa.
+- Kuvalliset vaiheet esittelevät jokaisen pelin ensimmäisellä avauksella.
+- Virheenkorjauksia ja vakauden parannuksia

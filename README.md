@@ -98,6 +98,16 @@ In beta on Android only, enable in Settings: N-Back, Who Did It?.
 | GitHub Releases (Android APK) | <https://github.com/lendl/quiet-grid/releases/latest> |
 | APKPure (Android APK) | <https://apkpure.com/p/com.quietgrid.app> |
 
+### Signing certificate
+
+The APK on GitHub Releases is signed with this certificate. Apps like Obtainium can check it (SHA-256):
+
+```text
+FC:1C:D9:2A:FA:47:C3:C1:9D:E3:CA:86:55:E9:31:D7:98:EC:C0:DB:20:32:8D:08:24:B6:72:27:0D:02:01:EF
+```
+
+F-Droid builds the app itself and signs it with its own key, and Google Play uses Google's app signing key, so copies from those stores show a different certificate.
+
 ## Development
 
 Built natively with Kotlin and Jetpack Compose. See [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) for build setup and puzzle generation.

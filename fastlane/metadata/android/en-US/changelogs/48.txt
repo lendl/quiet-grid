@@ -1,0 +1,9 @@
+Version 1.18.0
+
+- New game: Hex Minesweeper, Minesweeper on six-sided cells.
+- Star Battle: two or three stars per line, step-by-step hints and a solve walkthrough.
+- Star Battle and Animal Doku: difficulty now follows the hardest step a puzzle needs. Your Journey place is kept.
+- 2048: new Endless mode.
+- Minesweeper: start new puzzles in Reveal or Flag.
+- Picture steps explain each game the first time you open it.
+- Bug fixes and stability improvements

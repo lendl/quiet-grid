@@ -56,6 +56,8 @@ jobs:
             echo "- iPhone and iPad: [App Store](https://apps.apple.com/app/id6838225931)"
             echo
             echo "The APK below is the Android app. The iPhone and iPad app is only on the App Store. The stores can take a few days to show a new version."
+            echo
+            echo "APK signing certificate (SHA-256): \`FC:1C:D9:2A:FA:47:C3:C1:9D:E3:CA:86:55:E9:31:D7:98:EC:C0:DB:20:32:8D:08:24:B6:72:27:0D:02:01:EF\`"
           } > release-notes.md
           cat release-notes.md
 
