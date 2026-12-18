@@ -13,6 +13,14 @@ data class StarBattlePuzzleEntry(
     val rating: Int? = null,
 )
 
+const val STARBATTLE_MAX_REGIONS_IN_ONE_LINE = 2
+
+fun starBattleRegionsInOneLine(regions: List<List<Int>>, solution: List<List<Int>>): Int {
+    val starsByRegion = HashMap<Int, MutableList<Pair<Int, Int>>>()
+    solution.forEachIndexed { row, cols -> cols.forEach { col -> starsByRegion.getOrPut(regions[row][col]) { mutableListOf() }.add(row to col) } }
+    return starsByRegion.values.count { stars -> stars.map { it.first }.toSet().size == 1 || stars.map { it.second }.toSet().size == 1 }
+}
+
 private val ORTHOGONAL_DELTAS = listOf(-1 to 0, 1 to 0, 0 to -1, 0 to 1)
 
 fun isValidStarBattleRegionGrid(size: Int, k: Int, regions: List<List<Int>>): Boolean {

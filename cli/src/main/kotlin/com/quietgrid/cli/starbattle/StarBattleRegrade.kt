@@ -3,7 +3,9 @@ package com.quietgrid.cli.starbattle
 import com.quietgrid.cli.readPuzzleEntries
 import com.quietgrid.cli.writePuzzleEntries
 import com.quietgrid.engine.core.Difficulty
+import com.quietgrid.engine.starbattle.STARBATTLE_MAX_REGIONS_IN_ONE_LINE
 import com.quietgrid.engine.starbattle.STARBATTLE_STAR_COUNTS
+import com.quietgrid.engine.starbattle.starBattleRegionsInOneLine
 import com.quietgrid.engine.starbattle.StarBattlePuzzleEntry
 import com.quietgrid.engine.starbattle.classifyStarBattlePuzzle
 import com.quietgrid.engine.starbattle.solveStarBattle
@@ -17,7 +19,7 @@ fun regradeStarBattleBank(bank: List<StarBattlePuzzleEntry>): StarBattleRegradeR
     val moved = mutableListOf<StarBattleTierMove>()
     val untiered = mutableListOf<String>()
     bank.forEach { puzzle ->
-        if (puzzle.k !in STARBATTLE_STAR_COUNTS) {
+        if (puzzle.k !in STARBATTLE_STAR_COUNTS || starBattleRegionsInOneLine(puzzle.regions, puzzle.solution) > STARBATTLE_MAX_REGIONS_IN_ONE_LINE) {
             untiered += puzzle.id
             return@forEach
         }

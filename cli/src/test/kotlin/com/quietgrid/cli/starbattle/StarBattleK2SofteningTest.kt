@@ -37,12 +37,12 @@ private fun soften(targetGrade: String): StarBattleRepairedPuzzle {
 
 class StarBattleK2SofteningTest {
     @Test
-    fun `the seeded repaired k=2 puzzle at size 9 starts out hard`() {
-        assertEquals("hard", classifyStarBattleGrade(repairedK2Puzzle(9, SOFTENING_SEED).repaired.solveResult))
+    fun `the seeded repaired k=2 puzzle at size 9 starts out expert`() {
+        assertEquals("expert", classifyStarBattleGrade(repairedK2Puzzle(9, SOFTENING_SEED).repaired.solveResult))
     }
 
     @Test
-    fun `softening can redirect a hard puzzle to medium`() {
+    fun `softening can redirect an expert puzzle to medium`() {
         val softened = soften("medium")
         assertTrue(softened.solveResult.solved)
         assertEquals("medium", classifyStarBattlePuzzle(9, 2, softened.regions, softened.solveResult))

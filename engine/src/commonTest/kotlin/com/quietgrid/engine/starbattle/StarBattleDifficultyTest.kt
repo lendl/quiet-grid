@@ -123,6 +123,18 @@ class StarBattleDifficultyTest {
     fun `three-star regions need six cells for hard and expert`() {
         assertNull(classifyStarBattlePuzzle(13, 3, tinyRegionStripes(size = 13, regionCells = 5), solved(whatIf(5))))
     }
+
+    @Test
+    fun `starBattleRegionsInOneLine counts regions whose stars share a row or a column`() {
+        val regions = listOf(
+            listOf(0, 0, 1, 1),
+            listOf(0, 0, 1, 1),
+            listOf(2, 2, 3, 3),
+            listOf(2, 2, 3, 3),
+        )
+        val solution = listOf(listOf(0, 2), listOf(1, 3), listOf(0, 1), listOf(2, 3))
+        assertEquals(2, starBattleRegionsInOneLine(regions, solution))
+    }
 }
 
 private fun tinyRegionStripes(size: Int, regionCells: Int): List<List<Int>> =

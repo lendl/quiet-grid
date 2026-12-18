@@ -65,7 +65,8 @@ Each game lists its techniques from easiest to hardest and the first tier that m
 
 The grader follows this page since the change that added it: tiers come from the hardest step (`starBattleStepTier`), what-ifs stop at depth 5 and always take the shallowest one available, and every tier may use any board size the game allows (9 to 10 for two stars, 13 for three stars). Known gaps:
 
-- No three-star board solves without room checks, so three-star Easy is empty. Three-star Hard and Expert boards are slow to generate.
+- Three-star Easy boards are slow to make (6 in the bank on 2026-12-18): most three-star boards need a room check.
+- A region's stars must not all sit in one row or column on more than `STARBATTLE_MAX_REGIONS_IN_ONE_LINE` (2) regions per board. Otherwise players learn to read the stars off the region shapes, which makes any tier trivial.
 
 ### Animal Doku (one queen per row, column and region, no touching)
 

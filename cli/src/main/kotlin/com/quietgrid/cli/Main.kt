@@ -37,6 +37,8 @@ import com.quietgrid.engine.starbattle.STARBATTLE_STARS
 import com.quietgrid.engine.starbattle.classifyStarBattleGrade
 import com.quietgrid.engine.starbattle.classifyStarBattlePuzzle
 import com.quietgrid.engine.starbattle.solveStarBattle
+import com.quietgrid.engine.starbattle.starBattleRegionsInOneLine
+import com.quietgrid.engine.starbattle.STARBATTLE_MAX_REGIONS_IN_ONE_LINE
 import com.quietgrid.engine.starbattle.starBattleGradeRank
 import com.quietgrid.cli.starbattle.hardenStarBattleTowardGrade
 import com.quietgrid.engine.sudoku.SudokuPuzzleEntry
@@ -428,6 +430,10 @@ fun main(args: Array<String>) {
                     val grade = classifyStarBattlePuzzle(size, stars, puzzle.regions, puzzle.solveResult)
                     if (grade != difficulty.key) {
                         reject("ended up ${grade ?: "ungraded"}")
+                        continue
+                    }
+                    if (starBattleRegionsInOneLine(puzzle.regions, solution) > STARBATTLE_MAX_REGIONS_IN_ONE_LINE) {
+                        reject("too many regions keep their stars in one line")
                         continue
                     }
                     val finalRegions = puzzle.regions

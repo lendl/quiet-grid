@@ -4,7 +4,9 @@ import com.quietgrid.cli.ASSETS_DIR
 import com.quietgrid.engine.core.Difficulty
 import com.quietgrid.engine.journey.gridTransformsFor
 import com.quietgrid.engine.journey.mapCell
+import com.quietgrid.engine.starbattle.STARBATTLE_MAX_REGIONS_IN_ONE_LINE
 import com.quietgrid.engine.starbattle.STARBATTLE_THREE_STAR_SIZE
+import com.quietgrid.engine.starbattle.starBattleRegionsInOneLine
 import com.quietgrid.engine.starbattle.STARBATTLE_STAR_COUNTS
 import com.quietgrid.engine.starbattle.StarBattlePuzzleEntry
 import com.quietgrid.engine.starbattle.classifyStarBattlePuzzle
@@ -59,6 +61,12 @@ class StarBattleBankVerificationTest {
     @Test
     fun `every puzzle uses two or three stars per line`() {
         assertEquals("puzzles with another star count", emptyList<String>(), bank.filter { it.k !in STARBATTLE_STAR_COUNTS }.map { it.id })
+    }
+
+    @Test
+    fun `no puzzle keeps more than two regions' stars in one row or column`() {
+        val lined = bank.filter { starBattleRegionsInOneLine(it.regions, it.solution) > STARBATTLE_MAX_REGIONS_IN_ONE_LINE }
+        assertEquals("puzzles with too many regions in one line", emptyList<String>(), lined.map { it.id })
     }
 
     @Test

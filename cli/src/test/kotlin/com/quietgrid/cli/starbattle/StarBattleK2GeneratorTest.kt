@@ -2,6 +2,8 @@ package com.quietgrid.cli.starbattle
 
 import com.quietgrid.engine.starbattle.countStarBattleSolutions
 import com.quietgrid.engine.starbattle.isValidStarBattleRegionGrid
+import com.quietgrid.engine.starbattle.STARBATTLE_MAX_REGIONS_IN_ONE_LINE
+import com.quietgrid.engine.starbattle.starBattleRegionsInOneLine
 import kotlin.random.Random
 import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
@@ -26,5 +28,13 @@ class StarBattleK2GeneratorTest {
         }
         assertTrue(repaired.solveResult.solved, "technique solver cannot finish the repaired layout")
         assertEquals(1, countStarBattleSolutions(8, 2, repaired.regions))
+    }
+
+    @Test
+    fun `seeded regions do not keep each region's stars in one row`() {
+        val random = Random(1)
+        val solution = requireNotNull(generateStarBattleSolution(9, 2, random = random))
+        val regions = requireNotNull(growStarBattleRegions(9, solution, random))
+        assertTrue(starBattleRegionsInOneLine(regions, solution) <= STARBATTLE_MAX_REGIONS_IN_ONE_LINE)
     }
 }
