@@ -30,6 +30,13 @@ class CryptarithmPuzzle(val equations: List<CryptarithmEquation>, val givens: Ma
 
 val CryptarithmPuzzleEntry.isGrid: Boolean get() = layout == CRYPTARITHM_LAYOUT_GRID
 
+val CryptarithmPuzzle.isWordSum: Boolean
+    get() = equations.singleOrNull()?.let { equation ->
+        stackedOperands(equation)?.let { operands -> operands.size >= 2 && operands.all { it.second } } ?: false
+    } ?: false
+
+val CryptarithmPuzzleEntry.isWordSum: Boolean get() = !isGrid && lines.size == 1 && toPuzzle().isWordSum
+
 fun CryptarithmPuzzleEntry.equations(): List<CryptarithmEquation> =
     if (isGrid) cryptarithmGridEquations(grid) else lines.map(::parseCryptarithmEquation)
 

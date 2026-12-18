@@ -52,22 +52,28 @@ private fun generateCryptarithmPuzzles(command: GenerateCommand, difficulty: Dif
         stallMillis = (command.stallMinutes ?: DEFAULT_STALL_MINUTES).takeIf { it > 0 }?.let { it * 60_000 },
         dedupeKey = ::cryptarithmDedupKey,
     ).execute {
+        val words = if (command.layout == null) CryptarithmWordList.load() else null
         val workers = seeds.map { seed ->
             Thread {
                 val random = Random(seed)
                 while (nextAttempt()) {
                     val snapshot = synchronized(lock) { usage }
                     val layout = chooseLayout(difficulty, command.layout, snapshot)
-                    when (val attempt = attemptCryptarithm(difficulty, layout, snapshot, "pending", random)) {
+                    val made = if (words != null) {
+                        attemptCryptarithmWordSum(difficulty, words, random)
+                    } else {
+                        attemptCryptarithm(difficulty, layout, snapshot, "pending", random)
+                    }
+                    when (val attempt = made) {
                         is CryptarithmAttempt.Rejected -> reject(attempt.reason)
                         is CryptarithmAttempt.Accepted -> synchronized(lock) {
                             val profile = attempt.grading.profile
-                            val quota = cryptarithmQuotaReason(difficulty, usage, profile.trickTypes)
+                            val quota = if (words != null) null else cryptarithmQuotaReason(difficulty, usage, profile.trickTypes)
                             when {
                                 quota != null -> reject(quota)
                                 claim(attempt.key) -> {
                                     val entry = attempt.entry.copy(id = state.nextPuzzleId("cryptarithm-${difficulty.key}"))
-                                    val detail = "${entry.layout} ${entry.solution.size} letters, ${profile.realSteps} steps, " +
+                                    val detail = "${entry.lines.singleOrNull() ?: entry.layout} givens ${entry.givens.keys} ${entry.solution.size} letters, ${profile.realSteps} steps, " +
                                         "tricks ${profile.trickTypes.joinToString("+").ifEmpty { "none" }}, what-if ${profile.maxWhatIfDepth}"
                                     if (accept(entry, detail)) usage = usage.plus(entry, attempt.grading)
                                 }

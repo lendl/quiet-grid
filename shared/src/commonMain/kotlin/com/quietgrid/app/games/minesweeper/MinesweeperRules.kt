@@ -20,8 +20,6 @@ private val SIZE_PROFILES = mapOf(
     Difficulty.EXPERT to MinesweeperSizeProfile("expert-11x18", 18, 11),
 )
 
-private val BETA_EXPERT_PROFILE = MinesweeperSizeProfile("expert-11x18-beta", 18, 11)
-
 private enum class Distribution { CLUSTER_LIMITED, MOSTLY_UNIFORM, RANDOM, CLUSTERED }
 
 private data class Config(
@@ -52,13 +50,8 @@ private val DIFFICULTY_RULES = mapOf(
     Difficulty.EASY to DifficultyRules(0.10, 0.13, 0.12, Distribution.CLUSTER_LIMITED, 0.18, null, 500),
     Difficulty.MEDIUM to DifficultyRules(0.15, 0.18, 0.165, Distribution.MOSTLY_UNIFORM, 0.10, 0.18, 500),
     Difficulty.HARD to DifficultyRules(0.18, 0.22, 0.20, Distribution.RANDOM, 0.04, 0.10, 700),
-    Difficulty.EXPERT to DifficultyRules(0.20, 0.25, 0.21, Distribution.CLUSTERED, 0.03, null, 500),
+    Difficulty.EXPERT to DifficultyRules(0.20, 0.25, 0.22, Distribution.CLUSTERED, 0.03, 0.10, 4000, minPairSteps = 10),
 )
-
-private val BETA_EXPERT_RULES = DifficultyRules(0.20, 0.25, 0.22, Distribution.CLUSTERED, 0.03, 0.10, 4000, minPairSteps = 10)
-
-private fun rulesFor(difficulty: Difficulty, profileId: String): DifficultyRules =
-    if (profileId == BETA_EXPERT_PROFILE.id) BETA_EXPERT_RULES else DIFFICULTY_RULES.getValue(difficulty)
 
 private fun buildConfig(rules: DifficultyRules, rows: Int, cols: Int): Config {
     return Config(
@@ -83,9 +76,9 @@ private fun getMineCount(config: Config): Int {
     return min(maxCount, max(minCount, targetCount))
 }
 
-fun createMinesweeperPuzzle(difficulty: Difficulty, betaGamesEnabled: Boolean = false): MinesweeperPuzzle {
-    val profile = if (difficulty == Difficulty.EXPERT && betaGamesEnabled) BETA_EXPERT_PROFILE else SIZE_PROFILES.getValue(difficulty)
-    val config = buildConfig(rulesFor(difficulty, profile.id), profile.rows, profile.cols)
+fun createMinesweeperPuzzle(difficulty: Difficulty): MinesweeperPuzzle {
+    val profile = SIZE_PROFILES.getValue(difficulty)
+    val config = buildConfig(DIFFICULTY_RULES.getValue(difficulty), profile.rows, profile.cols)
     return MinesweeperPuzzle(
         difficulty = difficulty.key,
         profileId = profile.id,
@@ -284,7 +277,7 @@ private fun finalizeGeneratedBoard(board: WorkingBoard, puzzle: MinesweeperPuzzl
     if (board.generated) return board
 
     val difficulty = Difficulty.fromKey(puzzle.difficulty)
-    val config = buildConfig(rulesFor(difficulty, puzzle.profileId), board.rows, board.cols)
+    val config = buildConfig(DIFFICULTY_RULES.getValue(difficulty), board.rows, board.cols)
     val mineCount = board.mines
     val cellCount = board.rows * board.cols
     val neighbors = Array(cellCount) { minesweeperNeighbors(board.rows, board.cols, it, MinesweeperGridShape.SQUARE) }

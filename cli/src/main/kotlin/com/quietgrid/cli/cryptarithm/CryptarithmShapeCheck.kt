@@ -8,13 +8,32 @@ import com.quietgrid.engine.cryptarithm.CryptarithmExpression
 import com.quietgrid.engine.cryptarithm.CryptarithmPuzzleEntry
 import com.quietgrid.engine.cryptarithm.equations
 import com.quietgrid.engine.cryptarithm.hasRoot
+import com.quietgrid.engine.cryptarithm.isWordSum
 import com.quietgrid.engine.cryptarithm.operators
 import com.quietgrid.engine.cryptarithm.words
 
 private fun usesBrackets(text: String): Boolean = text.replace("sqrt(", "").contains('(')
 
-fun cryptarithmShapeProblems(entry: CryptarithmPuzzleEntry): List<String> {
+private val bundledWordList: CryptarithmWordList by lazy { CryptarithmWordList.load() }
+
+private fun wordSumProblems(entry: CryptarithmPuzzleEntry, difficulty: Difficulty, wordList: CryptarithmWordList): List<String> {
+    val shape = cryptarithmWordSumShape(difficulty)
+    val problems = mutableListOf<String>()
+    val words = cryptarithmWordSumWords(entry)
+    val used = words.flatMapTo(HashSet()) { it.toList() }
+    if (entry.solution.keys.map { it.single() }.toSet() != used) problems += "solution letters differ from the board"
+    if (entry.solution.size !in shape.letters) problems += "${entry.solution.size} letters, want ${shape.letters}"
+    if (entry.givens.size > shape.maxGivens) problems += "${entry.givens.size} givens, want at most ${shape.maxGivens}"
+    if (entry.givens.any { (letter, digit) -> entry.solution[letter] != digit }) problems += "a given differs from the solution"
+    if (words.size != 3) problems += "a word sum has two words above the line and one below"
+    if (words.lastOrNull()?.length !in shape.resultLength) problems += "result length outside ${shape.resultLength}"
+    words.filter { it !in wordList.set }.forEach { problems += "$it is not in the word list" }
+    return problems
+}
+
+fun cryptarithmShapeProblems(entry: CryptarithmPuzzleEntry, wordList: () -> CryptarithmWordList = { bundledWordList }): List<String> {
     val difficulty = Difficulty.entries.firstOrNull { it.key == entry.difficulty } ?: return listOf("unknown tier ${entry.difficulty}")
+    if (entry.isWordSum) return wordSumProblems(entry, difficulty, wordList())
     if (entry.layout != CRYPTARITHM_LAYOUT_LINES && entry.layout != CRYPTARITHM_LAYOUT_GRID) return listOf("unknown layout ${entry.layout}")
     val shape = cryptarithmTierShape(difficulty, entry.layout)
     val problems = mutableListOf<String>()

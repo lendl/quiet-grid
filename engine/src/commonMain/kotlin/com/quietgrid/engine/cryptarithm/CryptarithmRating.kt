@@ -22,6 +22,6 @@ fun cryptarithmRawScore(entry: CryptarithmPuzzleEntry): Long = cryptarithmProfil
 fun rateCryptarithm(entry: CryptarithmPuzzleEntry, scale: JourneyRatingScale): Int = scale.rate(cryptarithmRawScore(entry))
 
 fun cryptarithmReplayCandidates(entry: CryptarithmPuzzleEntry): List<GridTransform> =
-    GridTransform.entries.filter { it != GridTransform.IDENTITY }
+    if (entry.isWordSum) listOf(GridTransform.MIRROR_H) else GridTransform.entries.filter { it != GridTransform.IDENTITY }
 
 fun CryptarithmPuzzleEntry.transformed(transform: GridTransform): CryptarithmPuzzleEntry = cryptarithmForm(this, transform.id)

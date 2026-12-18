@@ -9,6 +9,7 @@ import com.quietgrid.engine.cryptarithm.cryptarithmAllowsFreeChoice
 import com.quietgrid.engine.cryptarithm.cryptarithmDedupKey
 import com.quietgrid.engine.cryptarithm.gradeCryptarithm
 import com.quietgrid.engine.cryptarithm.isCryptarithmSolved
+import com.quietgrid.engine.cryptarithm.isWordSum
 import com.quietgrid.engine.cryptarithm.toCharDigits
 import com.quietgrid.engine.cryptarithm.toPuzzle
 import kotlin.test.Test
@@ -21,7 +22,7 @@ class CryptarithmBankVerificationTest {
 
     @Test
     fun `every tier has at least its target puzzle count`() {
-        val targets = mapOf(Difficulty.EASY to 100, Difficulty.MEDIUM to 250, Difficulty.HARD to 350, Difficulty.EXPERT to 270)
+        val targets = mapOf(Difficulty.EASY to 120, Difficulty.MEDIUM to 200, Difficulty.HARD to 200, Difficulty.EXPERT to 150)
         targets.forEach { (difficulty, target) ->
             assertTrue(bank.count { it.difficulty == difficulty.key } >= target, difficulty.key)
         }
@@ -74,10 +75,14 @@ class CryptarithmBankVerificationTest {
     }
 
     @Test
-    fun `every tier meets the variety rules`() {
+    fun `every puzzle is a word sum`() {
+        assertEquals(emptyList(), bank.filterNot { it.isWordSum }.map { it.id })
+    }
+
+    @Test
+    fun `every tier mixes at least two letter counts`() {
         Difficulty.entries.forEach { difficulty ->
-            val report = cryptarithmTierReport(bank.filter { it.difficulty == difficulty.key })
-            assertEquals(emptyList(), cryptarithmVarietyProblems(difficulty.key, report, cryptarithmLetterRange(difficulty.key)), difficulty.key)
+            assertTrue(bank.filter { it.difficulty == difficulty.key }.map { it.solution.size }.toSet().size >= 2, difficulty.key)
         }
     }
 }

@@ -27,8 +27,7 @@ class CryptarithmFreeChoiceTest {
         assertEquals(1, result.freeChoices)
         assertEquals(
             listOf(
-                CryptarithmTechnique.SIZE_CHECK,
-                CryptarithmTechnique.CASE_CHECK,
+                CryptarithmTechnique.COLUMN_CHECK,
                 CryptarithmTechnique.FREE_CHOICE,
                 CryptarithmTechnique.WORK_IT_OUT,
             ),

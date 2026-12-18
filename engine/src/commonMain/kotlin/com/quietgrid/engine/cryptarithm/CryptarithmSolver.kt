@@ -14,6 +14,7 @@ fun findCryptarithmStep(technique: CryptarithmTechnique, state: CryptarithmSolve
     CryptarithmTechnique.ONLY_LETTER_LEFT -> findOnlyLetterLeft(state)
     CryptarithmTechnique.WORK_IT_OUT -> findWorkItOut(state)
     CryptarithmTechnique.COLUMN_WORK_OUT -> findColumnWorkOut(state)
+    CryptarithmTechnique.COLUMN_CHECK -> findColumnCheck(state)
     CryptarithmTechnique.LEADING_ONE -> findLeadingOne(state)
     CryptarithmTechnique.REVERSAL -> findReversal(state)
     CryptarithmTechnique.ZERO_AND_ONE -> findZeroAndOne(state)

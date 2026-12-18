@@ -25,6 +25,7 @@ import com.quietgrid.shared.resources.cryptarithm_technique_carry_cases
 import com.quietgrid.shared.resources.cryptarithm_technique_carry_chain
 import com.quietgrid.shared.resources.cryptarithm_technique_case_check
 import com.quietgrid.shared.resources.cryptarithm_technique_casting_out_nines
+import com.quietgrid.shared.resources.cryptarithm_technique_column_check
 import com.quietgrid.shared.resources.cryptarithm_technique_column_work_out
 import com.quietgrid.shared.resources.cryptarithm_technique_divisibility
 import com.quietgrid.shared.resources.cryptarithm_technique_free_choice
@@ -53,6 +54,7 @@ fun cryptarithmTechniqueTitleRes(technique: CryptarithmTechnique): StringResourc
     CryptarithmTechnique.ONLY_LETTER_LEFT -> Res.string.cryptarithm_technique_only_letter_left
     CryptarithmTechnique.WORK_IT_OUT -> Res.string.cryptarithm_technique_work_it_out
     CryptarithmTechnique.COLUMN_WORK_OUT -> Res.string.cryptarithm_technique_column_work_out
+    CryptarithmTechnique.COLUMN_CHECK -> Res.string.cryptarithm_technique_column_check
     CryptarithmTechnique.LEADING_ONE -> Res.string.cryptarithm_technique_leading_one
     CryptarithmTechnique.REVERSAL -> Res.string.cryptarithm_technique_reversal
     CryptarithmTechnique.ZERO_AND_ONE -> Res.string.cryptarithm_technique_zero_and_one

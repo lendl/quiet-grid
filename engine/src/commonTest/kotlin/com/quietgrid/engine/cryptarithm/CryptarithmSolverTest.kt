@@ -17,6 +17,6 @@ class CryptarithmSolverTest {
     fun `the solver stops at max tier`() {
         val result = solveCryptarithm(puzzleOf(listOf("CD + DC = FF"), mapOf('F' to 7)), maxTier = 0)
         assertFalse(result.solved)
-        assertEquals(emptyList(), result.steps)
+        assertEquals(listOf(CryptarithmTechnique.COLUMN_CHECK), result.steps.map { it.technique })
     }
 }

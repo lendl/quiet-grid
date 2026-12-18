@@ -12,8 +12,15 @@ private fun String.renamedBy(renaming: Map<Char, Char>): String = map { renaming
 private fun Map<String, Int>.renamedBy(renaming: Map<Char, Char>): Map<String, Int> =
     entries.associate { it.key.renamedBy(renaming) to it.value }
 
+private fun swappedAddends(entry: CryptarithmPuzzleEntry): CryptarithmPuzzleEntry {
+    val (sum, result) = entry.lines.single().split("=").map { it.trim() }
+    val addends = sum.split("+").map { it.trim() }
+    return entry.copy(lines = listOf(addends.reversed().joinToString(" + ") + " = " + result))
+}
+
 fun cryptarithmForm(entry: CryptarithmPuzzleEntry, formId: Int): CryptarithmPuzzleEntry {
     if (formId == 0) return entry
+    if (entry.isWordSum) return if (formId % 2 == 1) swappedAddends(entry) else entry
     val shuffled = CRYPTARITHM_LETTERS.toList().shuffled(Random(formId))
     val renaming = entry.lettersInOrder().withIndex().associate { (index, letter) -> letter to shuffled[index] }
     val renamedEntry = entry.copy(

@@ -41,9 +41,9 @@ import kotlinx.coroutines.launch
 private const val SHAKE_MS = 300
 private const val SETTLE_MS = 260
 private const val FLASH_MS = 320
-private const val GLYPH_TEXT_SCALE = 0.68f
+private const val GLYPH_TEXT_SCALE = 0.8f
 private const val SUPERSCRIPT_SCALE = 0.6f
-private const val BAR_THICKNESS = 0.07f
+private const val BAR_THICKNESS = 0.09f
 
 private class CryptarithmBoardMotion {
     val shake = mutableStateMapOf<Int, Float>()
@@ -120,7 +120,7 @@ fun CryptarithmBoard(
     BoxWithConstraints(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         val glyph: Dp = cryptarithmGlyphSize(grid, maxWidth.value, maxHeight.value).dp
         val density = LocalDensity.current
-        val textStyle = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        val textStyle = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Black, textAlign = TextAlign.Center)
         val fontSize = with(density) { (glyph * GLYPH_TEXT_SCALE).toSp() }
         Box(Modifier.size(glyph * grid.columns, glyph * grid.rows)) {
             Canvas(Modifier.fillMaxSize()) {

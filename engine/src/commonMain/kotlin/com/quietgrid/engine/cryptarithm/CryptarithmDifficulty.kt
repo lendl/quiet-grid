@@ -50,9 +50,10 @@ fun classifyCryptarithmGrade(result: CryptarithmSolveResult): String? {
     return CRYPTARITHM_TIERS[analyzeCryptarithmSolveResult(result).tierRank]
 }
 
-fun meetsCryptarithmShape(grade: String, profile: CryptarithmSolveProfile, carries: Int): Boolean {
+fun meetsCryptarithmShape(grade: String, profile: CryptarithmSolveProfile, carries: Int, wordSum: Boolean = false): Boolean {
     if (profile.realSteps < (CRYPTARITHM_MIN_STEPS[grade] ?: return false)) return false
     if (profile.freeChoices > CRYPTARITHM_MAX_FREE_CHOICES) return false
+    if (wordSum) return profile.freeChoices == 0
     return when (grade) {
         "easy" -> profile.trickSteps == 0 && profile.whatIfs == 0 && carries <= 1
         "medium" -> profile.trickSteps <= 1
@@ -81,6 +82,6 @@ fun gradeCryptarithm(entry: CryptarithmPuzzleEntry): CryptarithmGrading {
     val answers = countCryptarithmSolutions(puzzle, cap = 2)
     val profile = analyzeCryptarithmSolveResult(result)
     val grade = classifyCryptarithmGrade(result)?.takeUnless { (it == "hard" || it == "expert") && answers != 1 }
-    val shapeOk = grade != null && meetsCryptarithmShape(grade, profile, cryptarithmCarries(puzzle))
+    val shapeOk = grade != null && meetsCryptarithmShape(grade, profile, cryptarithmCarries(puzzle), puzzle.isWordSum)
     return CryptarithmGrading(grade, profile, shapeOk, answers, result)
 }

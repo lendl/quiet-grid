@@ -24,8 +24,8 @@ class CryptarithmHintTest {
     fun `the next step comes from the player's digits`() {
         val hint = findCryptarithmHint(puzzleOf(listOf("CD + DC = FF")), mapOf('F' to 7), recentFirst = listOf('F'), allowFreeChoice = false)
         val step = assertIs<CryptarithmHint.Step>(hint).step
-        assertEquals(CryptarithmTechnique.REVERSAL, step.technique)
-        assertEquals("C + D = F", step.derivedText)
+        assertEquals(CryptarithmTechnique.COLUMN_CHECK, step.technique)
+        assertEquals(mapOf('C' to setOf(8, 9), 'D' to setOf(8, 9)), step.removed)
     }
 
     @Test

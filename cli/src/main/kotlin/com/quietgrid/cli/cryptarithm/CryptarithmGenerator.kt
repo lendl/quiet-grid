@@ -85,10 +85,10 @@ sealed interface CryptarithmAttempt {
 
 private fun lettersOf(draft: CryptarithmDraft): List<Char> = draft.answer.keys.sorted()
 
-private fun <T> combinations(items: List<T>, size: Int): List<List<T>> = when {
+internal fun <T> cryptarithmCombinations(items: List<T>, size: Int): List<List<T>> = when {
     size == 0 -> listOf(emptyList())
     items.size < size -> emptyList()
-    else -> combinations(items.drop(1), size - 1).map { listOf(items[0]) + it } + combinations(items.drop(1), size)
+    else -> cryptarithmCombinations(items.drop(1), size - 1).map { listOf(items[0]) + it } + cryptarithmCombinations(items.drop(1), size)
 }
 
 internal fun gradingReason(grading: CryptarithmGrading, target: Difficulty): String = when {
@@ -108,7 +108,7 @@ fun chooseCryptarithmGivens(draft: CryptarithmDraft, difficulty: Difficulty, ran
 private fun chooseGivens(draft: CryptarithmDraft, difficulty: Difficulty, random: Random): Pair<CryptarithmDraft?, String> {
     val shape = cryptarithmTierShape(difficulty, draft.layout)
     var reason = "no givens"
-    val choices = combinations(lettersOf(draft), shape.givens).shuffled(random).take(GIVEN_CHOICES)
+    val choices = cryptarithmCombinations(lettersOf(draft), shape.givens).shuffled(random).take(GIVEN_CHOICES)
     for (letters in choices) {
         val candidate = draft.copy(givens = letters.associateWith { draft.answer.getValue(it) })
         val entry = candidate.toEntry("probe", difficulty)

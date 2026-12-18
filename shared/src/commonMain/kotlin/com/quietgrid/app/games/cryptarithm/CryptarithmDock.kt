@@ -2,12 +2,15 @@ package com.quietgrid.app.games.cryptarithm
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -43,7 +46,8 @@ import com.quietgrid.shared.resources.cryptarithm_undo
 
 private val MIN_TABLE_COLUMN = 48.dp
 private val UPRIGHT_TOP_PADDING = 4.dp
-private val CELL_SHAPE = RoundedCornerShape(10.dp)
+private val TABLE_SHAPE = RoundedCornerShape(4.dp)
+private val TABLE_LINE = 2.dp
 private const val USED_KEY_ALPHA = 0.5f
 
 class CryptarithmDockModel(
@@ -114,22 +118,23 @@ private class CryptarithmDockMetrics(
     val toolIconSize: Dp,
     val toolLabelSize: TextUnit,
     val keyTextSize: TextUnit,
+    val letterTextSize: TextUnit,
     val gap: Dp,
 )
 
 private fun cryptarithmDockMetrics(sizeClass: PlaySizeClass): CryptarithmDockMetrics = when (sizeClass) {
-    PlaySizeClass.Compact -> CryptarithmDockMetrics(320.dp, 14.dp, 34.dp, 40.dp, 44.dp, 20.dp, 11.sp, 18.sp, 6.dp)
-    PlaySizeClass.Medium -> CryptarithmDockMetrics(360.dp, 16.dp, 40.dp, 48.dp, 52.dp, 22.dp, 11.sp, 20.sp, 8.dp)
-    PlaySizeClass.PhoneLandscape -> CryptarithmDockMetrics(300.dp, 14.dp, 32.dp, 44.dp, 40.dp, 20.dp, 11.sp, 18.sp, 6.dp)
-    PlaySizeClass.TabletLandscape -> CryptarithmDockMetrics(400.dp, 20.dp, 56.dp, 72.dp, 72.dp, 28.dp, 14.sp, 30.sp, 14.dp)
-    PlaySizeClass.TabletPortrait -> CryptarithmDockMetrics(600.dp, 20.dp, 56.dp, 64.dp, 72.dp, 28.dp, 14.sp, 28.sp, 12.dp)
+    PlaySizeClass.Compact -> CryptarithmDockMetrics(320.dp, 28.dp, 34.dp, 40.dp, 44.dp, 20.dp, 11.sp, 18.sp, 18.sp, 6.dp)
+    PlaySizeClass.Medium -> CryptarithmDockMetrics(360.dp, 32.dp, 40.dp, 48.dp, 52.dp, 22.dp, 11.sp, 20.sp, 20.sp, 8.dp)
+    PlaySizeClass.PhoneLandscape -> CryptarithmDockMetrics(300.dp, 26.dp, 32.dp, 44.dp, 40.dp, 20.dp, 11.sp, 18.sp, 17.sp, 6.dp)
+    PlaySizeClass.TabletLandscape -> CryptarithmDockMetrics(400.dp, 44.dp, 56.dp, 72.dp, 72.dp, 28.dp, 14.sp, 30.sp, 28.sp, 14.dp)
+    PlaySizeClass.TabletPortrait -> CryptarithmDockMetrics(600.dp, 44.dp, 56.dp, 64.dp, 72.dp, 28.dp, 14.sp, 28.sp, 28.sp, 12.dp)
 }
 
 fun cryptarithmDockHeight(sizeClass: PlaySizeClass, letterCount: Int): Dp {
     val metrics = cryptarithmDockMetrics(sizeClass)
     val bands = cryptarithmTableBands(letterCount, metrics.nominalWidth).size
     return UPRIGHT_TOP_PADDING +
-        (metrics.labelHeight + metrics.boxHeight) * bands +
+        (metrics.labelHeight + TABLE_LINE + metrics.boxHeight) * bands +
         metrics.keyHeight * 2 +
         metrics.toolHeight +
         metrics.gap * (bands + 2)
@@ -141,7 +146,7 @@ fun CryptarithmDock(sizeClass: PlaySizeClass, model: CryptarithmDockModel, modif
     val bands = cryptarithmTableBands(model.letters.size, metrics.nominalWidth)
     when (sizeClass) {
         PlaySizeClass.PhoneLandscape, PlaySizeClass.TabletLandscape -> BoxWithConstraints(modifier.fillMaxSize()) {
-            val tableHeight = (metrics.labelHeight + metrics.boxHeight) * bands.size
+            val tableHeight = (metrics.labelHeight + TABLE_LINE + metrics.boxHeight) * bands.size
             val space = maxHeight - tableHeight - metrics.toolHeight - metrics.gap * (bands.size + 3)
             val keyHeight = min(metrics.keyHeight, (space / 2).coerceAtLeast(0.dp))
             CryptarithmDockColumn(model, metrics, bands, keyHeight, Modifier.fillMaxSize(), Arrangement.spacedBy(metrics.gap, Alignment.CenterVertically))
@@ -171,10 +176,7 @@ private fun CryptarithmDockColumn(
         bands.forEach { size ->
             val bandLetters = model.letters.subList(start, start + size)
             start += size
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                bandLetters.forEach { letter -> CryptarithmLetterCell(letter, model, metrics, Modifier.weight(1f)) }
-                repeat(bands.max() - size) { Spacer(Modifier.weight(1f)) }
-            }
+            CryptarithmLetterTable(bandLetters, bands.max(), model, metrics)
         }
         listOf(1..5, listOf(6, 7, 8, 9, 0)).forEach { rowDigits ->
             Row(Modifier.fillMaxWidth().height(keyHeight), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -214,6 +216,25 @@ private fun CryptarithmDockColumn(
 }
 
 @Composable
+private fun CryptarithmLetterTable(letters: List<Char>, slots: Int, model: CryptarithmDockModel, metrics: CryptarithmDockMetrics) {
+    val colors = MaterialTheme.colorScheme
+    val line = colors.onSurface
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+        Row(
+            Modifier
+                .fillMaxWidth(letters.size.toFloat() / slots)
+                .border(TABLE_LINE, line, TABLE_SHAPE)
+                .clip(TABLE_SHAPE),
+        ) {
+            letters.forEachIndexed { index, letter ->
+                if (index > 0) Box(Modifier.width(TABLE_LINE).height(metrics.labelHeight + TABLE_LINE + metrics.boxHeight).background(line))
+                CryptarithmLetterCell(letter, model, metrics, Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+@Composable
 private fun CryptarithmLetterCell(letter: Char, model: CryptarithmDockModel, metrics: CryptarithmDockMetrics, modifier: Modifier) {
     val colors = MaterialTheme.colorScheme
     val given = letter in model.givens
@@ -221,19 +242,26 @@ private fun CryptarithmLetterCell(letter: Char, model: CryptarithmDockModel, met
     val fill = when {
         letter == model.selected -> colors.primaryContainer
         given -> colors.surfaceVariant
-        else -> colors.surfaceVariant.copy(alpha = 0.45f)
+        else -> Color.Transparent
     }
     Column(
         modifier.clickable(enabled = !given, role = Role.Button) { model.onLetter(letter) },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(
-            letter.toString(),
-            modifier = Modifier.height(metrics.labelHeight),
-            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-            color = colors.onSurfaceVariant,
-        )
-        Box(Modifier.fillMaxWidth().height(metrics.boxHeight).background(fill, CELL_SHAPE), contentAlignment = Alignment.Center) {
+        Box(Modifier.fillMaxWidth().height(metrics.labelHeight), contentAlignment = Alignment.Center) {
+            Text(
+                letter.toString(),
+                style = MaterialTheme.typography.titleMedium.copy(
+                    fontSize = metrics.letterTextSize,
+                    lineHeight = metrics.letterTextSize,
+                    fontWeight = FontWeight.Black,
+                ),
+                color = colors.onSurface,
+                maxLines = 1,
+            )
+        }
+        Box(Modifier.fillMaxWidth().height(TABLE_LINE).background(colors.onSurface))
+        Box(Modifier.fillMaxWidth().height(metrics.boxHeight).background(fill), contentAlignment = Alignment.Center) {
             val notes = model.notes[letter].orEmpty()
             when {
                 digit != null -> Text(
@@ -241,9 +269,10 @@ private fun CryptarithmLetterCell(letter: Char, model: CryptarithmDockModel, met
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontSize = metrics.keyTextSize,
                         lineHeight = metrics.keyTextSize,
-                        fontWeight = if (given) FontWeight.ExtraBold else FontWeight.SemiBold,
+                        fontWeight = if (given) FontWeight.Black else FontWeight.Bold,
                     ),
-                    color = colors.primary,
+                    color = if (given) colors.onSurface else colors.primary,
+                    maxLines = 1,
                 )
                 notes.isNotEmpty() -> Text(
                     notes.sorted().joinToString(" "),

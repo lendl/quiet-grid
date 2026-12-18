@@ -17,10 +17,9 @@ private val TIME_TO_ZERO_SECONDS = mapOf(
 
 fun createMinesweeperSession(
     difficulty: Difficulty,
-    betaGamesEnabled: Boolean = false,
     inputMode: MinesweeperInputMode = MinesweeperInputMode.REVEAL,
 ): MinesweeperSession {
-    val puzzle = createMinesweeperPuzzle(difficulty, betaGamesEnabled)
+    val puzzle = createMinesweeperPuzzle(difficulty)
     return MinesweeperSession(puzzle = puzzle, board = createMinesweeperBoard(puzzle), inputMode = inputMode)
 }
 

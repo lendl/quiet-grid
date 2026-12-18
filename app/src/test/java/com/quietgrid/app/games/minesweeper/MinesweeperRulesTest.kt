@@ -221,8 +221,8 @@ class MinesweeperRulesTest {
     }
 
     @Test
-    fun `with beta games the first Expert reveal opens at most a tenth of the board`() {
-        val dealt = createMinesweeperPuzzle(Difficulty.EXPERT, betaGamesEnabled = true)
+    fun `the first Expert reveal opens at most a tenth of the board`() {
+        val dealt = createMinesweeperPuzzle(Difficulty.EXPERT)
 
         val board = revealMinesweeperCell(createMinesweeperBoard(dealt), dealt, row = dealt.rows / 2, col = dealt.cols / 2, random = Random(7))
 
@@ -232,8 +232,8 @@ class MinesweeperRulesTest {
     }
 
     @Test
-    fun `with beta games the first Expert reveal in a corner deals a board that can be finished without guessing`() {
-        val dealt = createMinesweeperPuzzle(Difficulty.EXPERT, betaGamesEnabled = true)
+    fun `the first Expert reveal in a corner deals a board that can be finished without guessing`() {
+        val dealt = createMinesweeperPuzzle(Difficulty.EXPERT)
 
         val board = revealMinesweeperCell(createMinesweeperBoard(dealt), dealt, row = 0, col = 0, random = Random(7))
 
@@ -242,8 +242,8 @@ class MinesweeperRulesTest {
     }
 
     @Test
-    fun `with beta games the first Expert reveal deals a board that gets stuck on single clues at least ten times`() {
-        val dealt = createMinesweeperPuzzle(Difficulty.EXPERT, betaGamesEnabled = true)
+    fun `the first Expert reveal deals a board that gets stuck on single clues at least ten times`() {
+        val dealt = createMinesweeperPuzzle(Difficulty.EXPERT)
         val start = (dealt.rows / 2) to (dealt.cols / 2)
 
         val board = revealMinesweeperCell(createMinesweeperBoard(dealt), dealt, row = start.first, col = start.second, random = Random(7))
@@ -251,13 +251,6 @@ class MinesweeperRulesTest {
         val mines = BooleanArray(board.rows * board.cols) { board.cells[it / board.cols][it % board.cols].isMine }
         val pairSteps = assertNotNull(countMinesweeperPairSteps(board.rows, board.cols, mines, start.first * board.cols + start.second))
         assertTrue(pairSteps >= 10)
-    }
-
-    @Test
-    fun `beta games leave Easy, Medium and Hard puzzles unchanged`() {
-        for (difficulty in listOf(Difficulty.EASY, Difficulty.MEDIUM, Difficulty.HARD)) {
-            assertEquals("$difficulty", createMinesweeperPuzzle(difficulty), createMinesweeperPuzzle(difficulty, betaGamesEnabled = true))
-        }
     }
 
     @Test

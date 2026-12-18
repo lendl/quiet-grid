@@ -93,6 +93,7 @@ Each letter keeps a list of candidate digits. Bookkeeping is not a step: given d
 | Only letter left | In a 10-letter puzzle, a digit fits only one letter. | Easy | `ONLY_LETTER_LEFT` |
 | Work it out | An equation with one open letter, or all open letters inside one number: compute it. | Easy | `WORK_IT_OUT` |
 | Column work-out | A column of a stacked sum with a known carry in and one open letter. | Easy | `COLUMN_WORK_OUT` |
+| Column check | Word sums only: a column with at most 2 open letters, its carry in and carry out limited by the columns next to it (the last column carries nothing out): drop digits that fit no case. | Easy | `COLUMN_CHECK` |
 | Leading one | A sum of two numbers whose result is one digit longer: its first letter is 1. | Easy | `LEADING_ONE` |
 | Reversal (trick) | AB + BA = 11 × (A + B), AB − BA = 9 × (A − B), ABC − CBA = 99 × (A − C). | Medium | `REVERSAL` |
 | Zero and one (trick) | A + B = A gives B = 0, A × B = A gives B = 1. | Medium | `ZERO_AND_ONE` |
@@ -112,6 +113,8 @@ Each letter keeps a list of candidate digits. Bookkeeping is not a step: given d
 | What-if, depth 4 to 5 | | Expert | `WHAT_IF` |
 
 The grader follows this page (`cryptarithmStepTier`, `classifyCryptarithmGrade`). It always solves the canonical form (the dedup key's line order and letter names), so renaming, reordering or transposing never changes a grade. Deviation from rule 4, on purpose: a test that breaks with no forced move on an equation with more than 6 fitting cases is a Hard what-if of depth 0, not a case check. The case-check cap is what keeps Medium free of trial and error. Easy and Medium puzzles may have several answers: when the solver stalls, every open digit must still lead to a full answer, and it then makes a free choice (at most 2 per puzzle, not counted as steps). Hard and Expert have exactly one answer.
+
+Word sums (one stacked sum of real English words, `isWordSum`, the only puzzle kind in the bank since 2026-12-17) follow the same tiers. Their shape rule is only the minimum real steps and no free choice: every word sum has exactly one answer. Each tier has a letter range and result length (`cryptarithmWordSumShape`: Easy 3 to 5 letters, Medium 5 to 7, Hard 6 to 8, Expert 8 to 10) and may reveal a few letters (at most 1 up to Hard, 2 on Expert) to make the answer unique or bring a sum into its tier. Words come from `cli/src/main/resources/cryptarithm_words_en.txt`.
 
 Values confirmed at the trace review (2026-12-16, 20 puzzles per tier): case-check cap 6 cases, power cap exponent 3 and result 999, minimum real steps 3/5/7/9, at most 2 free choices. Easy puzzles use 5 or 6 letters: with 2 givens, fewer letters can never reach 3 steps. Adjust these with play data.
 

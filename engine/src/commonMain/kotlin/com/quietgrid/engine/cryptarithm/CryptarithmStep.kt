@@ -5,6 +5,7 @@ enum class CryptarithmTechnique(val tier: Int, val isTrick: Boolean) {
     ONLY_LETTER_LEFT(0, false),
     WORK_IT_OUT(0, false),
     COLUMN_WORK_OUT(0, false),
+    COLUMN_CHECK(0, false),
     LEADING_ONE(0, false),
     REVERSAL(1, true),
     ZERO_AND_ONE(1, true),
