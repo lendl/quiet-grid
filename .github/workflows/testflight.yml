@@ -54,7 +54,7 @@ jobs:
       - name: Give Gradle more memory for the release link
         run: |
           mkdir -p ~/.gradle
-          echo "org.gradle.jvmargs=-Xmx4g -Dfile.encoding=UTF-8" >> ~/.gradle/gradle.properties
+          echo "org.gradle.jvmargs=-Xmx5g -Dfile.encoding=UTF-8" >> ~/.gradle/gradle.properties
 
       - name: Install XcodeGen
         run: brew install xcodegen
