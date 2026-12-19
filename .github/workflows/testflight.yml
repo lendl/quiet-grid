@@ -2,6 +2,11 @@ name: TestFlight
 
 on:
   workflow_dispatch:
+    inputs:
+      submit:
+        description: Submit the build for App Store review afterwards, as a version tag does
+        type: boolean
+        default: false
   push:
     tags:
       - 'v*'
@@ -16,7 +21,7 @@ jobs:
     name: Upload the iOS app to TestFlight
     if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
     runs-on: xcode-27
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
 
@@ -87,6 +92,16 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p "$RUNNER_TEMP/logs"
+          sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize
+          (
+            set +e +o pipefail
+            while sleep 300; do
+              echo "--- load at $(date -u +%H:%M:%S): $(sysctl -n vm.loadavg) swap $(sysctl -n vm.swapusage)"
+              ps -Ao pcpu,rss,ucomm -r | head -6
+            done
+          ) &
+          sampler=$!
+          trap 'kill "$sampler" 2>/dev/null || true' EXIT
           xcodebuild archive \
             -project iosApp/QuietGrid.xcodeproj \
             -scheme QuietGrid \
@@ -134,10 +149,18 @@ jobs:
           path: ${{ runner.temp }}/logs
           if-no-files-found: warn
 
+      - name: Revoke the signing certificate this run created
+        if: always()
+        continue-on-error: true
+        env:
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+        run: python3 .github/scripts/revoke_run_certificates.py
+
   app-store:
     name: Submit to the App Store
     needs: testflight
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || inputs.submit
     uses: ./.github/workflows/app-store-metadata.yml
     with:
       submit: true
