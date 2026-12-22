@@ -12,7 +12,7 @@ import androidx.compose.ui.unit.dp
 import com.quietgrid.app.core.CommunityAsk
 import com.quietgrid.app.core.DISCUSSIONS_URL
 import com.quietgrid.shared.resources.Res
-import com.quietgrid.shared.resources.community_asking_detail
+import com.quietgrid.shared.resources.community_answer_detail
 import com.quietgrid.shared.resources.community_browse
 import com.quietgrid.shared.resources.community_browse_detail
 import com.quietgrid.shared.resources.community_heading
@@ -20,7 +20,12 @@ import com.quietgrid.shared.resources.community_note
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun CommunitySection(ask: CommunityAsk?, onOpenUrl: (String) -> Unit, modifier: Modifier = Modifier) {
+fun CommunitySection(
+    ask: CommunityAsk?,
+    onAnswer: (discussionUrl: String, question: String) -> Unit,
+    onOpenUrl: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(stringResource(Res.string.community_heading), style = MaterialTheme.typography.titleSmall)
         Text(
@@ -31,11 +36,12 @@ fun CommunitySection(ask: CommunityAsk?, onOpenUrl: (String) -> Unit, modifier: 
         Column(Modifier.padding(top = 8.dp)) {
             HorizontalDivider()
             if (ask != null) {
+                val question = stringResource(ask.questionRes)
                 SupportRow(
-                    label = stringResource(ask.questionRes),
-                    detail = stringResource(Res.string.community_asking_detail),
+                    label = question,
+                    detail = stringResource(Res.string.community_answer_detail),
                     external = true,
-                ) { onOpenUrl(ask.url) }
+                ) { onAnswer(ask.url, question) }
             }
             SupportRow(
                 label = stringResource(Res.string.community_browse),

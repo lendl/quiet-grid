@@ -16,7 +16,7 @@ class SupportLinksTest {
 
     @Test
     fun puzzleReportIncludesPuzzleDetails() {
-        val url = buildPuzzleReportUrl(
+        val url = buildPuzzleReport(
             gameKey = "sudoku",
             difficultyKey = "hard",
             puzzleId = "sdk-8f3a",
@@ -26,7 +26,7 @@ class SupportLinksTest {
             appLanguage = "nl",
             system = "Android 15 (API 35)",
             device = "Google Pixel 8",
-        )
+        ).githubIssueUrl
 
         assertTrue(url.startsWith("$ISSUES_URL/new?"))
         val query = decodedQuery(url)
@@ -43,7 +43,7 @@ class SupportLinksTest {
 
     @Test
     fun puzzleReportNamesSystemAndDevice() {
-        val url = buildPuzzleReportUrl(
+        val url = buildPuzzleReport(
             gameKey = "sudoku",
             difficultyKey = "hard",
             puzzleId = "sdk-8f3a",
@@ -53,7 +53,7 @@ class SupportLinksTest {
             appLanguage = "en",
             system = "iPadOS 26.1",
             device = "iPad",
-        )
+        ).githubIssueUrl
 
         val body = decodedQuery(url).getValue("body")
         assertEquals(listOf("Version: 1.16.0", "Language: en", "System: iPadOS 26.1", "Device: iPad"), body.lines().takeLast(4))
@@ -61,7 +61,7 @@ class SupportLinksTest {
 
     @Test
     fun bugReportNamesVersionSystemAndDevice() {
-        val url = buildBugReportUrl(appVersion = "1.16.0", system = "iOS 26.1", device = "iPhone")
+        val url = buildBugReport(appVersion = "1.16.0", system = "iOS 26.1", device = "iPhone").githubIssueUrl
 
         assertTrue(url.startsWith("$ISSUES_URL/new?"))
         val query = decodedQuery(url)
@@ -71,7 +71,7 @@ class SupportLinksTest {
 
     @Test
     fun puzzleReportForGeneratedPuzzleSaysGenerated() {
-        val url = buildPuzzleReportUrl(
+        val url = buildPuzzleReport(
             gameKey = "game2048",
             difficultyKey = "easy",
             puzzleId = null,
@@ -81,7 +81,7 @@ class SupportLinksTest {
             appLanguage = "en",
             system = "Android 15 (API 35)",
             device = "Google Pixel 8",
-        )
+        ).githubIssueUrl
 
         val query = decodedQuery(url)
         assertEquals("[Puzzle] game2048 easy", query["title"])
@@ -92,7 +92,7 @@ class SupportLinksTest {
 
     @Test
     fun puzzleReportForDailyIncludesDate() {
-        val url = buildPuzzleReportUrl(
+        val url = buildPuzzleReport(
             gameKey = "takuzu",
             difficultyKey = "medium",
             puzzleId = "tkz-12",
@@ -102,21 +102,21 @@ class SupportLinksTest {
             appLanguage = "fr",
             system = "Android 15 (API 35)",
             device = "Google Pixel 8",
-        )
+        ).githubIssueUrl
 
         assertTrue(decodedQuery(url).getValue("body").contains("Daily: 2026-10-03"))
     }
 
     @Test
     fun themeWordsIssueListsAdditionsAndRemovals() {
-        val url = buildThemeWordsIssueUrl(
+        val url = buildThemeWordsReport(
             gameKey = "themeclear",
             themeId = "animals",
             locale = "nl",
             added = listOf("Otter", "Das"),
             removed = listOf("Mol"),
             appVersion = "1.7.0",
-        )
+        ).githubIssueUrl
 
         assertTrue(url.startsWith("$ISSUES_URL/new?"))
         val query = decodedQuery(url)
@@ -133,14 +133,14 @@ class SupportLinksTest {
 
     @Test
     fun themeWordsIssueOmitsEmptySections() {
-        val url = buildThemeWordsIssueUrl(
+        val url = buildThemeWordsReport(
             gameKey = "wordsearch",
             themeId = "food",
             locale = "en",
             added = emptyList(),
             removed = listOf("Gin"),
             appVersion = "1.7.0",
-        )
+        ).githubIssueUrl
 
         val body = decodedQuery(url).getValue("body")
         assertFalse(body.contains("## Add"))
@@ -160,11 +160,59 @@ class SupportLinksTest {
         val oldWords = "https://github.com/lendl/quiet-grid/issues/new?title=%5BTheme+words%5D+caf%C3%A9+noir+%28fr%29&body=%23%23+Theme%0A%0ATheme%3A+caf%C3%A9+noir%0ALanguage%3A+fr%0AGame%3A+wordsearch%0A%0A%23%23+Add%0A%0A-+%C3%A9t%C3%A9%0A-+x+y%0A%0A%23%23+Remove%0A%0A-+a%26b%0A%0A%23%23+Notes%0A%0AAnything+else+about+these+words+%28optional%29.%0A%0A%23%23+App%0A%0AVersion%3A+1.7.0"
         assertEquals(
             oldPuzzle.replace("+", "%20"),
-            buildPuzzleReportUrl("sudoku", "hard", "a b&c/\u00e9", "2026-11-27", "solved", "1.7.0", "nl", "iOS 26.1", "iPad"),
+            buildPuzzleReport("sudoku", "hard", "a b&c/\u00e9", "2026-11-27", "solved", "1.7.0", "nl", "iOS 26.1", "iPad").githubIssueUrl,
         )
         assertEquals(
             oldWords.replace("+", "%20"),
-            buildThemeWordsIssueUrl("wordsearch", "caf\u00e9 noir", "fr", listOf("\u00e9t\u00e9", "x y"), listOf("a&b"), "1.7.0"),
+            buildThemeWordsReport("wordsearch", "caf\u00e9 noir", "fr", listOf("\u00e9t\u00e9", "x y"), listOf("a&b"), "1.7.0").githubIssueUrl,
         )
+    }
+
+    @Test
+    fun emailGoesToTheSupportAddressWithAppPrefixedSubject() {
+        val url = buildBugReport(appVersion = "1.16.0", system = "iOS 26.1", device = "iPhone").emailUrl
+
+        assertTrue(url.startsWith("mailto:$SUPPORT_EMAIL?"))
+        assertEquals("Quiet Grid: [Bug]", decodedQuery(url)["subject"])
+    }
+
+    @Test
+    fun emailBodyDropsMarkdownHeadingsAndUsesCrlf() {
+        val url = buildPuzzleReport(
+            gameKey = "sudoku",
+            difficultyKey = "hard",
+            puzzleId = "sdk-8f3a",
+            dailyDate = null,
+            result = "solved",
+            appVersion = "1.16.0",
+            appLanguage = "en",
+            system = "Android 15 (API 35)",
+            device = "Google Pixel 8",
+        ).emailUrl
+
+        val body = decodedQuery(url).getValue("body")
+        assertEquals(
+            listOf("App", "", "Version: 1.16.0", "Language: en", "System: Android 15 (API 35)", "Device: Google Pixel 8"),
+            body.split("\r\n").takeLast(6),
+        )
+        assertFalse(body.contains("## "))
+    }
+
+    @Test
+    fun emailEncodesSpacesAsPercent20() {
+        val url = buildFeatureRequest().emailUrl
+
+        assertTrue(url.contains("subject=Quiet%20Grid%3A%20%5BFeature%5D&"))
+        assertFalse(url.contains("+"))
+    }
+
+    @Test
+    fun discussionLinksOpenTheDiscussionOrEmailTheQuestion() {
+        val links = buildDiscussionLinks("https://example.test/discussions/1", "How does difficulty feel?", "1.16.0")
+
+        assertEquals("https://example.test/discussions/1", links.githubUrl)
+        val query = decodedQuery(links.emailUrl)
+        assertEquals("Quiet Grid: How does difficulty feel?", query["subject"])
+        assertTrue(query.getValue("body").endsWith("Version: 1.16.0"))
     }
 }

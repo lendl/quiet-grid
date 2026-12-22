@@ -345,7 +345,6 @@
     <string name="support_request_feature">Solicitar función</string>
     <string name="support_contact">Contacto</string>
     <string name="support_version">Versión</string>
-    <string name="support_opens_github_issues">Abre issues de GitHub</string>
     <string name="support_privacy">Privacidad</string>
     <string name="support_source_code">GitHub / código fuente</string>
     <string name="support_opens_github">Abre GitHub</string>
@@ -391,7 +390,6 @@
     <string name="contributors_cta_body">Quiet Grid es de código abierto. Se agradecen correcciones de errores, traducciones e ideas para nuevos puzles: abre una pull request en GitHub.</string>
     <string name="community_heading">Comunidad</string>
     <string name="community_note">Habla con otros jugadores en GitHub. Para publicar necesitas una cuenta gratuita.</string>
-    <string name="community_asking_detail">Te preguntamos · Responde en GitHub</string>
     <string name="community_ask_difficulty">¿Qué te parece la dificultad de los juegos a los que más juegas?</string>
     <string name="community_browse">Ver todas las discusiones</string>
     <string name="community_browse_detail">Ideas, preguntas y charlas sobre puzles</string>
@@ -1327,8 +1325,6 @@
     <string name="theme_words_too_many">Hasta %1$d palabras por issue</string>
     <string name="theme_words_reported_title">Reportar para eliminar</string>
     <string name="theme_words_unreport">Quitar %1$s del reporte</string>
-    <string name="theme_words_github_note">Abre un issue de GitHub en tu navegador. Necesitas una cuenta gratuita de GitHub para enviarlo.</string>
-    <string name="theme_words_open_issue">Abrir issue de GitHub</string>
     <string name="quick_play_widget_label">Juego rápido</string>
     <string name="quick_play_widget_description">Empieza un puzzle con un toque</string>
     <string name="quick_play_continue">Continuar</string>

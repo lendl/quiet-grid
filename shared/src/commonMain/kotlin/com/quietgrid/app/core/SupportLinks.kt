@@ -35,13 +35,31 @@ fun encodeUrlComponent(value: String): String = buildString {
     }
 }
 
-private fun buildIssueUrl(title: String, body: String): String {
-    val encodedTitle = encodeUrlComponent(title)
-    val encodedBody = encodeUrlComponent(body)
-    return "$ISSUES_URL/new?title=$encodedTitle&body=$encodedBody"
+data class FeedbackDraft(val title: String, val body: String) {
+    val githubIssueUrl: String
+        get() = "$ISSUES_URL/new?title=${encodeUrlComponent(title)}&body=${encodeUrlComponent(body)}"
+
+    val emailUrl: String
+        get() = buildEmailUrl(title, body.lines().joinToString("\n") { it.removePrefix("## ") })
+
+    val links: FeedbackLinks
+        get() = FeedbackLinks(githubIssueUrl, emailUrl)
 }
 
-fun buildBugReportUrl(appVersion: String, system: String, device: String): String = buildIssueUrl(
+data class FeedbackLinks(val githubUrl: String, val emailUrl: String)
+
+fun buildEmailUrl(subject: String, body: String): String {
+    val fullSubject = "Quiet Grid: ${subject.trim()}".trim()
+    val crlfBody = body.replace("\r\n", "\n").replace("\n", "\r\n")
+    return "mailto:$SUPPORT_EMAIL?subject=${encodeUrlComponent(fullSubject)}&body=${encodeUrlComponent(crlfBody)}"
+}
+
+fun buildDiscussionLinks(discussionUrl: String, question: String, appVersion: String): FeedbackLinks = FeedbackLinks(
+    githubUrl = discussionUrl,
+    emailUrl = buildEmailUrl(question, listOf("", "", "Version: $appVersion").joinToString("\n")),
+)
+
+fun buildBugReport(appVersion: String, system: String, device: String): FeedbackDraft = FeedbackDraft(
     "[Bug] ",
     listOf(
         "## What happened",
@@ -66,7 +84,7 @@ fun buildBugReportUrl(appVersion: String, system: String, device: String): Strin
     ).joinToString("\n"),
 )
 
-fun buildFeatureRequestUrl(): String = buildIssueUrl(
+fun buildFeatureRequest(): FeedbackDraft = FeedbackDraft(
     "[Feature] ",
     listOf(
         "## What would help",
@@ -79,7 +97,7 @@ fun buildFeatureRequestUrl(): String = buildIssueUrl(
     ).joinToString("\n"),
 )
 
-fun buildPuzzleReportUrl(
+fun buildPuzzleReport(
     gameKey: String,
     difficultyKey: String,
     puzzleId: String?,
@@ -89,7 +107,7 @@ fun buildPuzzleReportUrl(
     appLanguage: String,
     system: String,
     device: String,
-): String = buildIssueUrl(
+): FeedbackDraft = FeedbackDraft(
     listOfNotNull("[Puzzle]", gameKey, difficultyKey, puzzleId).joinToString(" "),
     listOfNotNull(
         "## What went wrong",
@@ -113,17 +131,17 @@ fun buildPuzzleReportUrl(
     ).joinToString("\n"),
 )
 
-fun buildThemeWordsIssueUrl(
+fun buildThemeWordsReport(
     gameKey: String,
     themeId: String,
     locale: String,
     added: List<String>,
     removed: List<String>,
     appVersion: String,
-): String {
+): FeedbackDraft {
     fun section(heading: String, words: List<String>): List<String> =
         if (words.isEmpty()) emptyList() else listOf("## $heading", "") + words.map { "- $it" } + ""
-    return buildIssueUrl(
+    return FeedbackDraft(
         "[Theme words] $themeId ($locale)",
         (
             listOf(

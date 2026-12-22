@@ -4,9 +4,9 @@ Thanks for wanting to help. Quiet Grid is a small project with one maintainer, s
 
 ## Ways to help
 
-- **Report a bug.** Use **Report bug** on the Support screen (it fills in your app version), **Report a problem** in the ⋮ menu of a result screen (it also fills in the exact puzzle), or open a [bug report](https://github.com/lendl/quiet-grid/issues/new?template=bug_report.yml).
+- **Report a bug.** Use **Report bug** on the Support screen (it fills in your app version), **Report a problem** in the ⋮ menu of a result screen (it also fills in the exact puzzle), or open a [bug report](https://github.com/lendl/quiet-grid/issues/new?template=bug_report.yml). Each of these in the app lets you pick GitHub or email, so no GitHub account is needed.
 - **Share an idea.** Small improvements can go in a [feature request](https://github.com/lendl/quiet-grid/issues/new?template=feature_request.yml). New games and bigger changes belong in [Discussions > Ideas](https://github.com/lendl/quiet-grid/discussions/categories/ideas).
-- **Suggest theme words.** The theme words sheet in Word Search and Theme Clear can open a prefilled issue.
+- **Suggest theme words.** The theme words sheet in Word Search and Theme Clear can open a prefilled issue or email.
 - **Improve a translation.** See [Translations](#translations) below.
 - **Send code.** See below.
 

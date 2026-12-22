@@ -326,7 +326,6 @@
     <string name="support_request_feature">Funktion anfragen</string>
     <string name="support_contact">Kontakt</string>
     <string name="support_version">Version</string>
-    <string name="support_opens_github_issues">Öffnet GitHub-Issues</string>
     <string name="support_privacy">Datenschutz</string>
     <string name="support_source_code">GitHub / Quellcode</string>
     <string name="support_opens_github">Öffnet GitHub</string>
@@ -372,7 +371,6 @@
     <string name="contributors_cta_body">Quiet Grid ist Open-Source-Software. Fehlerbehebungen, Übersetzungen und neue Rätselideen sind willkommen – erstelle einen Pull Request auf GitHub.</string>
     <string name="community_heading">Community</string>
     <string name="community_note">Tausche dich auf GitHub mit anderen Spielern aus. Zum Schreiben brauchst du ein kostenloses Konto.</string>
-    <string name="community_asking_detail">Aktuelle Frage · Auf GitHub antworten</string>
     <string name="community_ask_difficulty">Wie fühlt sich der Schwierigkeitsgrad in den Spielen an, die du am meisten spielst?</string>
     <string name="community_browse">Alle Diskussionen ansehen</string>
     <string name="community_browse_detail">Ideen, Fragen und Austausch über Rätsel</string>
@@ -1319,8 +1317,6 @@
     <string name="theme_words_too_many">Höchstens %1$d Wörter pro Issue</string>
     <string name="theme_words_reported_title">Zum Entfernen melden</string>
     <string name="theme_words_unreport">%1$s aus der Meldung entfernen</string>
-    <string name="theme_words_github_note">Öffnet ein GitHub-Issue in deinem Browser. Zum Absenden brauchst du ein kostenloses GitHub-Konto.</string>
-    <string name="theme_words_open_issue">GitHub-Issue öffnen</string>
     <string name="quick_play_widget_label">Schnellspiel</string>
     <string name="quick_play_widget_description">Starte ein Rätsel mit einem Tipp</string>
     <string name="quick_play_continue">Weiter</string>

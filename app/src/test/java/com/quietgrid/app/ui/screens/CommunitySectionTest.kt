@@ -21,21 +21,21 @@ class CommunitySectionTest {
     val composeRule = createComposeRule()
 
     @Test
-    fun `tapping the current question opens its discussion`() {
-        val opened = mutableListOf<String>()
+    fun `tapping the current question offers an answer to its discussion`() {
+        val answered = mutableListOf<Pair<String, String>>()
         val ask = CommunityAsk(questionRes = Res.string.minesweeper_title, url = "https://example.test/discussions/1")
-        composeRule.setContent { CommunitySection(ask = ask, onOpenUrl = { opened += it }) }
+        composeRule.setContent { CommunitySection(ask = ask, onAnswer = { url, question -> answered += url to question }, onOpenUrl = {}) }
 
         composeRule.onNodeWithText("Minesweeper").performClick()
 
-        assertEquals(listOf("https://example.test/discussions/1"), opened)
+        assertEquals(listOf("https://example.test/discussions/1" to "Minesweeper"), answered)
     }
 
     @Test
     fun `question row is hidden when nothing is being asked`() {
-        composeRule.setContent { CommunitySection(ask = null, onOpenUrl = {}) }
+        composeRule.setContent { CommunitySection(ask = null, onAnswer = { _, _ -> }, onOpenUrl = {}) }
 
-        composeRule.onNodeWithText("We're asking · Answer on GitHub").assertDoesNotExist()
+        composeRule.onNodeWithText("We're asking · Answer on GitHub or by email").assertDoesNotExist()
         composeRule.onNodeWithText("Browse all discussions").assertExists()
     }
 }

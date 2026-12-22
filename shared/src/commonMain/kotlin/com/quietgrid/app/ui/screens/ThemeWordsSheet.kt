@@ -1,8 +1,6 @@
 package com.quietgrid.app.ui.screens
 
-import androidx.compose.ui.platform.LocalUriHandler
 import com.quietgrid.app.platform.PlatformBackHandler
-import com.quietgrid.app.ui.components.tryOpen
 import com.quietgrid.app.LocalAppGraph
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -55,7 +53,8 @@ import com.quietgrid.app.core.GameId
 import com.quietgrid.app.platform.configurationLocaleTag
 import com.quietgrid.app.platform.languageDisplayName
 import com.quietgrid.app.platform.localeCollator
-import com.quietgrid.app.core.buildThemeWordsIssueUrl
+import com.quietgrid.app.core.FeedbackLinks
+import com.quietgrid.app.core.buildThemeWordsReport
 import com.quietgrid.app.core.themes.MAX_THEME_WORD_CHANGES
 import com.quietgrid.app.core.themes.ThemeWordIndex
 import com.quietgrid.app.core.themes.matchesThemeWordSearch
@@ -67,12 +66,12 @@ import com.quietgrid.shared.resources.common_back
 import com.quietgrid.shared.resources.common_clear
 import com.quietgrid.shared.resources.common_close
 import com.quietgrid.shared.resources.theme_words_count
-import com.quietgrid.shared.resources.theme_words_github_note
+import com.quietgrid.shared.resources.theme_words_send_note
 import com.quietgrid.shared.resources.theme_words_input_label
 import com.quietgrid.shared.resources.theme_words_input_summary
 import com.quietgrid.shared.resources.theme_words_input_supporting
 import com.quietgrid.shared.resources.theme_words_no_results
-import com.quietgrid.shared.resources.theme_words_open_issue
+import com.quietgrid.shared.resources.theme_words_send
 import com.quietgrid.shared.resources.theme_words_report_hint
 import com.quietgrid.shared.resources.theme_words_reported_title
 import com.quietgrid.shared.resources.theme_words_rule_brands
@@ -95,7 +94,6 @@ private enum class ThemeWordsPage { WORDS, SUGGEST }
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ThemeWordsSheet(gameId: GameId, themeId: String, locale: String, onDismiss: () -> Unit) {
-    val uriHandler = LocalUriHandler.current
     val graph = LocalAppGraph.current
     val files = graph.bundledFiles
     val scope = rememberCoroutineScope()
@@ -108,6 +106,7 @@ fun ThemeWordsSheet(gameId: GameId, themeId: String, locale: String, onDismiss: 
     var query by rememberSaveable { mutableStateOf("") }
     var reported by rememberSaveable { mutableStateOf(listOf<String>()) }
     var input by rememberSaveable { mutableStateOf("") }
+    var feedback by remember { mutableStateOf<FeedbackLinks?>(null) }
     val close: () -> Unit = { scope.launch { sheetState.hide() }.invokeOnCompletion { onDismiss() } }
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
@@ -139,21 +138,20 @@ fun ThemeWordsSheet(gameId: GameId, themeId: String, locale: String, onDismiss: 
                     onBack = { page = ThemeWordsPage.WORDS },
                     onClose = close,
                     onOpenIssue = { added ->
-                        val url = buildThemeWordsIssueUrl(
+                        feedback = buildThemeWordsReport(
                             gameKey = gameId.key,
                             themeId = themeId,
                             locale = locale,
                             added = added,
                             removed = reported,
                             appVersion = graph.appInfo.versionName,
-                        )
-                        val opened = uriHandler.tryOpen(url)
-                        if (opened) close()
+                        ).links
                     },
                 )
             }
         }
     }
+    FeedbackChannelSheet(links = feedback, onDismiss = { feedback = null }, onOpened = close)
 }
 
 @Composable
@@ -348,7 +346,7 @@ private fun ColumnScope.ThemeWordsSuggestPage(
             }
         }
         Text(
-            stringResource(Res.string.theme_words_github_note),
+            stringResource(Res.string.theme_words_send_note),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -358,6 +356,6 @@ private fun ColumnScope.ThemeWordsSuggestPage(
         enabled = canOpen,
         modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
     ) {
-        Text(stringResource(Res.string.theme_words_open_issue))
+        Text(stringResource(Res.string.theme_words_send))
     }
 }

@@ -1,7 +1,5 @@
 package com.quietgrid.app.ui.screens
 
-import androidx.compose.ui.platform.LocalUriHandler
-import com.quietgrid.app.ui.components.tryOpen
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
@@ -26,7 +24,8 @@ import com.quietgrid.app.LocalAppGraph
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.platform.configurationLocaleTag
 import com.quietgrid.app.core.GameId
-import com.quietgrid.app.core.buildPuzzleReportUrl
+import com.quietgrid.app.core.FeedbackLinks
+import com.quietgrid.app.core.buildPuzzleReport
 import com.quietgrid.app.data.PlayRecord
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.mix_add_to_mix
@@ -45,16 +44,16 @@ fun ResultOverflowMenu(
 ) {
     val language = configurationLocaleTag()
     val graph = LocalAppGraph.current
-    val uriHandler = LocalUriHandler.current
     val records by remember(graph, gameId) { graph.playHistoryRepository.recordsFor(gameId) }
         .collectAsStateWithLifecycle(initialValue = emptyList())
     var menuOpen by remember { mutableStateOf(false) }
+    var feedback by remember { mutableStateOf<FeedbackLinks?>(null) }
 
     fun reportProblem() {
         val latest = records
             .filter { !it.isChallenger && it.difficulty == difficulty.key }
             .maxByOrNull { it.timestampMillis }
-        val url = buildPuzzleReportUrl(
+        feedback = buildPuzzleReport(
             gameKey = gameId.key,
             difficultyKey = difficulty.key,
             puzzleId = latest?.puzzleId,
@@ -64,8 +63,7 @@ fun ResultOverflowMenu(
             appLanguage = language,
             system = graph.appInfo.system,
             device = graph.appInfo.device,
-        )
-        uriHandler.tryOpen(url)
+        ).links
     }
 
     Box(modifier) {
@@ -106,6 +104,7 @@ fun ResultOverflowMenu(
             )
         }
     }
+    FeedbackChannelSheet(links = feedback, onDismiss = { feedback = null })
 }
 
 private fun PlayRecord.resultLabel(): String = when {

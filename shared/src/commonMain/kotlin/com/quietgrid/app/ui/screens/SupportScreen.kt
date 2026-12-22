@@ -53,8 +53,10 @@ import com.quietgrid.app.core.REPO_URL
 import com.quietgrid.app.core.ReviewStore
 import com.quietgrid.app.core.SUPPORT_EMAIL
 import com.quietgrid.app.core.StoreReview
-import com.quietgrid.app.core.buildBugReportUrl
-import com.quietgrid.app.core.buildFeatureRequestUrl
+import com.quietgrid.app.core.FeedbackLinks
+import com.quietgrid.app.core.buildBugReport
+import com.quietgrid.app.core.buildDiscussionLinks
+import com.quietgrid.app.core.buildFeatureRequest
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.common_cancel
 import com.quietgrid.shared.resources.ic_github
@@ -63,7 +65,7 @@ import com.quietgrid.shared.resources.support_contact
 import com.quietgrid.shared.resources.support_contributors
 import com.quietgrid.shared.resources.support_licenses
 import com.quietgrid.shared.resources.support_opens_github
-import com.quietgrid.shared.resources.support_opens_github_issues
+import com.quietgrid.shared.resources.support_github_or_email
 import com.quietgrid.shared.resources.support_privacy
 import com.quietgrid.shared.resources.support_rate_on_app_store
 import com.quietgrid.shared.resources.support_rate_on_play_store
@@ -94,6 +96,7 @@ fun SupportPageScreen() {
     val appVersion = remember { appInfo.versionName }
     fun openUrl(url: String): Boolean =
         uriHandler.tryOpen(url)
+    var feedback by remember { mutableStateOf<FeedbackLinks?>(null) }
 
     Column(
         Modifier
@@ -101,12 +104,18 @@ fun SupportPageScreen() {
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
     ) {
-        SupportRow(Icons.Filled.BugReport, SUPPORT_ICON_COLOR, stringResource(Res.string.support_report_bug), stringResource(Res.string.support_opens_github_issues), external = true) { openUrl(buildBugReportUrl(appVersion, appInfo.system, appInfo.device)) }
-        SupportRow(Icons.Filled.Lightbulb, SUPPORT_ICON_COLOR, stringResource(Res.string.support_request_feature), stringResource(Res.string.support_opens_github_issues), external = true) { openUrl(buildFeatureRequestUrl()) }
+        SupportRow(Icons.Filled.BugReport, SUPPORT_ICON_COLOR, stringResource(Res.string.support_report_bug), stringResource(Res.string.support_github_or_email), external = true) { feedback = buildBugReport(appVersion, appInfo.system, appInfo.device).links }
+        SupportRow(Icons.Filled.Lightbulb, SUPPORT_ICON_COLOR, stringResource(Res.string.support_request_feature), stringResource(Res.string.support_github_or_email), external = true) { feedback = buildFeatureRequest().links }
         SupportRow(Icons.Filled.Mail, SUPPORT_ICON_COLOR, stringResource(Res.string.support_contact), SUPPORT_EMAIL, external = true) { openUrl("mailto:$SUPPORT_EMAIL") }
         StaticSupportRow(Icons.Filled.Tag, SUPPORT_ICON_COLOR, stringResource(Res.string.support_version), appVersion)
-        CommunitySection(ask = COMMUNITY_ASK, onOpenUrl = { openUrl(it) }, modifier = Modifier.padding(top = 16.dp))
+        CommunitySection(
+            ask = COMMUNITY_ASK,
+            onAnswer = { url, question -> feedback = buildDiscussionLinks(url, question, appVersion) },
+            onOpenUrl = { openUrl(it) },
+            modifier = Modifier.padding(top = 16.dp),
+        )
     }
+    FeedbackChannelSheet(links = feedback, onDismiss = { feedback = null })
 }
 
 @Composable
