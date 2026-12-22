@@ -74,7 +74,9 @@ downloaded.
   The `:shared` tests run here, not in `ios-app`, so the screenshot jobs can start as soon as the
   app is built.
 - The `ios-app` job (`xcode-27`) generates the project, builds the app for the simulator and uploads
-  the built app (`ios-simulator-app`).
+  the built app (`ios-simulator-app`). It links the Kotlin framework in its own Gradle step first,
+  with a 5 GB heap like the TestFlight job, so the log shows each Gradle task as it runs (xcodebuild
+  holds back the Gradle output until the end); the Xcode build then finds the framework built.
 - The `ios-app-screenshots` job (`macos-26`) is a matrix of three runners, one per shot
   (`iphone-newest`, `iphone-newest-fr` launched in French, `ipad-newest`), picked with the
   script's `SHOT` variable, so the three simulator boots run side by side instead of one after the

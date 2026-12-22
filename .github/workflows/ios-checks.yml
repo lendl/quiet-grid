@@ -73,6 +73,14 @@ jobs:
           path: ~/.konan
           key: konan-${{ runner.os }}-${{ hashFiles('build.gradle.kts') }}
 
+      - name: Give Gradle more memory for the framework link
+        run: |
+          mkdir -p ~/.gradle
+          echo "org.gradle.jvmargs=-Xmx5g -Dfile.encoding=UTF-8" >> ~/.gradle/gradle.properties
+
+      - name: Build the Kotlin framework for the simulator
+        run: ./gradlew -Pquietgrid.ios=true :shared:linkDebugFrameworkIosSimulatorArm64
+
       - name: Install XcodeGen
         run: brew install xcodegen
 
