@@ -64,14 +64,23 @@ downloaded.
 
 ## CI
 
-- The `ios-engine` job in `.github/workflows/ci.yml` compiles the engine for iPhone and runs the
-  engine tests on the simulator on every push and pull request to `main`.
-- The `ios-app` job (`xcode-27`) generates the project, builds the app for the simulator, uploads
-  the built app (`ios-simulator-app`) and runs the `:shared` tests on the simulator.
-- The `ios-app-screenshots` job (`macos-26`) installs that app on an iPhone and an iPad on the
-  newest iOS there (iOS 26), fails if the app process is gone 15 seconds later, and uploads the
-  screenshots as the artifact `ios-skeleton-screenshots` (the name is kept from the skeleton days),
-  including `iphone-newest-fr.png`, launched in French. It runs on `macos-26` because the
+- The iOS jobs live in `.github/workflows/ios-checks.yml` ("iOS checks"), not in `ci.yml`, so a
+  normal push to `main` only runs the Android build, lint and tests. `main` may be broken between
+  releases; it only has to be right when a version is made. The iOS checks run on a push to `main`
+  that changes `iosApp/project.yml` (every version bump does, since `MARKETING_VERSION` lives there)
+  and by hand from the Actions tab (Run workflow), for example before tagging a release.
+- The `ios-engine` job compiles the engine for iPhone and runs the engine tests and the `:shared`
+  tests on the simulator.
+  The `:shared` tests run here, not in `ios-app`, so the screenshot jobs can start as soon as the
+  app is built.
+- The `ios-app` job (`xcode-27`) generates the project, builds the app for the simulator and uploads
+  the built app (`ios-simulator-app`).
+- The `ios-app-screenshots` job (`macos-26`) is a matrix of three runners, one per shot
+  (`iphone-newest`, `iphone-newest-fr` launched in French, `ipad-newest`), picked with the
+  script's `SHOT` variable, so the three simulator boots run side by side instead of one after the
+  other. Each installs that app on the newest iOS there (iOS 26), fails if the app process is gone
+  15 seconds later, and uploads its screenshot as the artifact `ios-skeleton-screenshots-<shot>`
+  (the name is kept from the skeleton days). It runs on `macos-26` because the
   CoreSimulator service on the `xcode-27` image stalls for minutes (simulator boots and `simctl`
   calls time out), so the app gets no start check on iOS 27 until that image works.
 - The `ios-app-ios18` job (`macos-15`) installs the same app on an iOS 18 iPhone simulator only

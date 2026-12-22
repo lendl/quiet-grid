@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [ $# -ne 2 ]; then
-  echo "usage: IOS18=<required|optional|skip|only> ios-simulator-screenshots.sh <path to QuietGrid.app> <output dir>" >&2
+  echo "usage: IOS18=<required|optional|skip|only> [SHOT=<label>] ios-simulator-screenshots.sh <path to QuietGrid.app> <output dir>" >&2
   exit 2
 fi
 
@@ -13,6 +13,8 @@ case "$ios18_mode" in
   required|optional|skip|only) ;;
   *) echo "::error::unknown IOS18 mode '$ios18_mode'"; exit 2 ;;
 esac
+only_shot=${SHOT:-}
+shot_matched=""
 bundle_id=com.quietgrid.app
 mkdir -p "$out"
 out=$(cd "$out" && pwd)
@@ -139,6 +141,11 @@ shoot() {
 run_shot() {
   local label=$1 runtime=$2 prefix=$3 required=$4 udid="" status
   shift 4
+  if [ -n "$only_shot" ] && [ "$label" != "$only_shot" ]; then
+    echo "$label: skipped (SHOT=$only_shot)"
+    return 0
+  fi
+  shot_matched=yes
   if [ -n "$runtime" ]; then
     udid=$(pick "$runtime" "$prefix")
   fi
@@ -177,6 +184,11 @@ case "$ios18_mode" in
   optional) run_shot iphone-ios18 "$ios18" iPhone no ;;
   skip) echo "iphone-ios18: skipped (IOS18=skip)" ;;
 esac
+
+if [ -n "$only_shot" ] && [ -z "$shot_matched" ]; then
+  echo "::error::SHOT=$only_shot matches no shot"
+  failed="$failed $only_shot"
+fi
 
 if [ -n "$failed" ]; then
   echo "::error::failed:$failed"
