@@ -7,6 +7,8 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -27,9 +29,11 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import kotlin.math.max
+import kotlin.math.min
 
 val LocalPinchZoomEnabled = compositionLocalOf { true }
 
@@ -46,13 +50,22 @@ fun ZoomableBoardSurface(
     panTarget: Offset? = null,
     onVisibleBoundsChange: (Rect) -> Unit = {},
     singleFingerPan: Boolean = true,
+    contentPadding: PaddingValues = PaddingValues(0.dp),
     content: @Composable () -> Unit,
 ) {
     var scale by remember { mutableFloatStateOf(1f) }
     var offset by remember { mutableStateOf(Offset.Zero) }
     var viewportSize by remember { mutableStateOf(IntSize.Zero) }
     var contentSize by remember { mutableStateOf(IntSize.Zero) }
-    val panMarginPx = with(LocalDensity.current) { PAN_MARGIN.toPx() }
+    val density = LocalDensity.current
+    val layoutDirection = LocalLayoutDirection.current
+    val panMarginPx = with(density) { PAN_MARGIN.toPx() }
+    val restShift = with(density) {
+        Offset(
+            (contentPadding.calculateLeftPadding(layoutDirection) - contentPadding.calculateRightPadding(layoutDirection)).toPx() / 2f,
+            (contentPadding.calculateTopPadding() - contentPadding.calculateBottomPadding()).toPx() / 2f,
+        )
+    }
 
     LaunchedEffect(resetTrigger) {
         if (resetTrigger != 0) {
@@ -66,13 +79,17 @@ fun ZoomableBoardSurface(
         val margin = panMarginPx * currentScale
         val maxX = max(0f, (contentSize.width * currentScale - viewportSize.width) / 2f) + margin
         val maxY = max(0f, (contentSize.height * currentScale - viewportSize.height) / 2f) + margin
-        return Offset(candidate.x.coerceIn(-maxX, maxX), candidate.y.coerceIn(-maxY, maxY))
+        val center = restShift * -currentScale
+        return Offset(
+            candidate.x.coerceIn(min(center.x - maxX, 0f), max(center.x + maxX, 0f)),
+            candidate.y.coerceIn(min(center.y - maxY, 0f), max(center.y + maxY, 0f)),
+        )
     }
 
     SideEffect {
         if (contentSize != IntSize.Zero && viewportSize != IntSize.Zero) {
             val contentCenter = Offset(contentSize.width / 2f, contentSize.height / 2f)
-            val visibleCenter = contentCenter - offset / scale
+            val visibleCenter = contentCenter - restShift - offset / scale
             val halfWidth = viewportSize.width / (2f * scale)
             val halfHeight = viewportSize.height / (2f * scale)
             onVisibleBoundsChange(
@@ -90,7 +107,7 @@ fun ZoomableBoardSurface(
         val target = panTarget
         if (target != null && scale > MIN_SCALE) {
             val contentCenter = Offset(contentSize.width / 2f, contentSize.height / 2f)
-            val desired = (contentCenter - target) * scale
+            val desired = (contentCenter - restShift - target) * scale
             val clamped = clampOffset(desired, scale)
             animate(
                 typeConverter = Offset.VectorConverter,
@@ -147,7 +164,7 @@ fun ZoomableBoardSurface(
             ),
         contentAlignment = Alignment.Center,
     ) {
-        Box(Modifier.onSizeChanged { contentSize = it }) {
+        Box(Modifier.padding(contentPadding).onSizeChanged { contentSize = it }) {
             content()
         }
     }

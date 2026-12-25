@@ -39,11 +39,19 @@ import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.constrainHeight
+import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
+import androidx.compose.ui.unit.offset
+import com.quietgrid.app.ui.components.LocalBoardCoveredArea
 import com.quietgrid.app.ui.theme.LocalIsPencilTheme
 import com.quietgrid.engine.arrowescape.ArrowDirection
 import com.quietgrid.engine.arrowescape.ArrowEscapePiece
@@ -62,6 +70,7 @@ import kotlinx.coroutines.launch
 const val ARROW_ESCAPE_BOARD_TAG = "arrowescape_board"
 
 private val TAP_TOLERANCE = 12.dp
+private val BOARD_OUTER_PADDING = 4.dp
 private val MIN_DOT_RADIUS = 1.dp
 private val MIN_LINE_STROKE = 2.dp
 private const val ARC_HANDLE = 0.5523f
@@ -116,6 +125,14 @@ private fun findBlocker(
 
 private fun cellCenter(cell: CellCoord, cellSizePx: Float): Offset =
     Offset(cellSizePx * (cell.col + 0.5f), cellSizePx * (cell.row + 0.5f))
+
+private fun Modifier.reachingPast(margin: Dp): Modifier = layout { measurable, constraints ->
+    val marginPx = margin.roundToPx()
+    val placeable = measurable.measure(constraints.offset(horizontal = marginPx * 2, vertical = marginPx * 2))
+    val width = constraints.constrainWidth(placeable.width - marginPx * 2)
+    val height = constraints.constrainHeight(placeable.height - marginPx * 2)
+    layout(width, height) { placeable.place(-marginPx, -marginPx) }
+}
 
 private fun directionVector(direction: ArrowDirection): Offset = when (direction) {
     ArrowDirection.UP -> Offset(0f, -1f)
@@ -344,21 +361,32 @@ fun ArrowEscapeGrid(
         }
     }
 
-    BoxWithConstraints(Modifier.padding(4.dp), contentAlignment = Alignment.Center) {
+    val coveredArea = LocalBoardCoveredArea.current
+    var boardCoordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
+
+    BoxWithConstraints(Modifier.padding(BOARD_OUTER_PADDING), contentAlignment = Alignment.Center) {
         val cellSize = min(maxWidth / viewport.cols, maxHeight / viewport.rows)
-        val cellSizePx = with(LocalDensity.current) { cellSize.toPx() }
+        val density = LocalDensity.current
+        val cellSizePx = with(density) { cellSize.toPx() }
+        val tapMarginPx = with(density) { TAP_TOLERANCE.roundToPx().toFloat() }
+        val boardOrigin = with(density) { BOARD_OUTER_PADDING.roundToPx().toFloat() }.let { Offset(it, it) }
         val viewportOrigin = Offset(cellSizePx * viewport.left, cellSizePx * viewport.top)
 
-        LaunchedEffect(removedIndices, visibleBounds, cellSizePx, puzzle) {
+        LaunchedEffect(removedIndices, visibleBounds, coveredArea, cellSizePx, puzzle) {
             val remaining = pieces.indices.filter { it !in removedIndices }
             val bounds = visibleBounds
             if (remaining.isEmpty() || bounds == null) {
                 onRequestPan(null)
                 return@LaunchedEffect
             }
+            val coordinates = boardCoordinates?.takeIf { it.isAttached }
+            fun isCovered(cell: CellCoord): Boolean {
+                if (coveredArea == null || coordinates == null) return false
+                return coveredArea.contains(coordinates.localToRoot(cellCenter(cell, cellSizePx) - viewportOrigin))
+            }
             val anyVisible = remaining.any { index ->
                 pieces[index].cells.any { cell ->
-                    bounds.contains(cellCenter(cell, cellSizePx) - viewportOrigin)
+                    bounds.contains(cellCenter(cell, cellSizePx) - viewportOrigin + boardOrigin) && !isCovered(cell)
                 }
             }
             if (anyVisible) {
@@ -370,7 +398,7 @@ fun ArrowEscapeGrid(
             var nearestDistance = Float.MAX_VALUE
             for (index in remaining) {
                 for (cell in pieces[index].cells) {
-                    val center = cellCenter(cell, cellSizePx) - viewportOrigin
+                    val center = cellCenter(cell, cellSizePx) - viewportOrigin + boardOrigin
                     val distance = (center - viewportCenter).getDistance()
                     if (distance < nearestDistance) {
                         nearestDistance = distance
@@ -381,7 +409,7 @@ fun ArrowEscapeGrid(
             val targetCells = pieces[nearestIndex].cells
             val targetX = targetCells.map { cellSizePx * (it.col + 0.5f) }.average().toFloat()
             val targetY = targetCells.map { cellSizePx * (it.row + 0.5f) }.average().toFloat()
-            onRequestPan(Offset(targetX, targetY) - viewportOrigin)
+            onRequestPan(Offset(targetX, targetY) - viewportOrigin + boardOrigin)
         }
 
         val dotColor = if (isPencilTheme) MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.outlineVariant
@@ -394,16 +422,17 @@ fun ArrowEscapeGrid(
 
         Box(
             Modifier
-                .size(cellSize * viewport.cols, cellSize * viewport.rows)
+                .onGloballyPositioned { boardCoordinates = it }
                 .testTag(ARROW_ESCAPE_BOARD_TAG)
+                .reachingPast(TAP_TOLERANCE)
                 .pointerInput(puzzle, cellSizePx, viewport) {
-                    val toleranceCells = TAP_TOLERANCE.toPx() / cellSizePx
+                    val toleranceCells = tapMarginPx / cellSizePx
                     detectTapGestures { tapOffset ->
                         val pieceIndex = resolveArrowEscapeTap(
                             puzzle,
                             currentRemoved,
-                            tapRow = tapOffset.y / cellSizePx + viewport.top,
-                            tapCol = tapOffset.x / cellSizePx + viewport.left,
+                            tapRow = (tapOffset.y - tapMarginPx) / cellSizePx + viewport.top,
+                            tapCol = (tapOffset.x - tapMarginPx) / cellSizePx + viewport.left,
                             toleranceCells = toleranceCells,
                             wrongIndices = currentWrong,
                             pieces = pieces,
@@ -412,6 +441,8 @@ fun ArrowEscapeGrid(
                         onPieceTap(pieceIndex)
                     }
                 }
+                .padding(TAP_TOLERANCE)
+                .size(cellSize * viewport.cols, cellSize * viewport.rows)
                 .drawWithContent {
                     drawContent()
                     val moving = animating

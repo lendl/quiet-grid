@@ -121,6 +121,7 @@ fun ArrowEscapePlayScreen(
         restarting = viewModel.restarting,
         difficulty = session?.let { Difficulty.fromKey(it.puzzle.difficulty) },
         boardAspectRatio = viewport?.aspectRatio ?: 1f,
+        boardViewportFillsPage = true,
         hint = PlayHintAction(
             active = false,
             busy = viewModel.isComputingHint,

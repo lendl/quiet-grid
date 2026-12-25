@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,6 +23,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -42,6 +44,10 @@ private val BOARD_FRAME_SHAPE = RoundedCornerShape(20.dp)
 private val BOARD_FRAME_PADDING = 8.dp
 private val BOARD_FRAME_ELEVATION = 4.dp
 private const val LOADING_REVEAL_DELAY_MS = 250L
+
+val LocalBoardRestingInsets = compositionLocalOf { PaddingValues(0.dp) }
+
+val LocalBoardCoveredArea = compositionLocalOf<Rect?> { null }
 
 @Composable
 fun PuzzleLoadingIndicator(modifier: Modifier = Modifier, revealDelayMillis: Long = LOADING_REVEAL_DELAY_MS) {
@@ -106,9 +112,11 @@ private fun PuzzleBoardContainerBox(
             .background(MaterialTheme.colorScheme.surface, BOARD_FRAME_SHAPE)
             .border(if (flashActive) 3.dp else 2.dp, borderColor, BOARD_FRAME_SHAPE)
     }
-    Box(modifier, contentAlignment = Alignment.Center) {
+    val restingInsets = LocalBoardRestingInsets.current
+    val zooming = zoomable && LocalPinchZoomEnabled.current
+    Box(if (zooming) modifier else modifier.padding(restingInsets), contentAlignment = Alignment.Center) {
         if (visible) {
-            if (zoomable && LocalPinchZoomEnabled.current) {
+            if (zooming) {
                 BoardEntrance(playFresh = playFresh, modifier = Modifier.fillMaxSize()) {
                     ZoomableBoardSurface(
                         Modifier.fillMaxSize(),
@@ -117,6 +125,7 @@ private fun PuzzleBoardContainerBox(
                         panTarget = panTarget,
                         onVisibleBoundsChange = onVisibleBoundsChange,
                         singleFingerPan = singleFingerPan,
+                        contentPadding = restingInsets,
                     ) {
                         Box(if (showFrame) frameModifier.padding(BOARD_FRAME_PADDING) else Modifier) {
                             content()

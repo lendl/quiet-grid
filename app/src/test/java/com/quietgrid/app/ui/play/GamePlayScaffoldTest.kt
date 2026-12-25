@@ -2,16 +2,21 @@ package com.quietgrid.app.ui.play
 
 import android.content.pm.ActivityInfo
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getBoundsInRoot
@@ -30,6 +35,8 @@ import com.quietgrid.app.R
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.data.GamePlayPreferences
 import com.quietgrid.app.data.ScreenRotation
+import com.quietgrid.app.ui.components.LocalBoardCoveredArea
+import com.quietgrid.app.ui.components.LocalBoardRestingInsets
 import com.quietgrid.app.ui.components.QuickStartContent
 import com.quietgrid.app.ui.setContentWithGraph
 import com.quietgrid.shared.resources.Res
@@ -37,6 +44,7 @@ import com.quietgrid.shared.resources.minesweeper_quickstart_bullet_1
 import com.quietgrid.shared.resources.minesweeper_quickstart_goal
 import com.quietgrid.shared.resources.minesweeper_quickstart_hook
 import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -523,6 +531,144 @@ class GamePlayScaffoldTest {
         assertTrue(back.left >= board.right, "back button should sit right of the board")
     }
 
+    @Test
+    @Config(qualifiers = "w390dp-h844dp-port")
+    fun `a page-filling viewport runs from the top bar to the bottom with the strip over it`() {
+        showPageFillingBoard()
+        val root = composeRule.onRoot().getBoundsInRoot()
+        val viewport = composeRule.onNodeWithTag(PLAY_BOARD_TAG).getBoundsInRoot()
+        val strip = composeRule.onNodeWithText("3 / 40").getBoundsInRoot()
+
+        assertEquals((root.top + 56.dp).value, viewport.top.value, 1f)
+        assertEquals(root.bottom.value, viewport.bottom.value, 1f)
+        assertEquals(root.left.value, viewport.left.value, 1f)
+        assertTrue(strip.top >= viewport.top && strip.bottom <= viewport.bottom, "strip $strip not over viewport $viewport")
+    }
+
+    @Test
+    @Config(qualifiers = "w390dp-h844dp-port")
+    fun `a page-filling viewport keeps the resting board where a normal board sits`() {
+        showPageFillingBoard()
+        val root = composeRule.onRoot().getBoundsInRoot()
+        val resting = composeRule.onNodeWithTag(RESTING_BOARD_TAG).getBoundsInRoot()
+
+        assertEquals((root.left + 16.dp).value, resting.left.value, 1f)
+        assertEquals((root.right - 16.dp).value, resting.right.value, 1f)
+        assertEquals(((root.top + root.bottom) / 2).value, ((resting.top + resting.bottom) / 2).value, 1f)
+    }
+
+    @Test
+    @Config(qualifiers = "w390dp-h844dp-port")
+    fun `taps on a floating strip stay off the board while the rest of the page reaches it`() {
+        var boardTaps = 0
+        composeRule.setContentWithGraph {
+            MaterialTheme {
+                GamePlayScaffold(
+                    gameId = GameId.ARROWESCAPE,
+                    timer = null,
+                    onBack = {},
+                    onEndPuzzle = {},
+                    info = listOf(InfoItem.Label("3 / 40")),
+                    boardViewportFillsPage = true,
+                    board = { Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { boardTaps++ } }) },
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("3 / 40").performClick()
+        assertEquals(0, boardTaps)
+
+        composeRule.onNodeWithTag(PLAY_BOARD_TAG).performClick()
+        assertEquals(1, boardTaps)
+    }
+
+    @Test
+    @Config(qualifiers = "w390dp-h844dp-port")
+    fun `a floating strip tells the board which area it covers`() {
+        var covered: Rect? = null
+        composeRule.setContentWithGraph {
+            MaterialTheme {
+                GamePlayScaffold(
+                    gameId = GameId.ARROWESCAPE,
+                    timer = null,
+                    onBack = {},
+                    onEndPuzzle = {},
+                    info = listOf(InfoItem.Label("3 / 40")),
+                    boardViewportFillsPage = true,
+                    board = {
+                        covered = LocalBoardCoveredArea.current
+                        Box(Modifier.fillMaxSize())
+                    },
+                )
+            }
+        }
+        composeRule.waitForIdle()
+        val root = composeRule.onRoot().getBoundsInRoot()
+        val area = assertNotNull(covered)
+
+        with(composeRule.density) {
+            assertEquals((root.top + 56.dp).toPx(), area.top, 1f)
+            assertEquals((root.top + 96.dp).toPx(), area.bottom, 1f)
+            assertEquals(root.left.toPx(), area.left, 1f)
+            assertEquals(root.right.toPx(), area.right, 1f)
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land")
+    fun `a page-filling viewport on a sideways tablet runs under the panel to the screen edge`() {
+        showPageFillingBoard()
+        val root = composeRule.onRoot().getBoundsInRoot()
+        val viewport = composeRule.onNodeWithTag(PLAY_BOARD_TAG).getBoundsInRoot()
+        val strip = composeRule.onNodeWithText("3 / 40").getBoundsInRoot()
+
+        assertEquals((root.top + 80.dp).value, viewport.top.value, 1f)
+        assertEquals(root.right.value, viewport.right.value, 1f)
+        assertEquals(root.bottom.value, viewport.bottom.value, 1f)
+        assertTrue(strip.left >= viewport.left && strip.right <= viewport.right, "strip $strip not over viewport $viewport")
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land")
+    fun `a page-filling viewport on a sideways tablet keeps the resting board beside the panel`() {
+        showPageFillingBoard()
+        val root = composeRule.onRoot().getBoundsInRoot()
+        val resting = composeRule.onNodeWithTag(RESTING_BOARD_TAG).getBoundsInRoot()
+
+        assertEquals((root.left + 32.dp).value, resting.left.value, 1f)
+        assertEquals((root.right - 32.dp - tabletPanelWidth(1280.dp) - 32.dp).value, resting.right.value, 1f)
+        assertEquals((root.top + 80.dp).value, resting.top.value, 1f)
+        assertEquals((root.bottom - 32.dp).value, resting.bottom.value, 1f)
+    }
+
+    @Test
+    @Config(qualifiers = "w640dp-h360dp-land")
+    fun `left-handed sideways phone keeps a page-filling resting board beside the rail`() {
+        showPageFillingBoard(GamePlayPreferences(leftHanded = true))
+        val root = composeRule.onRoot().getBoundsInRoot()
+        val resting = composeRule.onNodeWithTag(RESTING_BOARD_TAG).getBoundsInRoot()
+
+        assertEquals((root.right - PLAY_RAIL_WIDTH - 8.dp).value, resting.right.value, 1f)
+    }
+
+    private fun showPageFillingBoard(preferences: GamePlayPreferences = GamePlayPreferences()) {
+        composeRule.setContentWithGraph {
+            MaterialTheme {
+                ProvideGamePlayPreferences(preferences) {
+                    GamePlayScaffold(
+                        gameId = GameId.ARROWESCAPE,
+                        timer = null,
+                        onBack = {},
+                        onEndPuzzle = {},
+                        info = listOf(InfoItem.Label("3 / 40")),
+                        boardViewportFillsPage = true,
+                        board = { Box(Modifier.fillMaxSize().padding(LocalBoardRestingInsets.current).testTag(RESTING_BOARD_TAG)) },
+                    )
+                }
+            }
+        }
+    }
+
     private fun assertHintLeavesBoardAlone(hintBesideBoard: Boolean) {
         var hintActive by mutableStateOf(false)
         composeRule.setContentWithGraph {
@@ -560,4 +706,8 @@ class GamePlayScaffoldTest {
 
     private fun overlaps(a: DpRect, b: DpRect): Boolean =
         a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
+
+    private companion object {
+        const val RESTING_BOARD_TAG = "resting_board"
+    }
 }

@@ -8,6 +8,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -31,6 +32,7 @@ import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.unit.dp
 import com.quietgrid.app.session.FinishKind
 import com.quietgrid.app.session.FinishMotion
+import com.quietgrid.app.ui.components.LocalBoardRestingInsets
 import com.quietgrid.app.ui.components.rememberReduceMotion
 import kotlin.math.abs
 import kotlin.math.max
@@ -111,20 +113,22 @@ fun FinishFold(
     LaunchedEffect(finishing) {
         if (finishing != null) FoldHandoff.set(center)
     }
-    Box(
-        modifier.fillMaxSize().onGloballyPositioned { coordinates ->
-            center = coordinates.positionInRoot() + Offset(coordinates.size.width / 2f, coordinates.size.height / 2f)
-        },
-    ) {
+    Box(modifier.fillMaxSize()) {
         Box(
             Modifier.fillMaxSize().graphicsLayer { alpha = fold.contentAlpha() },
             contentAlignment = Alignment.Center,
             content = content,
         )
-        if (fold.active) {
-            val startColor = MaterialTheme.colorScheme.surface
-            val endColor = MaterialTheme.colorScheme.surfaceVariant
-            Canvas(Modifier.fillMaxSize()) { drawFoldTiles(fold, rows, cols, startColor, endColor) }
+        Box(
+            Modifier.fillMaxSize().padding(LocalBoardRestingInsets.current).onGloballyPositioned { coordinates ->
+                center = coordinates.positionInRoot() + Offset(coordinates.size.width / 2f, coordinates.size.height / 2f)
+            },
+        ) {
+            if (fold.active) {
+                val startColor = MaterialTheme.colorScheme.surface
+                val endColor = MaterialTheme.colorScheme.surfaceVariant
+                Canvas(Modifier.fillMaxSize()) { drawFoldTiles(fold, rows, cols, startColor, endColor) }
+            }
         }
     }
 }

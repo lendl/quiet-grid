@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -15,9 +16,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -26,9 +29,17 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
@@ -42,6 +53,8 @@ import com.quietgrid.app.games.GameRegistry
 import com.quietgrid.app.platform.PlatformBackHandler
 import com.quietgrid.app.session.FinishKind
 import com.quietgrid.app.ui.components.EndPuzzleDialog
+import com.quietgrid.app.ui.components.LocalBoardCoveredArea
+import com.quietgrid.app.ui.components.LocalBoardRestingInsets
 import com.quietgrid.app.ui.components.PuzzleLoadingIndicator
 import com.quietgrid.app.ui.components.QuickStartContent
 
@@ -54,6 +67,7 @@ private val SIDE_HINT_MIN_WIDTH = 160.dp
 private val TABLET_HINT_AREA_HEIGHT = 176.dp
 private const val WIDE_DOCK_FRACTION = 0.5f
 private val TABLET_DRAG_DOCK_WIDTH = 240.dp
+private val BOARD_SCRIM_FADE = 16.dp
 
 private typealias HintCardSlot = @Composable (maxHeight: Dp, expandedMaxHeight: Dp, modifier: Modifier) -> Unit
 
@@ -72,6 +86,7 @@ fun GamePlayScaffold(
     info: List<InfoItem> = emptyList(),
     boardAspectRatio: Float = 1f,
     boardFillsSlot: Boolean = false,
+    boardViewportFillsPage: Boolean = false,
     rulesContent: QuickStartContent? = null,
     wideDock: Boolean = false,
     phonePortraitOnly: Boolean = false,
@@ -188,17 +203,17 @@ fun GamePlayScaffold(
             when (sizeClass) {
                 PlaySizeClass.PhoneLandscape -> PhoneLandscapeLayout(
                     metrics, actions, stripItems, if (wideDock) maxWidth * WIDE_DOCK_FRACTION else phoneLandscapePanelWidth(maxWidth), ratio,
-                    reserveHintSpace = reserveHintSpace, dragSource = dockRole == DockRole.DragSource, fold, boardSlot, dockSlot, hintCard,
+                    reserveHintSpace = reserveHintSpace, dragSource = dockRole == DockRole.DragSource, boardViewportFillsPage, fold, boardSlot, dockSlot, hintCard,
                 )
                 PlaySizeClass.TabletLandscape -> if (dockRole == DockRole.DragSource) {
                     TabletDragSourceLayout(metrics, actions, stripItems, fold, boardSlot, dockSlot)
                 } else {
                     TabletLandscapeLayout(
                         metrics, actions, stripItems, tabletPanelWidth(maxWidth),
-                        reserveHintArea = reserveHintSpace, fold, boardSlot, dockSlot, hintCard,
+                        reserveHintArea = reserveHintSpace, viewportFillsPage = boardViewportFillsPage, fold, boardSlot, dockSlot, hintCard,
                     )
                 }
-                else -> UprightLayout(metrics, actions, stripItems, ratio, dockAreaHeight, fold, boardSlot, dockSlot, hintCard)
+                else -> UprightLayout(metrics, actions, stripItems, ratio, dockAreaHeight, boardViewportFillsPage, fold, boardSlot, dockSlot, hintCard)
             }
         }
         if (finishing != null || restarting) {
@@ -258,6 +273,43 @@ private fun InContentDirection(content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalLayoutDirection provides LocalPlayContentDirection.current, content = content)
 }
 
+@Stable
+private class BoardCover {
+    var bounds by mutableStateOf<Rect?>(null)
+}
+
+@Composable
+private fun BoardViewport(modifier: Modifier, restingInsets: PaddingValues, cover: BoardCover, board: @Composable BoxScope.() -> Unit) {
+    val direction = LocalLayoutDirection.current
+    val absoluteInsets = PaddingValues.Absolute(
+        left = restingInsets.calculateLeftPadding(direction),
+        top = restingInsets.calculateTopPadding(),
+        right = restingInsets.calculateRightPadding(direction),
+        bottom = restingInsets.calculateBottomPadding(),
+    )
+    Box(modifier.clipToBounds().testTag(PLAY_BOARD_TAG), contentAlignment = Alignment.Center) {
+        CompositionLocalProvider(
+            LocalBoardRestingInsets provides absoluteInsets,
+            LocalBoardCoveredArea provides cover.bounds,
+        ) { board() }
+    }
+}
+
+private fun Modifier.floatingOverBoard(enabled: Boolean, color: Color, cover: BoardCover): Modifier {
+    if (!enabled) return this
+    return onGloballyPositioned { cover.bounds = it.boundsInRoot() }
+        .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }
+        .drawBehind {
+            val fade = BOARD_SCRIM_FADE.toPx()
+            drawRect(color)
+            drawRect(
+                Brush.verticalGradient(listOf(color, Color.Transparent), startY = size.height, endY = size.height + fade),
+                topLeft = Offset(0f, size.height),
+                size = Size(size.width, fade),
+            )
+        }
+}
+
 @Composable
 private fun UprightLayout(
     metrics: PlayMetrics,
@@ -265,12 +317,14 @@ private fun UprightLayout(
     stripItems: List<InfoItem>,
     boardAspectRatio: Float?,
     dockAreaHeight: Dp,
+    viewportFillsPage: Boolean,
     fold: FoldState,
     board: @Composable BoxScope.() -> Unit,
     dock: (@Composable ColumnScope.() -> Unit)?,
     hintCard: HintCardSlot?,
 ) {
     val gap = metrics.contentPadding
+    val cover = remember { BoardCover() }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val headerHeight = metrics.topBarHeight + metrics.stripHeight
         val dockSpace = if (dock != null) dockAreaHeight + gap else 0.dp
@@ -282,15 +336,25 @@ private fun UprightLayout(
             uprightBoardHeight(bodyWidth, bottomLimit - headerHeight, boardAspectRatio, 0.dp)
         }
         val boardTop = centeredBoardTop(maxHeight, boardHeight, headerHeight, bottomLimit)
+        if (viewportFillsPage && dock == null) {
+            val restingInsets = PaddingValues(
+                start = gap,
+                end = gap,
+                top = boardTop - metrics.topBarHeight,
+                bottom = (maxHeight - boardTop - boardHeight).coerceAtLeast(0.dp),
+            )
+            BoardViewport(Modifier.padding(top = metrics.topBarHeight).fillMaxSize(), restingInsets, cover, board)
+        } else {
+            Box(
+                Modifier.padding(start = gap, end = gap, top = boardTop).fillMaxWidth().height(boardHeight).testTag(PLAY_BOARD_TAG),
+                contentAlignment = Alignment.Center,
+                content = board,
+            )
+        }
         Column(Modifier.fillMaxWidth().foldChrome(fold)) {
             PlayTopBar(metrics, actions)
-            InfoStrip(stripItems, metrics)
+            InfoStrip(stripItems, metrics, Modifier.floatingOverBoard(viewportFillsPage && dock == null, MaterialTheme.colorScheme.background, cover))
         }
-        Box(
-            Modifier.padding(start = gap, end = gap, top = boardTop).fillMaxWidth().height(boardHeight).testTag(PLAY_BOARD_TAG),
-            contentAlignment = Alignment.Center,
-            content = board,
-        )
         if (dock != null) {
             Column(
                 Modifier.align(Alignment.BottomCenter).padding(start = gap, end = gap, bottom = gap).fillMaxWidth().height(dockAreaHeight).foldDock(fold).clipToBounds(),
@@ -316,6 +380,7 @@ private fun PhoneLandscapeLayout(
     boardAspectRatio: Float?,
     reserveHintSpace: Boolean,
     dragSource: Boolean,
+    viewportFillsPage: Boolean,
     fold: FoldState,
     board: @Composable BoxScope.() -> Unit,
     dock: (@Composable ColumnScope.() -> Unit)?,
@@ -324,6 +389,7 @@ private fun PhoneLandscapeLayout(
     val gap = metrics.contentPadding
     val hasDock = dock != null
     val hasSideColumn = !hasDock && (stripItems.isNotEmpty() || reserveHintSpace)
+    val cover = remember { BoardCover() }
     Row(Modifier.fillMaxSize().padding(end = gap)) {
         Box(Modifier.foldChrome(fold)) { InContentDirection { PlayRail(metrics, actions) } }
         BoxWithConstraints(Modifier.weight(1f).fillMaxHeight()) {
@@ -339,11 +405,21 @@ private fun PhoneLandscapeLayout(
             val centered = dragSource || !needsSideRoom || freeWidth / 2 >= SIDE_HINT_MIN_WIDTH
             val boardStart = gap + if (centered) freeWidth / 2 else 0.dp
             val besideBoard = boardStart + boardWidth + gap
-            Box(
-                Modifier.padding(start = boardStart, top = gap, bottom = gap).width(boardWidth).fillMaxHeight().testTag(PLAY_BOARD_TAG),
-                contentAlignment = Alignment.Center,
-                content = board,
-            )
+            if (viewportFillsPage && !hasDock) {
+                val restingInsets = PaddingValues(
+                    start = boardStart,
+                    end = (maxWidth - boardStart - boardWidth).coerceAtLeast(0.dp),
+                    top = gap,
+                    bottom = gap,
+                )
+                BoardViewport(Modifier.fillMaxSize(), restingInsets, cover, board)
+            } else {
+                Box(
+                    Modifier.padding(start = boardStart, top = gap, bottom = gap).width(boardWidth).fillMaxHeight().testTag(PLAY_BOARD_TAG),
+                    contentAlignment = Alignment.Center,
+                    content = board,
+                )
+            }
             if (hasDock) {
                 val panelStart = if (dragSource) besideBoard else maxWidth - panelSpace
                 Column(Modifier.padding(start = panelStart.coerceAtLeast(0.dp)).width(panelWidth).fillMaxHeight().padding(vertical = gap)) {
@@ -357,7 +433,11 @@ private fun PhoneLandscapeLayout(
                 }
             } else if (hasSideColumn) {
                 Column(Modifier.padding(start = besideBoard, top = gap, bottom = gap).fillMaxSize()) {
-                    if (stripItems.isNotEmpty()) InContentDirection { InfoStrip(stripItems, metrics, Modifier.foldChrome(fold), stacked = true) }
+                    if (stripItems.isNotEmpty()) {
+                        InContentDirection {
+                            InfoStrip(stripItems, metrics, Modifier.foldChrome(fold).floatingOverBoard(viewportFillsPage, MaterialTheme.colorScheme.background, cover), stacked = true)
+                        }
+                    }
                     if (hintCard != null) {
                         BoxWithConstraints(Modifier.fillMaxWidth().weight(1f).padding(top = if (stripItems.isNotEmpty()) gap else 0.dp)) {
                             hintCard(maxHeight, maxHeight, Modifier)
@@ -409,33 +489,47 @@ private fun TabletLandscapeLayout(
     stripItems: List<InfoItem>,
     panelWidth: Dp,
     reserveHintArea: Boolean,
+    viewportFillsPage: Boolean,
     fold: FoldState,
     board: @Composable BoxScope.() -> Unit,
     dock: (@Composable ColumnScope.() -> Unit)?,
     hintCard: HintCardSlot?,
 ) {
     val gap = metrics.contentPadding
+    val fillsPage = viewportFillsPage && dock == null
+    val cover = remember { BoardCover() }
     Column(Modifier.fillMaxSize()) {
         Box(Modifier.foldChrome(fold)) { InContentDirection { PlayTopBar(metrics, actions) } }
-        Row(
-            Modifier.weight(1f).fillMaxWidth().padding(start = gap, end = gap, bottom = gap),
-            horizontalArrangement = Arrangement.spacedBy(gap),
-        ) {
-            Box(
-                Modifier.weight(1f).fillMaxHeight().testTag(PLAY_BOARD_TAG),
-                contentAlignment = Alignment.Center,
-                content = board,
-            )
-            Column(Modifier.width(panelWidth).fillMaxHeight()) {
-                InContentDirection { InfoStrip(stripItems, metrics, Modifier.foldChrome(fold)) }
-                if (reserveHintArea) {
-                    Box(Modifier.fillMaxWidth().height(TABLET_HINT_AREA_HEIGHT).padding(top = 8.dp)) {
-                        val cardHeight = TABLET_HINT_AREA_HEIGHT - 8.dp
-                        hintCard?.invoke(cardHeight, cardHeight, Modifier)
-                    }
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            if (fillsPage) {
+                BoardViewport(Modifier.fillMaxSize(), PaddingValues(start = gap, end = gap * 2 + panelWidth, bottom = gap), cover, board)
+            }
+            Row(
+                Modifier.fillMaxSize().padding(start = gap, end = gap, bottom = gap),
+                horizontalArrangement = Arrangement.spacedBy(gap),
+            ) {
+                if (fillsPage) {
+                    Spacer(Modifier.weight(1f))
+                } else {
+                    Box(
+                        Modifier.weight(1f).fillMaxHeight().testTag(PLAY_BOARD_TAG),
+                        contentAlignment = Alignment.Center,
+                        content = board,
+                    )
                 }
-                if (dock != null) {
-                    Column(Modifier.fillMaxWidth().weight(1f).padding(top = 16.dp).foldDock(fold).clipToBounds(), content = dock)
+                Column(Modifier.width(panelWidth).fillMaxHeight()) {
+                    InContentDirection {
+                        InfoStrip(stripItems, metrics, Modifier.foldChrome(fold).floatingOverBoard(fillsPage, MaterialTheme.colorScheme.background, cover))
+                    }
+                    if (reserveHintArea) {
+                        Box(Modifier.fillMaxWidth().height(TABLET_HINT_AREA_HEIGHT).padding(top = 8.dp)) {
+                            val cardHeight = TABLET_HINT_AREA_HEIGHT - 8.dp
+                            hintCard?.invoke(cardHeight, cardHeight, Modifier)
+                        }
+                    }
+                    if (dock != null) {
+                        Column(Modifier.fillMaxWidth().weight(1f).padding(top = 16.dp).foldDock(fold).clipToBounds(), content = dock)
+                    }
                 }
             }
         }
