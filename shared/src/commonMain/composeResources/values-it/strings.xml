@@ -634,17 +634,11 @@
     <string name="minesweeper_hint_cell">riga %1$d, colonna %2$d</string>
     <string name="minesweeper_hint_tile_one">casella</string>
     <string name="minesweeper_hint_tile_other">caselle</string>
-    <string name="minesweeper_hint_mine_one">mina</string>
-    <string name="minesweeper_hint_mine_other">mine</string>
     <string name="minesweeper_hint_guess_title">Ancora nessuna mossa certa</string>
     <string name="minesweeper_hint_guess_body">Al momento nessun indizio porta a una scoperta sicura. Questo punto potrebbe richiedere un tentativo: fidati della tua lettura migliore della griglia e chiedi di nuovo dopo la prossima scoperta.</string>
     <string name="minesweeper_hint_title_only_one_possible_mine">Una sola mina possibile</string>
     <string name="minesweeper_hint_title_guaranteed_safe_tile">Casella sicura garantita</string>
-    <string name="minesweeper_hint_title_single_mine_logic">Logica della mina singola</string>
     <string name="minesweeper_hint_title_full_clue_resolution">Indizio completamente risolto</string>
-    <string name="minesweeper_hint_title_all_mines_accounted_for">Tutte le mine individuate</string>
-    <string name="minesweeper_hint_single_mine_logic_body">Scopri %1$s in evidenza. Questo schema locale di indizi lascia un solo posto per la mina, quindi le altre caselle nascoste sono sicure.</string>
-    <string name="minesweeper_hint_all_mines_accounted_for_body">Scopri %1$s in evidenza. Intorno a %2$s, le mine già note (%3$d %4$s) sono tutte quelle previste.</string>
     <string name="minesweeper_hint_full_clue_resolution_body">Scopri %1$s in evidenza. Le mine richieste da questo indizio sono tutte individuate, quindi le altre caselle nascoste intorno sono sicure.</string>
     <string name="minesweeper_hint_only_one_possible_mine_body">Scopri %1$s in evidenza. Leggendo %2$s insieme a %3$s resta un solo posto valido per la mina rimanente.</string>
     <string name="minesweeper_hint_guaranteed_safe_tile_body">Scopri %1$s in evidenza. Se questa casella fosse una mina, i numeri degli indizi vicini sarebbero troppo alti.</string>

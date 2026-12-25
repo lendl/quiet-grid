@@ -567,17 +567,11 @@
     <string name="minesweeper_hint_cell">fila %1$d, columna %2$d</string>
     <string name="minesweeper_hint_tile_one">casilla</string>
     <string name="minesweeper_hint_tile_other">casillas</string>
-    <string name="minesweeper_hint_mine_one">mina</string>
-    <string name="minesweeper_hint_mine_other">minas</string>
     <string name="minesweeper_hint_guess_title">Todavía no hay un siguiente movimiento seguro</string>
     <string name="minesweeper_hint_guess_body">Ninguna pista apunta a una revelación segura ahora mismo. Este lugar puede necesitar una suposición, así que confía en tu mejor lectura del tablero y vuelve a preguntar después de la próxima revelación.</string>
     <string name="minesweeper_hint_title_only_one_possible_mine">Solo una mina posible</string>
     <string name="minesweeper_hint_title_guaranteed_safe_tile">Casilla segura garantizada</string>
-    <string name="minesweeper_hint_title_single_mine_logic">Lógica de una sola mina</string>
     <string name="minesweeper_hint_title_full_clue_resolution">Pista totalmente resuelta</string>
-    <string name="minesweeper_hint_title_all_mines_accounted_for">Todas las minas contabilizadas</string>
-    <string name="minesweeper_hint_single_mine_logic_body">Revela las %1$s resaltadas. Este patrón de pista local todavía deja un espacio de mina, lo que hace que las otras %1$s ocultas sean seguras.</string>
-    <string name="minesweeper_hint_all_mines_accounted_for_body">Revela las %1$s resaltadas. Alrededor de %2$s, todas las %3$d %4$s ya están contadas.</string>
     <string name="minesweeper_hint_full_clue_resolution_body">Revela las %1$s resaltadas. El requisito de minas de esta pista está completamente resuelto, así que las %1$s ocultas restantes son seguras.</string>
     <string name="minesweeper_hint_only_one_possible_mine_body">Revela las %1$s resaltadas. Leer %2$s junto con %3$s deja solo un lugar legal para la mina restante.</string>
     <string name="minesweeper_hint_guaranteed_safe_tile_body">Revela las %1$s resaltadas. Si esta casilla fuera una mina, las pistas cercanas tendrían demasiadas minas.</string>

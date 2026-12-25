@@ -2,6 +2,7 @@ package com.quietgrid.app.games.hashi
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.games.GameCapabilities
 import com.quietgrid.app.games.GameDefinition
@@ -11,6 +12,7 @@ import com.quietgrid.app.ui.components.GlyphOval
 import com.quietgrid.app.ui.components.GlyphPaint
 import com.quietgrid.app.ui.components.GlyphPath
 import com.quietgrid.app.ui.components.GlyphShape
+import org.jetbrains.compose.resources.StringResource
 
 object HashiDefinition : GameDefinition {
     override val id = GameId.HASHI
@@ -27,6 +29,13 @@ object HashiDefinition : GameDefinition {
         GlyphOval(18.75f, 5.25f, 3.75f, 3.75f, GlyphPaint.NEUTRAL),
         GlyphOval(5.25f, 18.75f, 3.75f, 3.75f, GlyphPaint.NEUTRAL),
     )
+
+    override fun difficultyDescriptionRes(difficulty: Difficulty): StringResource = hashiDifficultyDescriptionRes(difficulty)
+
+    @Composable
+    override fun HowToPlay() {
+        HashiHowToPlay()
+    }
 
     @Composable
     override fun PlayScreen(request: PlayRequest) {

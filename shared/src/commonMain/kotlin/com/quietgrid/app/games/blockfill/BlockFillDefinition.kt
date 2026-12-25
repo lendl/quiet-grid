@@ -2,6 +2,7 @@ package com.quietgrid.app.games.blockfill
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.games.GameCapabilities
 import com.quietgrid.app.games.GameDefinition
@@ -23,6 +24,7 @@ import com.quietgrid.shared.resources.blockfill_loss_rule_failure_body
 import com.quietgrid.shared.resources.blockfill_loss_rule_failure_eyebrow
 import com.quietgrid.shared.resources.blockfill_loss_rule_failure_title
 import com.quietgrid.shared.resources.blockfill_multiplier_value
+import org.jetbrains.compose.resources.StringResource
 
 object BlockFillDefinition : GameDefinition {
     override val id = GameId.BLOCKFILL
@@ -50,6 +52,13 @@ object BlockFillDefinition : GameDefinition {
         GlyphRect(9f, 16.5f, 6f, 6f, 1.5f, GlyphPaint.NEUTRAL),
         GlyphRect(16.5f, 16.5f, 6f, 6f, 1.5f, GlyphPaint.NEUTRAL),
     )
+
+    override fun difficultyDescriptionRes(difficulty: Difficulty): StringResource = blockFillDifficultyDescriptionRes(difficulty)
+
+    @Composable
+    override fun HowToPlay() {
+        BlockFillHowToPlay()
+    }
 
     @Composable
     override fun PlayScreen(request: PlayRequest) {

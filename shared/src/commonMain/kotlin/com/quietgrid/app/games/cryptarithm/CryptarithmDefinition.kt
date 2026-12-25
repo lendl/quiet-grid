@@ -2,6 +2,7 @@ package com.quietgrid.app.games.cryptarithm
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.games.ChallengerEndCopy
 import com.quietgrid.app.games.ChallengerSpec
@@ -16,6 +17,7 @@ import com.quietgrid.app.ui.components.GlyphText
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.cryptarithm_challenger_result_hearts_exhausted_body
 import com.quietgrid.shared.resources.cryptarithm_challenger_result_hearts_exhausted_title
+import org.jetbrains.compose.resources.StringResource
 
 object CryptarithmDefinition : GameDefinition {
     override val id = GameId.CRYPTARITHM
@@ -40,6 +42,13 @@ object CryptarithmDefinition : GameDefinition {
         GlyphText(12f, 10f, "AB", 9f, GlyphPaint.ACCENT),
         GlyphPath("M5 16 H19 M5 20 H19", GlyphPaint.LINE, strokeWidth = 1.6f),
     )
+
+    override fun difficultyDescriptionRes(difficulty: Difficulty): StringResource = cryptarithmDifficultyDescriptionRes(difficulty)
+
+    @Composable
+    override fun HowToPlay() {
+        CryptarithmHowToPlay()
+    }
 
     @Composable
     override fun PlayScreen(request: PlayRequest) {

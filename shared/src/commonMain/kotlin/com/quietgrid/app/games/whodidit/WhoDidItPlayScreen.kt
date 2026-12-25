@@ -24,6 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -109,12 +110,16 @@ fun WhoDidItPlayScreen(
     }
 
     val environment = rememberResourceEnvironment()
-    val text = session?.puzzle?.let { puzzle -> remember(puzzle.id, environment) { WhoDidItText(environment, puzzle) } }
+    val puzzle = session?.puzzle
+    val loadedText by produceState<WhoDidItText?>(null, puzzle?.id, environment) {
+        value = puzzle?.let { WhoDidItText.load(environment, it) }
+    }
+    val text = loadedText
     val hint = viewModel.hint
     val noHintText = stringResource(Res.string.whodidit_hint_none)
     val wrongMarksText = stringResource(Res.string.whodidit_hint_wrong_marks)
-    val hintMessage = remember(hint, text, noHintText, wrongMarksText) {
-        hint?.let { current -> whoDidItHintMessage(current, text, noHintText, wrongMarksText) }
+    val hintMessage by produceState<PlayHintMessage?>(null, hint, text, noHintText, wrongMarksText) {
+        value = hint?.let { current -> whoDidItHintMessage(current, text, noHintText, wrongMarksText) }
     }
     val hintCells = remember(hint, session?.puzzle?.id) {
         val categoryCount = session?.puzzle?.categories?.size
@@ -189,7 +194,7 @@ private fun whoDidItDockHeight(sizeClass: PlaySizeClass): Dp = WHO_DID_IT_MESSAG
     else -> PANEL_MAX_HEIGHT
 }
 
-private fun whoDidItHintMessage(hint: WhoDidItHint, text: WhoDidItText?, noHintText: String, wrongMarksText: String): PlayHintMessage {
+private suspend fun whoDidItHintMessage(hint: WhoDidItHint, text: WhoDidItText?, noHintText: String, wrongMarksText: String): PlayHintMessage {
     val step = hint.step
     if (step == null || text == null) return PlayHintMessage(noHintText, "")
     val body = buildList {

@@ -40,6 +40,8 @@ class WhoDidItTextTest {
 
     private fun array(id: StringArrayResource): List<String> = runBlocking { getStringArray(environment, id) }
 
+    private fun textOf(puzzle: WhoDidItPuzzleEntry): WhoDidItText = runBlocking { WhoDidItText.load(environment, puzzle) }
+
     private fun puzzle(themeId: String, categoryCount: Int = 4): WhoDidItPuzzleEntry {
         val categories = WhoDidItCategory.entries.take(categoryCount)
         val entries = categories.map { listOf(0, 1, 2, 3) }
@@ -115,7 +117,7 @@ class WhoDidItTextTest {
     fun `every clue type renders without placeholders for every theme`() {
         WHODIDIT_THEMES.forEach { theme ->
             val p = puzzle(theme.id)
-            val text = WhoDidItText(environment, p)
+            val text = textOf(p)
             assertTrue(text.themeTitle().isNotBlank())
             assertTrue(text.caseTitle().isNotBlank())
             assertTrue(text.caseQuestion().isNotBlank())
@@ -132,7 +134,7 @@ class WhoDidItTextTest {
     @Test
     fun `case text renders the same as the Android strings`() {
         val p = puzzle("manor")
-        val text = WhoDidItText(environment, p)
+        val text = textOf(p)
         val suspects = res.getStringArray(R.array.whodidit_theme_manor_suspects)
         val places = res.getStringArray(R.array.whodidit_theme_manor_places)
         val preps = res.getStringArray(R.array.whodidit_theme_manor_place_preps)
@@ -150,7 +152,7 @@ class WhoDidItTextTest {
 
     @Test
     fun `statements use first person only for the speaker`() {
-        val text = WhoDidItText(environment, puzzle("manor"))
+        val text = textOf(puzzle("manor"))
         assertEquals("Dr Quill: \"I was in the Hedge Maze.\"", text.statement(0))
         assertEquals("Aunt Pru: \"Dr Gloom was not in the Crypt.\"", text.statement(1))
         assertEquals("Lord Snoot: \"I do not wear a hat.\"", text.statement(2))
@@ -158,7 +160,7 @@ class WhoDidItTextTest {
 
     @Test
     fun `entry names categories icons and card lines resolve`() {
-        val text = WhoDidItText(environment, puzzle("bakery"))
+        val text = textOf(puzzle("bakery"))
         assertEquals("Pip", text.entryName(WhoDidItRef(0, 0)))
         assertTrue(text.categoryLabel(WhoDidItCategory.PLACE).isNotBlank())
         assertEquals("↑👓", text.traitIcons(WhoDidItRef(0, 0)))
@@ -167,10 +169,10 @@ class WhoDidItTextTest {
     }
 
     @Test
-    fun `reveal renders with and without motive`() {
+    fun `reveal renders with and without motive`() = runBlocking<Unit> {
         WHODIDIT_THEMES.forEach { theme ->
-            val withMotive = WhoDidItText(environment, puzzle(theme.id, 4)).reveal()
-            val without = WhoDidItText(environment, puzzle(theme.id, 3)).reveal()
+            val withMotive = textOf(puzzle(theme.id, 4)).reveal()
+            val without = textOf(puzzle(theme.id, 3)).reveal()
             assertSentence(withMotive)
             assertSentence(without)
             assertTrue(withMotive.length > without.length)
@@ -178,8 +180,8 @@ class WhoDidItTextTest {
     }
 
     @Test
-    fun `hint title and body render for every technique`() {
-        val text = WhoDidItText(environment, puzzle("castle"))
+    fun `hint title and body render for every technique`() = runBlocking<Unit> {
+        val text = textOf(puzzle("castle"))
         val change = WhoDidItCellChange(WhoDidItRef(0, 0), WhoDidItRef(1, 0), WhoDidItMark.NO)
         WhoDidItTechnique.entries.forEach { technique ->
             val step = WhoDidItStep(
@@ -204,8 +206,8 @@ class WhoDidItTextTest {
     }
 
     @Test
-    fun `hint lead names the statement technique and its speakers`() {
-        val text = WhoDidItText(environment, puzzle("manor"))
+    fun `hint lead names the statement technique and its speakers`() = runBlocking<Unit> {
+        val text = textOf(puzzle("manor"))
         val liar = WhoDidItStep(WhoDidItTechnique.LIAR_HYPOTHESIS, listOf(WhoDidItSource.Statement(1)), culpritRemovals = setOf(1))
         assertEquals("First: Suppose someone is lying. Statements: Dr Quill", text.hintLead(liar))
         val check = WhoDidItStep(WhoDidItTechnique.STATEMENT_CHECK, listOf(WhoDidItSource.Statement(2)), culpritRemovals = setOf(0))
@@ -213,8 +215,8 @@ class WhoDidItTextTest {
     }
 
     @Test
-    fun `hint action says which mark to place when every change agrees`() {
-        val text = WhoDidItText(environment, puzzle("bakery"))
+    fun `hint action says which mark to place when every change agrees`() = runBlocking<Unit> {
+        val text = textOf(puzzle("bakery"))
         val yes = WhoDidItCellChange(WhoDidItRef(0, 0), WhoDidItRef(1, 0), WhoDidItMark.YES)
         val no = WhoDidItCellChange(WhoDidItRef(0, 1), WhoDidItRef(1, 0), WhoDidItMark.NO)
         assertEquals("Mark a match (O)", text.hintAction(WhoDidItStep(WhoDidItTechnique.SINGLE, changes = listOf(yes))))
@@ -241,7 +243,7 @@ class WhoDidItTextTest {
             clues = clues,
             statements = statements,
         )
-        return WhoDidItText(environment, entry)
+        return textOf(entry)
     }
 
     @Test
@@ -261,7 +263,7 @@ class WhoDidItTextTest {
     }
 
     @Test
-    fun `places use their own preposition in relations subjects eithers and reveal`() {
+    fun `places use their own preposition in relations subjects eithers and reveal`() = runBlocking<Unit> {
         val text = trainText(
             listOf(
                 WhoDidItClue.Same(WhoDidItRef(0, 1), WhoDidItRef(1, 3)),
@@ -310,12 +312,12 @@ class WhoDidItTextTest {
     }
 
     @Test
-    fun `every sample puzzle renders every sentence`() {
+    fun `every sample puzzle renders every sentence`() = runBlocking<Unit> {
         val raw = javaClass.classLoader!!.getResource("whodidit_sample_puzzles.json")!!.readText()
         val puzzles = json.decodeFromString(ListSerializer(WhoDidItPuzzleEntry.serializer()), raw)
         assertEquals(WHODIDIT_THEMES.size * 4, puzzles.size)
         puzzles.forEach { p ->
-            val text = WhoDidItText(environment, p)
+            val text = textOf(p)
             val rendered = buildList {
                 add(text.caseTitle())
                 add(text.caseQuestion())

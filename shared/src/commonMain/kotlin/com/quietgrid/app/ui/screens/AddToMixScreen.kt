@@ -32,6 +32,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -70,7 +71,6 @@ import com.quietgrid.shared.resources.mix_default_name
 import com.quietgrid.shared.resources.mix_empty_state
 import com.quietgrid.shared.resources.mix_name_label
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.rememberResourceEnvironment
@@ -149,11 +149,11 @@ fun NewMixScreen(gameId: GameId, difficulty: Difficulty, onCreated: () -> Unit) 
     var creating by remember { mutableStateOf(false) }
     val focusRequester = remember { FocusRequester() }
     val environment = rememberResourceEnvironment()
-    val loadedMixes = mixes ?: return
-    val existingNames = loadedMixes.map { it.name }
-    val defaultName = remember(existingNames, environment) {
-        runBlocking { nextMixName(existingNames) { getString(environment, Res.string.mix_default_name, it) } }
+    val existingNames = mixes?.map { it.name }
+    val loadedDefaultName by produceState<String?>(null, existingNames, environment) {
+        value = existingNames?.let { names -> nextMixName(names) { getString(environment, Res.string.mix_default_name, it) } }
     }
+    val defaultName = loadedDefaultName ?: return
 
     LaunchedEffect(Unit) { focusRequester.requestFocus() }
 

@@ -1,6 +1,7 @@
 package com.quietgrid.app.games.whodidit
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.graphics.Color
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
@@ -19,6 +20,7 @@ import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.whodidit_loss_abandoned_body
 import com.quietgrid.shared.resources.whodidit_loss_abandoned_eyebrow
 import com.quietgrid.shared.resources.whodidit_loss_abandoned_title
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.rememberResourceEnvironment
 
@@ -41,17 +43,27 @@ object WhoDidItDefinition : GameDefinition {
 
     override fun difficultyLabelRes(difficulty: Difficulty): StringResource = whoDidItDifficultyLabelRes(difficulty)
 
+    override fun difficultyDescriptionRes(difficulty: Difficulty): StringResource = whoDidItDifficultyDescriptionRes(difficulty)
+
+    @Composable
+    override fun HowToPlay() {
+        WhoDidItHowToPlay()
+    }
+
     @Composable
     override fun PlayScreen(request: PlayRequest) {
         val environment = rememberResourceEnvironment()
+        val scope = rememberCoroutineScope()
         WhoDidItPlayScreen(
             difficulty = request.difficulty,
             resume = request.resume,
             dailyDate = request.dailyDate,
             onBack = request.onBack,
-            onFinished = { result ->
+            onFinished = { result -> scope.launch {
                 val revealPuzzle = result.reveal
-                if (result.solved && revealPuzzle != null) CompletionExtras.set(CompletionHighlight.CaseSolved(WhoDidItText(environment, revealPuzzle).reveal()))
+                if (result.solved && revealPuzzle != null) {
+                    CompletionExtras.set(CompletionHighlight.CaseSolved(WhoDidItText.load(environment, revealPuzzle).reveal()))
+                }
                 request.onFinished(
                     GameFinish(
                         difficulty = result.difficulty,
@@ -64,7 +76,7 @@ object WhoDidItDefinition : GameDefinition {
                         lossReason = result.lossReason,
                     ),
                 )
-            },
+            } },
         )
     }
 }

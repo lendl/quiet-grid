@@ -21,8 +21,8 @@ import com.quietgrid.app.ui.play.PlayHintMessage
 import com.quietgrid.app.ui.play.PlayTimer
 import com.quietgrid.app.ui.play.playModeDockHeight
 import com.quietgrid.app.ui.seasonal.rememberHalloweenActive
+import com.quietgrid.engine.minesweeper.MinesweeperHintPattern
 import com.quietgrid.shared.resources.Res
-import com.quietgrid.shared.resources.minesweeper_hint_all_mines_accounted_for_body
 import com.quietgrid.shared.resources.minesweeper_hint_cell
 import com.quietgrid.shared.resources.minesweeper_hint_clue_pair_body
 import com.quietgrid.shared.resources.minesweeper_hint_full_clue_resolution_body
@@ -30,21 +30,16 @@ import com.quietgrid.shared.resources.minesweeper_hint_guaranteed_safe_tile_body
 import com.quietgrid.shared.resources.minesweeper_hint_guess_body
 import com.quietgrid.shared.resources.minesweeper_hint_guess_title
 import com.quietgrid.shared.resources.minesweeper_hint_hide
-import com.quietgrid.shared.resources.minesweeper_hint_mine_one
-import com.quietgrid.shared.resources.minesweeper_hint_mine_other
 import com.quietgrid.shared.resources.minesweeper_hint_mines_left_body
 import com.quietgrid.shared.resources.minesweeper_hint_only_one_possible_mine_body
 import com.quietgrid.shared.resources.minesweeper_hint_show
-import com.quietgrid.shared.resources.minesweeper_hint_single_mine_logic_body
 import com.quietgrid.shared.resources.minesweeper_hint_tile_one
 import com.quietgrid.shared.resources.minesweeper_hint_tile_other
-import com.quietgrid.shared.resources.minesweeper_hint_title_all_mines_accounted_for
 import com.quietgrid.shared.resources.minesweeper_hint_title_clue_pair
 import com.quietgrid.shared.resources.minesweeper_hint_title_full_clue_resolution
 import com.quietgrid.shared.resources.minesweeper_hint_title_guaranteed_safe_tile
 import com.quietgrid.shared.resources.minesweeper_hint_title_mines_left
 import com.quietgrid.shared.resources.minesweeper_hint_title_only_one_possible_mine
-import com.quietgrid.shared.resources.minesweeper_hint_title_single_mine_logic
 import com.quietgrid.shared.resources.minesweeper_mines_left_count
 import org.jetbrains.compose.resources.stringResource
 
@@ -138,7 +133,6 @@ private fun resolveMinesweeperHintText(hint: MinesweeperNextMoveHint): Pair<Stri
     }
     val pattern = hint as MinesweeperPatternHint
     val tileLabel = stringResource(if (pattern.targetCells.size == 1) Res.string.minesweeper_hint_tile_one else Res.string.minesweeper_hint_tile_other)
-    val mineLabel = stringResource(if (pattern.mineCount == 1) Res.string.minesweeper_hint_mine_one else Res.string.minesweeper_hint_mine_other)
     val clueLabel = pattern.clueCell?.let { minesweeperCellLabel(it) }
     val secondaryClueLabel = pattern.secondaryClueCell?.let { minesweeperCellLabel(it) }
 
@@ -146,18 +140,12 @@ private fun resolveMinesweeperHintText(hint: MinesweeperNextMoveHint): Pair<Stri
         when (pattern.pattern) {
             MinesweeperHintPattern.ONLY_ONE_POSSIBLE_MINE -> Res.string.minesweeper_hint_title_only_one_possible_mine
             MinesweeperHintPattern.GUARANTEED_SAFE_TILE -> Res.string.minesweeper_hint_title_guaranteed_safe_tile
-            MinesweeperHintPattern.SINGLE_MINE_LOGIC -> Res.string.minesweeper_hint_title_single_mine_logic
             MinesweeperHintPattern.FULL_CLUE_RESOLUTION -> Res.string.minesweeper_hint_title_full_clue_resolution
-            MinesweeperHintPattern.ALL_MINES_ACCOUNTED_FOR -> Res.string.minesweeper_hint_title_all_mines_accounted_for
             MinesweeperHintPattern.CLUE_PAIR -> Res.string.minesweeper_hint_title_clue_pair
             MinesweeperHintPattern.MINES_LEFT -> Res.string.minesweeper_hint_title_mines_left
         },
     )
     val body = when (pattern.pattern) {
-        MinesweeperHintPattern.SINGLE_MINE_LOGIC -> stringResource(Res.string.minesweeper_hint_single_mine_logic_body, tileLabel)
-        MinesweeperHintPattern.ALL_MINES_ACCOUNTED_FOR -> stringResource(
-            Res.string.minesweeper_hint_all_mines_accounted_for_body, tileLabel, clueLabel ?: "", pattern.mineCount, mineLabel,
-        )
         MinesweeperHintPattern.FULL_CLUE_RESOLUTION -> stringResource(Res.string.minesweeper_hint_full_clue_resolution_body, tileLabel)
         MinesweeperHintPattern.ONLY_ONE_POSSIBLE_MINE -> stringResource(
             Res.string.minesweeper_hint_only_one_possible_mine_body, tileLabel, clueLabel ?: "", secondaryClueLabel ?: "",

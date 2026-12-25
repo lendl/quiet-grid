@@ -2,6 +2,7 @@ package com.quietgrid.app.games.themeclear
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.games.GameCapabilities
 import com.quietgrid.app.games.GameDefinition
@@ -18,6 +19,7 @@ import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.loss_abandoned_body
 import com.quietgrid.shared.resources.loss_abandoned_eyebrow
 import com.quietgrid.shared.resources.themeclear_loss_abandoned_title
+import org.jetbrains.compose.resources.StringResource
 
 object ThemeClearDefinition : GameDefinition {
     override val id = GameId.THEMECLEAR
@@ -45,6 +47,13 @@ object ThemeClearDefinition : GameDefinition {
         GlyphRect(1.5f, 16.5f, 21f, 6f, 3f, GlyphPaint.ACCENT),
         GlyphText(12f, 19.7f, "SUN", 4.4f, GlyphPaint.CUTOUT, letterSpacing = 1f),
     )
+
+    override fun difficultyDescriptionRes(difficulty: Difficulty): StringResource = themeClearDifficultyDescriptionRes(difficulty)
+
+    @Composable
+    override fun HowToPlay() {
+        ThemeClearHowToPlay()
+    }
 
     @Composable
     override fun PlayScreen(request: PlayRequest) {

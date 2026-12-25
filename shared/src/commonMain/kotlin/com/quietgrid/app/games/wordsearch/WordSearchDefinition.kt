@@ -2,6 +2,7 @@ package com.quietgrid.app.games.wordsearch
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.core.themes.themeIcon
 import com.quietgrid.app.games.GameCapabilities
@@ -19,6 +20,7 @@ import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.loss_abandoned_eyebrow
 import com.quietgrid.shared.resources.wordsearch_loss_abandoned_body
 import com.quietgrid.shared.resources.wordsearch_loss_abandoned_title
+import org.jetbrains.compose.resources.StringResource
 
 object WordSearchDefinition : GameDefinition {
     override val id = GameId.WORDSEARCH
@@ -43,6 +45,13 @@ object WordSearchDefinition : GameDefinition {
         GlyphText(12f, 19.7f, "E", 5.2f, GlyphPaint.MARK),
         GlyphText(19.5f, 19.7f, "P", 5.2f, GlyphPaint.MARK),
     )
+
+    override fun difficultyDescriptionRes(difficulty: Difficulty): StringResource = wordSearchDifficultyDescriptionRes(difficulty)
+
+    @Composable
+    override fun HowToPlay() {
+        WordSearchHowToPlay()
+    }
 
     @Composable
     override fun PlayScreen(request: PlayRequest) {

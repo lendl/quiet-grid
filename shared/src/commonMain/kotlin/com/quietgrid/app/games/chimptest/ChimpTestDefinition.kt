@@ -2,6 +2,7 @@ package com.quietgrid.app.games.chimptest
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.games.ChallengerEndCopy
 import com.quietgrid.app.games.ChallengerSpec
@@ -24,6 +25,7 @@ import com.quietgrid.shared.resources.chimp_loss_rule_failure_body
 import com.quietgrid.shared.resources.chimp_loss_rule_failure_eyebrow
 import com.quietgrid.shared.resources.chimp_loss_rule_failure_title
 import com.quietgrid.shared.resources.loss_abandoned_eyebrow
+import org.jetbrains.compose.resources.StringResource
 
 object ChimpTestDefinition : GameDefinition {
     override val id = GameId.CHIMPTEST
@@ -46,6 +48,13 @@ object ChimpTestDefinition : GameDefinition {
         GlyphRect(14.5f, 4.5f, 7.5f, 7.5f, 1.8f, GlyphPaint.NEUTRAL),
         GlyphRect(8.5f, 14.5f, 7.5f, 7.5f, 1.8f, GlyphPaint.NEUTRAL),
     )
+
+    override fun difficultyDescriptionRes(difficulty: Difficulty): StringResource = chimpDifficultyDescriptionRes(difficulty)
+
+    @Composable
+    override fun HowToPlay() {
+        ChimpTestHowToPlay()
+    }
 
     @Composable
     override fun PlayScreen(request: PlayRequest) {

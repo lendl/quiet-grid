@@ -695,17 +695,11 @@
     <string name="minesweeper_hint_cell">row %1$d, column %2$d</string>
     <string name="minesweeper_hint_tile_one">tile</string>
     <string name="minesweeper_hint_tile_other">tiles</string>
-    <string name="minesweeper_hint_mine_one">mine</string>
-    <string name="minesweeper_hint_mine_other">mines</string>
     <string name="minesweeper_hint_guess_title">No certain next move yet</string>
     <string name="minesweeper_hint_guess_body">No clue points to a certain safe reveal right now. This spot may need a guess, so trust your best read of the board and ask again after the next reveal.</string>
     <string name="minesweeper_hint_title_only_one_possible_mine">Only one possible mine</string>
     <string name="minesweeper_hint_title_guaranteed_safe_tile">Guaranteed safe tile</string>
-    <string name="minesweeper_hint_title_single_mine_logic">Single mine logic</string>
     <string name="minesweeper_hint_title_full_clue_resolution">Full clue resolution</string>
-    <string name="minesweeper_hint_title_all_mines_accounted_for">All mines accounted for</string>
-    <string name="minesweeper_hint_single_mine_logic_body">Reveal highlighted %1$s. This local clue pattern still leaves one mine slot, which makes the other hidden %1$s safe.</string>
-    <string name="minesweeper_hint_all_mines_accounted_for_body">Reveal highlighted %1$s. Around %2$s, known mine positions already account for all %3$d %4$s.</string>
     <string name="minesweeper_hint_full_clue_resolution_body">Reveal highlighted %1$s. This clue's mine requirement is fully resolved, so its remaining hidden %1$s are safe.</string>
     <string name="minesweeper_hint_only_one_possible_mine_body">Reveal highlighted %1$s. Reading %2$s together with %3$s leaves only one legal place for the remaining mine.</string>
     <string name="minesweeper_hint_guaranteed_safe_tile_body">Reveal highlighted %1$s. If this tile were a mine, nearby clue counts would be too high.</string>

@@ -2,6 +2,7 @@ package com.quietgrid.app.games.starbattle
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.games.ChallengerEndCopy
 import com.quietgrid.app.games.ChallengerSpec
@@ -21,6 +22,7 @@ import com.quietgrid.shared.resources.starbattle_challenger_result_hearts_exhaus
 import com.quietgrid.shared.resources.starbattle_loss_rule_failure_body
 import com.quietgrid.shared.resources.starbattle_loss_rule_failure_eyebrow
 import com.quietgrid.shared.resources.starbattle_loss_rule_failure_title
+import org.jetbrains.compose.resources.StringResource
 
 object StarBattleDefinition : GameDefinition {
     override val id = GameId.STARBATTLE
@@ -51,6 +53,13 @@ object StarBattleDefinition : GameDefinition {
         GlyphPath("M12 17.2 L12.62 18.95 L14.47 19 L13 20.12 L13.53 21.9 L12 20.85 L10.47 21.9 L11 20.12 L9.53 19 L11.38 18.95 Z", GlyphPaint.CUTOUT),
         GlyphRect(16.5f, 16.5f, 6f, 6f, 1.5f, GlyphPaint.NEUTRAL),
     )
+
+    override fun difficultyDescriptionRes(difficulty: Difficulty): StringResource = starBattleDifficultyDescriptionRes(difficulty)
+
+    @Composable
+    override fun HowToPlay() {
+        StarBattleHowToPlay()
+    }
 
     @Composable
     override fun PlayScreen(request: PlayRequest) {

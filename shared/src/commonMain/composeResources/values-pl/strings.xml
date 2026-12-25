@@ -580,17 +580,11 @@
     <string name="minesweeper_hint_cell">wiersz %1$d, kolumna %2$d</string>
     <string name="minesweeper_hint_tile_one">pole</string>
     <string name="minesweeper_hint_tile_other">pola</string>
-    <string name="minesweeper_hint_mine_one">mina</string>
-    <string name="minesweeper_hint_mine_other">miny</string>
     <string name="minesweeper_hint_guess_title">Brak pewnego ruchu w tym momencie</string>
     <string name="minesweeper_hint_guess_body">Żadna wskazówka nie wskazuje obecnie na stuprocentowo bezpieczne pole. W tym miejscu konieczne może być zgadywanie — zaufaj swojej najlepszej analizie planszy i poproś o podpowiedź po kolejnym odkryciu.</string>
     <string name="minesweeper_hint_title_only_one_possible_mine">Tylko jedna możliwa mina</string>
     <string name="minesweeper_hint_title_guaranteed_safe_tile">Gwarantowane bezpieczne pole</string>
-    <string name="minesweeper_hint_title_single_mine_logic">Logika pojedynczej miny</string>
     <string name="minesweeper_hint_title_full_clue_resolution">W pełni rozwiązana wskazówka</string>
-    <string name="minesweeper_hint_title_all_mines_accounted_for">Wszystkie miny rozliczone</string>
-    <string name="minesweeper_hint_single_mine_logic_body">Odkryj podświetlone %1$s. Lokalny układ wskazówek wciąż pozostawia tylko jedno miejsce na minę, co oznacza, że pozostałe zakryte %1$s są bezpieczne.</string>
-    <string name="minesweeper_hint_all_mines_accounted_for_body">Odkryj podświetlone %1$s. Wokół pozycji %2$s znane lokalizacje min obejmują już wszystkie %3$d %4$s.</string>
     <string name="minesweeper_hint_full_clue_resolution_body">Odkryj podświetlone %1$s. Wymagana liczba min dla tej wskazówki jest w pełni zrealizowana, więc pozostałe zakryte %1$s są bezpieczne.</string>
     <string name="minesweeper_hint_only_one_possible_mine_body">Odkryj podświetlone %1$s. Analiza %2$s wraz z %3$s pozostawia tylko jedno dozwolone miejsce na brakującą minę.</string>
     <string name="minesweeper_hint_guaranteed_safe_tile_body">Odkryj podświetlone %1$s. Gdyby to pole skrywało minę, wartości sąsiednich wskazówek byłyby zbyt wysokie.</string>

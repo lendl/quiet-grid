@@ -2,6 +2,7 @@ package com.quietgrid.app.games.killersudoku
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.games.GameCapabilities
 import com.quietgrid.app.games.GameDefinition
@@ -11,6 +12,7 @@ import com.quietgrid.app.ui.components.GlyphPaint
 import com.quietgrid.app.ui.components.GlyphRect
 import com.quietgrid.app.ui.components.GlyphShape
 import com.quietgrid.app.ui.components.GlyphText
+import org.jetbrains.compose.resources.StringResource
 
 object KillerSudokuDefinition : GameDefinition {
     override val id = GameId.KILLERSUDOKU
@@ -34,6 +36,13 @@ object KillerSudokuDefinition : GameDefinition {
         GlyphRect(9f, 16.5f, 13.5f, 6f, 1.5f, GlyphPaint.ACCENT),
         GlyphText(15.75f, 19.7f, "3", 4.6f, GlyphPaint.CUTOUT),
     )
+
+    override fun difficultyDescriptionRes(difficulty: Difficulty): StringResource = killerSudokuDifficultyDescriptionRes(difficulty)
+
+    @Composable
+    override fun HowToPlay() {
+        KillerSudokuHowToPlay()
+    }
 
     @Composable
     override fun PlayScreen(request: PlayRequest) {

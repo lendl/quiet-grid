@@ -2,17 +2,22 @@ package com.quietgrid.app.games.minisudoku
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.games.GameCapabilities
 import com.quietgrid.app.games.GameDefinition
 import com.quietgrid.app.games.GameFinish
 import com.quietgrid.app.games.PlayRequest
+import com.quietgrid.app.games.sudoku.SudokuHowToPlay
 import com.quietgrid.app.games.sudoku.SudokuPlayScreen
 import com.quietgrid.app.games.sudoku.SudokuVariant
 import com.quietgrid.app.ui.components.GlyphPaint
 import com.quietgrid.app.ui.components.GlyphRect
 import com.quietgrid.app.ui.components.GlyphShape
 import com.quietgrid.app.ui.components.GlyphText
+import com.quietgrid.shared.resources.Res
+import com.quietgrid.shared.resources.minisudoku_how_to_play_goal
+import org.jetbrains.compose.resources.StringResource
 
 object MiniSudokuDefinition : GameDefinition {
     override val id = GameId.MINISUDOKU
@@ -34,6 +39,13 @@ object MiniSudokuDefinition : GameDefinition {
         GlyphRect(13f, 13f, 9.5f, 9.5f, 2f, GlyphPaint.EMPTY),
         GlyphText(17.75f, 17.9f, "1", 6.5f, GlyphPaint.MARK),
     )
+
+    override fun difficultyDescriptionRes(difficulty: Difficulty): StringResource = miniSudokuDifficultyDescriptionRes(difficulty)
+
+    @Composable
+    override fun HowToPlay() {
+        SudokuHowToPlay(goalRes = Res.string.minisudoku_how_to_play_goal)
+    }
 
     @Composable
     override fun PlayScreen(request: PlayRequest) {

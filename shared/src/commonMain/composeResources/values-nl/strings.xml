@@ -548,17 +548,11 @@
     <string name="minesweeper_hint_cell">rij %1$d, kolom %2$d</string>
     <string name="minesweeper_hint_tile_one">vak</string>
     <string name="minesweeper_hint_tile_other">vakken</string>
-    <string name="minesweeper_hint_mine_one">mijn</string>
-    <string name="minesweeper_hint_mine_other">mijnen</string>
     <string name="minesweeper_hint_guess_title">Nog geen zekere volgende zet</string>
     <string name="minesweeper_hint_guess_body">Geen aanwijzing wijst nu op een zekere veilige zet. Hier kan een gok nodig zijn, dus vertrouw op je beste lezing van het bord en vraag opnieuw na de volgende onthulling.</string>
     <string name="minesweeper_hint_title_only_one_possible_mine">Slechts één mogelijke mijn</string>
     <string name="minesweeper_hint_title_guaranteed_safe_tile">Gegarandeerd veilig vak</string>
-    <string name="minesweeper_hint_title_single_mine_logic">Enkele-mijnlogica</string>
     <string name="minesweeper_hint_title_full_clue_resolution">Volledig opgeloste hint</string>
-    <string name="minesweeper_hint_title_all_mines_accounted_for">Alle mijnen verantwoord</string>
-    <string name="minesweeper_hint_single_mine_logic_body">Open de gemarkeerde %1$s. Dit lokale cijferpatroon laat nog maar één mijnvak over, waardoor de andere verborgen %1$s veilig zijn.</string>
-    <string name="minesweeper_hint_all_mines_accounted_for_body">Open de gemarkeerde %1$s. Rond %2$s zijn alle %3$d %4$s al verklaard.</string>
     <string name="minesweeper_hint_full_clue_resolution_body">Open de gemarkeerde %1$s. De mijnopgave van dit cijfer is volledig opgelost, dus de resterende verborgen %1$s zijn veilig.</string>
     <string name="minesweeper_hint_only_one_possible_mine_body">Open de gemarkeerde %1$s. Samen laten %2$s en %3$s nog maar één legale plek voor de overblijvende mijn over.</string>
     <string name="minesweeper_hint_guaranteed_safe_tile_body">Open de gemarkeerde %1$s. Als dit vak een mijn was, zouden nabije cijfers te veel mijnen tellen.</string>

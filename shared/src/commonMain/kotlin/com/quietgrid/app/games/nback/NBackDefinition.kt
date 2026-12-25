@@ -2,6 +2,7 @@ package com.quietgrid.app.games.nback
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.games.GameCapabilities
 import com.quietgrid.app.games.GameDefinition
@@ -12,6 +13,7 @@ import com.quietgrid.app.ui.components.GlyphRect
 import com.quietgrid.app.ui.components.GlyphShape
 import com.quietgrid.app.ui.screens.CompletionExtras
 import com.quietgrid.app.ui.screens.CompletionHighlight
+import org.jetbrains.compose.resources.StringResource
 
 object NBackDefinition : GameDefinition {
     override val id = GameId.NBACK
@@ -32,6 +34,13 @@ object NBackDefinition : GameDefinition {
         GlyphRect(9f, 16.5f, 6f, 6f, 1.5f, GlyphPaint.EMPTY),
         GlyphRect(16.5f, 16.5f, 6f, 6f, 1.5f, GlyphPaint.EMPTY),
     )
+
+    override fun difficultyDescriptionRes(difficulty: Difficulty): StringResource = nbackDifficultyDescriptionRes(difficulty)
+
+    @Composable
+    override fun HowToPlay() {
+        NBackHowToPlay()
+    }
 
     @Composable
     override fun PlayScreen(request: PlayRequest) {

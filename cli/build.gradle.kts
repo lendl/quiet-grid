@@ -57,13 +57,33 @@ kotlin {
 configurations.named("bankTestImplementation") { extendsFrom(configurations.testImplementation.get()) }
 configurations.named("bankTestRuntimeOnly") { extendsFrom(configurations.testRuntimeOnly.get()) }
 
+val bankTestShards = mapOf(
+    "arrowescape" to listOf("arrowescape"),
+    "words" to listOf("wordsearch", "wordswap", "themeclear", "themes", "whodidit"),
+    "grids" to listOf("sudoku", "killersudoku", "minisudoku", "animaldoku", "starbattle"),
+    "journey" to listOf("journey"),
+)
+val bankTestShard = providers.gradleProperty("bankTestShard").orNull
+
 tasks.register<Test>("bankTest") {
-    description = "Checks every committed puzzle bank, Journey file and word list."
+    description = "Checks every committed puzzle bank, Journey file and word list. " +
+        "-PbankTestShard=<${(bankTestShards.keys + "rest").joinToString("|")}> runs one part of them."
     group = "verification"
     testClassesDirs = bankTestSourceSet.output.classesDirs
     classpath = bankTestSourceSet.runtimeClasspath
     workingDir = rootProject.projectDir
     maxHeapSize = "4g"
+    when (bankTestShard) {
+        null -> Unit
+        "rest" -> filter {
+            bankTestShards.values.flatten().forEach { excludeTestsMatching("com.quietgrid.cli.$it.*") }
+        }
+        else -> filter {
+            val packages = bankTestShards[bankTestShard]
+                ?: throw GradleException("Unknown bankTestShard '$bankTestShard'; use one of ${bankTestShards.keys + "rest"}")
+            packages.forEach { includeTestsMatching("com.quietgrid.cli.$it.*") }
+        }
+    }
 }
 
 dependencies {

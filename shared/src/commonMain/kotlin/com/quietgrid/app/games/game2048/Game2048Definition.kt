@@ -2,6 +2,7 @@ package com.quietgrid.app.games.game2048
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.games.GameCapabilities
 import com.quietgrid.app.games.GameDefinition
@@ -25,6 +26,7 @@ import com.quietgrid.shared.resources.game2048_endless_stats_title
 import com.quietgrid.shared.resources.game2048_loss_rule_failure_body
 import com.quietgrid.shared.resources.game2048_loss_rule_failure_eyebrow
 import com.quietgrid.shared.resources.game2048_loss_rule_failure_title
+import org.jetbrains.compose.resources.StringResource
 
 object Game2048Definition : GameDefinition {
     override val id = GameId.GAME_2048
@@ -51,6 +53,13 @@ object Game2048Definition : GameDefinition {
         GlyphRect(1.5f, 13f, 21f, 9.5f, 2f, GlyphPaint.ACCENT),
         GlyphText(12f, 17.9f, "4", 6.5f, GlyphPaint.CUTOUT),
     )
+
+    override fun difficultyDescriptionRes(difficulty: Difficulty): StringResource = game2048DifficultyDescriptionRes(difficulty)
+
+    @Composable
+    override fun HowToPlay() {
+        Game2048HowToPlay()
+    }
 
     @Composable
     override fun PlayScreen(request: PlayRequest) {

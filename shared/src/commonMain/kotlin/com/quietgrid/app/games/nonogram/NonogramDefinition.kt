@@ -2,6 +2,7 @@ package com.quietgrid.app.games.nonogram
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.games.ChallengerSpec
 import com.quietgrid.app.games.GameCapabilities
@@ -13,6 +14,7 @@ import com.quietgrid.app.ui.components.GlyphRect
 import com.quietgrid.app.ui.components.GlyphShape
 import com.quietgrid.app.ui.screens.CompletionExtras
 import com.quietgrid.app.ui.screens.CompletionHighlight
+import org.jetbrains.compose.resources.StringResource
 
 object NonogramDefinition : GameDefinition {
     override val id = GameId.NONOGRAM
@@ -45,6 +47,13 @@ object NonogramDefinition : GameDefinition {
         GlyphRect(13.7f, 19.1f, 4.4f, 4.4f, 1f, GlyphPaint.ACCENT),
         GlyphRect(19.1f, 19.1f, 4.4f, 4.4f, 1f, GlyphPaint.ACCENT),
     )
+
+    override fun difficultyDescriptionRes(difficulty: Difficulty): StringResource = nonogramDifficultyDescriptionRes(difficulty)
+
+    @Composable
+    override fun HowToPlay() {
+        NonogramHowToPlay()
+    }
 
     @Composable
     override fun PlayScreen(request: PlayRequest) {

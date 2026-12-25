@@ -2,6 +2,7 @@ package com.quietgrid.app.games.wordswap
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.games.GameCapabilities
 import com.quietgrid.app.games.GameDefinition
@@ -12,6 +13,7 @@ import com.quietgrid.app.ui.components.GlyphPath
 import com.quietgrid.app.ui.components.GlyphRect
 import com.quietgrid.app.ui.components.GlyphShape
 import com.quietgrid.app.ui.components.GlyphText
+import org.jetbrains.compose.resources.StringResource
 
 object WordSwapDefinition : GameDefinition {
     override val id = GameId.WORDSWAP
@@ -40,6 +42,13 @@ object WordSwapDefinition : GameDefinition {
     override fun journeyLocale(puzzleLanguage: String): String = currentWordSwapLocale(puzzleLanguage)
 
     override fun journeyLocaleOfStop(stopId: String): String = wordSwapLocaleOfId(stopId)
+
+    override fun difficultyDescriptionRes(difficulty: Difficulty): StringResource = wordSwapDifficultyDescriptionRes(difficulty)
+
+    @Composable
+    override fun HowToPlay() {
+        WordSwapHowToPlay()
+    }
 
     @Composable
     override fun PlayScreen(request: PlayRequest) {

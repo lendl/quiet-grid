@@ -2,6 +2,7 @@ package com.quietgrid.app.games.sequencememory
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.games.GameCapabilities
 import com.quietgrid.app.games.GameDefinition
@@ -15,6 +16,7 @@ import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.sequencememory_loss_rule_failure_body
 import com.quietgrid.shared.resources.sequencememory_loss_rule_failure_eyebrow
 import com.quietgrid.shared.resources.sequencememory_loss_rule_failure_title
+import org.jetbrains.compose.resources.StringResource
 
 object SequenceMemoryDefinition : GameDefinition {
     override val id = GameId.SEQUENCEMEMORY
@@ -28,6 +30,13 @@ object SequenceMemoryDefinition : GameDefinition {
         GlyphRect(1.5f, 13f, 9.5f, 9.5f, 4f, GlyphPaint.EMPTY),
         GlyphRect(13f, 13f, 9.5f, 9.5f, 4f, GlyphPaint.NEUTRAL),
     )
+
+    override fun difficultyDescriptionRes(difficulty: Difficulty): StringResource = sequenceMemoryDifficultyDescriptionRes(difficulty)
+
+    @Composable
+    override fun HowToPlay() {
+        SequenceMemoryHowToPlay()
+    }
 
     @Composable
     override fun PlayScreen(request: PlayRequest) {

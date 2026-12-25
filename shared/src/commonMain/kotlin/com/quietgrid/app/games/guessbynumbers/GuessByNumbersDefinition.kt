@@ -2,6 +2,7 @@ package com.quietgrid.app.games.guessbynumbers
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.games.GameCapabilities
 import com.quietgrid.app.games.GameDefinition
@@ -19,6 +20,7 @@ import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.guessbynumbers_loss_rule_failure_body
 import com.quietgrid.shared.resources.guessbynumbers_loss_rule_failure_eyebrow
 import com.quietgrid.shared.resources.guessbynumbers_loss_rule_failure_title
+import org.jetbrains.compose.resources.StringResource
 
 object GuessByNumbersDefinition : GameDefinition {
     override val id = GameId.GUESSBYNUMBERS
@@ -38,6 +40,13 @@ object GuessByNumbersDefinition : GameDefinition {
         GlyphOval(16.5f, 16.5f, 4.5f, 4.5f, GlyphPaint.NEUTRAL),
         GlyphText(16.5f, 16.7f, "1", 5.5f, GlyphPaint.MARK),
     )
+
+    override fun difficultyDescriptionRes(difficulty: Difficulty): StringResource = guessByNumbersDifficultyDescriptionRes(difficulty)
+
+    @Composable
+    override fun HowToPlay() {
+        GuessByNumbersHowToPlay()
+    }
 
     @Composable
     override fun PlayScreen(request: PlayRequest) {

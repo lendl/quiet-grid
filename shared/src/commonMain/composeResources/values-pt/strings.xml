@@ -587,17 +587,11 @@
     <string name="minesweeper_hint_cell">linha %1$d, coluna %2$d</string>
     <string name="minesweeper_hint_tile_one">célula</string>
     <string name="minesweeper_hint_tile_other">células</string>
-    <string name="minesweeper_hint_mine_one">mina</string>
-    <string name="minesweeper_hint_mine_other">minas</string>
     <string name="minesweeper_hint_guess_title">Ainda não há um próximo movimento certo</string>
     <string name="minesweeper_hint_guess_body">Nenhuma pista aponta para uma revelação segura agora. Este lugar pode exigir um palpite, então confie na sua melhor leitura do tabuleiro e pergunte de novo após a próxima revelação.</string>
     <string name="minesweeper_hint_title_only_one_possible_mine">Apenas uma mina possível</string>
     <string name="minesweeper_hint_title_guaranteed_safe_tile">Célula segura garantida</string>
-    <string name="minesweeper_hint_title_single_mine_logic">Lógica de mina única</string>
     <string name="minesweeper_hint_title_full_clue_resolution">Pista totalmente resolvida</string>
-    <string name="minesweeper_hint_title_all_mines_accounted_for">Todas as minas contabilizadas</string>
-    <string name="minesweeper_hint_single_mine_logic_body">Revele as %1$s destacadas. Este padrão de pista local ainda deixa um espaço de mina, o que torna as outras %1$s ocultas seguras.</string>
-    <string name="minesweeper_hint_all_mines_accounted_for_body">Revele as %1$s destacadas. Ao redor de %2$s, as posições de mina já conhecidas já respondem por todas as %3$d %4$s.</string>
     <string name="minesweeper_hint_full_clue_resolution_body">Revele as %1$s destacadas. A exigência de minas desta pista está totalmente resolvida, então as %1$s ocultas restantes são seguras.</string>
     <string name="minesweeper_hint_only_one_possible_mine_body">Revele as %1$s destacadas. Ler %2$s junto com %3$s deixa só um lugar legal para a mina restante.</string>
     <string name="minesweeper_hint_guaranteed_safe_tile_body">Revele as %1$s destacadas. Se esta célula fosse uma mina, as contagens das pistas próximas seriam altas demais.</string>

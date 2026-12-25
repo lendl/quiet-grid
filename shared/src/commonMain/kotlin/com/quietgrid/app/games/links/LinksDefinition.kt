@@ -2,6 +2,7 @@ package com.quietgrid.app.games.links
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.games.GameCapabilities
 import com.quietgrid.app.games.GameDefinition
@@ -11,6 +12,7 @@ import com.quietgrid.app.ui.components.GlyphOval
 import com.quietgrid.app.ui.components.GlyphPaint
 import com.quietgrid.app.ui.components.GlyphPath
 import com.quietgrid.app.ui.components.GlyphShape
+import org.jetbrains.compose.resources.StringResource
 
 object LinksDefinition : GameDefinition {
     override val id = GameId.LINKS
@@ -29,6 +31,13 @@ object LinksDefinition : GameDefinition {
         GlyphOval(19f, 5f, 3.5f, 3.5f, GlyphPaint.NEUTRAL),
         GlyphOval(5f, 19f, 3.5f, 3.5f, GlyphPaint.NEUTRAL),
     )
+
+    override fun difficultyDescriptionRes(difficulty: Difficulty): StringResource = linksDifficultyDescriptionRes(difficulty)
+
+    @Composable
+    override fun HowToPlay() {
+        LinksHowToPlay()
+    }
 
     @Composable
     override fun PlayScreen(request: PlayRequest) {

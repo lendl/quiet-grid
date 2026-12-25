@@ -2,6 +2,7 @@ package com.quietgrid.app.games.circuit
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.games.GameCapabilities
 import com.quietgrid.app.games.GameDefinition
@@ -12,6 +13,7 @@ import com.quietgrid.app.ui.components.GlyphPaint
 import com.quietgrid.app.ui.components.GlyphPath
 import com.quietgrid.app.ui.components.GlyphRect
 import com.quietgrid.app.ui.components.GlyphShape
+import org.jetbrains.compose.resources.StringResource
 
 object CircuitDefinition : GameDefinition {
     override val id = GameId.CIRCUIT
@@ -30,6 +32,13 @@ object CircuitDefinition : GameDefinition {
         GlyphOval(6.25f, 17.75f, 2.4f, 2.4f, GlyphPaint.ACCENT),
         GlyphOval(17.75f, 12.5f, 2.4f, 2.4f, GlyphPaint.ACCENT),
     )
+
+    override fun difficultyDescriptionRes(difficulty: Difficulty): StringResource = circuitDifficultyDescriptionRes(difficulty)
+
+    @Composable
+    override fun HowToPlay() {
+        CircuitHowToPlay()
+    }
 
     @Composable
     override fun PlayScreen(request: PlayRequest) {

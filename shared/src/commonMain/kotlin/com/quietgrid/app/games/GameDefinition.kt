@@ -75,6 +75,11 @@ interface GameDefinition {
 
     fun difficultyLabelRes(difficulty: Difficulty): StringResource = standardDifficultyLabelRes(difficulty)
 
+    fun difficultyDescriptionRes(difficulty: Difficulty): StringResource
+
+    @Composable
+    fun HowToPlay()
+
     fun journeyLocale(puzzleLanguage: String): String = ""
 
     fun journeyLocaleOfStop(stopId: String): String? = null

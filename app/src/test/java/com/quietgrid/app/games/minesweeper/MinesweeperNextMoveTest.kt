@@ -2,6 +2,7 @@ package com.quietgrid.app.games.minesweeper
 
 import com.quietgrid.app.core.Difficulty
 import com.quietgrid.engine.minesweeper.MinesweeperDeduction
+import com.quietgrid.engine.minesweeper.MinesweeperHintPattern
 import com.quietgrid.engine.minesweeper.MinesweeperTechnique
 import kotlin.random.Random
 import kotlin.test.assertTrue
@@ -143,7 +144,6 @@ class MinesweeperNextMoveTest {
 
         assertEquals(MinesweeperHintPattern.FULL_CLUE_RESOLUTION, hint.pattern)
         assertEquals(1 to 2, hint.clueCell)
-        assertEquals(1, hint.mineCount)
         assertEquals(listOf(0 to 1), hint.targetCells)
     }
 

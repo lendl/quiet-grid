@@ -29,10 +29,14 @@ permissions:
   contents: read
 
 jobs:
-  bank-checks:
-    name: Puzzle bank checks
+  bank-checks-shard:
+    name: Puzzle bank checks (${{ matrix.shard }})
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [arrowescape, words, grids, journey, rest]
     steps:
       - uses: actions/checkout@v7
 
@@ -45,5 +49,22 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Check every puzzle bank, Journey file and word list
-        run: ./gradlew :cli:bankTest
+      - name: Check this part of the puzzle banks, Journey files and word lists
+        run: ./gradlew :cli:bankTest -PbankTestShard=${{ matrix.shard }}
+
+      - name: Upload the test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: bank-test-results-${{ matrix.shard }}
+          path: cli/build/test-results/bankTest/
+          retention-days: 14
+
+  bank-checks:
+    name: Puzzle bank checks
+    runs-on: ubuntu-latest
+    needs: bank-checks-shard
+    if: always()
+    steps:
+      - name: Fail unless every part passed
+        run: test "${{ needs.bank-checks-shard.result }}" = "success"

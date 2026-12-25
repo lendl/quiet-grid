@@ -60,34 +60,7 @@ import com.quietgrid.app.data.ActiveSessionEnvelope
 import com.quietgrid.app.data.DifficultyStats
 import com.quietgrid.app.data.SESSION_MODE_ENDLESS
 import com.quietgrid.app.games.GameRegistry
-import com.quietgrid.app.games.animaldoku.animalDokuDifficultyDescriptionRes
-import com.quietgrid.app.games.circuit.circuitDifficultyDescriptionRes
-import com.quietgrid.app.games.cryptarithm.cryptarithmDifficultyDescriptionRes
 import com.quietgrid.app.games.gameDifficultyLabelRes
-import com.quietgrid.app.games.hashi.hashiDifficultyDescriptionRes
-import com.quietgrid.app.games.hexminesweeper.hexMinesweeperDifficultyDescriptionRes
-import com.quietgrid.app.games.links.linksDifficultyDescriptionRes
-import com.quietgrid.app.games.matchingpairs.matchingPairsDifficultyDescriptionRes
-import com.quietgrid.app.games.blockescape.blockEscapeDifficultyDescriptionRes
-import com.quietgrid.app.games.wordswap.wordSwapDifficultyDescriptionRes
-import com.quietgrid.app.games.arrowescape.arrowEscapeDifficultyDescriptionRes
-import com.quietgrid.app.games.blockfill.blockFillDifficultyDescriptionRes
-import com.quietgrid.app.games.chimptest.chimpDifficultyDescriptionRes
-import com.quietgrid.app.games.game2048.game2048DifficultyDescriptionRes
-import com.quietgrid.app.games.guessbynumbers.guessByNumbersDifficultyDescriptionRes
-import com.quietgrid.app.games.minesweeper.minesweeperDifficultyDescriptionRes
-import com.quietgrid.app.games.minisudoku.miniSudokuDifficultyDescriptionRes
-import com.quietgrid.app.games.nback.nbackDifficultyDescriptionRes
-import com.quietgrid.app.games.nonogram.nonogramDifficultyDescriptionRes
-import com.quietgrid.app.games.sequencememory.sequenceMemoryDifficultyDescriptionRes
-import com.quietgrid.app.games.starbattle.starBattleDifficultyDescriptionRes
-import com.quietgrid.app.games.whodidit.whoDidItDifficultyDescriptionRes
-import com.quietgrid.app.games.sudoku.sudokuDifficultyDescriptionRes
-import com.quietgrid.app.games.takuzu.takuzuDifficultyDescriptionRes
-import com.quietgrid.app.games.killersudoku.killerSudokuDifficultyDescriptionRes
-import com.quietgrid.app.games.themeclear.themeClearDifficultyDescriptionRes
-import com.quietgrid.app.games.wordguess.wordGuessDifficultyDescriptionRes
-import com.quietgrid.app.games.wordsearch.wordSearchDifficultyDescriptionRes
 import com.quietgrid.app.ui.components.GroupedButtonOption
 import com.quietgrid.app.ui.components.GroupedButtons
 import com.quietgrid.app.ui.components.pressScale
@@ -270,35 +243,8 @@ private fun GamePageTabs(tabs: List<GamePageTab>, selectedIndex: Int, swipePosit
 
 private fun pickableDifficultiesFor(gameId: GameId): List<Difficulty> = Difficulty.entries
 
-private fun difficultyDescriptionRes(gameId: GameId, difficulty: Difficulty): StringResource = when (gameId) {
-    GameId.CHIMPTEST -> chimpDifficultyDescriptionRes(difficulty)
-    GameId.TAKUZU -> takuzuDifficultyDescriptionRes(difficulty)
-    GameId.NONOGRAM -> nonogramDifficultyDescriptionRes(difficulty)
-    GameId.MINESWEEPER -> minesweeperDifficultyDescriptionRes(difficulty)
-    GameId.SUDOKU -> sudokuDifficultyDescriptionRes(difficulty)
-    GameId.WORDSEARCH -> wordSearchDifficultyDescriptionRes(difficulty)
-    GameId.BLOCKFILL -> blockFillDifficultyDescriptionRes(difficulty)
-    GameId.WORDGUESS -> wordGuessDifficultyDescriptionRes(difficulty)
-    GameId.ANIMALDOKU -> animalDokuDifficultyDescriptionRes(difficulty)
-    GameId.ARROWESCAPE -> arrowEscapeDifficultyDescriptionRes(difficulty)
-    GameId.GAME_2048 -> game2048DifficultyDescriptionRes(difficulty)
-    GameId.STARBATTLE -> starBattleDifficultyDescriptionRes(difficulty)
-    GameId.WHODIDIT -> whoDidItDifficultyDescriptionRes(difficulty)
-    GameId.GUESSBYNUMBERS -> guessByNumbersDifficultyDescriptionRes(difficulty)
-    GameId.NBACK -> nbackDifficultyDescriptionRes(difficulty)
-    GameId.THEMECLEAR -> themeClearDifficultyDescriptionRes(difficulty)
-    GameId.SEQUENCEMEMORY -> sequenceMemoryDifficultyDescriptionRes(difficulty)
-    GameId.HASHI -> hashiDifficultyDescriptionRes(difficulty)
-    GameId.CIRCUIT -> circuitDifficultyDescriptionRes(difficulty)
-    GameId.LINKS -> linksDifficultyDescriptionRes(difficulty)
-    GameId.BLOCKESCAPE -> blockEscapeDifficultyDescriptionRes(difficulty)
-    GameId.WORDSWAP -> wordSwapDifficultyDescriptionRes(difficulty)
-    GameId.KILLERSUDOKU -> killerSudokuDifficultyDescriptionRes(difficulty)
-    GameId.MINISUDOKU -> miniSudokuDifficultyDescriptionRes(difficulty)
-    GameId.MATCHINGPAIRS -> matchingPairsDifficultyDescriptionRes(difficulty)
-    GameId.HEXMINESWEEPER -> hexMinesweeperDifficultyDescriptionRes(difficulty)
-    GameId.CRYPTARITHM -> cryptarithmDifficultyDescriptionRes(difficulty)
-}
+private fun difficultyDescriptionRes(gameId: GameId, difficulty: Difficulty): StringResource =
+    GameRegistry.of(gameId).difficultyDescriptionRes(difficulty)
 
 @Composable
 private fun GamePlayPickerTab(

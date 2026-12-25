@@ -57,7 +57,6 @@ import com.quietgrid.shared.resources.whodidit_statement
 import com.quietgrid.shared.resources.whodidit_subject_item
 import com.quietgrid.shared.resources.whodidit_subject_motive
 import com.quietgrid.shared.resources.whodidit_subject_place
-import kotlinx.coroutines.runBlocking
 import org.jetbrains.compose.resources.ResourceEnvironment
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.getString
@@ -108,39 +107,51 @@ private val HINT_TITLES: Map<WhoDidItTechnique, StringResource> = mapOf(
     WhoDidItTechnique.CONTRADICTION to Res.string.whodidit_hint_contradiction_title,
 )
 
-class WhoDidItText(private val environment: ResourceEnvironment, private val puzzle: WhoDidItPuzzleEntry) {
+class WhoDidItText private constructor(
+    private val environment: ResourceEnvironment,
+    private val puzzle: WhoDidItPuzzleEntry,
+    private val names: Map<WhoDidItCategory, List<String>>,
+    private val placePreps: List<String>,
+    private val categoryLabels: Map<WhoDidItCategory, String>,
+    private val traitLabels: Map<WhoDidItTrait, String>,
+) {
     private val themeDef = WHODIDIT_THEMES.first { it.id == puzzle.theme }
-    private val themeRes = WHODIDIT_THEME_RES.getValue(puzzle.theme)
-    private val caseRes = themeRes.cases[puzzle.case]
+    private val caseRes = WHODIDIT_THEME_RES.getValue(puzzle.theme).cases[puzzle.case]
 
-    private val names: Map<WhoDidItCategory, List<String>> = runBlocking {
-        mapOf(
-            WhoDidItCategory.SUSPECT to getStringArray(environment, themeRes.suspects),
-            WhoDidItCategory.PLACE to getStringArray(environment, themeRes.places),
-            WhoDidItCategory.ITEM to getStringArray(environment, themeRes.items),
-            WhoDidItCategory.MOTIVE to getStringArray(environment, themeRes.motives),
-        )
+    private var themeTitleText = ""
+    private var caseTitleText = ""
+    private var caseQuestionText = ""
+    private var clueTexts: List<String> = emptyList()
+    private var statementTexts: List<String> = emptyList()
+
+    private suspend fun loadFixedTexts(themeRes: WhoDidItThemeRes) {
+        themeTitleText = str(themeRes.title)
+        caseTitleText = str(caseRes.title)
+        caseQuestionText = str(caseRes.question)
+        clueTexts = puzzle.clues.map { renderBody(it, null) + "." }
+        statementTexts = puzzle.statements.map { statement ->
+            str(Res.string.whodidit_statement, entryName(WhoDidItRef(0, statement.s)), renderBody(statement.clue, statement.s))
+        }
     }
 
-    private val placePreps: List<String> = runBlocking { getStringArray(environment, themeRes.placePreps) }
-
-    private val categoryLabels: Map<WhoDidItCategory, String> by lazy { runBlocking { CATEGORY_LABELS.mapValues { str(it.value) } } }
-
-    private val traitLabels: Map<WhoDidItTrait, String> by lazy { runBlocking { WHODIDIT_TRAIT_RES.mapValues { str(it.value.label) } } }
-
-    private val themeTitleText: String by lazy { runBlocking { str(themeRes.title) } }
-
-    private val caseTitleText: String by lazy { runBlocking { str(caseRes.title) } }
-
-    private val caseQuestionText: String by lazy { runBlocking { str(caseRes.question) } }
-
-    private val clueTexts: List<String> by lazy { runBlocking { puzzle.clues.map { renderBody(it, null) + "." } } }
-
-    private val statementTexts: List<String> by lazy {
-        runBlocking {
-            puzzle.statements.map { statement ->
-                str(Res.string.whodidit_statement, entryName(WhoDidItRef(0, statement.s)), renderBody(statement.clue, statement.s))
-            }
+    companion object {
+        suspend fun load(environment: ResourceEnvironment, puzzle: WhoDidItPuzzleEntry): WhoDidItText {
+            val themeRes = WHODIDIT_THEME_RES.getValue(puzzle.theme)
+            val text = WhoDidItText(
+                environment = environment,
+                puzzle = puzzle,
+                names = mapOf(
+                    WhoDidItCategory.SUSPECT to getStringArray(environment, themeRes.suspects),
+                    WhoDidItCategory.PLACE to getStringArray(environment, themeRes.places),
+                    WhoDidItCategory.ITEM to getStringArray(environment, themeRes.items),
+                    WhoDidItCategory.MOTIVE to getStringArray(environment, themeRes.motives),
+                ),
+                placePreps = getStringArray(environment, themeRes.placePreps),
+                categoryLabels = CATEGORY_LABELS.mapValues { getString(environment, it.value) },
+                traitLabels = WHODIDIT_TRAIT_RES.mapValues { getString(environment, it.value.label) },
+            )
+            text.loadFixedTexts(themeRes)
+            return text
         }
     }
 
@@ -254,22 +265,22 @@ class WhoDidItText(private val environment: ResourceEnvironment, private val puz
 
     fun statement(index: Int): String = statementTexts[index]
 
-    fun reveal(): String = runBlocking {
+    suspend fun reveal(): String {
         val culprit = WhoDidItRef(0, puzzle.culprit)
         fun owned(category: Int) = WhoDidItRef(category, puzzle.solution[category][puzzle.culprit])
         val suspectName = entryName(culprit)
         val placeArgs = args(owned(1))
         val item = inSentence(owned(2))
-        if (puzzle.categories.size > 3) {
+        return if (puzzle.categories.size > 3) {
             cap(str(caseRes.revealMotive, suspectName, placeArgs[0], placeArgs[1], item, inSentence(owned(3))))
         } else {
             cap(str(caseRes.reveal, suspectName, placeArgs[0], placeArgs[1], item))
         }
     }
 
-    fun hintTitle(step: WhoDidItStep): String = runBlocking { str(HINT_TITLES.getValue(step.technique)) }
+    suspend fun hintTitle(step: WhoDidItStep): String = str(HINT_TITLES.getValue(step.technique))
 
-    fun hintBody(step: WhoDidItStep): String = runBlocking { renderHintBody(step) }
+    suspend fun hintBody(step: WhoDidItStep): String = renderHintBody(step)
 
     private suspend fun renderHintBody(step: WhoDidItStep): String {
         val clueNumbers = step.sources.filterIsInstance<WhoDidItSource.Clue>()
@@ -283,13 +294,12 @@ class WhoDidItText(private val environment: ResourceEnvironment, private val puz
         return if (parts.isEmpty()) str(Res.string.whodidit_hint_body_grid) else parts.joinToString(" ")
     }
 
-    fun hintLead(step: WhoDidItStep): String = runBlocking {
+    suspend fun hintLead(step: WhoDidItStep): String =
         str(Res.string.whodidit_hint_first, str(HINT_TITLES.getValue(step.technique)), renderHintBody(step))
-    }
 
-    fun hintAction(step: WhoDidItStep): String? = when (whoDidItHintMark(step)) {
-        WhoDidItMark.YES -> runBlocking { str(Res.string.whodidit_hint_action_yes) }
-        WhoDidItMark.NO -> runBlocking { str(Res.string.whodidit_hint_action_no) }
+    suspend fun hintAction(step: WhoDidItStep): String? = when (whoDidItHintMark(step)) {
+        WhoDidItMark.YES -> str(Res.string.whodidit_hint_action_yes)
+        WhoDidItMark.NO -> str(Res.string.whodidit_hint_action_no)
         else -> null
     }
 }

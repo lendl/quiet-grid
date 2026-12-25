@@ -2,6 +2,7 @@ package com.quietgrid.app.games.takuzu
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.games.ChallengerSpec
 import com.quietgrid.app.games.GameCapabilities
@@ -13,6 +14,7 @@ import com.quietgrid.app.ui.components.GlyphRect
 import com.quietgrid.app.ui.components.GlyphShape
 import com.quietgrid.app.ui.components.GlyphText
 import com.quietgrid.app.ui.screens.AnalyzerHandoff
+import org.jetbrains.compose.resources.StringResource
 
 object TakuzuDefinition : GameDefinition {
     override val id = GameId.TAKUZU
@@ -40,6 +42,13 @@ object TakuzuDefinition : GameDefinition {
         GlyphRect(13f, 13f, 9.5f, 9.5f, 2f, GlyphPaint.EMPTY),
         GlyphText(17.75f, 17.9f, "1", 6.5f, GlyphPaint.MARK),
     )
+
+    override fun difficultyDescriptionRes(difficulty: Difficulty): StringResource = takuzuDifficultyDescriptionRes(difficulty)
+
+    @Composable
+    override fun HowToPlay() {
+        TakuzuHowToPlay()
+    }
 
     @Composable
     override fun PlayScreen(request: PlayRequest) {

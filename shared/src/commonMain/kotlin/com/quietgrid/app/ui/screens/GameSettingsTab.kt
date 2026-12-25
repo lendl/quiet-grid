@@ -66,7 +66,6 @@ import com.quietgrid.shared.resources.game_settings_themes_selected_row
 import com.quietgrid.shared.resources.game_settings_themes_title
 import com.quietgrid.shared.resources.game_settings_themes_words_hint
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.rememberResourceEnvironment
 import org.jetbrains.compose.resources.stringResource
@@ -119,18 +118,16 @@ private fun ThemeSelectionSection(gameId: GameId, header: @Composable () -> Unit
     val settings by graph.settingsRepository.settings.collectAsStateWithLifecycle(initialValue = null)
     val puzzleLanguage = settings?.puzzleLanguage ?: return
     val locale = themeLocaleFor(gameId, puzzleLanguage)
-    val counts by produceState<List<ThemeCount>?>(null, gameId, locale) {
-        value = themeCountsFor(gameId, graph.bundledFiles, locale)
+    val themes by produceState<Pair<List<ThemeCount>, Map<String, String>>?>(null, gameId, locale, environment) {
+        val loaded = themeCountsFor(gameId, graph.bundledFiles, locale)
+        value = loaded to loaded.associate { it.themeId to getString(environment, themeLabelRes(it.themeId)) }
     }
     val excludedFlow = remember(gameId, locale) { graph.themePreferencesRepository.excludedThemes(gameId, locale) }
     val excluded by excludedFlow.collectAsStateWithLifecycle(initialValue = null)
     var openThemeId by rememberSaveable(gameId) { mutableStateOf<String?>(null) }
-    val currentCounts = counts ?: return
+    val (currentCounts, labels) = themes ?: return
     val currentExcluded = excluded ?: return
 
-    val labels = remember(currentCounts, gameId, environment) {
-        runBlocking { currentCounts.associate { it.themeId to getString(environment, themeLabelRes(it.themeId)) } }
-    }
     val sorted = remember(currentCounts, labels) { currentCounts.sortedBy { labels.getValue(it.themeId).lowercase() } }
     val allIds = currentCounts.map { it.themeId }.toSet()
     val effectiveExcluded = currentExcluded intersect allIds

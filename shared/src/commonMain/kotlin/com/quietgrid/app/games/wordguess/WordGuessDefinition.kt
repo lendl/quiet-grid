@@ -2,6 +2,7 @@ package com.quietgrid.app.games.wordguess
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.games.ChallengerEndCopy
 import com.quietgrid.app.games.ChallengerSpec
@@ -24,6 +25,7 @@ import com.quietgrid.shared.resources.wordguess_challenger_result_puzzles_solved
 import com.quietgrid.shared.resources.wordguess_loss_rule_failure_body
 import com.quietgrid.shared.resources.wordguess_loss_rule_failure_eyebrow
 import com.quietgrid.shared.resources.wordguess_loss_rule_failure_title
+import org.jetbrains.compose.resources.StringResource
 
 object WordGuessDefinition : GameDefinition {
     override val id = GameId.WORDGUESS
@@ -59,6 +61,13 @@ object WordGuessDefinition : GameDefinition {
         GlyphRect(9f, 16.5f, 6f, 6f, 1.5f, GlyphPaint.EMPTY),
         GlyphRect(16.5f, 16.5f, 6f, 6f, 1.5f, GlyphPaint.EMPTY),
     )
+
+    override fun difficultyDescriptionRes(difficulty: Difficulty): StringResource = wordGuessDifficultyDescriptionRes(difficulty)
+
+    @Composable
+    override fun HowToPlay() {
+        WordGuessHowToPlay()
+    }
 
     @Composable
     override fun PlayScreen(request: PlayRequest) {

@@ -560,17 +560,11 @@
     <string name="minesweeper_hint_cell">ligne %1$d, colonne %2$d</string>
     <string name="minesweeper_hint_tile_one">case</string>
     <string name="minesweeper_hint_tile_other">cases</string>
-    <string name="minesweeper_hint_mine_one">mine</string>
-    <string name="minesweeper_hint_mine_other">mines</string>
     <string name="minesweeper_hint_guess_title">Pas encore de prochain coup certain</string>
     <string name="minesweeper_hint_guess_body">Aucun indice ne pointe vers une révélation sûre certaine pour l'instant. Cet endroit peut nécessiter une supposition, donc faites confiance à votre meilleure lecture du plateau et redemandez après la prochaine révélation.</string>
     <string name="minesweeper_hint_title_only_one_possible_mine">Une seule mine possible</string>
     <string name="minesweeper_hint_title_guaranteed_safe_tile">Case sûre garantie</string>
-    <string name="minesweeper_hint_title_single_mine_logic">Logique à mine unique</string>
     <string name="minesweeper_hint_title_full_clue_resolution">Indice entièrement résolu</string>
-    <string name="minesweeper_hint_title_all_mines_accounted_for">Toutes les mines comptabilisées</string>
-    <string name="minesweeper_hint_single_mine_logic_body">Révélez les %1$s mises en évidence. Ce schéma d'indice local laisse encore un emplacement de mine, ce qui rend les autres %1$s cachées sûres.</string>
-    <string name="minesweeper_hint_all_mines_accounted_for_body">Révélez les %1$s mises en évidence. Autour de %2$s, toutes les %3$d %4$s sont déjà comptées.</string>
     <string name="minesweeper_hint_full_clue_resolution_body">Révélez les %1$s mises en évidence. L'exigence en mines de cet indice est entièrement résolue, donc les %1$s cachées restantes sont sûres.</string>
     <string name="minesweeper_hint_only_one_possible_mine_body">Révélez les %1$s mises en évidence. Lire %2$s avec %3$s ne laisse qu'un seul emplacement légal pour la mine restante.</string>
     <string name="minesweeper_hint_guaranteed_safe_tile_body">Révélez les %1$s mises en évidence. Si cette case était une mine, les indices proches auraient trop de mines.</string>

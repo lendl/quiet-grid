@@ -566,17 +566,11 @@
     <string name="minesweeper_hint_cell">Reihe %1$d, Spalte %2$d</string>
     <string name="minesweeper_hint_tile_one">Feld</string>
     <string name="minesweeper_hint_tile_other">Felder</string>
-    <string name="minesweeper_hint_mine_one">Mine</string>
-    <string name="minesweeper_hint_mine_other">Minen</string>
     <string name="minesweeper_hint_guess_title">Noch kein sicherer nächster Zug</string>
     <string name="minesweeper_hint_guess_body">Kein Hinweis zeigt jetzt auf eine sichere Aufdeckung. Diese Stelle braucht möglicherweise eine Vermutung, also vertraue deiner besten Einschätzung des Feldes und frage nach der nächsten Aufdeckung erneut.</string>
     <string name="minesweeper_hint_title_only_one_possible_mine">Nur eine mögliche Mine</string>
     <string name="minesweeper_hint_title_guaranteed_safe_tile">Garantiert sicheres Feld</string>
-    <string name="minesweeper_hint_title_single_mine_logic">Einzelne Minenlogik</string>
     <string name="minesweeper_hint_title_full_clue_resolution">Vollständig gelöster Hinweis</string>
-    <string name="minesweeper_hint_title_all_mines_accounted_for">Alle Minen zugeordnet</string>
-    <string name="minesweeper_hint_single_mine_logic_body">Decke die hervorgehobenen %1$s auf. Dieses lokale Hinweismuster lässt noch einen Minenplatz offen, was die anderen verborgenen %1$s sicher macht.</string>
-    <string name="minesweeper_hint_all_mines_accounted_for_body">Decke die hervorgehobenen %1$s auf. Um %2$s sind alle %3$d %4$s bereits bekannt.</string>
     <string name="minesweeper_hint_full_clue_resolution_body">Decke die hervorgehobenen %1$s auf. Die Minenanforderung dieses Hinweises ist vollständig gelöst, also sind die verbleibenden verborgenen %1$s sicher.</string>
     <string name="minesweeper_hint_only_one_possible_mine_body">Decke die hervorgehobenen %1$s auf. %2$s zusammen mit %3$s zu lesen lässt nur einen legalen Platz für die verbleibende Mine übrig.</string>
     <string name="minesweeper_hint_guaranteed_safe_tile_body">Decke die hervorgehobenen %1$s auf. Wenn dieses Feld eine Mine wäre, hätten nahegelegene Hinweise zu viele Minen.</string>

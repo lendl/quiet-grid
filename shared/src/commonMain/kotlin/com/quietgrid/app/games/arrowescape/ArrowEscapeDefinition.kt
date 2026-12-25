@@ -2,6 +2,7 @@ package com.quietgrid.app.games.arrowescape
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import com.quietgrid.app.core.Difficulty
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.games.GameCapabilities
 import com.quietgrid.app.games.GameDefinition
@@ -15,6 +16,7 @@ import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.arrowescape_loss_rule_failure_body
 import com.quietgrid.shared.resources.arrowescape_loss_rule_failure_eyebrow
 import com.quietgrid.shared.resources.arrowescape_loss_rule_failure_title
+import org.jetbrains.compose.resources.StringResource
 
 object ArrowEscapeDefinition : GameDefinition {
     override val id = GameId.ARROWESCAPE
@@ -30,6 +32,13 @@ object ArrowEscapeDefinition : GameDefinition {
         GlyphPath("M3 18 H13 M10 15 L13 18 L10 21", GlyphPaint.LINE, strokeWidth = 2.2f),
         GlyphPath("M19 21 V4 M16 7 L19 4 L22 7", GlyphPaint.LINE_ACCENT, strokeWidth = 2.2f),
     )
+
+    override fun difficultyDescriptionRes(difficulty: Difficulty): StringResource = arrowEscapeDifficultyDescriptionRes(difficulty)
+
+    @Composable
+    override fun HowToPlay() {
+        ArrowEscapeHowToPlay()
+    }
 
     @Composable
     override fun PlayScreen(request: PlayRequest) {

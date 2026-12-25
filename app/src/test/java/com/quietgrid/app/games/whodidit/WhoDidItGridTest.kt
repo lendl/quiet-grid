@@ -27,6 +27,7 @@ import com.quietgrid.engine.whodidit.WhoDidItRef
 import kotlin.test.assertTrue
 import org.jetbrains.compose.resources.getSystemResourceEnvironment
 import org.junit.Assert.assertEquals
+import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -43,7 +44,7 @@ class WhoDidItGridTest {
     val composeRule = createAndroidComposeRule<ComponentActivity>()
 
     private fun textFor(puzzle: WhoDidItPuzzleEntry) =
-        WhoDidItText(getSystemResourceEnvironment(), puzzle)
+        runBlocking { WhoDidItText.load(getSystemResourceEnvironment(), puzzle) }
 
     private fun render(
         puzzle: WhoDidItPuzzleEntry,
