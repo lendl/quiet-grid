@@ -10,9 +10,9 @@ plugins {
     id("org.jetbrains.kotlin.plugin.power-assert") version "2.4.21" apply false
     id("com.android.compose.screenshot") version "0.0.1-alpha16" apply false
     id("com.google.devtools.ksp") version "2.3.14" apply false
-    id("io.github.takahirom.roborazzi") version "1.79.0" apply false
+    id("io.github.takahirom.roborazzi") version "1.82.0" apply false
     id("androidx.baselineprofile") version "1.5.0" apply false
-    id("dev.detekt") version "2.0.0-alpha.6" apply false
+    id("dev.detekt") version "2.0.0-alpha.8" apply false
 }
 
 extra["powerAssertFunctions"] = listOf(
@@ -38,5 +38,5 @@ subprojects {
         config.setFrom(rootProject.file("config/detekt/detekt.yml"))
         source.setFrom(files("src/main/java", "src/main/kotlin", "src/commonMain/kotlin", "src/jvmMain/kotlin", "src/androidMain/kotlin", "src/iosMain/kotlin"))
     }
-    dependencies.add("detektPlugins", "io.nlopez.compose.rules:detekt:0.6.8")
+    dependencies.add("detektPlugins", "io.nlopez.compose.rules:detekt:0.7.0")
 }
