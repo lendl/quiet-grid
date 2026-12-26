@@ -1,9 +1,17 @@
+complexity:
+  TooManyFunctions:
+    active: false
+
 naming:
+  MatchingDeclarationName:
+    active: false
   FunctionNaming:
     ignoreAnnotated:
       - 'Composable'
 
 style:
+  LoopWithTooManyJumpStatements:
+    active: false
   MagicNumber:
     active: false
   MaxLineLength:

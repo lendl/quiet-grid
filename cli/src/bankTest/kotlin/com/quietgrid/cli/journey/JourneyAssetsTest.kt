@@ -4,13 +4,8 @@ import com.quietgrid.cli.ASSETS_DIR
 import com.quietgrid.cli.readPuzzleEntries
 import com.quietgrid.engine.arrowescape.ArrowEscapePuzzleEntry
 import com.quietgrid.engine.core.Difficulty
-import com.quietgrid.engine.journey.GridTransform
 import com.quietgrid.engine.journey.JourneyFile
-import com.quietgrid.engine.journey.gridTransformById
-import java.io.File
-import kotlin.math.abs
 import kotlin.test.assertTrue
-import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -45,8 +40,7 @@ class JourneyAssetsTest {
         }
     }
 
-    private fun journey(game: String): JourneyFile =
-        Json.decodeFromString(JourneyFile.serializer(), File("$assets/journey_$game.json").readText())
+    private fun journey(game: String): JourneyFile = readCommittedJourney(game)
 
     private fun median(values: List<Int>): Double = values.sorted().let { (it[(it.size - 1) / 2] + it[it.size / 2]) / 2.0 }
 
@@ -101,20 +95,8 @@ class JourneyAssetsTest {
     }
 
     @Test
-    fun `every listed replay transform keeps the stop solvable and within five percent`() {
-        val scales = readJourneyScales(DEFAULT_JOURNEY_SCALES)
-        JOURNEY_TRACKS.forEach { game ->
-            val scale = scales.getValue(journeyBank(game).scale).scale
-            val check = replayTransformCheck(game, assets, scale)
-            journey(game).chapters.flatMap { it.stops }.parallelStream().forEach { stop ->
-                val ownRating = check(stop.puzzleId, GridTransform.IDENTITY)!!
-                stop.replayTransforms.forEach { id ->
-                    val rating = check(stop.puzzleId, gridTransformById(id))
-                    assertTrue(rating != null, "$game ${stop.puzzleId} transform $id unsolvable")
-                    assertTrue(abs(rating!! - ownRating) <= ownRating * 0.05, "$game ${stop.puzzleId} transform $id rated $rating vs $ownRating")
-                }
-            }
-        }
+    fun `every listed replay transform outside the slow tracks keeps the stop solvable and within five percent`() {
+        (JOURNEY_TRACKS - SLOW_REPLAY_TRACKS).forEach { assertReplayTransformsHold(it) }
     }
 
     @Test

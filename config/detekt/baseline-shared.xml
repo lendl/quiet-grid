@@ -1,0 +1,533 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:AnimalDokuGrid.kt:cell != null &amp;&amp; startCell != null &amp;&amp; startCellDraggable &amp;&amp; visited.add(cell) &amp;&amp; visited.size &gt; 1</ID>
+    <ID>ComplexCondition:BlockFillPlayLayout.kt:board != null &amp;&amp; tray != null &amp;&amp; draggingPieceIndex != null &amp;&amp; boardOrigin != null &amp;&amp; boardCellSizePx != null &amp;&amp; boardCellSizePx &gt; 0f</ID>
+    <ID>ComplexCondition:CircuitLogic.kt:tapRow &lt; 0f || tapCol &lt; 0f || row !in 0 until rows || col !in 0 until cols</ID>
+    <ID>ComplexCondition:HashiGrid.kt:count == 0 &amp;&amp; !hinted &amp;&amp; !previewing &amp;&amp; shake == 0f</ID>
+    <ID>ComplexCondition:LinksGrid.kt:position.x &lt; 0f || position.y &lt; 0f || row &gt;= puzzle.size || col &gt;= puzzle.size</ID>
+    <ID>ComplexCondition:NonogramGrid.kt:NonogramGeometry$x &lt; 0f || y &lt; 0f || x &gt;= gridWidth || y &gt;= gridHeight</ID>
+    <ID>ComplexCondition:PuzzlePickerScreen.kt:challengerStatsTitleRes != null &amp;&amp; challengerStatsBestRunRes != null &amp;&amp; challengerSolvedLabelRes != null &amp;&amp; challengerScoreLabelRes != null</ID>
+    <ID>ComplexCondition:StarBattleGrid.kt:cell != null &amp;&amp; startCell != null &amp;&amp; startCellDraggable &amp;&amp; visited.add(cell) &amp;&amp; visited.size &gt; 1</ID>
+    <ID>ComplexCondition:SudokuViewModel.kt:SudokuPlayViewModel$feedbackCorrectRows.isNotEmpty() || feedbackCorrectCols.isNotEmpty() || feedbackCorrectBoxes.isNotEmpty() || feedbackIncorrectRows.isNotEmpty() || feedbackIncorrectCols.isNotEmpty() || feedbackIncorrectBoxes.isNotEmpty()</ID>
+    <ID>ComplexCondition:TakuzuViewModel.kt:TakuzuPlayViewModel$feedbackCorrectRows.isNotEmpty() || feedbackCorrectCols.isNotEmpty() || feedbackIncorrectRows.isNotEmpty() || feedbackIncorrectCols.isNotEmpty()</ID>
+    <ID>ComplexCondition:WordSearchGrid.kt:row &lt; 0 || row &gt;= puzzle.rows || col &lt; 0 || col &gt;= puzzle.cols</ID>
+    <ID>ComposableParamOrder:AnimalDokuPlayScreen.kt:@Composable fun AnimalDokuPlayScreen</ID>
+    <ID>ComposableParamOrder:BlockFillTray.kt:@Composable fun BlockFillPieceGlyph</ID>
+    <ID>ComposableParamOrder:CrownIcon.kt:@Composable fun CrownIcon</ID>
+    <ID>ComposableParamOrder:SudokuPlayScreen.kt:@Composable fun SudokuPlayScreen</ID>
+    <ID>ComposableParamOrder:SupportScreen.kt:@Composable fun SupportRow</ID>
+    <ID>ComposableParamOrder:TakuzuPlayScreen.kt:@Composable fun TakuzuPlayScreen</ID>
+    <ID>ComposableParamOrder:WordGuessPlayScreen.kt:@Composable fun WordGuessPlayScreen</ID>
+    <ID>ComposableParamOrder:WordSearchPlayScreen.kt:@Composable fun WordSearchPlayScreen</ID>
+    <ID>CompositionLocalAllowlist:AppGraph.kt:val LocalAppGraph: ProvidableCompositionLocal&lt;AppGraph&gt; = staticCompositionLocalOf { error("LocalAppGraph is not provided; wrap the content in CompositionLocalProvider(LocalAppGraph provides appGraph)") }</ID>
+    <ID>CompositionLocalAllowlist:AppNavHost.kt:val LocalAnimatedVisibilityScope = compositionLocalOf&lt;AnimatedVisibilityScope?&gt; { null }</ID>
+    <ID>CompositionLocalAllowlist:AppNavHost.kt:val LocalSharedTransitionScope = compositionLocalOf&lt;SharedTransitionScope?&gt; { null }</ID>
+    <ID>CompositionLocalAllowlist:GamePlayScaffold.kt:private val LocalPlayContentDirection = staticCompositionLocalOf { LayoutDirection.Ltr }</ID>
+    <ID>CompositionLocalAllowlist:HapticFeedback.kt:val LocalHapticsEnabled = compositionLocalOf { false }</ID>
+    <ID>CompositionLocalAllowlist:PlayModels.kt:val LocalOpenGameRules = compositionLocalOf&lt;((GameId) -&gt; Unit)?&gt; { null }</ID>
+    <ID>CompositionLocalAllowlist:PlayModels.kt:val LocalPlayContext = compositionLocalOf { PlayContext() }</ID>
+    <ID>CompositionLocalAllowlist:PlayModels.kt:val LocalPlayMetrics = compositionLocalOf { playMetrics(PlaySizeClass.Medium) }</ID>
+    <ID>CompositionLocalAllowlist:PlayPreferences.kt:val LocalGamePlayPreferences = compositionLocalOf { GamePlayPreferences() }</ID>
+    <ID>CompositionLocalAllowlist:PuzzleBoardContainer.kt:val LocalBoardCoveredArea = compositionLocalOf&lt;Rect?&gt; { null }</ID>
+    <ID>CompositionLocalAllowlist:PuzzleBoardContainer.kt:val LocalBoardRestingInsets = compositionLocalOf { PaddingValues(0.dp) }</ID>
+    <ID>CompositionLocalAllowlist:QuietTipSignals.kt:val LocalQuietTipSignals = staticCompositionLocalOf&lt;QuietTipSignals?&gt; { null }</ID>
+    <ID>CompositionLocalAllowlist:ReduceMotion.kt:val LocalMotionSettings: ProvidableCompositionLocal&lt;MotionSettings&gt; = staticCompositionLocalOf { MotionSettings { true } }</ID>
+    <ID>CompositionLocalAllowlist:ReduceMotion.kt:val LocalReduceMotion = compositionLocalOf { false }</ID>
+    <ID>CompositionLocalAllowlist:Theme.kt:val LocalIsDarkTheme = compositionLocalOf { false }</ID>
+    <ID>CompositionLocalAllowlist:Theme.kt:val LocalIsPencilTheme = compositionLocalOf { false }</ID>
+    <ID>CompositionLocalAllowlist:Theme.kt:val LocalResolvedTheme = compositionLocalOf { ResolvedTheme.LIGHT }</ID>
+    <ID>CompositionLocalAllowlist:ZoomableBoardSurface.kt:val LocalPinchZoomEnabled = compositionLocalOf { true }</ID>
+    <ID>ContentSlotReused:PuzzleBoardContainer.kt:content: @Composable () -&gt; Unit</ID>
+    <ID>CyclomaticComplexMethod:AnimalDokuGrid.kt:@Composable fun AnimalDokuGrid</ID>
+    <ID>CyclomaticComplexMethod:AppNavHost.kt:@Composable private fun AppNavTopBar</ID>
+    <ID>CyclomaticComplexMethod:AppNavHost.kt:@OptIn(ExperimentalSharedTransitionApi::class, ExperimentalMaterial3Api::class) @Composable fun AppNavHost</ID>
+    <ID>CyclomaticComplexMethod:ArrowEscapeGrid.kt:@Composable fun ArrowEscapeGrid</ID>
+    <ID>CyclomaticComplexMethod:ArrowEscapePlayScreen.kt:@Composable fun ArrowEscapePlayScreen</ID>
+    <ID>CyclomaticComplexMethod:BadgeIcons.kt:fun badgeGlyphIcon: ImageVector</ID>
+    <ID>CyclomaticComplexMethod:BlockEscapeGrid.kt:@Composable fun BlockEscapeGrid</ID>
+    <ID>CyclomaticComplexMethod:BlockFillGrid.kt:@Composable fun BlockFillGrid</ID>
+    <ID>CyclomaticComplexMethod:BlockFillPlayLayout.kt:@Composable fun BlockFillPlayLayout</ID>
+    <ID>CyclomaticComplexMethod:ChallengerResultScreen.kt:@Composable fun ChallengerResultScreen</ID>
+    <ID>CyclomaticComplexMethod:CompletionScreen.kt:@OptIn(ExperimentalLayoutApi::class) @Composable fun CompletionScreen</ID>
+    <ID>CyclomaticComplexMethod:CryptarithmBoard.kt:@Composable fun CryptarithmBoard</ID>
+    <ID>CyclomaticComplexMethod:CryptarithmHintText.kt:fun cryptarithmTechniqueTitleRes: StringResource</ID>
+    <ID>CyclomaticComplexMethod:DailyScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun DailyScreen</ID>
+    <ID>CyclomaticComplexMethod:EndlessResultScreen.kt:@OptIn(ExperimentalLayoutApi::class) @Composable fun EndlessResultScreen</ID>
+    <ID>CyclomaticComplexMethod:Game2048Grid.kt:@Composable fun Game2048Grid</ID>
+    <ID>CyclomaticComplexMethod:GameIcon.kt:fun playfulGlyphFill: GlyphFill</ID>
+    <ID>CyclomaticComplexMethod:GamePlayScaffold.kt:@Composable fun GamePlayScaffold</ID>
+    <ID>CyclomaticComplexMethod:GamePlayScaffold.kt:@Composable private fun PhoneLandscapeLayout</ID>
+    <ID>CyclomaticComplexMethod:GamePreferencesSection.kt:@Composable fun GamePreferencesSection</ID>
+    <ID>CyclomaticComplexMethod:GameSettingsTab.kt:@OptIn(ExperimentalFoundationApi::class) @Composable private fun ThemeSelectionSection</ID>
+    <ID>CyclomaticComplexMethod:GamesScreen.kt:@Composable fun GamesScreen</ID>
+    <ID>CyclomaticComplexMethod:GroupedButtons.kt:@Composable private fun GroupedButtonItem</ID>
+    <ID>CyclomaticComplexMethod:HashiGrid.kt:@Composable fun HashiGrid</ID>
+    <ID>CyclomaticComplexMethod:JourneyCelebrationMap.kt:@Composable internal fun CelebrationMap</ID>
+    <ID>CyclomaticComplexMethod:JourneyGames.kt:suspend fun journeyRatedPool: List&lt;Pair&lt;String, Int&gt;&gt;</ID>
+    <ID>CyclomaticComplexMethod:JourneyScenePalette.kt:fun scenePalette: ScenePalette</ID>
+    <ID>CyclomaticComplexMethod:JourneyStopNode.kt:@Composable fun JourneyStopNode</ID>
+    <ID>CyclomaticComplexMethod:KillerSudokuGrid.kt:@Composable fun KillerSudokuGrid</ID>
+    <ID>CyclomaticComplexMethod:KillerSudokuGrid.kt:private fun Modifier.killerBoardLines: Modifier</ID>
+    <ID>CyclomaticComplexMethod:KillerSudokuPlayScreen.kt:@Composable private fun resolveKillerHintText: Pair&lt;String, String&gt;</ID>
+    <ID>CyclomaticComplexMethod:LinksGrid.kt:@Composable fun LinksGrid</ID>
+    <ID>CyclomaticComplexMethod:LinksQuickRules.kt:@Composable private fun LinksMiniPicture</ID>
+    <ID>CyclomaticComplexMethod:MinesweeperEndlessGrid.kt:@Composable fun MinesweeperEndlessGrid</ID>
+    <ID>CyclomaticComplexMethod:MinesweeperEndlessViewModel.kt:MinesweeperEndlessViewModel$fun onReveal</ID>
+    <ID>CyclomaticComplexMethod:MinesweeperGrid.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun MinesweeperGrid</ID>
+    <ID>CyclomaticComplexMethod:MinesweeperPlayScreen.kt:@Composable private fun resolveMinesweeperHintText: Pair&lt;String, String&gt;</ID>
+    <ID>CyclomaticComplexMethod:MixEditorScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun MixEditorContent</ID>
+    <ID>CyclomaticComplexMethod:NonogramGrid.kt:@Composable fun NonogramBoard</ID>
+    <ID>CyclomaticComplexMethod:NonogramGrid.kt:private fun DrawScope.drawCells</ID>
+    <ID>CyclomaticComplexMethod:PuzzlePickerScreen.kt:@Composable fun PuzzlePickerScreen</ID>
+    <ID>CyclomaticComplexMethod:PuzzlePickerScreen.kt:@Composable private fun GameStatsTab</ID>
+    <ID>CyclomaticComplexMethod:SettingsScreen.kt:@Composable fun PreferencesSection</ID>
+    <ID>CyclomaticComplexMethod:StarBattleGrid.kt:@Composable fun StarBattleGrid</ID>
+    <ID>CyclomaticComplexMethod:StarBattleHintLogic.kt:private fun eliminationCopy: StarBattleHintCopy</ID>
+    <ID>CyclomaticComplexMethod:SudokuGrid.kt:@Composable fun SudokuGrid</ID>
+    <ID>CyclomaticComplexMethod:SudokuPlayScreen.kt:@Composable fun SudokuPlayScreen</ID>
+    <ID>CyclomaticComplexMethod:SudokuPlayScreen.kt:@Composable private fun resolveSudokuHintText: Pair&lt;String, String&gt;</ID>
+    <ID>CyclomaticComplexMethod:SudokuQuickRules.kt:@Composable fun SudokuUnitsPicture</ID>
+    <ID>CyclomaticComplexMethod:SudokuViewModel.kt:SudokuPlayViewModel$private fun runFinalizeValidation</ID>
+    <ID>CyclomaticComplexMethod:TakuzuGrid.kt:@Composable fun TakuzuBoard</ID>
+    <ID>CyclomaticComplexMethod:ThemeClearGrid.kt:@Composable private fun ThemeClearTile</ID>
+    <ID>CyclomaticComplexMethod:ThemeLabels.kt:fun themeLabelRes: StringResource</ID>
+    <ID>CyclomaticComplexMethod:WhoDidItGrid.kt:@Composable fun WhoDidItGrid</ID>
+    <ID>CyclomaticComplexMethod:WordSearchGrid.kt:@Composable fun WordSearchGrid</ID>
+    <ID>CyclomaticComplexMethod:WordSearchPlayScreen.kt:@Composable fun WordSearchPlayScreen</ID>
+    <ID>CyclomaticComplexMethod:WordSwapGrid.kt:@Composable fun WordSwapGrid</ID>
+    <ID>CyclomaticComplexMethod:ZoomableBoardSurface.kt:@Composable fun ZoomableBoardSurface</ID>
+    <ID>DestructuringDeclarationWithTooManyEntries:JourneyScenePages.kt:(x, y, w, h)</ID>
+    <ID>ExplicitItLambdaMultipleParameters:HexMinesweeperRules.kt:{ c, it -&gt; if (c == col) it.copy(state = next) else it }</ID>
+    <ID>ForEachOnRange:CryptarithmLayout.kt:i + 1 until primaryEnd(chars, i + 1)</ID>
+    <ID>ForEachOnRange:JourneyScenePages.kt:0 until 40</ID>
+    <ID>ForEachOnRange:SudokuDock.kt:(1..model.digitCount).chunked(columns)</ID>
+    <ID>FunctionNaming:MainViewController.kt:fun MainViewController: UIViewController</ID>
+    <ID>FunctionOnlyReturningConstant:NBackLogic.kt:fun nbackHasMeaningfulProgress: Boolean</ID>
+    <ID>LambdaParameterEventTrailing:PlayDockKeys.kt:onClick: () -&gt; Unit</ID>
+    <ID>LambdaParameterEventTrailing:SupportScreen.kt:onClick: () -&gt; Unit</ID>
+    <ID>LambdaParameterInRestartableEffect:ArrowEscapeGrid.kt:onRequestPan: (Offset?) -&gt; Unit</ID>
+    <ID>LambdaParameterInRestartableEffect:BlockFillGrid.kt:onFinished: () -&gt; Unit</ID>
+    <ID>LambdaParameterInRestartableEffect:JourneyResultScreen.kt:onMap: () -&gt; Unit</ID>
+    <ID>LambdaParameterInRestartableEffect:LaunchRequestEffect.kt:handle: suspend (LaunchRequest) -&gt; Unit</ID>
+    <ID>LambdaParameterInRestartableEffect:LaunchRequestEffect.kt:onHandled: () -&gt; Unit</ID>
+    <ID>LambdaParameterInRestartableEffect:MasteredCelebrationScreen.kt:onDone: () -&gt; Unit</ID>
+    <ID>LambdaParameterInRestartableEffect:PlatformScreen.android.kt:onScreenOff: (screenOffTimeoutMillis: Int) -&gt; Unit</ID>
+    <ID>LambdaParameterInRestartableEffect:ViewModelSupport.kt:onFinished: (T) -&gt; Unit</ID>
+    <ID>LambdaParameterInRestartableEffect:ZoomableBoardSurface.kt:onZoomChange: (Boolean) -&gt; Unit = {}</ID>
+    <ID>LongMethod:AnimalDokuChallengerPlayScreen.kt:@Composable fun AnimalDokuChallengerPlayScreen</ID>
+    <ID>LongMethod:AnimalDokuGrid.kt:@Composable fun AnimalDokuGrid</ID>
+    <ID>LongMethod:AnimalDokuPlayScreen.kt:@Composable fun AnimalDokuPlayScreen</ID>
+    <ID>LongMethod:AppNavHost.kt:@Composable private fun AppNavTopBar</ID>
+    <ID>LongMethod:AppNavHost.kt:@OptIn(ExperimentalSharedTransitionApi::class, ExperimentalMaterial3Api::class) @Composable fun AppNavHost</ID>
+    <ID>LongMethod:ArrowEscapeGrid.kt:@Composable fun ArrowEscapeGrid</ID>
+    <ID>LongMethod:ArrowEscapePlayScreen.kt:@Composable fun ArrowEscapePlayScreen</ID>
+    <ID>LongMethod:BlockEscapeGrid.kt:@Composable fun BlockEscapeGrid</ID>
+    <ID>LongMethod:BlockEscapePlayScreen.kt:@Composable fun BlockEscapePlayScreen</ID>
+    <ID>LongMethod:BlockFillGrid.kt:@Composable fun BlockFillGrid</ID>
+    <ID>LongMethod:BlockFillPlayLayout.kt:@Composable fun BlockFillPlayLayout</ID>
+    <ID>LongMethod:BlockFillTray.kt:@Composable fun BlockFillTray</ID>
+    <ID>LongMethod:ChallengerResultScreen.kt:@Composable fun ChallengerResultScreen</ID>
+    <ID>LongMethod:CircuitGrid.kt:@Composable fun CircuitGrid</ID>
+    <ID>LongMethod:CircuitPlayScreen.kt:@Composable fun CircuitPlayScreen</ID>
+    <ID>LongMethod:CompletionScreen.kt:@OptIn(ExperimentalLayoutApi::class) @Composable fun CompletionScreen</ID>
+    <ID>LongMethod:CryptarithmBoard.kt:@Composable fun CryptarithmBoard</ID>
+    <ID>LongMethod:CryptarithmChallengerPlayScreen.kt:@Composable fun CryptarithmChallengerPlayScreen</ID>
+    <ID>LongMethod:CryptarithmPlayScreen.kt:@Composable fun CryptarithmPlayContent</ID>
+    <ID>LongMethod:CryptarithmPlayScreen.kt:@Composable fun CryptarithmPlayScreen</ID>
+    <ID>LongMethod:DailyScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun DailyScreen</ID>
+    <ID>LongMethod:EndlessResultScreen.kt:@OptIn(ExperimentalLayoutApi::class) @Composable fun EndlessResultScreen</ID>
+    <ID>LongMethod:Game2048Grid.kt:@Composable fun Game2048Grid</ID>
+    <ID>LongMethod:GamePlayScaffold.kt:@Composable fun GamePlayScaffold</ID>
+    <ID>LongMethod:GamePlayScaffold.kt:@Composable private fun PhoneLandscapeLayout</ID>
+    <ID>LongMethod:GamePreferencesSection.kt:@Composable fun GamePreferencesSection</ID>
+    <ID>LongMethod:GameSettingsTab.kt:@OptIn(ExperimentalFoundationApi::class) @Composable private fun ThemeSelectionSection</ID>
+    <ID>LongMethod:GamesScreen.kt:@Composable fun GamesScreen</ID>
+    <ID>LongMethod:GroupedButtons.kt:@Composable fun GroupedButtons</ID>
+    <ID>LongMethod:GuessByNumbersPlayScreen.kt:@Composable fun GuessByNumbersPlayScreen</ID>
+    <ID>LongMethod:HashiGrid.kt:@Composable fun HashiGrid</ID>
+    <ID>LongMethod:HashiPlayScreen.kt:@Composable fun HashiPlayScreen</ID>
+    <ID>LongMethod:HexMinesweeperGrid.kt:@Composable fun HexMinesweeperGrid</ID>
+    <ID>LongMethod:HexMinesweeperPlayScreen.kt:@Composable fun HexMinesweeperPlayScreen</ID>
+    <ID>LongMethod:JourneyCelebration.kt:@Composable private fun WholeJourneyCelebration</ID>
+    <ID>LongMethod:JourneyCelebrationMap.kt:@Composable internal fun CelebrationMap</ID>
+    <ID>LongMethod:JourneyMapScreen.kt:@Composable private fun JourneyMapPane</ID>
+    <ID>LongMethod:JourneyResultScreen.kt:@Composable fun JourneyResultContent</ID>
+    <ID>LongMethod:JourneyResultScreen.kt:@Composable fun JourneyResultScreen</ID>
+    <ID>LongMethod:JourneyScenePages.kt:private fun gothicPage: List&lt;List&lt;SceneItem&gt;&gt;</ID>
+    <ID>LongMethod:JourneyScenePages.kt:private fun spacePage: List&lt;List&lt;SceneItem&gt;&gt;</ID>
+    <ID>LongMethod:JourneyScreen.kt:@Composable private fun JourneyChapterCard</ID>
+    <ID>LongMethod:JourneyStopNode.kt:@Composable fun JourneyStopNode</ID>
+    <ID>LongMethod:KillerSudokuGrid.kt:@Composable fun KillerSudokuGrid</ID>
+    <ID>LongMethod:KillerSudokuPlayScreen.kt:@Composable fun KillerSudokuPlayScreen</ID>
+    <ID>LongMethod:LinksGrid.kt:@Composable fun LinksGrid</ID>
+    <ID>LongMethod:LinksPlayScreen.kt:@Composable fun LinksPlayScreen</ID>
+    <ID>LongMethod:LossScreen.kt:@Composable fun LossScreen</ID>
+    <ID>LongMethod:MatchingPairsPlayScreen.kt:@Composable fun MatchingPairsPlayScreen</ID>
+    <ID>LongMethod:MilestonesScreen.kt:@Composable private fun MilestonesSummaryCard</ID>
+    <ID>LongMethod:MilestonesStatsRows.kt:@Composable fun MilestonesStatsRow</ID>
+    <ID>LongMethod:MinesweeperEndlessGrid.kt:@Composable fun MinesweeperEndlessGrid</ID>
+    <ID>LongMethod:MinesweeperGrid.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun MinesweeperGrid</ID>
+    <ID>LongMethod:MinesweeperPlayScreen.kt:@Composable fun MinesweeperPlayScreen</ID>
+    <ID>LongMethod:MixEditorScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun MixEditorContent</ID>
+    <ID>LongMethod:ModeGraphs.kt:fun NavGraphBuilder.endlessGraph</ID>
+    <ID>LongMethod:NBackPlayScreen.kt:@Composable fun NBackPlayScreen</ID>
+    <ID>LongMethod:NonogramChallengerPlayScreen.kt:@Composable fun NonogramChallengerPlayScreen</ID>
+    <ID>LongMethod:NonogramGrid.kt:@Composable fun NonogramBoard</ID>
+    <ID>LongMethod:NonogramGrid.kt:private fun DrawScope.drawCells</ID>
+    <ID>LongMethod:NonogramPlayScreen.kt:@Composable fun NonogramPlayScreen</ID>
+    <ID>LongMethod:PlayOverlays.kt:@Composable fun PlayHintCard</ID>
+    <ID>LongMethod:PuzzlePickerScreen.kt:@Composable fun PuzzlePickerScreen</ID>
+    <ID>LongMethod:PuzzlePickerScreen.kt:@Composable private fun GamePlayPickerTab</ID>
+    <ID>LongMethod:PuzzlePickerScreen.kt:@Composable private fun GameStatsTab</ID>
+    <ID>LongMethod:SequenceMemoryPlayScreen.kt:@Composable fun SequenceMemoryPlayScreen</ID>
+    <ID>LongMethod:SettingsRows.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun DailyReminderSettings</ID>
+    <ID>LongMethod:SettingsScreen.kt:@Composable fun PreferencesSection</ID>
+    <ID>LongMethod:StarBattleChallengerPlayScreen.kt:@Composable fun StarBattleChallengerPlayScreen</ID>
+    <ID>LongMethod:StarBattleGrid.kt:@Composable fun StarBattleGrid</ID>
+    <ID>LongMethod:StarBattlePlayScreen.kt:@Composable fun StarBattlePlayScreen</ID>
+    <ID>LongMethod:StatsOverview.kt:@Composable private fun StatsDifficultyTable</ID>
+    <ID>LongMethod:StatsScreen.kt:@Composable fun StatsScreen</ID>
+    <ID>LongMethod:SudokuChallengerPlayScreen.kt:@Composable fun SudokuChallengerPlayScreen</ID>
+    <ID>LongMethod:SudokuGrid.kt:@Composable fun SudokuGrid</ID>
+    <ID>LongMethod:SudokuPlayScreen.kt:@Composable fun SudokuPlayScreen</ID>
+    <ID>LongMethod:TakuzuGrid.kt:@Composable fun TakuzuBoard</ID>
+    <ID>LongMethod:TakuzuPlayScreen.kt:@Composable fun TakuzuPlayScreen</ID>
+    <ID>LongMethod:ThemeClearGrid.kt:@Composable private fun ThemeClearTile</ID>
+    <ID>LongMethod:ThemeClearPlayScreen.kt:@Composable fun ThemeClearPlayScreen</ID>
+    <ID>LongMethod:ThemeClearPlayScreen.kt:@Composable private fun ThemeClearDock</ID>
+    <ID>LongMethod:ThemeWordsSheet.kt:@Composable private fun ColumnScope.ThemeWordsListPage</ID>
+    <ID>LongMethod:ThemeWordsSheet.kt:@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class) @Composable private fun ColumnScope.ThemeWordsSuggestPage</ID>
+    <ID>LongMethod:WhoDidItGrid.kt:@Composable fun WhoDidItGrid</ID>
+    <ID>LongMethod:WhoDidItPlayScreen.kt:@Composable fun WhoDidItPlayScreen</ID>
+    <ID>LongMethod:WordGuessChallengerPlayScreen.kt:@Composable fun WordGuessChallengerPlayScreen</ID>
+    <ID>LongMethod:WordGuessPlayScreen.kt:@Composable fun WordGuessPlayScreen</ID>
+    <ID>LongMethod:WordSearchGrid.kt:@Composable fun WordSearchGrid</ID>
+    <ID>LongMethod:WordSearchPlayScreen.kt:@Composable fun WordSearchPlayScreen</ID>
+    <ID>LongMethod:WordSwapGrid.kt:@Composable fun WordSwapGrid</ID>
+    <ID>LongMethod:WordSwapPlayScreen.kt:@Composable fun WordSwapPlayScreen</ID>
+    <ID>LongMethod:ZoomableBoardSurface.kt:@Composable fun ZoomableBoardSurface</ID>
+    <ID>ModifierClickableOrder:ChimpTestGrid.kt:clickable { onCellTap(cell.row, cell.col) }</ID>
+    <ID>ModifierClickableOrder:MinesweeperGrid.kt:combinedClickable( onClick = { onTap(row, col) }, onLongClick = { onLongPress(row, col) }, )</ID>
+    <ID>ModifierClickableOrder:TakuzuGrid.kt:clickable(enabled = !locked) { onCellPress(row, col) }</ID>
+    <ID>ModifierMissing:AccountDrawerScreen.kt:@Composable fun AccountDrawerContent</ID>
+    <ID>ModifierMissing:AccountIconButton.kt:@Composable fun AccountIconButton</ID>
+    <ID>ModifierMissing:AddToMixScreen.kt:@Composable fun AddToMixScreen</ID>
+    <ID>ModifierMissing:AddToMixScreen.kt:@Composable fun NewMixScreen</ID>
+    <ID>ModifierMissing:AnalyzerScreenFrame.kt:@Composable fun &lt;Puzzle, Board, Hint&gt; AnalyzerScreenFrame</ID>
+    <ID>ModifierMissing:AnimalDokuGrid.kt:@Composable fun AnimalDokuGrid</ID>
+    <ID>ModifierMissing:AnimalDokuHowToPlay.kt:@Composable fun AnimalDokuHowToPlay</ID>
+    <ID>ModifierMissing:AppNavHost.kt:@OptIn(ExperimentalSharedTransitionApi::class, ExperimentalMaterial3Api::class) @Composable fun AppNavHost</ID>
+    <ID>ModifierMissing:AppTopBar.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun AppTopBar</ID>
+    <ID>ModifierMissing:ArrowEscapeGrid.kt:@Composable fun ArrowEscapeGrid</ID>
+    <ID>ModifierMissing:ArrowEscapeHowToPlay.kt:@Composable fun ArrowEscapeHowToPlay</ID>
+    <ID>ModifierMissing:ArrowEscapePlayScreen.kt:@Composable fun ArrowEscapePlayScreen</ID>
+    <ID>ModifierMissing:ArrowEscapeQuickRules.kt:@Composable fun ArrowEscapeClearWayPicture</ID>
+    <ID>ModifierMissing:ArrowEscapeQuickRules.kt:@Composable fun ArrowEscapeLivesPicture</ID>
+    <ID>ModifierMissing:ArrowEscapeQuickRules.kt:@Composable fun ArrowEscapeOneDirectionPicture</ID>
+    <ID>ModifierMissing:BlockEscapeDock.kt:@Composable fun BlockEscapeDock</ID>
+    <ID>ModifierMissing:BlockEscapeGrid.kt:@Composable fun BlockEscapeGrid</ID>
+    <ID>ModifierMissing:BlockEscapeHowToPlay.kt:@Composable fun BlockEscapeHowToPlay</ID>
+    <ID>ModifierMissing:BlockFillHowToPlay.kt:@Composable fun BlockFillHowToPlay</ID>
+    <ID>ModifierMissing:BlockFillPlayLayout.kt:@Composable fun BlockFillLinePicture</ID>
+    <ID>ModifierMissing:BlockFillPlayLayout.kt:@Composable fun BlockFillMultiplierText</ID>
+    <ID>ModifierMissing:BlockFillPlayLayout.kt:@Composable fun BlockFillPlayLayout</ID>
+    <ID>ModifierMissing:BlockFillPlayLayout.kt:@Composable fun BlockFillScoreText</ID>
+    <ID>ModifierMissing:BlockFillPlayLayout.kt:@Composable fun BlockFillStripProgress</ID>
+    <ID>ModifierMissing:BlockFillPlayLayout.kt:@Composable fun BlockFillStripRow</ID>
+    <ID>ModifierMissing:BlockFillPlayScreen.kt:@Composable fun BlockFillPlayScreen</ID>
+    <ID>ModifierMissing:BottomNavBar.kt:@Composable fun BottomNavBar</ID>
+    <ID>ModifierMissing:ChallengerResultScreen.kt:@Composable fun ChallengerResultScreen</ID>
+    <ID>ModifierMissing:ChimpTestChallengerPlayScreen.kt:@Composable fun ChimpTestChallengerPlayScreen</ID>
+    <ID>ModifierMissing:ChimpTestGrid.kt:@Composable fun ChimpTestGrid</ID>
+    <ID>ModifierMissing:ChimpTestHowToPlay.kt:@Composable fun ChimpTestHowToPlay</ID>
+    <ID>ModifierMissing:ChimpTestPlayScreen.kt:@Composable fun ChimpTestPlayScreen</ID>
+    <ID>ModifierMissing:ChimpTestQuickRules.kt:@Composable fun ChimpStudyPicture</ID>
+    <ID>ModifierMissing:ChimpTestQuickRules.kt:@Composable fun ChimpTapOrderPicture</ID>
+    <ID>ModifierMissing:ChimpTestQuickRules.kt:@Composable fun ChimpVanishPicture</ID>
+    <ID>ModifierMissing:CircuitGrid.kt:@Composable fun CircuitGrid</ID>
+    <ID>ModifierMissing:CircuitHowToPlay.kt:@Composable fun CircuitHowToPlay</ID>
+    <ID>ModifierMissing:CompletionScreen.kt:@OptIn(ExperimentalLayoutApi::class) @Composable fun CompletionScreen</ID>
+    <ID>ModifierMissing:ContinueSessionMiniBar.kt:@Composable fun ContinueSessionMiniBar</ID>
+    <ID>ModifierMissing:ContributorsScreen.kt:@Composable fun ContributorsScreen</ID>
+    <ID>ModifierMissing:CryptarithmHowToPlay.kt:@Composable fun CryptarithmHowToPlay</ID>
+    <ID>ModifierMissing:CryptarithmQuickRules.kt:@Composable fun CryptarithmNoLeadingZeroPicture</ID>
+    <ID>ModifierMissing:DailyScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun DailyScreen</ID>
+    <ID>ModifierMissing:DailyTierChips.kt:@Composable fun DailyTierChips</ID>
+    <ID>ModifierMissing:EmptyPageLayout.kt:@Composable fun EmptyPageExampleCard</ID>
+    <ID>ModifierMissing:Game2048Grid.kt:@Composable fun Game2048Grid</ID>
+    <ID>ModifierMissing:Game2048HowToPlay.kt:@Composable fun Game2048HowToPlay</ID>
+    <ID>ModifierMissing:Game2048PlayScreen.kt:@Composable fun Game2048PlayLayout</ID>
+    <ID>ModifierMissing:GameBackButton.kt:@Composable fun GameBackButton</ID>
+    <ID>ModifierMissing:GamePageTopBar.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun GamePageTopBar</ID>
+    <ID>ModifierMissing:GameSettingsTab.kt:@Composable fun GameSettingsTab</ID>
+    <ID>ModifierMissing:GamesScreen.kt:@Composable fun GamesScreen</ID>
+    <ID>ModifierMissing:GuessByNumbersGrid.kt:@Composable fun GuessByNumbersLetterTile</ID>
+    <ID>ModifierMissing:GuessByNumbersGrid.kt:@Composable fun GuessByNumbersNumberChip</ID>
+    <ID>ModifierMissing:GuessByNumbersHowToPlay.kt:@Composable fun GuessByNumbersHowToPlay</ID>
+    <ID>ModifierMissing:HashiGrid.kt:@Composable fun HashiGrid</ID>
+    <ID>ModifierMissing:HashiHowToPlay.kt:@Composable fun HashiHowToPlay</ID>
+    <ID>ModifierMissing:HexMinesweeperPlayScreen.kt:@Composable fun HexMinesweeperPlayScreen</ID>
+    <ID>ModifierMissing:HexMinesweeperQuickRules.kt:@Composable fun HexMinesweeperFlagIcon</ID>
+    <ID>ModifierMissing:HexMinesweeperQuickRules.kt:@Composable fun HexMinesweeperRevealIcon</ID>
+    <ID>ModifierMissing:HowToPlayBlocks.kt:@Composable fun Accordion</ID>
+    <ID>ModifierMissing:HowToPlayBlocks.kt:@Composable fun BodyText</ID>
+    <ID>ModifierMissing:HowToPlayBlocks.kt:@Composable fun RuleRow</ID>
+    <ID>ModifierMissing:HowToPlayBlocks.kt:@Composable fun SectionHeader</ID>
+    <ID>ModifierMissing:HowToPlayBlocks.kt:@Composable fun TechniqueItem</ID>
+    <ID>ModifierMissing:HowToPlayScreen.kt:@Composable fun HowToPlayScreen</ID>
+    <ID>ModifierMissing:JourneyCard.kt:@Composable fun JourneyCard</ID>
+    <ID>ModifierMissing:JourneyMapScreen.kt:@Composable fun JourneyMapContent</ID>
+    <ID>ModifierMissing:JourneyMapScreen.kt:@Composable fun JourneyMapScreen</ID>
+    <ID>ModifierMissing:JourneyResultScreen.kt:@Composable fun JourneyResultContent</ID>
+    <ID>ModifierMissing:JourneyResultScreen.kt:@Composable fun JourneyResultScreen</ID>
+    <ID>ModifierMissing:JourneyScreen.kt:@Composable fun JourneyChapterList</ID>
+    <ID>ModifierMissing:KillerSudokuGrid.kt:@Composable fun KillerSudokuGrid</ID>
+    <ID>ModifierMissing:KillerSudokuHowToPlay.kt:@Composable fun KillerSudokuHowToPlay</ID>
+    <ID>ModifierMissing:KillerSudokuPlayScreen.kt:@Composable fun KillerSudokuPlayScreen</ID>
+    <ID>ModifierMissing:KillerSudokuQuickRules.kt:@Composable fun KillerClassicRulesPicture</ID>
+    <ID>ModifierMissing:LinksGrid.kt:@Composable fun LinksGrid</ID>
+    <ID>ModifierMissing:LinksHowToPlay.kt:@Composable fun LinksHowToPlay</ID>
+    <ID>ModifierMissing:LossScreen.kt:@Composable fun LossScreen</ID>
+    <ID>ModifierMissing:MatchingPairsHowToPlay.kt:@Composable fun MatchingPairsHowToPlay</ID>
+    <ID>ModifierMissing:MatchingPairsQuickRules.kt:@Composable fun MatchingPairsFlipPicture</ID>
+    <ID>ModifierMissing:MatchingPairsQuickRules.kt:@Composable fun MatchingPairsMatchPicture</ID>
+    <ID>ModifierMissing:MatchingPairsQuickRules.kt:@Composable fun MatchingPairsRememberPicture</ID>
+    <ID>ModifierMissing:MinesweeperEndlessPlayScreen.kt:@Composable fun MinesweeperEndlessPlayContent</ID>
+    <ID>ModifierMissing:MinesweeperGlyphs.kt:@Composable fun MinesweeperFlagGlyph</ID>
+    <ID>ModifierMissing:MinesweeperGlyphs.kt:@Composable fun MinesweeperMineGlyph</ID>
+    <ID>ModifierMissing:MinesweeperGrid.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun MinesweeperGrid</ID>
+    <ID>ModifierMissing:MinesweeperHowToPlay.kt:@Composable fun MinesweeperHowToPlay</ID>
+    <ID>ModifierMissing:MinesweeperPlayScreen.kt:@Composable fun MinesweeperPlayScreen</ID>
+    <ID>ModifierMissing:MinesweeperQuickRules.kt:@Composable fun MinesweeperFlagIcon</ID>
+    <ID>ModifierMissing:MinesweeperQuickRules.kt:@Composable fun MinesweeperRevealIcon</ID>
+    <ID>ModifierMissing:MixEditorScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun MixEditorContent</ID>
+    <ID>ModifierMissing:MixesScreen.kt:@Composable fun MixesScreen</ID>
+    <ID>ModifierMissing:NBackGrid.kt:@Composable fun NBackGrid</ID>
+    <ID>ModifierMissing:NBackHowToPlay.kt:@Composable fun NBackHowToPlay</ID>
+    <ID>ModifierMissing:NBackPlayScreen.kt:@Composable fun NBackPlayScreen</ID>
+    <ID>ModifierMissing:NBackQuickRules.kt:@Composable fun NBackMatchPicture</ID>
+    <ID>ModifierMissing:NBackQuickRules.kt:@Composable fun NBackStepsBackPicture</ID>
+    <ID>ModifierMissing:NonogramAnalyzerScreen.kt:@Composable fun NonogramAnalyzerScreen</ID>
+    <ID>ModifierMissing:NonogramChallengerPlayScreen.kt:@Composable fun NonogramChallengerPlayScreen</ID>
+    <ID>ModifierMissing:NonogramDock.kt:@Composable fun NonogramCluePicture</ID>
+    <ID>ModifierMissing:NonogramDock.kt:@Composable fun NonogramModeDock</ID>
+    <ID>ModifierMissing:NonogramHowToPlay.kt:@Composable fun NonogramHowToPlay</ID>
+    <ID>ModifierMissing:NonogramPlayScreen.kt:@Composable fun NonogramPlayScreen</ID>
+    <ID>ModifierMissing:PlacementQuickRules.kt:@Composable fun PlacementLinePicture</ID>
+    <ID>ModifierMissing:PlacementQuickRules.kt:@Composable fun PlacementNoTouchPicture</ID>
+    <ID>ModifierMissing:PlacementQuickRules.kt:@Composable fun PlacementRegionPicture</ID>
+    <ID>ModifierMissing:PlayChrome.kt:@Composable fun PlayRail</ID>
+    <ID>ModifierMissing:PlayChrome.kt:@Composable fun PlayTopBar</ID>
+    <ID>ModifierMissing:PuzzleBoardContainer.kt:@Composable fun BoxScope.PuzzleBoardContainer</ID>
+    <ID>ModifierMissing:PuzzleBoardContainer.kt:@Composable fun ColumnScope.PuzzleBoardContainer</ID>
+    <ID>ModifierMissing:PuzzleBoardContainer.kt:@Composable fun RowScope.PuzzleBoardContainer</ID>
+    <ID>ModifierMissing:PuzzlePickerScreen.kt:@Composable fun PuzzlePickerScreen</ID>
+    <ID>ModifierMissing:QuietGridApp.kt:@Composable fun QuietGridApp</ID>
+    <ID>ModifierMissing:ResultEntrance.kt:@Composable fun BoxScope.ResultHeroFlight</ID>
+    <ID>ModifierMissing:ResultLayoutParts.kt:@Composable fun MedallionSymbol</ID>
+    <ID>ModifierMissing:ResultLayoutParts.kt:@Composable fun ResultLinkGroup</ID>
+    <ID>ModifierMissing:ResultLayoutParts.kt:@Composable fun ResultMetaDivider</ID>
+    <ID>ModifierMissing:SequenceMemoryGrid.kt:@Composable fun SequenceMemoryGrid</ID>
+    <ID>ModifierMissing:SequenceMemoryHowToPlay.kt:@Composable fun SequenceMemoryHowToPlay</ID>
+    <ID>ModifierMissing:SequenceMemoryPlayScreen.kt:@Composable fun SequenceMemoryPlayScreen</ID>
+    <ID>ModifierMissing:SequenceMemoryQuickRules.kt:@Composable fun SequenceGrowPicture</ID>
+    <ID>ModifierMissing:SettingsScreen.kt:@Composable fun PreferencesSection</ID>
+    <ID>ModifierMissing:SettingsScreen.kt:@Composable fun SettingsPageScreen</ID>
+    <ID>ModifierMissing:StarBattleGrid.kt:@Composable fun StarBattleGrid</ID>
+    <ID>ModifierMissing:StarBattleHowToPlay.kt:@Composable fun StarBattleHowToPlay</ID>
+    <ID>ModifierMissing:StatsScreen.kt:@Composable fun StatsScreen</ID>
+    <ID>ModifierMissing:SudokuGrid.kt:@Composable fun SudokuGrid</ID>
+    <ID>ModifierMissing:SudokuHowToPlay.kt:@Composable fun SudokuHowToPlay</ID>
+    <ID>ModifierMissing:SudokuPlayScreen.kt:@Composable fun SudokuPlayScreen</ID>
+    <ID>ModifierMissing:SudokuQuickRules.kt:@Composable fun SudokuBoxRulePicture</ID>
+    <ID>ModifierMissing:SudokuQuickRules.kt:@Composable fun SudokuColumnRulePicture</ID>
+    <ID>ModifierMissing:SudokuQuickRules.kt:@Composable fun SudokuMiniCell</ID>
+    <ID>ModifierMissing:SudokuQuickRules.kt:@Composable fun SudokuRowRulePicture</ID>
+    <ID>ModifierMissing:SudokuQuickRules.kt:@Composable fun SudokuUnitsPicture</ID>
+    <ID>ModifierMissing:SupportInfoScreen.kt:@Composable fun SupportInfoScreen</ID>
+    <ID>ModifierMissing:SupportScreen.kt:@Composable fun AboutPageScreen</ID>
+    <ID>ModifierMissing:SupportScreen.kt:@Composable fun SupportPageScreen</ID>
+    <ID>ModifierMissing:SupportScreen.kt:@Composable fun SupportRow</ID>
+    <ID>ModifierMissing:SupportScreen.kt:@Composable fun TrustPageScreen</ID>
+    <ID>ModifierMissing:TakuzuGrid.kt:@Composable fun TakuzuBoard</ID>
+    <ID>ModifierMissing:TakuzuHowToPlay.kt:@Composable fun TakuzuHowToPlay</ID>
+    <ID>ModifierMissing:TakuzuPlayScreen.kt:@Composable fun TakuzuPlayScreen</ID>
+    <ID>ModifierMissing:TakuzuQuickRules.kt:@Composable fun TakuzuEqualHalvesPicture</ID>
+    <ID>ModifierMissing:TakuzuQuickRules.kt:@Composable fun TakuzuNoThreeInARowPicture</ID>
+    <ID>ModifierMissing:TakuzuQuickRules.kt:@Composable fun TakuzuUniqueLinesPicture</ID>
+    <ID>ModifierMissing:ThemeClearGrid.kt:@Composable fun ThemeClearGrid</ID>
+    <ID>ModifierMissing:ThemeClearHowToPlay.kt:@Composable fun ThemeClearHowToPlay</ID>
+    <ID>ModifierMissing:ThemeClearPlayScreen.kt:@Composable fun ThemeClearPlayScreen</ID>
+    <ID>ModifierMissing:ThemeClearQuickRules.kt:@Composable fun ThemeClearAnyOrderPicture</ID>
+    <ID>ModifierMissing:WhoDidItHowToPlay.kt:@Composable fun WhoDidItHowToPlay</ID>
+    <ID>ModifierMissing:WhoDidItPlayScreen.kt:@Composable fun WhoDidItPlayScreen</ID>
+    <ID>ModifierMissing:WhoDidItQuickRules.kt:@Composable fun WhoDidItCluesPicture</ID>
+    <ID>ModifierMissing:WhoDidItQuickRules.kt:@Composable fun WhoDidItCulpritPicture</ID>
+    <ID>ModifierMissing:WhoDidItQuickRules.kt:@Composable fun WhoDidItOneMatchPicture</ID>
+    <ID>ModifierMissing:WordGuessDock.kt:@Composable fun WordGuessDock</ID>
+    <ID>ModifierMissing:WordGuessGrid.kt:@Composable fun WordGuessTile</ID>
+    <ID>ModifierMissing:WordGuessHowToPlay.kt:@Composable fun WordGuessHowToPlay</ID>
+    <ID>ModifierMissing:WordSearchDock.kt:@Composable fun WordSearchReadingOrderPicture</ID>
+    <ID>ModifierMissing:WordSearchDock.kt:@OptIn(ExperimentalLayoutApi::class) @Composable fun WordSearchDock</ID>
+    <ID>ModifierMissing:WordSearchGrid.kt:@Composable fun WordSearchGrid</ID>
+    <ID>ModifierMissing:WordSearchHowToPlay.kt:@Composable fun WordSearchHowToPlay</ID>
+    <ID>ModifierMissing:WordSearchPlayScreen.kt:@Composable fun WordSearchPlayScreen</ID>
+    <ID>ModifierMissing:WordSwapDock.kt:@Composable fun WordSwapDock</ID>
+    <ID>ModifierMissing:WordSwapGrid.kt:@Composable fun WordSwapGrid</ID>
+    <ID>ModifierMissing:WordSwapHowToPlay.kt:@Composable fun WordSwapHowToPlay</ID>
+    <ID>ModifierMissing:WordSwapQuickRules.kt:@Composable fun WordSwapSwapPicture</ID>
+    <ID>ModifierWithoutDefault:CryptarithmDock.kt:modifier: Modifier</ID>
+    <ID>ModifierWithoutDefault:GamePlayScaffold.kt:modifier: Modifier</ID>
+    <ID>ModifierWithoutDefault:HexMinesweeperQuickRules.kt:modifier: Modifier</ID>
+    <ID>ModifierWithoutDefault:JourneyMapScreen.kt:modifier: Modifier</ID>
+    <ID>ModifierWithoutDefault:JourneyResultScreen.kt:modifier: Modifier</ID>
+    <ID>ModifierWithoutDefault:MatchingPairsCardFace.kt:modifier: Modifier</ID>
+    <ID>ModifierWithoutDefault:MinesweeperQuickRules.kt:modifier: Modifier</ID>
+    <ID>ModifierWithoutDefault:NonogramDock.kt:modifier: Modifier</ID>
+    <ID>ModifierWithoutDefault:PlayChrome.kt:modifier: Modifier</ID>
+    <ID>ModifierWithoutDefault:PlayOverlays.kt:modifier: Modifier</ID>
+    <ID>ModifierWithoutDefault:PuzzleBoardContainer.kt:modifier: Modifier</ID>
+    <ID>ModifierWithoutDefault:StatGroup.kt:modifier: Modifier</ID>
+    <ID>ModifierWithoutDefault:SudokuDock.kt:modifier: Modifier</ID>
+    <ID>MultipleEmitters:AnimalDokuHowToPlay.kt:@Composable fun AnimalDokuHowToPlay</ID>
+    <ID>MultipleEmitters:ArrowEscapeHowToPlay.kt:@Composable fun ArrowEscapeHowToPlay</ID>
+    <ID>MultipleEmitters:BlockEscapeHowToPlay.kt:@Composable fun BlockEscapeHowToPlay</ID>
+    <ID>MultipleEmitters:BlockFillGrid.kt:@Composable private fun BlockFillClearingOverlay</ID>
+    <ID>MultipleEmitters:BlockFillHowToPlay.kt:@Composable fun BlockFillHowToPlay</ID>
+    <ID>MultipleEmitters:ChimpTestHowToPlay.kt:@Composable fun ChimpTestHowToPlay</ID>
+    <ID>MultipleEmitters:CircuitHowToPlay.kt:@Composable fun CircuitHowToPlay</ID>
+    <ID>MultipleEmitters:CompletionWinParts.kt:@Composable internal fun WinHighlights</ID>
+    <ID>MultipleEmitters:CryptarithmHowToPlay.kt:@Composable fun CryptarithmHowToPlay</ID>
+    <ID>MultipleEmitters:Game2048HowToPlay.kt:@Composable fun Game2048HowToPlay</ID>
+    <ID>MultipleEmitters:GuessByNumbersHowToPlay.kt:@Composable fun GuessByNumbersHowToPlay</ID>
+    <ID>MultipleEmitters:HashiHowToPlay.kt:@Composable fun HashiHowToPlay</ID>
+    <ID>MultipleEmitters:HowToPlayBlocks.kt:@Composable fun Accordion</ID>
+    <ID>MultipleEmitters:KillerSudokuHowToPlay.kt:@Composable fun KillerSudokuHowToPlay</ID>
+    <ID>MultipleEmitters:LinksHowToPlay.kt:@Composable fun LinksHowToPlay</ID>
+    <ID>MultipleEmitters:LossScreen.kt:@Composable private fun LossMetaItems</ID>
+    <ID>MultipleEmitters:MatchingPairsHowToPlay.kt:@Composable fun MatchingPairsHowToPlay</ID>
+    <ID>MultipleEmitters:MinesweeperHowToPlay.kt:@Composable fun MinesweeperHowToPlay</ID>
+    <ID>MultipleEmitters:NBackHowToPlay.kt:@Composable fun NBackHowToPlay</ID>
+    <ID>MultipleEmitters:NonogramHowToPlay.kt:@Composable fun NonogramHowToPlay</ID>
+    <ID>MultipleEmitters:PlayChrome.kt:@Composable private fun PlayTrailingActions</ID>
+    <ID>MultipleEmitters:SequenceMemoryHowToPlay.kt:@Composable fun SequenceMemoryHowToPlay</ID>
+    <ID>MultipleEmitters:SettingsRows.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun DailyReminderSettings</ID>
+    <ID>MultipleEmitters:StarBattleGrid.kt:@Composable private fun StarBattleHintGhost</ID>
+    <ID>MultipleEmitters:StarBattleHowToPlay.kt:@Composable fun StarBattleHowToPlay</ID>
+    <ID>MultipleEmitters:SudokuHowToPlay.kt:@Composable fun SudokuHowToPlay</ID>
+    <ID>MultipleEmitters:TakuzuHowToPlay.kt:@Composable fun TakuzuHowToPlay</ID>
+    <ID>MultipleEmitters:ThemeClearHowToPlay.kt:@Composable fun ThemeClearHowToPlay</ID>
+    <ID>MultipleEmitters:WhoDidItHowToPlay.kt:@Composable fun WhoDidItHowToPlay</ID>
+    <ID>MultipleEmitters:WordGuessHowToPlay.kt:@Composable fun WordGuessHowToPlay</ID>
+    <ID>MultipleEmitters:WordSearchHowToPlay.kt:@Composable fun WordSearchHowToPlay</ID>
+    <ID>MultipleEmitters:WordSwapHowToPlay.kt:@Composable fun WordSwapHowToPlay</ID>
+    <ID>MutableStateAutoboxing:AnimalDokuChallengerPlayScreen.kt:mutableStateOf(0)</ID>
+    <ID>MutableStateAutoboxing:AnimalDokuGrid.kt:mutableStateOf(0L)</ID>
+    <ID>MutableStateAutoboxing:AnimalDokuPlayScreen.kt:mutableStateOf(0)</ID>
+    <ID>MutableStateAutoboxing:ArrowEscapeGrid.kt:mutableStateOf(removedIndices)</ID>
+    <ID>MutableStateAutoboxing:BlockFillGrid.kt:mutableStateOf(0L)</ID>
+    <ID>MutableStateAutoboxing:BlockFillPlayLayout.kt:mutableStateOf(0)</ID>
+    <ID>MutableStateAutoboxing:ChimpTestChallengerViewModel.kt:ChimpTestChallengerViewModel$mutableStateOf(0)</ID>
+    <ID>MutableStateAutoboxing:ChimpTestViewModel.kt:ChimpTestPlayViewModel$mutableStateOf(0)</ID>
+    <ID>MutableStateAutoboxing:FeedbackText.kt:mutableStateOf(0)</ID>
+    <ID>MutableStateAutoboxing:GuessByNumbersViewModel.kt:GuessByNumbersPlayViewModel$mutableStateOf(0)</ID>
+    <ID>MutableStateAutoboxing:KillerSudokuPlayScreen.kt:mutableStateOf(0)</ID>
+    <ID>MutableStateAutoboxing:PuzzleSessionController.kt:PuzzleSessionController$mutableStateOf(0.0)</ID>
+    <ID>MutableStateAutoboxing:StarBattleChallengerPlayScreen.kt:mutableStateOf(0)</ID>
+    <ID>MutableStateAutoboxing:StarBattleGrid.kt:mutableStateOf(0L)</ID>
+    <ID>MutableStateAutoboxing:StarBattlePlayScreen.kt:mutableStateOf(0)</ID>
+    <ID>MutableStateAutoboxing:SudokuChallengerPlayScreen.kt:mutableStateOf(0)</ID>
+    <ID>MutableStateAutoboxing:SudokuChallengerViewModel.kt:SudokuChallengerViewModel$mutableStateOf(0)</ID>
+    <ID>MutableStateAutoboxing:SudokuPlayScreen.kt:mutableStateOf(0)</ID>
+    <ID>MutableStateAutoboxing:TakuzuChallengerPlayScreen.kt:mutableStateOf(0)</ID>
+    <ID>MutableStateAutoboxing:TakuzuChallengerViewModel.kt:TakuzuChallengerViewModel$mutableStateOf(0)</ID>
+    <ID>MutableStateAutoboxing:TakuzuPlayScreen.kt:mutableStateOf(0)</ID>
+    <ID>MutableStateAutoboxing:ThemeClearViewModel.kt:ThemeClearPlayViewModel$mutableStateOf(0)</ID>
+    <ID>MutableStateAutoboxing:WordGuessChallengerViewModel.kt:WordGuessChallengerViewModel$mutableStateOf(0)</ID>
+    <ID>MutableStateAutoboxing:WordGuessViewModel.kt:WordGuessPlayViewModel$mutableStateOf(0)</ID>
+    <ID>MutableStateAutoboxing:WordSearchPlayScreen.kt:mutableStateOf(0)</ID>
+    <ID>MutableStateAutoboxing:WordSearchViewModel.kt:WordSearchPlayViewModel$mutableStateOf(0)</ID>
+    <ID>NestedBlockDepth:MinesweeperRules.kt:private fun getMaxWindowMineCount: Int</ID>
+    <ID>ParameterNaming:AddToMixScreen.kt:onCreated: () -&gt; Unit</ID>
+    <ID>ParameterNaming:AnimalDokuChallengerPlayScreen.kt:onFinished: (ChallengerResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:AnimalDokuPlayScreen.kt:onFinished: (AnimalDokuResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:AnimalDokuPlayScreen.kt:onRestarted: () -&gt; Unit = {}</ID>
+    <ID>ParameterNaming:AppNavHost.kt:onLaunchRequestHandled: () -&gt; Unit = {}</ID>
+    <ID>ParameterNaming:ArrowEscapePlayScreen.kt:onFinished: (ArrowEscapeResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:ArrowEscapePlayScreen.kt:onRestarted: () -&gt; Unit = {}</ID>
+    <ID>ParameterNaming:BlockEscapeChallengerPlayScreen.kt:onFinished: (ChallengerResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:BlockEscapePlayScreen.kt:onFinished: (BlockEscapeResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:BlockEscapePlayScreen.kt:onRestarted: () -&gt; Unit = {}</ID>
+    <ID>ParameterNaming:BlockFillEndlessPlayScreen.kt:onFinished: (BlockFillEndlessResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:BlockFillGrid.kt:onBoardMeasured: (coordinates: LayoutCoordinates) -&gt; Unit = {}</ID>
+    <ID>ParameterNaming:BlockFillGrid.kt:onFinished: () -&gt; Unit</ID>
+    <ID>ParameterNaming:BlockFillPlayScreen.kt:onFinished: (BlockFillResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:BlockFillTray.kt:onSlotMeasured: (pieceIndex: Int, coordinates: LayoutCoordinates) -&gt; Unit = { _, _ -&gt; }</ID>
+    <ID>ParameterNaming:ChimpTestChallengerPlayScreen.kt:onFinished: (ChallengerResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:ChimpTestPlayScreen.kt:onFinished: (ChimpTestResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:CircuitPlayScreen.kt:onFinished: (CircuitResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:CircuitPlayScreen.kt:onRestarted: () -&gt; Unit = {}</ID>
+    <ID>ParameterNaming:CompletionScreen.kt:onPrimaryTapped: (early: Boolean) -&gt; Unit = {}</ID>
+    <ID>ParameterNaming:CryptarithmChallengerPlayScreen.kt:onFinished: (ChallengerResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:CryptarithmPlayScreen.kt:onFinished: (CryptarithmResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:CryptarithmPlayScreen.kt:onRestarted: () -&gt; Unit = {}</ID>
+    <ID>ParameterNaming:FeedbackChannelSheet.kt:onOpened: () -&gt; Unit = {}</ID>
+    <ID>ParameterNaming:Game2048EndlessPlayScreen.kt:onFinished: (Game2048EndlessResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:Game2048PlayScreen.kt:onFinished: (Game2048Result) -&gt; Unit</ID>
+    <ID>ParameterNaming:GuessByNumbersPlayScreen.kt:onFinished: (GuessByNumbersResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:HashiPlayScreen.kt:onFinished: (HashiResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:HashiPlayScreen.kt:onRestarted: () -&gt; Unit = {}</ID>
+    <ID>ParameterNaming:HexMinesweeperPlayScreen.kt:onFinished: (HexMinesweeperResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:JourneyScreen.kt:onOpenMastered: () -&gt; Unit = {}</ID>
+    <ID>ParameterNaming:KillerSudokuPlayScreen.kt:onFinished: (KillerSudokuResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:KillerSudokuPlayScreen.kt:onRestarted: () -&gt; Unit = {}</ID>
+    <ID>ParameterNaming:LaunchRequestEffect.kt:onHandled: () -&gt; Unit</ID>
+    <ID>ParameterNaming:LinksPlayScreen.kt:onFinished: (LinksResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:LinksPlayScreen.kt:onRestarted: () -&gt; Unit = {}</ID>
+    <ID>ParameterNaming:LossScreen.kt:onPrimaryTapped: (early: Boolean) -&gt; Unit = {}</ID>
+    <ID>ParameterNaming:MatchingPairsChallengerPlayScreen.kt:onFinished: (ChallengerResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:MatchingPairsPlayScreen.kt:onFinished: (MatchingPairsResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:MatchingPairsPlayScreen.kt:onRestarted: () -&gt; Unit = {}</ID>
+    <ID>ParameterNaming:MinesweeperEndlessGrid.kt:onCameraChanged: (MinesweeperEndlessCamera) -&gt; Unit</ID>
+    <ID>ParameterNaming:MinesweeperEndlessPlayScreen.kt:onCameraChanged: (MinesweeperEndlessCamera) -&gt; Unit</ID>
+    <ID>ParameterNaming:MinesweeperEndlessPlayScreen.kt:onFinished: (MinesweeperEndlessResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:MinesweeperPlayScreen.kt:onFinished: (MinesweeperResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:NBackPlayScreen.kt:onFinished: (NBackResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:NonogramChallengerPlayScreen.kt:onFinished: (ChallengerResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:NonogramPlayScreen.kt:onFinished: (NonogramResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:NonogramPlayScreen.kt:onRestarted: () -&gt; Unit = {}</ID>
+    <ID>ParameterNaming:PlatformPermissions.android.kt:onAsked: () -&gt; Unit</ID>
+    <ID>ParameterNaming:PlatformPermissions.android.kt:onGranted: () -&gt; Unit</ID>
+    <ID>ParameterNaming:PlatformPermissions.ios.kt:onAsked: () -&gt; Unit</ID>
+    <ID>ParameterNaming:PlatformPermissions.ios.kt:onGranted: () -&gt; Unit</ID>
+    <ID>ParameterNaming:PlatformPermissions.kt:onAsked: () -&gt; Unit</ID>
+    <ID>ParameterNaming:PlatformPermissions.kt:onGranted: () -&gt; Unit</ID>
+    <ID>ParameterNaming:QuietGridApp.kt:onLaunchRequestHandled: () -&gt; Unit</ID>
+    <ID>ParameterNaming:QuietGridApp.kt:onThemeApplied: (ResolvedTheme, Color) -&gt; Unit</ID>
+    <ID>ParameterNaming:SequenceMemoryPlayScreen.kt:onFinished: (SequenceMemoryResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:StarBattleChallengerPlayScreen.kt:onFinished: (ChallengerResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:StarBattlePlayScreen.kt:onFinished: (StarBattleResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:StarBattlePlayScreen.kt:onRestarted: () -&gt; Unit = {}</ID>
+    <ID>ParameterNaming:SudokuChallengerPlayScreen.kt:onFinished: (ChallengerResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:SudokuPlayScreen.kt:onFinished: (SudokuResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:SudokuPlayScreen.kt:onRestarted: () -&gt; Unit = {}</ID>
+    <ID>ParameterNaming:TakuzuChallengerPlayScreen.kt:onFinished: (ChallengerResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:TakuzuPlayScreen.kt:onFinished: (TakuzuResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:TakuzuPlayScreen.kt:onRestarted: () -&gt; Unit = {}</ID>
+    <ID>ParameterNaming:ThemeClearPlayScreen.kt:onFinished: (ThemeClearResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:ViewModelSupport.kt:onFinished: (T) -&gt; Unit</ID>
+    <ID>ParameterNaming:WhoDidItPlayScreen.kt:onFinished: (WhoDidItResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:WordGuessChallengerPlayScreen.kt:onFinished: (ChallengerResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:WordGuessPlayScreen.kt:onFinished: (WordGuessResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:WordSearchPlayScreen.kt:onFinished: (WordSearchResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:WordSwapPlayScreen.kt:onFinished: (WordSwapResult) -&gt; Unit</ID>
+    <ID>ParameterNaming:WordSwapPlayScreen.kt:onRestarted: () -&gt; Unit = {}</ID>
+    <ID>UnusedParameter:AnimalDokuAnimalIcon.kt:tint: Color = Color.Unspecified</ID>
+    <ID>UnusedParameter:GameHeaderCard.kt:accentColor: Color</ID>
+    <ID>UnusedParameter:NBackLogic.kt:session: NBackSession</ID>
+    <ID>UnusedParameter:PuzzlePickerScreen.kt:gameId: GameId</ID>
+    <ID>UnusedParameter:SettingsRows.kt:expanded: Boolean</ID>
+  </CurrentIssues>
+</SmellBaseline>

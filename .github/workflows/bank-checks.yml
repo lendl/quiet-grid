@@ -36,7 +36,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [arrowescape, words, grids, journey, rest]
+        shard: [arrowescape, words, grids, journey, journeyreplay, rest]
     steps:
       - uses: actions/checkout@v7
 

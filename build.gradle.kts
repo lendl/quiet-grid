@@ -33,7 +33,7 @@ subprojects {
     apply(plugin = "dev.detekt")
     extensions.configure<dev.detekt.gradle.extensions.DetektExtension> {
         buildUponDefaultConfig.set(true)
-        ignoreFailures.set(true)
+        baseline.set(rootProject.file("config/detekt/baseline-$name.xml"))
         parallel.set(true)
         config.setFrom(rootProject.file("config/detekt/detekt.yml"))
         source.setFrom(files("src/main/java", "src/main/kotlin", "src/commonMain/kotlin", "src/jvmMain/kotlin", "src/androidMain/kotlin", "src/iosMain/kotlin"))

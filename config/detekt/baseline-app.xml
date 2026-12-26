@@ -1,0 +1,10 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ContentSlotReused:QuickPlayParts.kt:body: @Composable (DpSize) -&gt; Unit</ID>
+    <ID>LongMethod:QuickPlayParts.kt:@Composable private fun ContinueStrip</ID>
+    <ID>ModifierWithoutDefault:MixWidget.kt:modifier: GlanceModifier</ID>
+    <ID>ModifierWithoutDefault:QuickPlayWidget.kt:modifier: GlanceModifier</ID>
+  </CurrentIssues>
+</SmellBaseline>

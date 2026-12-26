@@ -9,9 +9,11 @@
   every committed puzzle bank, Journey file and word list. Run it after generating, regrading or editing
   a bank, and after engine changes to solving or grading. CI runs it in the `Puzzle bank checks` workflow
   only when the banks, `cli/`, `engine/` or the Gradle build files change, or when started by hand.
-  CI splits it into parallel jobs with `-PbankTestShard=<arrowescape|words|grids|journey|rest>`; you can
+  CI splits it into parallel jobs with `-PbankTestShard=<arrowescape|words|grids|journey|journeyreplay|rest>`; you can
   run one part the same way, for example `./gradlew :cli:bankTest -PbankTestShard=grids` after a sudoku
   change. The shards are listed in `cli/build.gradle.kts`, and `rest` runs every package not named there.
+  `journeyreplay` holds the replay checks of the slowest Journey tracks (`SLOW_REPLAY_TRACKS`, Star Battle
+  and Killer Sudoku); every other track is checked in `journey`.
 - Shared module (Android host): `./gradlew :shared:testAndroidHostTest`
 - Single class: `./gradlew :app:testDebugUnitTest --tests "com.quietgrid.app.games.sudoku.*"`
 - Single engine class: `./gradlew :engine:jvmTest --tests "com.quietgrid.engine.sudoku.*"`. `:engine:test`

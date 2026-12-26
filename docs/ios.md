@@ -65,7 +65,8 @@ downloaded.
 ## CI
 
 - The iOS jobs live in `.github/workflows/ios-checks.yml` ("iOS checks"), not in `ci.yml`, so a
-  normal push to `main` only runs the Android build, lint and tests. `main` may be broken between
+  normal push to `main` only runs the Android build, lint, tests and detekt, plus a compile of the
+  shared code for iOS on Ubuntu (`ios-compile` in `ci.yml`, no Mac needed). `main` may be broken between
   releases; it only has to be right when a version is made. The iOS checks run on a push to `main`
   that changes `iosApp/project.yml` (every version bump does, since `MARKETING_VERSION` lives there)
   and by hand from the Actions tab (Run workflow), for example before tagging a release.

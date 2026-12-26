@@ -39,3 +39,54 @@ jobs:
 
       - name: Check app permissions
         run: ./gradlew :app:checkReleasePermissions
+
+  static-analysis:
+    name: Static analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          java-version: '17'
+          distribution: temurin
+          cache: gradle
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Fail on detekt findings that are not in the baseline
+        run: ./gradlew detekt --continue
+
+      - name: Upload the detekt reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: detekt-reports
+          path: '*/build/reports/detekt/'
+          retention-days: 14
+
+  ios-compile:
+    name: Compile the shared code for iOS
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          java-version: '17'
+          distribution: temurin
+          cache: gradle
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Cache Kotlin/Native toolchain
+        uses: actions/cache@v6
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ hashFiles('build.gradle.kts') }}
+
+      - name: Compile the engine and app code for the iPhone simulator
+        run: ./gradlew -Pquietgrid.ios=true :shared:compileKotlinIosSimulatorArm64

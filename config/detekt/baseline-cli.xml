@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:CryptarithmBuilder.kt:!plus &amp;&amp; b == 0 || plus &amp;&amp; (a == 0 || b == 0)</ID>
+    <ID>ComplexCondition:GenerationRun.kt:GenerationRun$finished || stalled || found &gt;= target || (maxAttempts != null &amp;&amp; attempts &gt;= maxAttempts)</ID>
+    <ID>ComplexCondition:KillerSudokuGenerator.kt:result != null &amp;&amp; accepted.size &lt; count &amp;&amp; result.entry.id !in acceptedIds &amp;&amp; isNew(result.entry)</ID>
+    <ID>ComplexCondition:WordSearchBatch.kt:entry != null &amp;&amp; stillNeeded &amp;&amp; entry.id !in acceptedIds &amp;&amp; isNew(entry)</ID>
+    <ID>CyclomaticComplexMethod:AnimalDokuGenerator.kt:internal fun boundaryMutationCandidates: List&lt;Triple&lt;Int, Int, Int&gt;&gt;</ID>
+    <ID>CyclomaticComplexMethod:AnimalDokuGenerator.kt:internal fun donationCandidatesFrom: List&lt;Triple&lt;Int, Int, Int&gt;&gt;</ID>
+    <ID>CyclomaticComplexMethod:ArrowEscapeSilhouette.kt:fun rasterizeSilhouette: ArrowEscapeBoardMask</ID>
+    <ID>CyclomaticComplexMethod:CircuitGenerator.kt:fun mutateCircuitTree: IntArray?</ID>
+    <ID>CyclomaticComplexMethod:CryptarithmBuilder.kt:internal fun assembleCryptarithmGrid: List&lt;List&lt;String&gt;&gt;?</ID>
+    <ID>CyclomaticComplexMethod:CryptarithmBuilder.kt:private fun easyLine: String?</ID>
+    <ID>CyclomaticComplexMethod:CryptarithmBuilder.kt:private fun generalLine: String?</ID>
+    <ID>CyclomaticComplexMethod:CryptarithmGeneration.kt:private fun generateCryptarithmPuzzles</ID>
+    <ID>CyclomaticComplexMethod:CryptarithmHardening.kt:private fun gridMove: List&lt;List&lt;String&gt;&gt;?</ID>
+    <ID>CyclomaticComplexMethod:CryptarithmShapeCheck.kt:fun cryptarithmShapeProblems: List&lt;String&gt;</ID>
+    <ID>CyclomaticComplexMethod:CryptarithmWordSums.kt:fun attemptCryptarithmWordSum: CryptarithmAttempt</ID>
+    <ID>CyclomaticComplexMethod:HashiLayoutGenerator.kt:fun generateHashiLayout: HashiLayout?</ID>
+    <ID>CyclomaticComplexMethod:JourneyBanks.kt:private fun journeyGameBank: JourneyBank&lt;*&gt;</ID>
+    <ID>CyclomaticComplexMethod:Main.kt:fun main</ID>
+    <ID>CyclomaticComplexMethod:StarBattleK2Generator.kt:internal fun mutateOneStarBattleBoundaryCell: List&lt;List&lt;Int&gt;&gt;?</ID>
+    <ID>CyclomaticComplexMethod:StarBattleK2SolutionGenerator.kt:private fun searchStarBattleSolution: List&lt;List&lt;Int&gt;&gt;?</ID>
+    <ID>CyclomaticComplexMethod:SudokuGenerator.kt:fun countSudokuSolutions: Int</ID>
+    <ID>CyclomaticComplexMethod:TakuzuGenerator.kt:private fun generateSparseMask: List&lt;List&lt;Boolean&gt;&gt;?</ID>
+    <ID>CyclomaticComplexMethod:WhoDidItGenerator.kt:fun enumerateTrueWhoDidItClues: List&lt;WhoDidItClue&gt;</ID>
+    <ID>CyclomaticComplexMethod:WordSearchBatch.kt:fun generateWordSearchForQuotas: List&lt;WordSearchPuzzleEntry&gt;</ID>
+    <ID>CyclomaticComplexMethod:WordSearchGenerator.kt:fun generateWordSearchPuzzle: WordSearchPuzzleEntry?</ID>
+    <ID>CyclomaticComplexMethod:WordSwapGenerator.kt:private fun fill: String?</ID>
+    <ID>DestructuringDeclarationWithTooManyEntries:CryptarithmBuilder.kt:val (cells, across, down, resultOps) = parts</ID>
+    <ID>DestructuringDeclarationWithTooManyEntries:CryptarithmHardening.kt:val (_, open, word, close) = WORD_TOKEN.find(tokens[position])?.groupValues ?: return null</ID>
+    <ID>ForEachOnRange:HashiLayoutGenerator.kt:1 until length</ID>
+    <ID>LongMethod:JourneyBanks.kt:private fun journeyGameBank: JourneyBank&lt;*&gt;</ID>
+    <ID>LongMethod:Main.kt:fun main</ID>
+    <ID>NestedBlockDepth:ArrowEscapeSilhouette.kt:fun rasterizeSilhouette: ArrowEscapeBoardMask</ID>
+    <ID>NestedBlockDepth:StarBattleK2Generator.kt:fun growStarBattleRegions: List&lt;List&lt;Int&gt;&gt;?</ID>
+    <ID>NestedBlockDepth:WhoDidItGenerator.kt:fun enumerateTrueWhoDidItClues: List&lt;WhoDidItClue&gt;</ID>
+    <ID>SwallowedException:TakuzuGenerator.kt:stalled: TakuzuDifficultyStalledException</ID>
+    <ID>UnusedParameter:AnimalDokuHardening.kt:size: Int</ID>
+    <ID>UnusedParameter:CryptarithmBuilder.kt:shape: CryptarithmTierShape</ID>
+    <ID>UnusedParameter:CryptarithmTrickSeeds.kt:random: Random</ID>
+    <ID>WildcardImport:WordSearchGenerator.kt:import com.quietgrid.engine.wordsearch.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

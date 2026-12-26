@@ -62,6 +62,7 @@ val bankTestShards = mapOf(
     "words" to listOf("wordsearch", "wordswap", "themeclear", "themes", "whodidit"),
     "grids" to listOf("sudoku", "killersudoku", "minisudoku", "animaldoku", "starbattle"),
     "journey" to listOf("journey"),
+    "journeyreplay" to listOf("journeyreplay"),
 )
 val bankTestShard = providers.gradleProperty("bankTestShard").orNull
 

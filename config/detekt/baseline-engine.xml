@@ -1,0 +1,103 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:CryptarithmColumns.kt:(expression.operator == CryptarithmOperator.PLUS || expression.operator == CryptarithmOperator.MINUS) &amp;&amp; right is CryptarithmExpression.Word &amp;&amp; collectChain(expression.left, out)</ID>
+    <ID>ComplexCondition:CryptarithmTrickRules.kt:rewrite.first == 11 &amp;&amp; otherWord != null &amp;&amp; otherWord.length == 2 &amp;&amp; otherWord[0] == otherWord[1]</ID>
+    <ID>ComplexCondition:EndlessGeometry.kt:y == top || y == bottom || x == left || x == right</ID>
+    <ID>ComplexCondition:KillerSudokuCombinations.kt:remainingCells == 0 || remainingCells &gt;= COUNT_SLOTS || remainingSum &lt;= 0 || remainingSum &gt; MAX_CAGE_SUM</ID>
+    <ID>ComplexCondition:MinesweeperGeometry.kt:r !in 0 until rows || c !in 0 until cols || (r == row &amp;&amp; c == col)</ID>
+    <ID>ComplexCondition:MinesweeperHintPatterns.kt:PatternBoard$subset.remainingMines != 1 || superset.remainingMines != 1 || subset.unresolved.isEmpty() || superset.unresolved.isEmpty() || !superset.unresolved.containsAll(subset.unresolved)</ID>
+    <ID>ComplexCondition:MinesweeperHintPatterns.kt:PatternBoard$subset.remainingMines &lt; 0 || superset.remainingMines &lt; 0 || subset.unresolved.isEmpty() || superset.unresolved.isEmpty() || !superset.unresolved.containsAll(subset.unresolved)</ID>
+    <ID>ComplexCondition:WhoDidItSolverState.kt:WhoDidItGridState$rowOpen == 0 || colOpen == 0 || rowYes &gt; 1 || colYes &gt; 1</ID>
+    <ID>CyclomaticComplexMethod:AnimalDokuRegionColoring.kt:fun assignRegionColors: List&lt;Int&gt;</ID>
+    <ID>CyclomaticComplexMethod:AnimalDokuTechniques.kt:fun findConfinement: AnimalDokuStep.Elimination?</ID>
+    <ID>CyclomaticComplexMethod:AnimalDokuTechniques.kt:fun findPairing: AnimalDokuStep.Elimination?</ID>
+    <ID>CyclomaticComplexMethod:BoxLineReduction.kt:BoxLineReductionTechnique$override fun findMove: SudokuCanonicalMove?</ID>
+    <ID>CyclomaticComplexMethod:Chains.kt:ChainsTechnique$override fun findMove: SudokuCanonicalMove?</ID>
+    <ID>CyclomaticComplexMethod:CircuitTechniques.kt:fun hasCircuitContradiction: Boolean</ID>
+    <ID>CyclomaticComplexMethod:Coloring.kt:ColoringTechnique$override fun findMove: SudokuCanonicalMove?</ID>
+    <ID>CyclomaticComplexMethod:CryptarithmBasicRules.kt:internal fun findLeadingOne: CryptarithmStep?</ID>
+    <ID>CyclomaticComplexMethod:CryptarithmSolver.kt:fun findCryptarithmStep: CryptarithmStep?</ID>
+    <ID>CyclomaticComplexMethod:CryptarithmTrickRules.kt:internal fun findCarryChain: CryptarithmStep?</ID>
+    <ID>CyclomaticComplexMethod:CryptarithmTrickRules.kt:private fun parityOf: Int?</ID>
+    <ID>CyclomaticComplexMethod:CryptarithmTrickRules.kt:private fun powerDigitsMatches: List&lt;TrickMatch&gt;</ID>
+    <ID>CyclomaticComplexMethod:CryptarithmTrickRules.kt:private fun reversalMatches: List&lt;TrickMatch&gt;</ID>
+    <ID>CyclomaticComplexMethod:CryptarithmTrickRules.kt:private fun zeroAndOneMatches: List&lt;TrickMatch&gt;</ID>
+    <ID>CyclomaticComplexMethod:EndlessBuilder.kt:fun buildEndlessSection: EndlessBuildResult</ID>
+    <ID>CyclomaticComplexMethod:EndlessBuilder.kt:internal fun rollEndlessSection: EndlessWorld</ID>
+    <ID>CyclomaticComplexMethod:EndlessPlay.kt:private fun hiddenCellsBesideRevealedZeros: Set&lt;WorldCell&gt;</ID>
+    <ID>CyclomaticComplexMethod:EndlessRegionSolver.kt:RegionSolve$fun run: EndlessSolveTrace</ID>
+    <ID>CyclomaticComplexMethod:EndlessSettle.kt:fun settleEndlessWorld: EndlessSettleResult</ID>
+    <ID>CyclomaticComplexMethod:EndlessSimulation.kt:private fun safeOpenCellsIn: List&lt;WorldCell&gt;</ID>
+    <ID>CyclomaticComplexMethod:HashiTechniques.kt:fun findHashiIsolation: HashiDeduction?</ID>
+    <ID>CyclomaticComplexMethod:HashiTechniques.kt:fun hasHashiContradiction: Boolean</ID>
+    <ID>CyclomaticComplexMethod:HiddenPair.kt:HiddenPairTechnique$override fun findMove: SudokuCanonicalMove?</ID>
+    <ID>CyclomaticComplexMethod:KillerSudokuCageTechniques.kt:private fun regionMoves: List&lt;KillerMove&gt;</ID>
+    <ID>CyclomaticComplexMethod:KillerSudokuSolver.kt:fun searchKillerSolutions: KillerSolutionSearch</ID>
+    <ID>CyclomaticComplexMethod:LinksColoring.kt:fun assignLinksPairColors: List&lt;Int&gt;</ID>
+    <ID>CyclomaticComplexMethod:LinksGenerator.kt:fun generateLinksSolution: List&lt;List&lt;Int&gt;&gt;?</ID>
+    <ID>CyclomaticComplexMethod:LinksSolver.kt:LinksCounter$private fun feasible: Boolean</ID>
+    <ID>CyclomaticComplexMethod:LinksSolver.kt:LinksCounter$private fun search</ID>
+    <ID>CyclomaticComplexMethod:MatchingPairsRules.kt:fun matchingPairsProblems: List&lt;String&gt;</ID>
+    <ID>CyclomaticComplexMethod:MinesweeperHintPatterns.kt:PatternBoard$fun forcedMines: Set&lt;Int&gt;</ID>
+    <ID>CyclomaticComplexMethod:MinesweeperSolver.kt:fun findMinesweeperHintStep: MinesweeperHintStep?</ID>
+    <ID>CyclomaticComplexMethod:NonogramSolver.kt:internal fun solveNonogramLine: NonogramLineSolution?</ID>
+    <ID>CyclomaticComplexMethod:PointingPairTriple.kt:PointingPairTripleTechnique$override fun findMove: SudokuCanonicalMove?</ID>
+    <ID>CyclomaticComplexMethod:StarBattleBruteForceSolver.kt:fun countStarBattleSolutions: Int</ID>
+    <ID>CyclomaticComplexMethod:StarBattleTechniques.kt:fun findConfinement: StarBattleStep.Elimination?</ID>
+    <ID>CyclomaticComplexMethod:StarBattleTechniques.kt:fun findPairing: StarBattleStep.Elimination?</ID>
+    <ID>CyclomaticComplexMethod:StarBattleTechniques.kt:internal fun findContradiction: StarBattleContradiction?</ID>
+    <ID>CyclomaticComplexMethod:StarBattleTechniques.kt:private fun findMixedCountInBand: StarBattleStep.Elimination?</ID>
+    <ID>CyclomaticComplexMethod:StarBattleTechniques.kt:private fun squareRuledOut: List&lt;Pair&lt;Int, Int&gt;&gt;</ID>
+    <ID>CyclomaticComplexMethod:Swordfish.kt:SwordfishTechnique$override fun findMove: SudokuCanonicalMove?</ID>
+    <ID>CyclomaticComplexMethod:TakuzuDifficulty.kt:fun analyzeTakuzuDifficulty: TakuzuDifficultyMetrics</ID>
+    <ID>CyclomaticComplexMethod:TakuzuHumanProof.kt:private fun findHumanProofStep: TakuzuHumanProofStep?</ID>
+    <ID>CyclomaticComplexMethod:WhoDidItBruteForce.kt:private fun enumerateSolutions: List&lt;WhoDidItSolution&gt;</ID>
+    <ID>CyclomaticComplexMethod:WhoDidItDifficulty.kt:private fun meetsTierRules: Boolean</ID>
+    <ID>CyclomaticComplexMethod:WhoDidItSolverState.kt:WhoDidItGridState$fun autoFill</ID>
+    <ID>CyclomaticComplexMethod:WhoDidItSolverState.kt:WhoDidItGridState$fun hasContradiction: Boolean</ID>
+    <ID>CyclomaticComplexMethod:WhoDidItTechniques.kt:fun findCluePropagation: WhoDidItStep?</ID>
+    <ID>CyclomaticComplexMethod:WhoDidItTechniques.kt:fun findTransitive: WhoDidItStep?</ID>
+    <ID>CyclomaticComplexMethod:WordSearchChecks.kt:fun hasDuplicateOccurrence: Boolean</ID>
+    <ID>CyclomaticComplexMethod:WordSearchPlacement.kt:CoverageBuilder$private fun repair: Boolean</ID>
+    <ID>CyclomaticComplexMethod:WordSwapBoard.kt:fun countWordSwapArrangements: Int</ID>
+    <ID>CyclomaticComplexMethod:WordSwapBoard.kt:fun wordSwapLineSlots: List&lt;WordSwapSlot&gt;</ID>
+    <ID>CyclomaticComplexMethod:WordSwapSwaps.kt:fun findWordSwapSwapHint: WordSwapMove?</ID>
+    <ID>CyclomaticComplexMethod:XWing.kt:XWingTechnique$override fun findMove: SudokuCanonicalMove?</ID>
+    <ID>CyclomaticComplexMethod:XyWing.kt:XyWingTechnique$override fun findMove: SudokuCanonicalMove?</ID>
+    <ID>CyclomaticComplexMethod:XyzWing.kt:XyzWingTechnique$override fun findMove: SudokuCanonicalMove?</ID>
+    <ID>DestructuringDeclarationWithTooManyEntries:MinesweeperHintPatterns.kt:PatternBoard$(subsetClue, supersetClue, subset, superset)</ID>
+    <ID>DestructuringDeclarationWithTooManyEntries:WordSearchBankEntry.kt:val (word, row, col, direction) = encoded.split(' ')</ID>
+    <ID>LongMethod:NonogramSolver.kt:internal fun solveNonogramLine: NonogramLineSolution?</ID>
+    <ID>LongMethod:Swordfish.kt:SwordfishTechnique$override fun findMove: SudokuCanonicalMove?</ID>
+    <ID>LongMethod:WhoDidItTechniques.kt:fun findCluePropagation: WhoDidItStep?</ID>
+    <ID>NestedBlockDepth:Coloring.kt:ColoringTechnique$override fun findMove: SudokuCanonicalMove?</ID>
+    <ID>NestedBlockDepth:CryptarithmCheckRules.kt:private fun combineBounds: Bounds</ID>
+    <ID>NestedBlockDepth:LinksGenerator.kt:fun generateLinksSolution: List&lt;List&lt;Int&gt;&gt;?</ID>
+    <ID>NestedBlockDepth:MinesweeperHintPatterns.kt:PatternBoard$fun forcedMines: Set&lt;Int&gt;</ID>
+    <ID>NestedBlockDepth:Swordfish.kt:SwordfishTechnique$override fun findMove: SudokuCanonicalMove?</ID>
+    <ID>NestedBlockDepth:WhoDidItSolverState.kt:WhoDidItGridState$fun autoFill</ID>
+    <ID>NestedBlockDepth:WhoDidItSolverState.kt:WhoDidItGridState$fun hasContradiction: Boolean</ID>
+    <ID>NestedBlockDepth:WhoDidItTechniques.kt:fun findIncompatible: WhoDidItStep?</ID>
+    <ID>NestedBlockDepth:WhoDidItTechniques.kt:fun findTransitive: WhoDidItStep?</ID>
+    <ID>NestedBlockDepth:WordSearchChecks.kt:fun hasDuplicateOccurrence: Boolean</ID>
+    <ID>NestedBlockDepth:XWing.kt:XWingTechnique$override fun findMove: SudokuCanonicalMove?</ID>
+    <ID>UnusedParameter:ArrowEscapeTransform.kt:entry: ArrowEscapePuzzleEntry</ID>
+    <ID>UnusedParameter:CryptarithmTrickRules.kt:state: CryptarithmSolverState</ID>
+    <ID>UnusedParameter:KillerSudokuTransform.kt:entry: KillerSudokuPuzzleEntry</ID>
+    <ID>WildcardImport:BoxLineReduction.kt:import com.quietgrid.engine.sudoku.*</ID>
+    <ID>WildcardImport:Chains.kt:import com.quietgrid.engine.sudoku.*</ID>
+    <ID>WildcardImport:Coloring.kt:import com.quietgrid.engine.sudoku.*</ID>
+    <ID>WildcardImport:HiddenPair.kt:import com.quietgrid.engine.sudoku.*</ID>
+    <ID>WildcardImport:HiddenSingle.kt:import com.quietgrid.engine.sudoku.*</ID>
+    <ID>WildcardImport:NakedPair.kt:import com.quietgrid.engine.sudoku.*</ID>
+    <ID>WildcardImport:NakedSingle.kt:import com.quietgrid.engine.sudoku.*</ID>
+    <ID>WildcardImport:PointingPairTriple.kt:import com.quietgrid.engine.sudoku.*</ID>
+    <ID>WildcardImport:Swordfish.kt:import com.quietgrid.engine.sudoku.*</ID>
+    <ID>WildcardImport:WhoDidItThemes.kt:import com.quietgrid.engine.whodidit.WhoDidItTrait.*</ID>
+    <ID>WildcardImport:XWing.kt:import com.quietgrid.engine.sudoku.*</ID>
+    <ID>WildcardImport:XyWing.kt:import com.quietgrid.engine.sudoku.*</ID>
+    <ID>WildcardImport:XyzWing.kt:import com.quietgrid.engine.sudoku.*</ID>
+  </CurrentIssues>
+</SmellBaseline>
