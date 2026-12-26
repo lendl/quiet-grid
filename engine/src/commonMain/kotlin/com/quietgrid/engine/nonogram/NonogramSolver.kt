@@ -170,6 +170,7 @@ internal fun propagateNonogramLines(
     board: NonogramWorkBoard,
     clues: NonogramClues,
     dirty: ArrayDeque<NonogramLine>,
+    onForced: ((NonogramLine, NonogramDeduction) -> Unit)? = null,
 ): NonogramLine? {
     val queued = dirty.toMutableSet()
     while (dirty.isNotEmpty()) {
@@ -186,6 +187,7 @@ internal fun propagateNonogramLines(
             }
             val (row, col) = board.cellOf(line, position)
             board[row, col] = value
+            onForced?.invoke(line, NonogramDeduction(row, col, value))
             val crossing = if (line.isRow) NonogramLine(false, col) else NonogramLine(true, row)
             if (queued.add(crossing)) dirty.addLast(crossing)
         }

@@ -135,6 +135,28 @@ class NonogramUndoHistory(private val limit: Int = MAX_UNDO_HISTORY) {
 fun isNonogramSolved(board: NonogramGrid, solution: List<List<Boolean>>): Boolean =
     board.indices.all { r -> board[r].indices.all { c -> if (solution[r][c]) board[r][c] == 1 else board[r][c] != 1 } }
 
+fun nonogramSessionOf(persisted: NonogramPersistedSession): NonogramSession {
+    val entry = persisted.entry
+    require(persisted.board.size == entry.rows * entry.cols)
+    return NonogramSession(
+        puzzle = buildNonogramPuzzle(entry),
+        board = persisted.board.chunked(entry.cols),
+        solution = entry.solution,
+        hintsUsed = persisted.hintsUsed,
+        inputMode = persisted.inputMode,
+    )
+}
+
+fun withoutWrongNonogramCells(board: NonogramGrid, solution: List<List<Boolean>>): NonogramGrid =
+    board.mapIndexed { r, row ->
+        row.mapIndexed { c, value -> value?.takeIf { (it == 1) == solution[r][c] } }
+    }
+
+fun applyNonogramHint(board: NonogramGrid, hint: NonogramNextMoveHint): NonogramGrid {
+    val targets = hint.targetCells.associate { (row, col, value) -> (row to col) to value }
+    return board.mapIndexed { r, row -> row.mapIndexed { c, value -> targets[r to c] ?: value } }
+}
+
 fun nonogramHasMeaningfulProgress(session: NonogramSession): Boolean =
     session.board.any { row -> row.any { it != null } }
 

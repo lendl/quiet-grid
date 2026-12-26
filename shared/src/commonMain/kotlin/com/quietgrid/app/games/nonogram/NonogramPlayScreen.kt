@@ -25,26 +25,7 @@ import com.quietgrid.shared.resources.nonogram_mistake_block_too_long
 import com.quietgrid.shared.resources.nonogram_mistake_no_fit
 import com.quietgrid.shared.resources.nonogram_mistake_title
 import com.quietgrid.shared.resources.nonogram_mistake_too_many_filled
-import com.quietgrid.shared.resources.nonogram_hint_complete_line_body_one
-import com.quietgrid.shared.resources.nonogram_hint_complete_line_body_other
-import com.quietgrid.shared.resources.nonogram_hint_complete_line_title
-import com.quietgrid.shared.resources.nonogram_hint_contradiction_empty_body
-import com.quietgrid.shared.resources.nonogram_hint_contradiction_fill_body
-import com.quietgrid.shared.resources.nonogram_hint_contradiction_title
-import com.quietgrid.shared.resources.nonogram_hint_forced_empty_body_one
-import com.quietgrid.shared.resources.nonogram_hint_forced_empty_body_other
-import com.quietgrid.shared.resources.nonogram_hint_forced_empty_title
 import com.quietgrid.shared.resources.nonogram_hint_hide
-import com.quietgrid.shared.resources.nonogram_hint_invalid_body
-import com.quietgrid.shared.resources.nonogram_hint_invalid_title
-import com.quietgrid.shared.resources.nonogram_hint_line_col
-import com.quietgrid.shared.resources.nonogram_hint_line_row
-import com.quietgrid.shared.resources.nonogram_hint_overlap_fill_body_one
-import com.quietgrid.shared.resources.nonogram_hint_overlap_fill_body_other
-import com.quietgrid.shared.resources.nonogram_hint_overlap_fill_title
-import com.quietgrid.shared.resources.nonogram_hint_reveal_empty_body
-import com.quietgrid.shared.resources.nonogram_hint_reveal_fill_body
-import com.quietgrid.shared.resources.nonogram_hint_reveal_title
 import com.quietgrid.shared.resources.nonogram_hint_show
 import org.jetbrains.compose.resources.stringResource
 
@@ -105,12 +86,7 @@ fun NonogramPlayScreen(
             contentDescription = stringResource(if (hintActive) Res.string.nonogram_hint_hide else Res.string.nonogram_hint_show),
             onClick = { viewModel.toggleNextMoveHint() },
         ),
-        hintMessage = if (hintActive && hint != null) {
-            val (title, body) = resolveNonogramHintText(hint)
-            PlayHintMessage(title, body)
-        } else {
-            null
-        },
+        hintMessage = if (hintActive && hint != null) nonogramHintMessage(hint) else null,
         notice = mistake?.let { resolveNonogramMistakeText(it) },
         noticesEnabled = showMistakes,
         dockHeight = ::nonogramDockHeight,
@@ -148,56 +124,10 @@ fun NonogramPlayScreen(
 
 @Composable
 private fun resolveNonogramMistakeText(notice: NonogramMistakeNotice): PlayHintMessage {
-    val label = nonogramLineLabel(if (notice.line.isRow) "row" else "col", notice.line.index)
     val reason = when (notice.conflict) {
         NonogramLineConflict.TOO_MANY_FILLED -> Res.string.nonogram_mistake_too_many_filled
         NonogramLineConflict.BLOCK_TOO_LONG -> Res.string.nonogram_mistake_block_too_long
         NonogramLineConflict.NO_FIT -> Res.string.nonogram_mistake_no_fit
     }
-    return PlayHintMessage(stringResource(Res.string.nonogram_mistake_title, label), stringResource(reason))
-}
-
-@Composable
-private fun nonogramLineLabel(orientation: String, index: Int): String = stringResource(
-    if (orientation == "row") Res.string.nonogram_hint_line_row else Res.string.nonogram_hint_line_col,
-    index + 1,
-)
-
-@Composable
-private fun resolveNonogramHintText(hint: NonogramNextMoveHint): Pair<String, String> {
-    val label = nonogramLineLabel(hint.lineOrientation, hint.lineIndex)
-    return when (hint) {
-        is NonogramInvalidBoardHint -> stringResource(Res.string.nonogram_hint_invalid_title) to
-            stringResource(Res.string.nonogram_hint_invalid_body, label)
-
-        is NonogramProgressHint -> when (hint.kind) {
-            NonogramHintKind.OVERLAP_FILL -> stringResource(Res.string.nonogram_hint_overlap_fill_title) to
-                if (hint.targetCount == 1) {
-                    stringResource(Res.string.nonogram_hint_overlap_fill_body_one, label)
-                } else {
-                    stringResource(Res.string.nonogram_hint_overlap_fill_body_other, label, hint.targetCount)
-                }
-            NonogramHintKind.FORCED_EMPTY -> stringResource(Res.string.nonogram_hint_forced_empty_title) to
-                if (hint.targetCount == 1) {
-                    stringResource(Res.string.nonogram_hint_forced_empty_body_one, label)
-                } else {
-                    stringResource(Res.string.nonogram_hint_forced_empty_body_other, label, hint.targetCount)
-                }
-            NonogramHintKind.COMPLETE_LINE -> stringResource(Res.string.nonogram_hint_complete_line_title) to
-                if (hint.targetCount == 1) {
-                    stringResource(Res.string.nonogram_hint_complete_line_body_one, label)
-                } else {
-                    stringResource(Res.string.nonogram_hint_complete_line_body_other, label, hint.targetCount)
-                }
-        }
-
-        is NonogramContradictionHint -> stringResource(Res.string.nonogram_hint_contradiction_title) to
-            stringResource(
-                if (hint.value == 1) Res.string.nonogram_hint_contradiction_fill_body else Res.string.nonogram_hint_contradiction_empty_body,
-                label,
-            )
-
-        is NonogramRevealFromSolution -> stringResource(Res.string.nonogram_hint_reveal_title) to
-            stringResource(if (hint.value == 1) Res.string.nonogram_hint_reveal_fill_body else Res.string.nonogram_hint_reveal_empty_body)
-    }
+    return PlayHintMessage(stringResource(Res.string.nonogram_mistake_title, nonogramLineLabel(notice.line)), stringResource(reason))
 }

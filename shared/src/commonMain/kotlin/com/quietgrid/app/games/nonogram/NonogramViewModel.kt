@@ -46,6 +46,7 @@ data class NonogramResult(
     val isNewHighScore: Boolean = false,
     val solution: List<List<Boolean>> = emptyList(),
     val journeySignals: JourneySignals = JourneySignals(0, 0),
+    val analyzerSnapshot: String? = null,
 )
 
 class NonogramPuzzleAdapter(
@@ -68,15 +69,7 @@ class NonogramPuzzleAdapter(
 
     override suspend fun restoreSession(payload: String, elapsedSeconds: Double): NonogramSession? {
         val persisted = runCatching { json.decodeFromString<NonogramPersistedSession>(payload) }.getOrNull() ?: return null
-        val puzzle = buildNonogramPuzzle(persisted.entry)
-        val cols = persisted.entry.cols
-        return NonogramSession(
-            puzzle = puzzle,
-            board = List(persisted.entry.rows) { r -> List(cols) { c -> persisted.board[r * cols + c] } },
-            solution = persisted.entry.solution,
-            hintsUsed = persisted.hintsUsed,
-            inputMode = persisted.inputMode,
-        )
+        return runCatching { nonogramSessionOf(persisted) }.getOrNull()
     }
 
     override fun difficultyOf(session: NonogramSession): Difficulty = Difficulty.fromKey(session.puzzle.difficulty)
@@ -111,6 +104,7 @@ class NonogramPuzzleAdapter(
         isNewHighScore = outcome.isNewHighScore,
         solution = session?.solution ?: emptyList(),
         journeySignals = outcome.journeySignals,
+        analyzerSnapshot = session?.let { encode(it) },
     )
 }
 

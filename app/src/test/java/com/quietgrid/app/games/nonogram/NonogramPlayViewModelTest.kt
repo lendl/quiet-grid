@@ -14,12 +14,15 @@ import com.quietgrid.app.testutil.FakeStatsStore
 import com.quietgrid.engine.nonogram.NonogramPuzzleEntry
 import io.mockk.mockk
 import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -117,6 +120,23 @@ class NonogramPlayViewModelTest {
 
         assertTrue(sessionStore.cleared)
         assertEquals(LossReason.ABANDONED, results.single().lossReason)
+        collectJob.cancel()
+    }
+
+    @Test
+    fun `ending the puzzle hands the left-off board to the analyzer`() {
+        val viewModel = twoLineViewModel(FakeSessionStore(), resume = false)
+        val results = mutableListOf<NonogramResult>()
+        val collectJob = CoroutineScope(mainDispatcherRule.dispatcher).launch { viewModel.result.collect { results.add(it) } }
+        viewModel.onCellTap(0, 0)
+
+        viewModel.endPuzzle()
+        mainDispatcherRule.dispatcher.scheduler.advanceTimeBy(500)
+        mainDispatcherRule.dispatcher.scheduler.runCurrent()
+
+        val snapshot = assertNotNull(results.single().analyzerSnapshot)
+        val decoded = Json { ignoreUnknownKeys = true }.decodeFromString<NonogramPersistedSession>(snapshot)
+        assertEquals(listOf(1, null, null, null, null, null), decoded.board)
         collectJob.cancel()
     }
 

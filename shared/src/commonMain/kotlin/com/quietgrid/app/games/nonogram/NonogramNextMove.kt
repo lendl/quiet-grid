@@ -1,12 +1,15 @@
 package com.quietgrid.app.games.nonogram
 
+import com.quietgrid.engine.nonogram.NonogramDeduction
 import com.quietgrid.engine.nonogram.NonogramGrid
 import com.quietgrid.engine.nonogram.NonogramLine
 import com.quietgrid.engine.nonogram.NonogramStep
 import com.quietgrid.engine.nonogram.NonogramTechnique
+import com.quietgrid.engine.nonogram.NonogramWhatIf
 import com.quietgrid.engine.nonogram.findInvalidNonogramLine
 import com.quietgrid.engine.nonogram.findNonogramStep
 import com.quietgrid.engine.nonogram.isNonogramLineComplete
+import com.quietgrid.engine.nonogram.traceNonogramWhatIf
 import kotlin.random.Random
 
 data class NonogramNextMoveTarget(val row: Int, val col: Int, val value: Int)
@@ -43,6 +46,7 @@ data class NonogramContradictionHint(
     override val targetCells: List<NonogramNextMoveTarget>,
     override val lineOrientation: String,
     override val lineIndex: Int,
+    val whatIf: NonogramWhatIf? = null,
 ) : NonogramNextMoveHint
 
 data class NonogramRevealFromSolution(
@@ -58,20 +62,22 @@ data class NonogramRevealFromSolution(
 
 private fun NonogramLine.orientation(): String = if (isRow) "row" else "col"
 
-private fun lineCells(puzzle: NonogramPuzzle, line: NonogramLine): List<Pair<Int, Int>> =
+fun nonogramLineCells(puzzle: NonogramPuzzle, line: NonogramLine): List<Pair<Int, Int>> =
     if (line.isRow) (0 until puzzle.cols).map { line.index to it } else (0 until puzzle.rows).map { it to line.index }
 
-private fun hintFor(step: NonogramStep, puzzle: NonogramPuzzle, board: NonogramGrid): NonogramNextMoveHint {
-    val evidence = lineCells(puzzle, step.line)
+private fun hintFor(step: NonogramStep, puzzle: NonogramPuzzle, board: NonogramGrid, explainWhatIf: Boolean): NonogramNextMoveHint {
+    val evidence = nonogramLineCells(puzzle, step.line)
     val orientation = step.line.orientation()
     if (step.technique == NonogramTechnique.CONTRADICTION) {
         val target = step.deductions.single()
+        val guess = NonogramDeduction(target.row, target.col, 1 - target.value)
         return NonogramContradictionHint(
             value = target.value,
             evidenceCells = evidence,
             targetCells = listOf(NonogramNextMoveTarget(target.row, target.col, target.value)),
             lineOrientation = orientation,
             lineIndex = step.line.index,
+            whatIf = if (explainWhatIf) traceNonogramWhatIf(board, puzzle.rowClues, puzzle.colClues, guess) else null,
         )
     }
     val fills = step.deductions.filter { it.value == 1 }
@@ -98,10 +104,11 @@ fun getNonogramNextMoveHint(
     board: NonogramGrid,
     solution: List<List<Boolean>>,
     random: Random = Random.Default,
+    explainWhatIf: Boolean = false,
 ): NonogramNextMoveHint? {
     findInvalidNonogramLine(board, puzzle.rowClues, puzzle.colClues)?.let { line ->
-        return NonogramInvalidBoardHint(lineCells(puzzle, line), line.orientation(), line.index)
+        return NonogramInvalidBoardHint(nonogramLineCells(puzzle, line), line.orientation(), line.index)
     }
-    findNonogramStep(board, puzzle.rowClues, puzzle.colClues)?.let { return hintFor(it, puzzle, board) }
+    findNonogramStep(board, puzzle.rowClues, puzzle.colClues)?.let { return hintFor(it, puzzle, board, explainWhatIf) }
     return revealFromSolution(board, solution, random)
 }

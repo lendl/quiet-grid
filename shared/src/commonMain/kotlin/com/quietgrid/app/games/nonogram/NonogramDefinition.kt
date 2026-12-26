@@ -12,6 +12,7 @@ import com.quietgrid.app.games.PlayRequest
 import com.quietgrid.app.ui.components.GlyphPaint
 import com.quietgrid.app.ui.components.GlyphRect
 import com.quietgrid.app.ui.components.GlyphShape
+import com.quietgrid.app.ui.screens.AnalyzerHandoff
 import com.quietgrid.app.ui.screens.CompletionExtras
 import com.quietgrid.app.ui.screens.CompletionHighlight
 import org.jetbrains.compose.resources.StringResource
@@ -27,6 +28,7 @@ object NonogramDefinition : GameDefinition {
         config = NONOGRAM_CHALLENGER_CONFIG,
         playScreen = { onFinished -> NonogramChallengerPlayScreen(onFinished = onFinished) },
     )
+    override val analyzerScreen: @Composable (String?) -> Unit = { snapshot -> NonogramAnalyzerScreen(snapshot = snapshot) }
     override val quickStart = NonogramQuickStart
     override val iconHue = Color(0xFF4A8A47)
     override val iconGlyph: List<GlyphShape> = listOf(
@@ -65,6 +67,7 @@ object NonogramDefinition : GameDefinition {
             onBack = request.onBack,
             onFinished = { result ->
                 if (result.solved && request.journey == null) CompletionExtras.set(CompletionHighlight.Picture(result.solution))
+                if (!result.solved) AnalyzerHandoff.set(result.analyzerSnapshot)
                 request.onFinished(
                     GameFinish(
                         difficulty = result.difficulty,

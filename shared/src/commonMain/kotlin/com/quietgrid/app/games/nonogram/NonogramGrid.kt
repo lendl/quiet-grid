@@ -188,6 +188,7 @@ private class NonogramDrawModel(
     val showMistakes: Boolean,
     val hintEvidenceCells: Set<Pair<Int, Int>>,
     val hintTargetCells: Map<Pair<Int, Int>, Int>,
+    val hintGhostCells: Map<Pair<Int, Int>, Int>,
 ) {
     fun tileState(isRow: Boolean, index: Int): ClueTileState {
         val lineProgress = if (isRow) progress?.rows?.getOrNull(index) else progress?.cols?.getOrNull(index)
@@ -263,6 +264,7 @@ fun NonogramBoard(
     zoomable: Boolean = false,
     hintEvidenceCells: Set<Pair<Int, Int>> = emptySet(),
     hintTargetCells: Map<Pair<Int, Int>, Int> = emptyMap(),
+    hintGhostCells: Map<Pair<Int, Int>, Int> = emptyMap(),
 ) {
     val textMeasurer = rememberTextMeasurer()
     val density = LocalDensity.current
@@ -288,7 +290,7 @@ fun NonogramBoard(
         val geometry = with(density) { NonogramGeometry(layout.gridX.toPx(), layout.gridY.toPx(), layout.cellSize.toPx(), puzzle.rows, puzzle.cols) }
         val model = NonogramDrawModel(
             puzzle, board, inputMode, numbers, colors, clueProgress, completedRows, completedCols,
-            activeCell, showMistakes, hintEvidenceCells, hintTargetCells,
+            activeCell, showMistakes, hintEvidenceCells, hintTargetCells, hintGhostCells,
         )
         fun currentZoom(): NonogramZoom = if (zoomEnabled) zoom.clamped(geometry) else NonogramZoom()
 
@@ -490,12 +492,15 @@ private fun DrawScope.drawCells(model: NonogramDrawModel, geometry: NonogramGeom
                 for (col in firstCol..lastCol) {
                     val value = model.board[row][col]
                     val target = model.hintTargetCells[row to col]
+                    val ghost = model.hintGhostCells[row to col]
                     val x = col * cell
                     val y = row * cell
                     when {
                         value == 1 -> drawFill(x, y, cell, colors.primary)
                         value == 0 -> drawCross(x, y, cell, colors.onSurfaceVariant)
                         target == 0 -> drawCross(x, y, cell, colors.tertiary)
+                        ghost == 1 -> drawFill(x, y, cell, colors.primary.copy(alpha = PREVIEW_ALPHA))
+                        ghost == 0 -> drawCross(x, y, cell, colors.onSurfaceVariant.copy(alpha = PREVIEW_ALPHA))
                     }
                     if (target != null) {
                         drawRect(
