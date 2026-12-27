@@ -61,7 +61,7 @@ fun InfoStrip(items: List<InfoItem>, metrics: PlayMetrics, modifier: Modifier = 
 }
 
 @Composable
-private fun InfoItemContent(item: InfoItem, emphasized: Boolean) {
+internal fun InfoItemContent(item: InfoItem, emphasized: Boolean = false) {
     when (item) {
         is InfoItem.Label -> Text(
             item.text,
@@ -71,10 +71,11 @@ private fun InfoItemContent(item: InfoItem, emphasized: Boolean) {
             fontWeight = if (emphasized) FontWeight.SemiBold else null,
         )
         is InfoItem.Custom -> item.content()
+        is InfoItem.Lives -> item.content()
     }
 }
 
-fun heartsInfo(livesRemaining: Int, startingLives: Int, shakeTrigger: Int = 0): InfoItem = InfoItem.Custom {
+fun heartsInfo(livesRemaining: Int, startingLives: Int, shakeTrigger: Int = 0): InfoItem = InfoItem.Lives {
     Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
         repeat(startingLives) { index ->
             ChallengerHeartIcon(

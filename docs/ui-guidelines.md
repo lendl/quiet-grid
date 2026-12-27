@@ -101,10 +101,10 @@ Read this section before building or changing any `games/<id>/*PlayScreen.kt`. I
   - `difficulty`: the difficulty of the loaded puzzle, read from the session, not from the route. The resume route always carries `EASY`.
   - `hint` (`PlayHintAction`) for the button and `hintMessage` (`PlayHintMessage(title, body)`) for the text, if the game has hints. The scaffold draws and places the card.
   - `notice` (`PlayHintMessage`) for a short message the game raises by itself, such as Nonogram's "Row 7 can't match its clue anymore". It uses the hint card's place, shows only while no hint card shows, and its ✕ hides it. Pass `noticesEnabled = true` whenever notices can appear, so the sideways and tablet layouts keep room for the card even with hints turned off.
-  - `info`: a `List<InfoItem>` for the strip.
+  - `info`: a `List<InfoItem>` for the strip. Hearts (`heartsInfo(...)`, or `InfoItem.Lives` for custom ones) go in this list too: the scaffold moves them to the top bar in the upright layouts and keeps them in the strip sideways.
   - `board`, and `dock` for controls. Leave `dock` out when the game has no controls. Sideways phones then have no right panel: the strip items and the hint share one column beside the board.
   - `boardAspectRatio` (width / height, default `1f`) and `dockHeight` (default `0.dp`) when the defaults don't fit.
-  - `boardViewportFillsPage = true` for a zoomable board without a dock that should use the whole page when zoomed (Arrow Escape). The zoom viewport then runs from under the top bar (beside the rail on sideways phones) to the screen edges, and the info strip floats over it on a soft fade; on sideways tablets the side panel floats over it too. The floating strip still takes its own touches, so a piece hidden under it can't be tapped by mistake. At rest the board sits exactly where it would without the flag, in every layout and with left-handed layout on: the scaffold hands its place to `PuzzleBoardContainer` through `LocalBoardRestingInsets`, and `FinishFold` folds that same area.
+  - `boardViewportFillsPage = true` for a zoomable board without a dock that should use the whole page when zoomed (Arrow Escape). The zoom viewport then runs from under the top bar (beside the rail on sideways phones) to the screen edges, with nothing floating over it upright: the info strip is left out there, the hearts sit in the top bar, a Daily or Mix label moves to the top of the ⋮ menu, and any other `info` item shows only sideways. Sideways, the strip (on tablets the side panel) floats over the viewport on a soft fade. The floating strip still takes its own touches, so a piece hidden under it can't be tapped by mistake. At rest the board sits exactly where it would without the flag, in every layout and with left-handed layout on: the scaffold hands its place to `PuzzleBoardContainer` through `LocalBoardRestingInsets`, and `FinishFold` folds that same area.
   - `wideDock = true` when the dock needs width sideways (keyboards, long text panels), and `dockRole = DockRole.DragSource` when the player drags pieces out of it.
   - `phonePortraitOnly = true` for games with an on-screen keyboard: phones (smallest width under 600dp) stay upright while the game is open, and tablets still rotate. The previous orientation comes back when the player leaves. This wins over the player's rotation setting on phones, so list the game in `PHONE_PORTRAIT_ONLY_GAMES` (`core/GameCatalog.kt`) too.
   - `finishing` (the ViewModel's `finishing` flow, collected as state) so the board folds into its center when the puzzle ends and the result medallion grows out of that spot. Add `foldRows` and `foldCols` with the grid size when the board is a grid; other boards fold as a default grid. Challenger and Endless runs leave it out.
@@ -115,12 +115,12 @@ Read this section before building or changing any `games/<id>/*PlayScreen.kt`. I
 
 ### 11.2 Five slots, always in this order
 
-1. **Top bar:** back on the left, the timer centered, then Hint, Rules (?) and the ⋮ menu on the right.
+1. **Top bar:** back on the left, then the hearts in upright layouts (games with lives), the timer centered, then Hint, Rules (?) and the ⋮ menu on the right.
    - Never show the game name.
    - A game without hints leaves the hint icon out, and so does a game whose player turned hints off (app-wide or for that game). Rules and ⋮ keep their positions.
    - End puzzle lives in the ⋮ menu, not as its own icon.
    - When the timer is off (app-wide or for that game), the center stays empty and nothing shifts. A countdown always shows.
-2. **Info strip:** one line of muted text with what the player needs to see (lives, theme, score / target, mines left, words found, puzzle language). It always keeps its height, even when empty. The strip adds the `·` separators itself, and only the first item marked `emphasized` is emphasized.
+2. **Info strip:** one line of muted text with what the player needs to see (lives when sideways, theme, score / target, mines left, words found, puzzle language). It always keeps its height, even when empty (the one exception is a game with `boardViewportFillsPage`, which has no strip in the upright layouts). The strip adds the `·` separators itself, and only the first item marked `emphasized` is emphasized.
 3. **Board:** centered on the whole page when it fits, otherwise as close to the middle as it can get without touching the strip or the dock. It stays put.
    - A board made of cells sharing grid lines (Sudoku, Takuzu, Minesweeper) sits in the framed board card. A board of separate tiles with gaps between them (2048, Chimp Test, Sequence Memory, N-Back, Word Swap, Word Guess, Matching Pairs), or one with its own shape (Nonogram clues, Arrow Escape, Block Fill), passes `showFrame = false`. Without a frame, `flashTrigger` shows nothing: show a wrong move on the tile itself.
 4. **Dock:** the game's tools and input (pad, keyboard, tray, word list, mode switch), near the thumb. Its height is fixed per game and layout (`dockHeight = { sizeClass -> ... }`). Labelled tools (icon over a short label) sit in one row, toggles show their on state with the primary container tint.
@@ -128,7 +128,7 @@ Read this section before building or changing any `games/<id>/*PlayScreen.kt`. I
 
 ### 11.3 Difficulty
 
-The play screen never shows the difficulty when the player just picked it. It shows it only when the player didn't choose it: a Daily puzzle (`Daily · <date> · <difficulty>`) or a Mix draw (`<difficulty>`). The scaffold adds these items to the front of the strip from `LocalPlayContext`, which `AppNavHost` provides. Games only pass `difficulty`.
+The play screen never shows the difficulty when the player just picked it. It shows it only when the player didn't choose it: a Daily puzzle (`Daily · <date> · <difficulty>`) or a Mix draw (`<difficulty>`). The scaffold adds these items to the front of the strip from `LocalPlayContext`, which `AppNavHost` provides. With `boardViewportFillsPage` they show at the top of the ⋮ menu instead in the upright layouts. Games only pass `difficulty`.
 
 ### 11.4 Hints
 

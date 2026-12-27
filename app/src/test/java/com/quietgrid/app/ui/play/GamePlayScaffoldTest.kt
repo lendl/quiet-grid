@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -533,16 +534,15 @@ class GamePlayScaffoldTest {
 
     @Test
     @Config(qualifiers = "w390dp-h844dp-port")
-    fun `a page-filling viewport runs from the top bar to the bottom with the strip over it`() {
+    fun `a page-filling viewport runs from the top bar to the bottom without a strip`() {
         showPageFillingBoard()
         val root = composeRule.onRoot().getBoundsInRoot()
         val viewport = composeRule.onNodeWithTag(PLAY_BOARD_TAG).getBoundsInRoot()
-        val strip = composeRule.onNodeWithText("3 / 40").getBoundsInRoot()
 
         assertEquals((root.top + 56.dp).value, viewport.top.value, 1f)
         assertEquals(root.bottom.value, viewport.bottom.value, 1f)
         assertEquals(root.left.value, viewport.left.value, 1f)
-        assertTrue(strip.top >= viewport.top && strip.bottom <= viewport.bottom, "strip $strip not over viewport $viewport")
+        composeRule.onNodeWithText("3 / 40").assertDoesNotExist()
     }
 
     @Test
@@ -558,7 +558,7 @@ class GamePlayScaffoldTest {
     }
 
     @Test
-    @Config(qualifiers = "w390dp-h844dp-port")
+    @Config(qualifiers = "w1280dp-h800dp-land")
     fun `taps on a floating strip stay off the board while the rest of the page reaches it`() {
         var boardTaps = 0
         composeRule.setContentWithGraph {
@@ -583,7 +583,7 @@ class GamePlayScaffoldTest {
     }
 
     @Test
-    @Config(qualifiers = "w390dp-h844dp-port")
+    @Config(qualifiers = "w1280dp-h800dp-land")
     fun `a floating strip tells the board which area it covers`() {
         var covered: Rect? = null
         composeRule.setContentWithGraph {
@@ -607,10 +607,10 @@ class GamePlayScaffoldTest {
         val area = assertNotNull(covered)
 
         with(composeRule.density) {
-            assertEquals((root.top + 56.dp).toPx(), area.top, 1f)
-            assertEquals((root.top + 96.dp).toPx(), area.bottom, 1f)
-            assertEquals(root.left.toPx(), area.left, 1f)
-            assertEquals(root.right.toPx(), area.right, 1f)
+            assertEquals((root.top + 80.dp).toPx(), area.top, 1f)
+            assertEquals((root.top + 136.dp).toPx(), area.bottom, 1f)
+            assertEquals((root.right - 32.dp - tabletPanelWidth(1280.dp)).toPx(), area.left, 1f)
+            assertEquals((root.right - 32.dp).toPx(), area.right, 1f)
         }
     }
 
@@ -649,6 +649,69 @@ class GamePlayScaffoldTest {
         val resting = composeRule.onNodeWithTag(RESTING_BOARD_TAG).getBoundsInRoot()
 
         assertEquals((root.right - PLAY_RAIL_WIDTH - 8.dp).value, resting.right.value, 1f)
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-port")
+    fun `hearts sit between back and the timer when upright`() {
+        showBoardWithLives()
+        val back = composeRule.onNodeWithContentDescription(composeRule.activity.getString(R.string.common_back)).getBoundsInRoot()
+        val lives = composeRule.onNodeWithTag(LIVES_TAG).getBoundsInRoot()
+        val timer = composeRule.onNodeWithText("1:15").getBoundsInRoot()
+
+        assertTrue(lives.left >= back.right, "lives $lives overlap back $back")
+        assertTrue(lives.right <= timer.left, "lives $lives overlap timer $timer")
+        assertTrue(lives.bottom <= 52.dp, "lives $lives not in the top bar")
+    }
+
+    @Test
+    @Config(qualifiers = "w390dp-h844dp-port")
+    fun `the strip keeps the other items when the hearts move to the top bar`() {
+        showBoardWithLives()
+        val strip = composeRule.onNodeWithText("3 / 40").getBoundsInRoot()
+
+        assertTrue(strip.top >= 56.dp && strip.bottom <= 96.dp, "strip item $strip not in the strip")
+    }
+
+    @Test
+    @Config(qualifiers = "w844dp-h390dp-land")
+    fun `hearts stay in the strip beside the board when sideways`() {
+        showBoardWithLives()
+        val board = composeRule.onNodeWithTag(PLAY_BOARD_TAG).getBoundsInRoot()
+        val lives = composeRule.onNodeWithTag(LIVES_TAG).getBoundsInRoot()
+
+        assertTrue(lives.left >= board.right, "lives $lives not beside board $board")
+    }
+
+    @Test
+    @Config(qualifiers = "w390dp-h844dp-port")
+    fun `a page-filling board moves the daily label to the menu`() {
+        showBoardWithLives(fillsPage = true, playContext = PlayContext(dailyKey = "2026-12-27"))
+        val activity = composeRule.activity
+        val label = activity.getString(R.string.daily_banner, "2026-12-27")
+        composeRule.onNodeWithText(label).assertDoesNotExist()
+
+        composeRule.onNodeWithContentDescription(activity.getString(R.string.result_more_options)).performClick()
+
+        composeRule.onNodeWithText(label).assertIsDisplayed()
+    }
+
+    private fun showBoardWithLives(fillsPage: Boolean = false, playContext: PlayContext = PlayContext()) {
+        composeRule.setContentWithGraph {
+            MaterialTheme {
+                CompositionLocalProvider(LocalPlayContext provides playContext) {
+                    GamePlayScaffold(
+                        gameId = GameId.ARROWESCAPE,
+                        timer = PlayTimer.Elapsed(75),
+                        onBack = {},
+                        onEndPuzzle = {},
+                        info = listOf(InfoItem.Label("3 / 40"), InfoItem.Lives { Box(Modifier.size(54.dp, 16.dp).testTag(LIVES_TAG)) }),
+                        boardViewportFillsPage = fillsPage,
+                        board = { Box(Modifier.fillMaxSize()) },
+                    )
+                }
+            }
+        }
     }
 
     private fun showPageFillingBoard(preferences: GamePlayPreferences = GamePlayPreferences()) {
@@ -709,5 +772,6 @@ class GamePlayScaffoldTest {
 
     private companion object {
         const val RESTING_BOARD_TAG = "resting_board"
+        const val LIVES_TAG = "lives"
     }
 }

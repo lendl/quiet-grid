@@ -109,6 +109,29 @@ fun ArrowEscapePlayScreen(
         lostHeartScale.animateTo(1f, animationSpec = tween(150))
     }
 
+    val hearts = session?.lives?.let { remaining ->
+        InfoItem.Lives {
+            Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                repeat(ARROW_ESCAPE_STARTING_LIVES) { index ->
+                    val isLostHeart = index == lostHeart
+                    val filled = index < remaining || (isLostHeart && lostHeartFilled)
+                    Icon(
+                        if (filled) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                        contentDescription = null,
+                        tint = LocalContentColor.current,
+                        modifier = Modifier
+                            .size(16.dp)
+                            .graphicsLayer {
+                                val scale = if (isLostHeart) lostHeartScale.value else 1f
+                                scaleX = scale
+                                scaleY = scale
+                            },
+                    )
+                }
+            }
+        }
+    }
+
     GamePlayScaffold(
         gameId = GameId.ARROWESCAPE,
         timer = PlayTimer.Elapsed(viewModel.elapsedSeconds.toInt()),
@@ -131,28 +154,9 @@ fun ArrowEscapePlayScreen(
         info = if (session == null) {
             emptyList()
         } else {
-            listOf(
+            listOfNotNull(
                 InfoItem.Label(stringResource(Res.string.arrowescape_arrows_cleared, session.removedIndices.size, session.puzzle.pieces.size)),
-                InfoItem.Custom {
-                    Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                        repeat(ARROW_ESCAPE_STARTING_LIVES) { index ->
-                            val isLostHeart = index == lostHeart
-                            val filled = index < session.lives || (isLostHeart && lostHeartFilled)
-                            Icon(
-                                if (filled) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
-                                contentDescription = null,
-                                tint = LocalContentColor.current,
-                                modifier = Modifier
-                                    .size(16.dp)
-                                    .graphicsLayer {
-                                        val scale = if (isLostHeart) lostHeartScale.value else 1f
-                                        scaleX = scale
-                                        scaleY = scale
-                                    },
-                            )
-                        }
-                    }
-                },
+                hearts,
             )
         },
         board = {

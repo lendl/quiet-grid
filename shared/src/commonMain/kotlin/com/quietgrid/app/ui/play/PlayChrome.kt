@@ -26,9 +26,12 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -65,6 +68,8 @@ class PlayChromeActions(
     val onToggleRules: () -> Unit,
     val onEndPuzzle: () -> Unit,
     val onRestartPuzzle: (() -> Unit)? = null,
+    val lives: InfoItem.Lives? = null,
+    val menuInfo: List<InfoItem> = emptyList(),
 )
 
 @Composable
@@ -75,6 +80,11 @@ fun PlayTopBar(metrics: PlayMetrics, actions: PlayChromeActions) {
         }
         Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
             PlayBackButton(metrics, actions.onBack)
+            if (actions.lives != null) {
+                CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant) {
+                    Box(Modifier.padding(start = 4.dp)) { InfoItemContent(actions.lives) }
+                }
+            }
             Spacer(Modifier.weight(1f))
             PlayTrailingActions(metrics, actions)
         }
@@ -117,7 +127,7 @@ private fun PlayTrailingActions(metrics: PlayMetrics, actions: PlayChromeActions
         metrics = metrics,
         onClick = actions.onToggleRules,
     )
-    PlayOverflowMenu(metrics, actions.onEndPuzzle, actions.onRestartPuzzle)
+    PlayOverflowMenu(metrics, actions.menuInfo, actions.onEndPuzzle, actions.onRestartPuzzle)
 }
 
 @Composable
@@ -213,7 +223,12 @@ private fun PlayToggleIconButton(
 }
 
 @Composable
-private fun PlayOverflowMenu(metrics: PlayMetrics, onEndPuzzle: () -> Unit, onRestartPuzzle: (() -> Unit)?) {
+private fun PlayOverflowMenu(
+    metrics: PlayMetrics,
+    info: List<InfoItem>,
+    onEndPuzzle: () -> Unit,
+    onRestartPuzzle: (() -> Unit)?,
+) {
     var expanded by remember { mutableStateOf(false) }
     Box {
         PlayToggleIconButton(
@@ -223,6 +238,16 @@ private fun PlayOverflowMenu(metrics: PlayMetrics, onEndPuzzle: () -> Unit, onRe
             metrics = metrics,
         ) { expanded = true }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            if (info.isNotEmpty()) {
+                CompositionLocalProvider(
+                    LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant,
+                    LocalTextStyle provides MaterialTheme.typography.bodySmall.copy(fontSize = metrics.stripTextSize),
+                ) {
+                    Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                        info.forEach { InfoItemContent(it) }
+                    }
+                }
+            }
             if (onRestartPuzzle != null) {
                 DropdownMenuItem(
                     text = { Text(stringResource(Res.string.journey_new_puzzle)) },

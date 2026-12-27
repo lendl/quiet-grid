@@ -144,24 +144,29 @@ fun GamePlayScaffold(
             if (hintActive && hintCardHidden) hintCardHidden = false else shownHint.onClick()
         },
     )
-    val actions = PlayChromeActions(
-        timer = shownTimer,
-        hint = chromeHint,
-        rulesOpen = rulesOpen,
-        onBack = onBack,
-        onToggleRules = {
-            if (!rulesOpen && hintCardVisible) hintCardHidden = true
-            if (!rulesOpen && noticeVisible) noticeHidden = true
-            rulesOpen = !rulesOpen
-        },
-        onEndPuzzle = { if (preferences.confirmEndPuzzle) showEndDialog = true else onEndPuzzle() },
-        onRestartPuzzle = onRestartPuzzle,
-    )
-    val stripItems = playContextItems(gameId, difficulty) + info
+    val contextItems = playContextItems(gameId, difficulty)
     val contentDirection = LocalLayoutDirection.current
 
     BoxWithConstraints(modifier.fillMaxSize().observeScreenTouches(touches)) {
         val sizeClass = playSizeClass(maxWidth, maxHeight)
+        val upright = sizeClass.isUpright
+        val stripHidden = upright && boardViewportFillsPage && dock == null
+        val stripItems = contextItems + if (upright) info.filterNot { it is InfoItem.Lives } else info
+        val actions = PlayChromeActions(
+            timer = shownTimer,
+            hint = chromeHint,
+            rulesOpen = rulesOpen,
+            onBack = onBack,
+            onToggleRules = {
+                if (!rulesOpen && hintCardVisible) hintCardHidden = true
+                if (!rulesOpen && noticeVisible) noticeHidden = true
+                rulesOpen = !rulesOpen
+            },
+            onEndPuzzle = { if (preferences.confirmEndPuzzle) showEndDialog = true else onEndPuzzle() },
+            onRestartPuzzle = onRestartPuzzle,
+            lives = if (upright) info.firstNotNullOfOrNull { it as? InfoItem.Lives } else null,
+            menuInfo = if (stripHidden) contextItems else emptyList(),
+        )
         val metrics = playMetrics(sizeClass)
         val ratio = boardAspectRatio.takeUnless { boardFillsSlot }
         val mirrored = preferences.leftHanded && sizeClass in MIRRORABLE_SIZE_CLASSES
@@ -213,7 +218,9 @@ fun GamePlayScaffold(
                         reserveHintArea = reserveHintSpace, viewportFillsPage = boardViewportFillsPage, fold, boardSlot, dockSlot, hintCard,
                     )
                 }
-                else -> UprightLayout(metrics, actions, stripItems, ratio, dockAreaHeight, boardViewportFillsPage, fold, boardSlot, dockSlot, hintCard)
+                else -> UprightLayout(
+                    metrics, actions, stripItems.takeUnless { stripHidden }, ratio, dockAreaHeight, fold, boardSlot, dockSlot, hintCard,
+                )
             }
         }
         if (finishing != null || restarting) {
@@ -279,7 +286,7 @@ private class BoardCover {
 }
 
 @Composable
-private fun BoardViewport(modifier: Modifier, restingInsets: PaddingValues, cover: BoardCover, board: @Composable BoxScope.() -> Unit) {
+private fun BoardViewport(modifier: Modifier, restingInsets: PaddingValues, cover: BoardCover?, board: @Composable BoxScope.() -> Unit) {
     val direction = LocalLayoutDirection.current
     val absoluteInsets = PaddingValues.Absolute(
         left = restingInsets.calculateLeftPadding(direction),
@@ -290,7 +297,7 @@ private fun BoardViewport(modifier: Modifier, restingInsets: PaddingValues, cove
     Box(modifier.clipToBounds().testTag(PLAY_BOARD_TAG), contentAlignment = Alignment.Center) {
         CompositionLocalProvider(
             LocalBoardRestingInsets provides absoluteInsets,
-            LocalBoardCoveredArea provides cover.bounds,
+            LocalBoardCoveredArea provides cover?.bounds,
         ) { board() }
     }
 }
@@ -314,19 +321,17 @@ private fun Modifier.floatingOverBoard(enabled: Boolean, color: Color, cover: Bo
 private fun UprightLayout(
     metrics: PlayMetrics,
     actions: PlayChromeActions,
-    stripItems: List<InfoItem>,
+    stripItems: List<InfoItem>?,
     boardAspectRatio: Float?,
     dockAreaHeight: Dp,
-    viewportFillsPage: Boolean,
     fold: FoldState,
     board: @Composable BoxScope.() -> Unit,
     dock: (@Composable ColumnScope.() -> Unit)?,
     hintCard: HintCardSlot?,
 ) {
     val gap = metrics.contentPadding
-    val cover = remember { BoardCover() }
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        val headerHeight = metrics.topBarHeight + metrics.stripHeight
+        val headerHeight = metrics.topBarHeight + if (stripItems != null) metrics.stripHeight else gap
         val dockSpace = if (dock != null) dockAreaHeight + gap else 0.dp
         val bottomLimit = (maxHeight - gap - dockSpace).coerceAtLeast(headerHeight)
         val bodyWidth = (maxWidth - gap * 2).coerceAtLeast(0.dp)
@@ -336,14 +341,14 @@ private fun UprightLayout(
             uprightBoardHeight(bodyWidth, bottomLimit - headerHeight, boardAspectRatio, 0.dp)
         }
         val boardTop = centeredBoardTop(maxHeight, boardHeight, headerHeight, bottomLimit)
-        if (viewportFillsPage && dock == null) {
+        if (stripItems == null) {
             val restingInsets = PaddingValues(
                 start = gap,
                 end = gap,
                 top = boardTop - metrics.topBarHeight,
                 bottom = (maxHeight - boardTop - boardHeight).coerceAtLeast(0.dp),
             )
-            BoardViewport(Modifier.padding(top = metrics.topBarHeight).fillMaxSize(), restingInsets, cover, board)
+            BoardViewport(Modifier.padding(top = metrics.topBarHeight).fillMaxSize(), restingInsets, cover = null, board)
         } else {
             Box(
                 Modifier.padding(start = gap, end = gap, top = boardTop).fillMaxWidth().height(boardHeight).testTag(PLAY_BOARD_TAG),
@@ -353,7 +358,9 @@ private fun UprightLayout(
         }
         Column(Modifier.fillMaxWidth().foldChrome(fold)) {
             PlayTopBar(metrics, actions)
-            InfoStrip(stripItems, metrics, Modifier.floatingOverBoard(viewportFillsPage && dock == null, MaterialTheme.colorScheme.background, cover))
+            if (stripItems != null) {
+                InfoStrip(stripItems, metrics)
+            }
         }
         if (dock != null) {
             Column(
