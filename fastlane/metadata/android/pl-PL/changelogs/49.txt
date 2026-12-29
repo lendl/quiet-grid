@@ -1,0 +1,7 @@
+Wersja 1.19.0
+
+- Nonogram: po przegranej prześledź rozwiązanie krok po kroku, z objaśnieniem każdego „co jeśli”.
+- Ucieczka strzałek: powiększona plansza zajmuje całą stronę, a stuknięcia tuż za krawędzią się liczą.
+- Życia są teraz obok czasu, więc wokół planszy jest spokojniej.
+- Wysyłaj opinie i propozycje słów e-mailem, bez konta GitHub.
+- Poprawki błędów i większa stabilność

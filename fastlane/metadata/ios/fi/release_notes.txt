@@ -1,9 +1,7 @@
-Versio 1.18.0
+Versio 1.19.0
 
-- Uusi peli: Hex Minesweeper kuusikulmaisilla ruuduilla.
-- Star Battle: kaksi tai kolme tähteä riviä kohden, vaiheittaiset vihjeet ja ratkaisun läpikäynti.
-- Star Battle ja Animal Doku: vaikeustaso perustuu vaikeimpaan tarvittavaan vaiheeseen. Paikkasi Journeyssa säilyy.
-- 2048: uusi Endless-tila.
-- Minesweeper: aloita uudet pulmat Reveal- tai Flag-tilassa.
-- Kuvalliset vaiheet esittelevät jokaisen pelin ensimmäisellä avauksella.
+- Nonogram: käy häviön jälkeen ratkaisu läpi vaihe vaiheelta, jokainen "entä jos" selitettynä.
+- Arrow Escape: zoomattu lauta käyttää nyt koko sivun, ja napautukset aivan reunan ulkopuolella lasketaan.
+- Elämät näkyvät nyt ajan vieressä, joten laudan ympärillä on rauhallisempaa.
+- Lähetä palautetta ja sanaehdotuksia sähköpostilla ilman GitHub-tiliä.
 - Virheenkorjauksia ja vakauden parannuksia

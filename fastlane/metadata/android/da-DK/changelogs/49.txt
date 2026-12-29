@@ -1,0 +1,7 @@
+Version 1.19.0
+
+- Nonogram: gennemgå løsningen trin for trin efter et nederlag, med hvert "hvad nu hvis" forklaret.
+- Arrow Escape: et zoomet bræt bruger nu hele siden, og tryk lige uden for kanten tæller.
+- Liv vises nu ved siden af tiden, så der er mere ro omkring brættet.
+- Send feedback og ordforslag via e-mail, uden GitHub-konto.
+- Fejlrettelser og stabilitetsforbedringer

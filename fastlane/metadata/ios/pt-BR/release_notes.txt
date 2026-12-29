@@ -1,9 +1,7 @@
-Versão 1.18.0
+Versão 1.19.0
 
-- Novo jogo: Campo Minado Hexagonal, com células de seis lados.
-- Batalha de Estrelas: duas ou três estrelas por linha, dicas passo a passo e a solução explicada.
-- Batalha de Estrelas e Animal Doku: a dificuldade segue o passo mais difícil. Seu lugar na Jornada é mantido.
-- 2048: novo modo Infinito.
-- Campo Minado: comece novos quebra-cabeças em Revelar ou Bandeira.
-- Passos ilustrados explicam cada jogo ao abri-lo.
+- Nonograma: após uma derrota, veja a solução passo a passo, com cada "e se" explicado.
+- Escape das Setas: o tabuleiro ampliado usa a página inteira, e toques logo além da borda contam.
+- As vidas agora ficam ao lado do tempo, com menos coisas em volta do tabuleiro.
+- Envie comentários e sugestões de palavras por e-mail, sem conta do GitHub.
 - Correções de bugs e melhorias de estabilidade

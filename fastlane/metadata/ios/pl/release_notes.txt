@@ -1,9 +1,7 @@
-Wersja 1.18.0
+Wersja 1.19.0
 
-- Nowa gra: Saper heksagonalny na sześciokątnych polach.
-- Bitwa gwiazd: dwie lub trzy gwiazdy w linii, podpowiedzi krok po kroku i omówienie rozwiązania.
-- Bitwa gwiazd i Zwierzęce Doku: trudność zależy od najtrudniejszego potrzebnego kroku. Twoje miejsce w Podróży zostaje.
-- 2048: nowy tryb Bez końca.
-- Saper: nowe łamigłówki zaczynaj w trybie Odkryj lub Flaga.
-- Ilustrowane kroki objaśniają każdą grę przy pierwszym otwarciu.
+- Nonogram: po przegranej prześledź rozwiązanie krok po kroku, z objaśnieniem każdego „co jeśli”.
+- Ucieczka strzałek: powiększona plansza zajmuje całą stronę, a stuknięcia tuż za krawędzią się liczą.
+- Życia są teraz obok czasu, więc wokół planszy jest spokojniej.
+- Wysyłaj opinie i propozycje słów e-mailem, bez konta GitHub.
 - Poprawki błędów i większa stabilność

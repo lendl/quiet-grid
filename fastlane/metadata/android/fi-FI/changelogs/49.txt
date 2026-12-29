@@ -1,0 +1,7 @@
+Versio 1.19.0
+
+- Nonogram: käy häviön jälkeen ratkaisu läpi vaihe vaiheelta, jokainen "entä jos" selitettynä.
+- Arrow Escape: zoomattu lauta käyttää nyt koko sivun, ja napautukset aivan reunan ulkopuolella lasketaan.
+- Elämät näkyvät nyt ajan vieressä, joten laudan ympärillä on rauhallisempaa.
+- Lähetä palautetta ja sanaehdotuksia sähköpostilla ilman GitHub-tiliä.
+- Virheenkorjauksia ja vakauden parannuksia

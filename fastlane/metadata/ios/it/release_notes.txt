@@ -1,9 +1,7 @@
-Versione 1.18.0
+Versione 1.19.0
 
-- Nuovo gioco: Campo minato esagonale, con caselle a sei lati.
-- Battaglia di stelle: due o tre stelle per linea, suggerimenti passo passo e soluzione spiegata.
-- Battaglia di stelle e Animal Doku: la difficoltà segue il passo più difficile. Il tuo posto nel Viaggio resta.
-- 2048: nuova modalità Infinito.
-- Campo minato: inizia i nuovi puzzle in Scopri o Bandierina.
-- Passi illustrati spiegano ogni gioco alla prima apertura.
+- Nonogram: dopo una sconfitta, ripercorri la soluzione passo passo, con ogni "e se" spiegato.
+- Fuga delle frecce: la griglia ingrandita usa tutta la pagina e i tocchi appena oltre il bordo contano.
+- Le vite sono ora accanto al tempo, con meno elementi attorno alla griglia.
+- Invia commenti e suggerimenti di parole via email, senza account GitHub.
 - Correzioni e miglioramenti di stabilità

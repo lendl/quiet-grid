@@ -1,9 +1,7 @@
-Verze 1.18.0
+Verze 1.19.0
 
-- Nová hra: Hex Minesweeper, Minesweeper se šestiúhelníkovými poli.
-- Star Battle: dvě nebo tři hvězdy v každém řádku a sloupci, nápovědy krok za krokem a průchod řešením.
-- Star Battle a Animal Doku: obtížnost se řídí nejtěžším potřebným krokem. Vaše místo v Journey zůstává.
-- 2048: nový režim Endless.
-- Minesweeper: nové hlavolamy začínejte v režimu Reveal nebo Flag.
-- Obrázkové kroky vysvětlí každou hru při prvním otevření.
+- Nonogram: po prohře si projděte řešení krok za krokem, s vysvětlením každého „co kdyby“.
+- Arrow Escape: přiblížená plocha teď využívá celou stránku a klepnutí těsně za okrajem se počítají.
+- Životy jsou nyní vedle času, takže kolem plochy je větší klid.
+- Posílejte zpětnou vazbu a návrhy slov e-mailem, bez účtu GitHub.
 - Opravy chyb a vylepšení stability

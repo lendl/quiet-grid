@@ -1,0 +1,7 @@
+Version 1.19.0
+
+- Nonogramme : après une défaite, revois la résolution pas à pas, chaque « et si » expliqué.
+- Évasion des Flèches : la grille zoomée occupe toute la page, et les appuis juste au-delà du bord comptent.
+- Les vies sont à côté du chrono, pour une grille plus dégagée.
+- Envoie tes avis et suggestions de mots par e-mail, sans compte GitHub.
+- Corrections et améliorations de stabilité

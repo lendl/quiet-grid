@@ -1,0 +1,7 @@
+Versjon 1.19.0
+
+- Nonogram: gå gjennom løsningen steg for steg etter et tap, med hvert "hva om" forklart.
+- Arrow Escape: et zoomet brett bruker nå hele siden, og trykk like utenfor kanten teller.
+- Liv vises nå ved siden av tiden, så det er roligere rundt brettet.
+- Send tilbakemeldinger og ordforslag på e-post, uten GitHub-konto.
+- Feilrettinger og stabilitetsforbedringer

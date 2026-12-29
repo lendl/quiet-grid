@@ -1,9 +1,7 @@
-Versie 1.18.0
+Versie 1.19.0
 
-- Nieuw spel: Hex-Mijnenveger, met zeshoekige vakken.
-- Star Battle: twee of drie sterren per lijn, hints stap voor stap en de oplossing uitgelegd.
-- Star Battle en Animal Doku: de moeilijkheid volgt nu de lastigste stap. Je plek in de Reis blijft bewaard.
-- 2048: nieuwe modus Eindeloos.
-- Mijnenveger: start nieuwe puzzels in Onthullen of Vlag.
-- Stappen met plaatjes leggen elk spel uit als je het voor het eerst opent.
+- Nonogram: bekijk na verlies de oplossing stap voor stap, met uitleg bij elke wat-als.
+- Pijlenvlucht: een ingezoomd bord gebruikt nu de hele pagina, en tikken net buiten de rand tellen mee.
+- Levens staan nu naast de tijd, zodat er minder om het bord heen staat.
+- Stuur feedback en woordsuggesties per e-mail, zonder GitHub-account.
 - Bugfixes en stabiliteitsverbeteringen

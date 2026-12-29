@@ -1,9 +1,7 @@
-Verzió 1.18.0
+Verzió 1.19.0
 
-- Új játék: Hex Minesweeper hatszögletű mezőkkel.
-- Star Battle: soronként két vagy három csillag, lépésről lépésre haladó tippek és a megoldás bemutatása.
-- Star Battle és Animal Doku: a nehézség a legnehezebb szükséges lépéshez igazodik. A helyed a Journey-ben megmarad.
-- 2048: új Endless mód.
-- Minesweeper: az új fejtörőket Reveal vagy Flag módban kezdheted.
-- Képes lépések mutatják be minden játékot az első megnyitáskor.
+- Nonogram: vereség után nézd végig a megoldást lépésről lépésre, minden „mi lenne, ha” magyarázattal.
+- Arrow Escape: a nagyított tábla az egész oldalt kitölti, és a széle melletti koppintások is számítanak.
+- Az életek most az idő mellett vannak, így nyugodtabb a tábla környéke.
+- Küldj visszajelzést és szójavaslatokat e-mailben, GitHub-fiók nélkül.
 - Hibajavítások és stabilitási fejlesztések

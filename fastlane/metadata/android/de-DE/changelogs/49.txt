@@ -1,0 +1,7 @@
+Version 1.19.0
+
+- Nonogramm: Sieh dir nach einer Niederlage die Lösung Schritt für Schritt an, jedes Was-wäre-wenn wird erklärt.
+- Pfeilflucht: Das gezoomte Brett nutzt die ganze Seite, und Tipps knapp neben dem Rand zählen.
+- Leben stehen jetzt neben der Zeit, rund ums Brett ist es ruhiger.
+- Sende Feedback und Wortvorschläge per E-Mail, ganz ohne GitHub-Konto.
+- Fehlerbehebungen und Stabilitätsverbesserungen

@@ -1,0 +1,7 @@
+Verzió 1.19.0
+
+- Nonogram: vereség után nézd végig a megoldást lépésről lépésre, minden „mi lenne, ha” magyarázattal.
+- Arrow Escape: a nagyított tábla az egész oldalt kitölti, és a széle melletti koppintások is számítanak.
+- Az életek most az idő mellett vannak, így nyugodtabb a tábla környéke.
+- Küldj visszajelzést és szójavaslatokat e-mailben, GitHub-fiók nélkül.
+- Hibajavítások és stabilitási fejlesztések

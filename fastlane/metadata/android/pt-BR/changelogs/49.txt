@@ -1,0 +1,7 @@
+Versão 1.19.0
+
+- Nonograma: após uma derrota, veja a solução passo a passo, com cada "e se" explicado.
+- Escape das Setas: o tabuleiro ampliado usa a página inteira, e toques logo além da borda contam.
+- As vidas agora ficam ao lado do tempo, com menos coisas em volta do tabuleiro.
+- Envie comentários e sugestões de palavras por e-mail, sem conta do GitHub.
+- Correções de bugs e melhorias de estabilidade

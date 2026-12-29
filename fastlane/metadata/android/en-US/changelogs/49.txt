@@ -1,0 +1,7 @@
+Version 1.19.0
+
+- Nonogram: after a loss, walk through the solve step by step, with every what-if explained.
+- Arrow Escape: a zoomed board now uses the whole page, and taps just past its edge count.
+- Lives now sit next to the timer, so the board has less around it.
+- Send feedback and word suggestions by email, no GitHub account needed.
+- Bug fixes and stability improvements

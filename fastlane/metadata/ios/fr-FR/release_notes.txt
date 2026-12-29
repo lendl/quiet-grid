@@ -1,9 +1,7 @@
-Version 1.18.0
+Version 1.19.0
 
-- Nouveau jeu : Démineur Hexagonal, à cases hexagonales.
-- Star Battle : deux ou trois étoiles par ligne, des indices pas à pas et la solution expliquée.
-- Star Battle et Animal Doku : la difficulté suit l'étape la plus dure. Ta place dans le Voyage est conservée.
-- 2048 : nouveau mode Infini.
-- Démineur : nouveaux puzzles en mode Révéler ou Drapeau.
-- Des étapes illustrées expliquent chaque jeu à la première ouverture.
+- Nonogramme : après une défaite, revois la résolution pas à pas, chaque « et si » expliqué.
+- Évasion des Flèches : la grille zoomée occupe toute la page, et les appuis juste au-delà du bord comptent.
+- Les vies sont à côté du chrono, pour une grille plus dégagée.
+- Envoie tes avis et suggestions de mots par e-mail, sans compte GitHub.
 - Corrections et améliorations de stabilité
