@@ -183,8 +183,11 @@ Store Connect rejects transparent icons).
   (`.github/scripts/check-version-match.sh`). The build number comes from the TestFlight run.
 - The `App Store metadata` workflow (`.github/workflows/app-store-metadata.yml`) runs that check,
   then uploads the text, the categories and the screenshots with `fastlane deliver` to the version
-  in `MARKETING_VERSION`, creating that version if needed. It never uploads a build.
-  - Started by hand (only on `main`), it never submits.
+  in `MARKETING_VERSION`, creating that version if needed. It never uploads a build. It runs on
+  `ubuntu-latest`: `deliver` only calls the App Store Connect API here, and Mac runners can be
+  scarce.
+  - Started by hand (only on `main`), it submits only when the `submit` box is ticked. Use that when
+    a tag's build reached TestFlight but its submit job failed: it needs no new build.
   - Called by the `TestFlight` workflow on a tag (`submit: true`), it checks the release notes with
     `--release-version` and withdraws a review that is still in progress. It waits until Apple has
     processed the newest build of the version, picks that build and submits it for review with

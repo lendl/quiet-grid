@@ -2,6 +2,11 @@ name: App Store metadata
 
 on:
   workflow_dispatch:
+    inputs:
+      submit:
+        description: Submit the newest uploaded build of the version for review, released automatically once approved
+        type: boolean
+        default: false
   workflow_call:
     inputs:
       submit:
@@ -18,7 +23,7 @@ jobs:
   upload:
     name: Upload the App Store listing text and screenshots
     if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
-    runs-on: macos-26
+    runs-on: ubuntu-latest
     timeout-minutes: ${{ inputs.submit && 120 || 30 }}
     env:
       FASTLANE_VERSION: '2.242.0'
