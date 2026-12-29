@@ -81,9 +81,7 @@ fun PlayTopBar(metrics: PlayMetrics, actions: PlayChromeActions) {
         Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
             PlayBackButton(metrics, actions.onBack)
             if (actions.lives != null) {
-                CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant) {
-                    Box(Modifier.padding(start = 4.dp)) { InfoItemContent(actions.lives) }
-                }
+                PlayLives(actions.lives, Modifier.padding(start = 4.dp))
             }
             Spacer(Modifier.weight(1f))
             PlayTrailingActions(metrics, actions)
@@ -100,6 +98,9 @@ fun PlayRail(metrics: PlayMetrics, actions: PlayChromeActions) {
         PlayBackButton(metrics, actions.onBack)
         if (actions.timer != null) {
             PlayTimerText(actions.timer, metrics, Modifier.padding(top = 4.dp))
+        }
+        if (actions.lives != null) {
+            PlayLives(actions.lives, Modifier.padding(top = 8.dp), stacked = true)
         }
         Spacer(Modifier.weight(1f))
         PlayTrailingActions(metrics, actions)

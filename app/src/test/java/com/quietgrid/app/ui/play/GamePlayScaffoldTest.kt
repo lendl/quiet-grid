@@ -2,7 +2,6 @@ package com.quietgrid.app.ui.play
 
 import android.content.pm.ActivityInfo
 import androidx.activity.ComponentActivity
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,8 +14,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
@@ -36,7 +33,6 @@ import com.quietgrid.app.R
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.data.GamePlayPreferences
 import com.quietgrid.app.data.ScreenRotation
-import com.quietgrid.app.ui.components.LocalBoardCoveredArea
 import com.quietgrid.app.ui.components.LocalBoardRestingInsets
 import com.quietgrid.app.ui.components.QuickStartContent
 import com.quietgrid.app.ui.setContentWithGraph
@@ -45,7 +41,6 @@ import com.quietgrid.shared.resources.minesweeper_quickstart_bullet_1
 import com.quietgrid.shared.resources.minesweeper_quickstart_goal
 import com.quietgrid.shared.resources.minesweeper_quickstart_hook
 import kotlin.test.assertFalse
-import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -559,96 +554,39 @@ class GamePlayScaffoldTest {
 
     @Test
     @Config(qualifiers = "w1280dp-h800dp-land")
-    fun `taps on a floating strip stay off the board while the rest of the page reaches it`() {
-        var boardTaps = 0
-        composeRule.setContentWithGraph {
-            MaterialTheme {
-                GamePlayScaffold(
-                    gameId = GameId.ARROWESCAPE,
-                    timer = null,
-                    onBack = {},
-                    onEndPuzzle = {},
-                    info = listOf(InfoItem.Label("3 / 40")),
-                    boardViewportFillsPage = true,
-                    board = { Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { boardTaps++ } }) },
-                )
-            }
-        }
-
-        composeRule.onNodeWithText("3 / 40").performClick()
-        assertEquals(0, boardTaps)
-
-        composeRule.onNodeWithTag(PLAY_BOARD_TAG).performClick()
-        assertEquals(1, boardTaps)
-    }
-
-    @Test
-    @Config(qualifiers = "w1280dp-h800dp-land")
-    fun `a floating strip tells the board which area it covers`() {
-        var covered: Rect? = null
-        composeRule.setContentWithGraph {
-            MaterialTheme {
-                GamePlayScaffold(
-                    gameId = GameId.ARROWESCAPE,
-                    timer = null,
-                    onBack = {},
-                    onEndPuzzle = {},
-                    info = listOf(InfoItem.Label("3 / 40")),
-                    boardViewportFillsPage = true,
-                    board = {
-                        covered = LocalBoardCoveredArea.current
-                        Box(Modifier.fillMaxSize())
-                    },
-                )
-            }
-        }
-        composeRule.waitForIdle()
-        val root = composeRule.onRoot().getBoundsInRoot()
-        val area = assertNotNull(covered)
-
-        with(composeRule.density) {
-            assertEquals((root.top + 80.dp).toPx(), area.top, 1f)
-            assertEquals((root.top + 136.dp).toPx(), area.bottom, 1f)
-            assertEquals((root.right - 32.dp - tabletPanelWidth(1280.dp)).toPx(), area.left, 1f)
-            assertEquals((root.right - 32.dp).toPx(), area.right, 1f)
-        }
-    }
-
-    @Test
-    @Config(qualifiers = "w1280dp-h800dp-land")
-    fun `a page-filling viewport on a sideways tablet runs under the panel to the screen edge`() {
+    fun `a page-filling viewport on a sideways tablet has no strip and centers the resting board`() {
         showPageFillingBoard()
         val root = composeRule.onRoot().getBoundsInRoot()
         val viewport = composeRule.onNodeWithTag(PLAY_BOARD_TAG).getBoundsInRoot()
-        val strip = composeRule.onNodeWithText("3 / 40").getBoundsInRoot()
+        val resting = composeRule.onNodeWithTag(RESTING_BOARD_TAG).getBoundsInRoot()
 
+        composeRule.onNodeWithText("3 / 40").assertDoesNotExist()
         assertEquals((root.top + 80.dp).value, viewport.top.value, 1f)
         assertEquals(root.right.value, viewport.right.value, 1f)
         assertEquals(root.bottom.value, viewport.bottom.value, 1f)
-        assertTrue(strip.left >= viewport.left && strip.right <= viewport.right, "strip $strip not over viewport $viewport")
-    }
-
-    @Test
-    @Config(qualifiers = "w1280dp-h800dp-land")
-    fun `a page-filling viewport on a sideways tablet keeps the resting board beside the panel`() {
-        showPageFillingBoard()
-        val root = composeRule.onRoot().getBoundsInRoot()
-        val resting = composeRule.onNodeWithTag(RESTING_BOARD_TAG).getBoundsInRoot()
-
         assertEquals((root.left + 32.dp).value, resting.left.value, 1f)
-        assertEquals((root.right - 32.dp - tabletPanelWidth(1280.dp) - 32.dp).value, resting.right.value, 1f)
-        assertEquals((root.top + 80.dp).value, resting.top.value, 1f)
-        assertEquals((root.bottom - 32.dp).value, resting.bottom.value, 1f)
+        assertEquals((root.right - 32.dp).value, resting.right.value, 1f)
     }
 
     @Test
     @Config(qualifiers = "w640dp-h360dp-land")
-    fun `left-handed sideways phone keeps a page-filling resting board beside the rail`() {
-        showPageFillingBoard(GamePlayPreferences(leftHanded = true))
-        val root = composeRule.onRoot().getBoundsInRoot()
+    fun `a page-filling viewport on a sideways phone has no strip and centers the resting board`() {
+        showPageFillingBoard()
+        val viewport = composeRule.onNodeWithTag(PLAY_BOARD_TAG).getBoundsInRoot()
         val resting = composeRule.onNodeWithTag(RESTING_BOARD_TAG).getBoundsInRoot()
 
-        assertEquals((root.right - PLAY_RAIL_WIDTH - 8.dp).value, resting.right.value, 1f)
+        composeRule.onNodeWithText("3 / 40").assertDoesNotExist()
+        assertEquals(((viewport.left + viewport.right) / 2).value, ((resting.left + resting.right) / 2).value, 1f)
+    }
+
+    @Test
+    @Config(qualifiers = "w640dp-h360dp-land")
+    fun `left-handed sideways phone runs a page-filling viewport up to the rail on the right`() {
+        showPageFillingBoard(GamePlayPreferences(leftHanded = true))
+        val root = composeRule.onRoot().getBoundsInRoot()
+        val viewport = composeRule.onNodeWithTag(PLAY_BOARD_TAG).getBoundsInRoot()
+
+        assertEquals((root.right - PLAY_RAIL_WIDTH).value, viewport.right.value, 1f)
     }
 
     @Test
@@ -656,7 +594,7 @@ class GamePlayScaffoldTest {
     fun `hearts sit between back and the timer when upright`() {
         showBoardWithLives()
         val back = composeRule.onNodeWithContentDescription(composeRule.activity.getString(R.string.common_back)).getBoundsInRoot()
-        val lives = composeRule.onNodeWithTag(LIVES_TAG).getBoundsInRoot()
+        val lives = composeRule.onNodeWithTag(PLAY_LIVES_TAG).getBoundsInRoot()
         val timer = composeRule.onNodeWithText("1:15").getBoundsInRoot()
 
         assertTrue(lives.left >= back.right, "lives $lives overlap back $back")
@@ -674,18 +612,33 @@ class GamePlayScaffoldTest {
     }
 
     @Test
-    @Config(qualifiers = "w844dp-h390dp-land")
-    fun `hearts stay in the strip beside the board when sideways`() {
+    @Config(qualifiers = "w568dp-h320dp-land")
+    fun `hearts sit in the rail between the timer and the rules button on a small sideways phone`() {
         showBoardWithLives()
         val board = composeRule.onNodeWithTag(PLAY_BOARD_TAG).getBoundsInRoot()
-        val lives = composeRule.onNodeWithTag(LIVES_TAG).getBoundsInRoot()
+        val lives = composeRule.onNodeWithTag(PLAY_LIVES_TAG).getBoundsInRoot()
+        val timer = composeRule.onNodeWithText("1:15").getBoundsInRoot()
+        val rules = composeRule.onNodeWithContentDescription(composeRule.activity.getString(R.string.common_rules)).getBoundsInRoot()
 
-        assertTrue(lives.left >= board.right, "lives $lives not beside board $board")
+        assertTrue(lives.right <= board.left, "lives $lives not beside board $board")
+        assertTrue(lives.top >= timer.bottom, "lives $lives overlap timer $timer")
+        assertTrue(lives.bottom <= rules.top, "lives $lives overlap rules $rules")
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land")
+    fun `hearts sit in the top bar on a sideways tablet`() {
+        showBoardWithLives()
+        val lives = composeRule.onNodeWithTag(PLAY_LIVES_TAG).getBoundsInRoot()
+        val timer = composeRule.onNodeWithText("1:15").getBoundsInRoot()
+
+        assertTrue(lives.bottom <= 80.dp, "lives $lives not in the top bar")
+        assertTrue(lives.right <= timer.left, "lives $lives overlap timer $timer")
     }
 
     @Test
     @Config(qualifiers = "w390dp-h844dp-port")
-    fun `a page-filling board moves the daily label to the menu`() {
+    fun `a page-filling board moves the strip items to the menu`() {
         showBoardWithLives(fillsPage = true, playContext = PlayContext(dailyKey = "2026-12-27"))
         val activity = composeRule.activity
         val label = activity.getString(R.string.daily_banner, "2026-12-27")
@@ -694,6 +647,7 @@ class GamePlayScaffoldTest {
         composeRule.onNodeWithContentDescription(activity.getString(R.string.result_more_options)).performClick()
 
         composeRule.onNodeWithText(label).assertIsDisplayed()
+        composeRule.onNodeWithText("3 / 40").assertIsDisplayed()
     }
 
     private fun showBoardWithLives(fillsPage: Boolean = false, playContext: PlayContext = PlayContext()) {
@@ -705,7 +659,7 @@ class GamePlayScaffoldTest {
                         timer = PlayTimer.Elapsed(75),
                         onBack = {},
                         onEndPuzzle = {},
-                        info = listOf(InfoItem.Label("3 / 40"), InfoItem.Lives { Box(Modifier.size(54.dp, 16.dp).testTag(LIVES_TAG)) }),
+                        info = listOf(InfoItem.Label("3 / 40"), InfoItem.Lives(3) { Box(Modifier.size(16.dp)) }),
                         boardViewportFillsPage = fillsPage,
                         board = { Box(Modifier.fillMaxSize()) },
                     )
@@ -772,6 +726,5 @@ class GamePlayScaffoldTest {
 
     private companion object {
         const val RESTING_BOARD_TAG = "resting_board"
-        const val LIVES_TAG = "lives"
     }
 }

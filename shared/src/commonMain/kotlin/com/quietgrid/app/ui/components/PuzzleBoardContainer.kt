@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -46,8 +45,6 @@ private val BOARD_FRAME_ELEVATION = 4.dp
 private const val LOADING_REVEAL_DELAY_MS = 250L
 
 val LocalBoardRestingInsets = compositionLocalOf { PaddingValues(0.dp) }
-
-val LocalBoardCoveredArea = compositionLocalOf<Rect?> { null }
 
 @Composable
 fun PuzzleLoadingIndicator(modifier: Modifier = Modifier, revealDelayMillis: Long = LOADING_REVEAL_DELAY_MS) {

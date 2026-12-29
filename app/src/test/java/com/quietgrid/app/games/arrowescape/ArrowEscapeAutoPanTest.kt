@@ -4,18 +4,11 @@ import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
-import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.dp
-import com.quietgrid.app.ui.components.LocalBoardCoveredArea
 import com.quietgrid.engine.arrowescape.ArrowEscapePieceData
 import com.quietgrid.engine.arrowescape.ArrowEscapePuzzleEntry
 import kotlin.test.assertNotNull
@@ -44,54 +37,38 @@ class ArrowEscapeAutoPanTest {
         ),
     )
 
-    private var coveredArea by mutableStateOf<Rect?>(null)
     private val panRequests = mutableListOf<Offset?>()
 
-    private fun showBoard() {
+    private fun showBoard(visibleBounds: Rect) {
         composeRule.setContent {
             MaterialTheme {
                 Box(Modifier.size(400.dp, 200.dp)) {
-                    CompositionLocalProvider(LocalBoardCoveredArea provides coveredArea) {
-                        ArrowEscapeGrid(
-                            puzzle = puzzle,
-                            removedIndices = emptySet(),
-                            wrongIndices = emptySet(),
-                            selectedIndex = null,
-                            lastTap = null,
-                            visibleBounds = Rect(0f, 0f, 10_000f, 10_000f),
-                            onRequestPan = { panRequests += it },
-                            onPieceTap = {},
-                        )
-                    }
+                    ArrowEscapeGrid(
+                        puzzle = puzzle,
+                        removedIndices = emptySet(),
+                        wrongIndices = emptySet(),
+                        selectedIndex = null,
+                        lastTap = null,
+                        visibleBounds = visibleBounds,
+                        onRequestPan = { panRequests += it },
+                        onPieceTap = {},
+                    )
                 }
             }
         }
         composeRule.waitForIdle()
     }
 
-    private fun coverBoard(topFraction: Float) {
-        val board = composeRule.onNodeWithTag(ARROW_ESCAPE_BOARD_TAG).getBoundsInRoot()
-        coveredArea = with(composeRule.density) {
-            val top = board.top.toPx()
-            Rect(board.left.toPx(), top, board.right.toPx(), top + (board.bottom.toPx() - top) * topFraction)
-        }
-        composeRule.waitForIdle()
-    }
-
     @Test
-    fun `arrows hidden under a floating strip count as out of view`() {
-        showBoard()
-
-        coverBoard(topFraction = 1f)
+    fun `a view without any arrow asks to pan to one`() {
+        showBoard(visibleBounds = Rect(5_000f, 5_000f, 10_000f, 10_000f))
 
         assertNotNull(panRequests.last())
     }
 
     @Test
-    fun `an arrow left uncovered by the strip keeps the board still`() {
-        showBoard()
-
-        coverBoard(topFraction = 0.5f)
+    fun `an arrow in view keeps the board still`() {
+        showBoard(visibleBounds = Rect(0f, 0f, 10_000f, 10_000f))
 
         assertNull(panRequests.last())
     }

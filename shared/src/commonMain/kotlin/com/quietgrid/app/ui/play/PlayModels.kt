@@ -20,7 +20,7 @@ sealed interface PlayTimer {
 sealed interface InfoItem {
     data class Label(val text: String, val emphasized: Boolean = false) : InfoItem
     class Custom(val content: @Composable () -> Unit) : InfoItem
-    class Lives(val content: @Composable () -> Unit) : InfoItem
+    class Lives(val count: Int, val heart: @Composable (index: Int) -> Unit) : InfoItem
 }
 
 enum class DockRole { Controls, DragSource }

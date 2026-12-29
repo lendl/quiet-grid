@@ -17,6 +17,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -30,6 +31,8 @@ import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.daily_banner
 import com.quietgrid.shared.resources.play_info_separator
 import org.jetbrains.compose.resources.stringResource
+
+const val PLAY_LIVES_TAG = "play_lives"
 
 @Composable
 fun InfoStrip(items: List<InfoItem>, metrics: PlayMetrics, modifier: Modifier = Modifier, stacked: Boolean = false) {
@@ -71,21 +74,32 @@ internal fun InfoItemContent(item: InfoItem, emphasized: Boolean = false) {
             fontWeight = if (emphasized) FontWeight.SemiBold else null,
         )
         is InfoItem.Custom -> item.content()
-        is InfoItem.Lives -> item.content()
+        is InfoItem.Lives -> PlayLives(item)
     }
 }
 
-fun heartsInfo(livesRemaining: Int, startingLives: Int, shakeTrigger: Int = 0): InfoItem = InfoItem.Lives {
-    Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-        repeat(startingLives) { index ->
-            ChallengerHeartIcon(
-                filled = index < livesRemaining,
-                shakeTrigger = if (index == livesRemaining) shakeTrigger else 0,
-                tint = LocalContentColor.current,
-                modifier = Modifier.size(16.dp),
-            )
+@Composable
+internal fun PlayLives(lives: InfoItem.Lives, modifier: Modifier = Modifier, stacked: Boolean = false) {
+    CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant) {
+        if (stacked) {
+            Column(modifier.testTag(PLAY_LIVES_TAG), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                repeat(lives.count) { index -> lives.heart(index) }
+            }
+        } else {
+            Row(modifier.testTag(PLAY_LIVES_TAG), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                repeat(lives.count) { index -> lives.heart(index) }
+            }
         }
     }
+}
+
+fun heartsInfo(livesRemaining: Int, startingLives: Int, shakeTrigger: Int = 0): InfoItem = InfoItem.Lives(startingLives) { index ->
+    ChallengerHeartIcon(
+        filled = index < livesRemaining,
+        shakeTrigger = if (index == livesRemaining) shakeTrigger else 0,
+        tint = LocalContentColor.current,
+        modifier = Modifier.size(16.dp),
+    )
 }
 
 @Composable

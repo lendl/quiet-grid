@@ -3,8 +3,6 @@ package com.quietgrid.app.games.arrowescape
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
@@ -110,25 +108,21 @@ fun ArrowEscapePlayScreen(
     }
 
     val hearts = session?.lives?.let { remaining ->
-        InfoItem.Lives {
-            Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                repeat(ARROW_ESCAPE_STARTING_LIVES) { index ->
-                    val isLostHeart = index == lostHeart
-                    val filled = index < remaining || (isLostHeart && lostHeartFilled)
-                    Icon(
-                        if (filled) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
-                        contentDescription = null,
-                        tint = LocalContentColor.current,
-                        modifier = Modifier
-                            .size(16.dp)
-                            .graphicsLayer {
-                                val scale = if (isLostHeart) lostHeartScale.value else 1f
-                                scaleX = scale
-                                scaleY = scale
-                            },
-                    )
-                }
-            }
+        InfoItem.Lives(ARROW_ESCAPE_STARTING_LIVES) { index ->
+            val isLostHeart = index == lostHeart
+            val filled = index < remaining || (isLostHeart && lostHeartFilled)
+            Icon(
+                if (filled) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                contentDescription = null,
+                tint = LocalContentColor.current,
+                modifier = Modifier
+                    .size(16.dp)
+                    .graphicsLayer {
+                        val scale = if (isLostHeart) lostHeartScale.value else 1f
+                        scaleX = scale
+                        scaleY = scale
+                    },
+            )
         }
     }
 
