@@ -99,8 +99,8 @@ fun glyphHosts(shapes: List<GlyphShape>, paths: Map<GlyphPath, Path>): List<Glyp
             is GlyphPath -> paths.getValue(shape).getBounds().center
         }
         point?.let { p ->
-            shapes.subList(0, index).filterIsInstance<GlyphRect>()
-                .lastOrNull { Rect(it.x, it.y, it.x + it.width, it.y + it.height).contains(p) }
+            shapes.subList(0, index)
+                .lastOrNull { (it is GlyphRect || it is GlyphOval) && glyphBounds(it, paths).contains(p) }
                 ?.paint
         }
     }

@@ -52,6 +52,14 @@ class GameIconsTest {
     }
 
     @Test
+    fun `guess by numbers digits find the circle they sit on`() {
+        val shapes = GameRegistry.of(GameId.GUESSBYNUMBERS).iconGlyph
+        val hosts = glyphHosts(shapes, emptyMap())
+        val digitHosts = shapes.indices.filter { shapes[it] is GlyphText }.map { hosts[it] }
+        assertEquals(listOf(GlyphPaint.ACCENT, GlyphPaint.NEUTRAL), digitHosts)
+    }
+
+    @Test
     fun `a letter on a yellow piece is drawn darker than the tile`() {
         val tile = Color(0xFF9C6B3A)
         val fill = playfulGlyphFill(GlyphPaint.CUTOUT, host = GlyphPaint.ACCENT, tile = tile)
