@@ -20,6 +20,7 @@ import com.quietgrid.app.data.PlayHistoryDao
 import com.quietgrid.app.data.PlayHistoryRepository
 import com.quietgrid.app.data.QuietGridDatabase
 import com.quietgrid.app.data.QuietTipsRepository
+import com.quietgrid.app.data.ReviewAskRepository
 import com.quietgrid.app.data.SessionRepository
 import com.quietgrid.app.data.SettingsRepository
 import com.quietgrid.app.data.StatsRepository
@@ -58,6 +59,7 @@ abstract class AppGraph {
     val themePreferencesRepository: ThemePreferencesRepository by lazy { ThemePreferencesRepository(dataStore) }
     val gamePreferencesRepository: GamePreferencesRepository by lazy { GamePreferencesRepository(dataStore) }
     val quietTipsRepository: QuietTipsRepository by lazy { QuietTipsRepository(dataStore) }
+    val reviewAskRepository: ReviewAskRepository by lazy { ReviewAskRepository(dataStore, playHistoryRepository) }
     val journeyProgressRepository: JourneyProgressRepository by lazy {
         JourneyProgressRepository(bundledFiles, journeyProgressDao, playHistoryRepository, settingsRepository)
     }

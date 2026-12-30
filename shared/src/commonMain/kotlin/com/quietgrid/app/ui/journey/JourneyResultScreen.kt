@@ -60,6 +60,7 @@ import com.quietgrid.app.core.journey.JourneyMilestone
 import com.quietgrid.app.core.journey.JourneyRequest
 import com.quietgrid.app.core.journey.JourneySignals
 import com.quietgrid.app.core.journey.headlineMilestone
+import com.quietgrid.app.ui.components.ReviewAskCard
 import com.quietgrid.app.ui.components.rememberReduceMotion
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.journey_best_stars
@@ -139,6 +140,7 @@ fun JourneyResultScreen(
             onOpenGamePage = onOpenGamePage,
             newBadgeId = newBadgeId,
             onOpenMilestones = onOpenMilestones,
+            reviewAsk = { ReviewAskCard(eligible = true) },
         )
         if (celebration != null && opened && !dismissed) {
             PlatformBackHandler { dismissed = true }
@@ -172,6 +174,7 @@ fun JourneyResultContent(
     onOpenGamePage: (() -> Unit)? = null,
     newBadgeId: String? = null,
     onOpenMilestones: () -> Unit = {},
+    reviewAsk: @Composable () -> Unit = {},
 ) {
     val totalMs = gentlePopTotalMs(model.runStars)
     var revealStarted by rememberSaveable { mutableStateOf(false) }
@@ -273,6 +276,7 @@ fun JourneyResultContent(
                     }
                 }
             }
+            reviewAsk()
         }
     }
 }

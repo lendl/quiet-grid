@@ -284,6 +284,7 @@ fun EndlessResultScreen(
                         Text(stringResource(Res.string.completion_try_another_game), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
+                ReviewAskCard(eligible = isNewBest, modifier = Modifier.padding(top = 20.dp))
             }
         }
 

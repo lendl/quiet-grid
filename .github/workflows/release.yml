@@ -128,7 +128,7 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.KEYSTORE_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew bundleRelease
+          ./gradlew bundleRelease -Pquietgrid.store=play
           echo "AAB_PATH=$(ls app/build/outputs/bundle/release/*.aab)" >> "$GITHUB_ENV"
 
       - uses: ruby/setup-ruby@v1

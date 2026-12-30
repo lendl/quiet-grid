@@ -21,6 +21,7 @@ import com.quietgrid.app.games.minesweeper.MinesweeperEndlessPlayScreen
 import com.quietgrid.app.games.minesweeper.MinesweeperEndlessResult
 import com.quietgrid.app.games.minesweeper.MinesweeperEndlessResultScreen
 import com.quietgrid.app.ui.components.ChallengerResultScreen
+import com.quietgrid.app.ui.play.CountPlayTime
 import com.quietgrid.app.ui.play.ProvideGamePlayPreferences
 import com.quietgrid.app.ui.screens.ChallengerExtras
 import com.quietgrid.app.ui.screens.ChallengerRunDetails
@@ -31,6 +32,7 @@ fun NavGraphBuilder.challengerGraph(navigator: AppNavigator, sharedScope: Shared
         val gameId = entry.toRoute<ChallengerRoute>().gameId
         val playPreferences = navigator.playPreferencesFor(gameId)
         if (playPreferences.keepScreenOn) Box(Modifier.keepScreenOn())
+        CountPlayTime()
         ProvideGamePlayPreferences(playPreferences) {
             GameRegistry.of(gameId).challenger?.playScreen?.invoke { result ->
                 ChallengerExtras.set(ChallengerRunDetails(result.puzzleHistory, result.solvesInTier))
@@ -85,6 +87,7 @@ fun NavGraphBuilder.endlessGraph(navigator: AppNavigator) {
         val gameId = route.gameId.takeIf { it == GameId.MINESWEEPER || it == GameId.GAME_2048 } ?: GameId.BLOCKFILL
         val playPreferences = navigator.playPreferencesFor(gameId)
         if (playPreferences.keepScreenOn) Box(Modifier.keepScreenOn())
+        CountPlayTime()
         ProvideGamePlayPreferences(playPreferences) {
             when (gameId) {
                 GameId.MINESWEEPER -> MinesweeperEndlessPlayScreen(

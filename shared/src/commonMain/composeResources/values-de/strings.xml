@@ -346,6 +346,10 @@
     <string name="support_rate_on_play_store">Im Play Store bewerten</string>
     <string name="support_rate_on_app_store">Im App Store bewerten</string>
     <string name="support_star_on_github">GitHub Stern geben</string>
+    <string name="review_ask_title">Gefällt dir Quiet Grid?</string>
+    <string name="review_ask_store_body">Eine kurze Bewertung hilft anderen Rätselfans, die App zu finden.</string>
+    <string name="review_ask_github_body">Kostenlos, ohne Werbung und ohne Tracking. Ein Stern auf GitHub hilft anderen, die App zu finden.</string>
+    <string name="review_ask_rate">Quiet Grid bewerten</string>
 
     <!-- support info -->
     <string name="support_info_back">Zurück</string>

@@ -40,6 +40,7 @@ import com.quietgrid.app.games.GameRegistry
 import com.quietgrid.app.games.gameDifficultyLabelRes
 import com.quietgrid.app.ui.components.BadgePill
 import com.quietgrid.app.ui.components.OutlinedGlowButton
+import com.quietgrid.app.ui.components.ReviewAskCard
 import com.quietgrid.app.ui.components.rememberHapticController
 import com.quietgrid.app.ui.components.rememberReduceMotion
 import com.quietgrid.app.ui.seasonal.rememberHalloweenCharacter
@@ -279,6 +280,7 @@ fun CompletionScreen(
                 }
 
                 CompactResultActions(links, Modifier.padding(top = 20.dp).riseIn(entrance, 5), primaryAction)
+                ReviewAskCard(eligible = true, modifier = Modifier.padding(top = 20.dp).badgesFadeIn(entrance))
             } else {
                 WinHero(
                     glowSize = 180.dp,
@@ -340,6 +342,7 @@ fun CompletionScreen(
                 ) {
                     ResultLinkGroup(links)
                 }
+                ReviewAskCard(eligible = true, modifier = Modifier.padding(top = 20.dp).badgesFadeIn(entrance))
             }
         }
         ResultHeroFlight(entrance) { heroFigure(false) }

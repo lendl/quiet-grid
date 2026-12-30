@@ -346,6 +346,10 @@
     <string name="support_rate_on_play_store">Beoordeel op Play Store</string>
     <string name="support_rate_on_app_store">Beoordeel in de App Store</string>
     <string name="support_star_on_github">Ster op GitHub</string>
+    <string name="review_ask_title">Vind je Quiet Grid leuk?</string>
+    <string name="review_ask_store_body">Een korte review helpt andere puzzelfans de app te vinden.</string>
+    <string name="review_ask_github_body">Gratis, zonder advertenties en zonder tracking. Een ster op GitHub helpt anderen de app te vinden.</string>
+    <string name="review_ask_rate">Beoordeel Quiet Grid</string>
 
     <!-- support info -->
     <string name="support_info_back">Terug</string>

@@ -365,6 +365,10 @@
     <string name="support_rate_on_play_store">Valorar en Play Store</string>
     <string name="support_rate_on_app_store">Valorar en App Store</string>
     <string name="support_star_on_github">Estrella en GitHub</string>
+    <string name="review_ask_title">¿Te gusta Quiet Grid?</string>
+    <string name="review_ask_store_body">Una reseña breve ayuda a otros fans de los puzles a encontrarla.</string>
+    <string name="review_ask_github_body">Es gratis, sin anuncios y sin rastreo. Una estrella en GitHub ayuda a que otros la encuentren.</string>
+    <string name="review_ask_rate">Valorar Quiet Grid</string>
 
     <!-- support info -->
     <string name="support_info_back">Atrás</string>

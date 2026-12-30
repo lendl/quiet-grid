@@ -28,6 +28,9 @@ android {
         versionName = "1.19.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        val playStoreBuild = providers.gradleProperty("quietgrid.store").orNull == "play"
+        buildConfigField("boolean", "PLAY_STORE_BUILD", playStoreBuild.toString())
     }
 
     signingConfigs {
@@ -68,6 +71,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     experimentalProperties["android.experimental.enableScreenshotTest"] = true

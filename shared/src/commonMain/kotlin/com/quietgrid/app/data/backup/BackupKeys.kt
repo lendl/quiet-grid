@@ -9,6 +9,8 @@ val DEVICE_ONLY_KEYS: Set<String> = setOf(
     "badges_queue",
     "badges_announce",
     "daily_reminder_permission_asked",
+    "review_ask_play_seconds",
+    "review_ask_shown",
 )
 
 fun isDeviceOnlyKey(name: String): Boolean = name in DEVICE_ONLY_KEYS || name.startsWith(DEVICE_ONLY_PREFIX)

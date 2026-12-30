@@ -235,6 +235,7 @@ fun ChallengerResultScreen(
                         Text(stringResource(Res.string.challenger_try_another_game), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
+                ReviewAskCard(eligible = puzzlesSolved > 0, modifier = Modifier.padding(top = 20.dp))
             }
         }
 

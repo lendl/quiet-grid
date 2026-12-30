@@ -384,6 +384,10 @@
     <string name="support_rate_on_play_store">Avaliar na Play Store</string>
     <string name="support_rate_on_app_store">Avaliar na App Store</string>
     <string name="support_star_on_github">Dar estrela no GitHub</string>
+    <string name="review_ask_title">Está gostando do Quiet Grid?</string>
+    <string name="review_ask_store_body">Uma avaliação curta ajuda outros fãs de quebra-cabeças a encontrá-lo.</string>
+    <string name="review_ask_github_body">É grátis, sem anúncios e sem rastreamento. Uma estrela no GitHub ajuda outras pessoas a encontrá-lo.</string>
+    <string name="review_ask_rate">Avaliar o Quiet Grid</string>
 
     <!-- support info -->
     <string name="support_info_back">Voltar</string>

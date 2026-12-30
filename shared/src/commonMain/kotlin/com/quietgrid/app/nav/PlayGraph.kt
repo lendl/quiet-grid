@@ -38,6 +38,7 @@ import com.quietgrid.app.session.FinishMotion
 import com.quietgrid.app.session.LossReason
 import com.quietgrid.app.ui.components.AppTab
 import com.quietgrid.app.ui.journey.journeyViewModel
+import com.quietgrid.app.ui.play.CountPlayTime
 import com.quietgrid.app.ui.play.LocalPlayContext
 import com.quietgrid.app.ui.play.PlayContext
 import com.quietgrid.app.ui.play.ProvideGamePlayPreferences
@@ -141,6 +142,7 @@ private fun PlayDestination(navigator: AppNavigator, route: PlayRoute) {
     val definition = GameRegistry.of(gameId)
     val playPreferences = navigator.playPreferencesFor(gameId)
     val keepAwake = playPreferences.keepScreenOn || definition.capabilities.alwaysKeepScreenOn
+    CountPlayTime()
     ProvideGamePlayPreferences(playPreferences) {
         Column(Modifier.fillMaxSize().then(if (keepAwake) Modifier.keepScreenOn() else Modifier)) {
             Box(Modifier.weight(1f)) {

@@ -3,6 +3,8 @@ package com.quietgrid.app
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import com.quietgrid.app.core.StoreReview
+import com.quietgrid.app.core.playStoreReview
 import com.quietgrid.app.data.QuietGridDatabase
 import com.quietgrid.app.data.quietGridDataStore
 import com.quietgrid.app.data.quietGridDatabase
@@ -34,6 +36,7 @@ class AndroidAppGraph(val appContext: Context) : AppGraph() {
     override val shareSheet: ShareSheet by lazy { AndroidShareSheet(appContext) }
     override val appForeground: AppForeground by lazy { ProcessAppForeground() }
     override val crashRecorder: AndroidCrashRecorder by lazy { AndroidCrashRecorder(appContext, appInfo) }
+    override val storeReview: StoreReview? = if (BuildConfig.PLAY_STORE_BUILD) playStoreReview else null
 
     val dailyReminderScheduler: DailyReminderScheduler by lazy {
         DailyReminderScheduler(appContext, settingsRepository, dailyRepository)

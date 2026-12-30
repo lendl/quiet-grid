@@ -485,6 +485,10 @@
     <string name="support_rate_on_play_store">Rate on Play Store</string>
     <string name="support_rate_on_app_store">Rate on App Store</string>
     <string name="support_star_on_github">Star on GitHub</string>
+    <string name="review_ask_title">Enjoying Quiet Grid?</string>
+    <string name="review_ask_store_body">A short review helps other puzzle fans find it.</string>
+    <string name="review_ask_github_body">It's free, with no ads and no tracking. A star on GitHub helps others find it.</string>
+    <string name="review_ask_rate">Rate Quiet Grid</string>
 
     <!-- support info -->
     <string name="support_info_back">Back</string>
