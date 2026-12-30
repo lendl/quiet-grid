@@ -99,18 +99,25 @@ class PlayHistoryRepository(
     private suspend fun migrateIfNeeded() {
         if (migrated) return
         migrationMutex.withLock {
-            if (migrated) return
-            val raw = dataStore.data.first()[PLAY_HISTORY_KEY]
-            if (raw != null) {
-                val old = runCatching { json.decodeFromString<List<PlayRecord>>(raw) }.getOrNull()
-                if (!old.isNullOrEmpty()) {
-                    dao.insertAll(old.map { it.toEntity() })
-                }
-                dataStore.edit { it.remove(PLAY_HISTORY_KEY) }
-            }
-            migrateLegacyStats()
-            migrated = true
+            if (!migrated) migrateLegacyKeys()
         }
+    }
+
+    suspend fun migrateLegacyHistory() {
+        migrationMutex.withLock { migrateLegacyKeys() }
+    }
+
+    private suspend fun migrateLegacyKeys() {
+        val raw = dataStore.data.first()[PLAY_HISTORY_KEY]
+        if (raw != null) {
+            val old = runCatching { json.decodeFromString<List<PlayRecord>>(raw) }.getOrNull()
+            if (!old.isNullOrEmpty()) {
+                dao.insertAll(old.map { it.toEntity() })
+            }
+            dataStore.edit { it.remove(PLAY_HISTORY_KEY) }
+        }
+        migrateLegacyStats()
+        migrated = true
     }
 
     private suspend fun migrateLegacyStats() {

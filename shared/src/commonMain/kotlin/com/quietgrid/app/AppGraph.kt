@@ -24,6 +24,7 @@ import com.quietgrid.app.data.SessionRepository
 import com.quietgrid.app.data.SettingsRepository
 import com.quietgrid.app.data.StatsRepository
 import com.quietgrid.app.data.ThemePreferencesRepository
+import com.quietgrid.app.data.backup.BackupService
 import com.quietgrid.app.platform.AppInfo
 import com.quietgrid.app.platform.AppLanguage
 import com.quietgrid.app.platform.BundledFiles
@@ -63,6 +64,11 @@ abstract class AppGraph {
     val badgeRepository: BadgeRepository by lazy {
         BadgeRepository(bundledFiles, dataStore, playHistoryRepository, journeyProgressRepository, mixRepository, settingsRepository)
     }
+    val backupService: BackupService by lazy {
+        BackupService(dataStore, database, appInfo, playHistoryRepository::migrateLegacyHistory)
+    }
+
+    open suspend fun afterBackupRestored() = Unit
 }
 
 val LocalAppGraph: ProvidableCompositionLocal<AppGraph> = staticCompositionLocalOf {

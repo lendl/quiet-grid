@@ -47,7 +47,11 @@ private const val LOADING_REVEAL_DELAY_MS = 250L
 val LocalBoardRestingInsets = compositionLocalOf { PaddingValues(0.dp) }
 
 @Composable
-fun PuzzleLoadingIndicator(modifier: Modifier = Modifier, revealDelayMillis: Long = LOADING_REVEAL_DELAY_MS) {
+fun PuzzleLoadingIndicator(
+    modifier: Modifier = Modifier,
+    revealDelayMillis: Long = LOADING_REVEAL_DELAY_MS,
+    text: String = stringResource(Res.string.puzzle_play_loading),
+) {
     var revealed by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
         delay(revealDelayMillis)
@@ -60,7 +64,7 @@ fun PuzzleLoadingIndicator(modifier: Modifier = Modifier, revealDelayMillis: Lon
         ) {
             LogoGridLoader()
             Text(
-                stringResource(Res.string.puzzle_play_loading),
+                text,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

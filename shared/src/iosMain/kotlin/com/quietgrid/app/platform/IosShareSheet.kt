@@ -4,7 +4,6 @@ import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.useContents
 import platform.CoreGraphics.CGRectMake
 import platform.UIKit.UIActivityViewController
-import platform.UIKit.UIViewController
 import platform.UIKit.popoverPresentationController
 
 class IosShareSheet : ShareSheet {
@@ -20,10 +19,5 @@ class IosShareSheet : ShareSheet {
             popover.permittedArrowDirections = 0u
         }
         presenter.presentViewController(controller, animated = true, completion = null)
-    }
-
-    private fun topViewController(): UIViewController? {
-        val root = keyWindow()?.rootViewController ?: return null
-        return generateSequence(root) { it.presentedViewController }.last()
     }
 }

@@ -1,6 +1,7 @@
 package com.quietgrid.app.data
 
 import androidx.room.Dao
+import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
@@ -30,4 +31,22 @@ interface JourneyProgressDao {
 
     @Query("SELECT EXISTS(SELECT 1 FROM journey_milestone WHERE scope = :scope AND kind = :kind)")
     fun hasMilestone(scope: String, kind: String): Flow<Boolean>
+
+    @Query("SELECT * FROM journey_progress ORDER BY scope ASC, puzzleId ASC")
+    suspend fun allProgress(): List<JourneyProgressEntity>
+
+    @Query("SELECT * FROM journey_milestone ORDER BY scope ASC, kind ASC, chapterIndex ASC")
+    suspend fun allMilestones(): List<JourneyMilestoneEntity>
+
+    @Query("DELETE FROM journey_progress")
+    suspend fun clearProgress()
+
+    @Query("DELETE FROM journey_milestone")
+    suspend fun clearMilestones()
+
+    @Insert
+    suspend fun insertAllProgress(entities: List<JourneyProgressEntity>)
+
+    @Insert
+    suspend fun insertAllMilestones(entities: List<JourneyMilestoneEntity>)
 }
