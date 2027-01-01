@@ -273,8 +273,8 @@ dependencies {
     implementation("androidx.glance:glance-material3:1.2.0")
 
     testImplementation("junit:junit:4.13.2")
-    testImplementation("org.jetbrains.kotlin:kotlin-test-junit:2.4.21")
-    testImplementation("org.jetbrains.kotlin:kotlin-power-assert-runtime:2.4.21")
+    testImplementation("org.jetbrains.kotlin:kotlin-test-junit:2.5.0")
+    testImplementation("org.jetbrains.kotlin:kotlin-power-assert-runtime:2.5.0")
     testImplementation("androidx.glance:glance-appwidget-testing:1.2.0")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
     testImplementation("io.mockk:mockk:1.14.12")
@@ -293,6 +293,6 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 
-    screenshotTestImplementation("com.android.tools.screenshot:screenshot-validation-api:0.0.1-alpha17")
+    screenshotTestImplementation("com.android.tools.screenshot:screenshot-validation-api:0.0.1-alpha18")
     screenshotTestImplementation("androidx.compose.ui:ui-tooling")
 }
