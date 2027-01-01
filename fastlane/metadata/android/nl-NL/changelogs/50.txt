@@ -1,0 +1,6 @@
+Versie 1.20.0
+
+- Je gegevens: sla een back-up op van je statistieken, badges, mixen, Reis-voortgang en instellingen, en importeer die op elk apparaat.
+- Wis alle gegevens en begin opnieuw, alsof de app net is geïnstalleerd.
+- Het icoon van Cijfers Raden is beter leesbaar.
+- Bugfixes en stabiliteitsverbeteringen

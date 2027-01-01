@@ -1,0 +1,6 @@
+Version 1.20.0
+
+- Deine Daten: Speichere ein Backup von Statistiken, Abzeichen, Mixen, Reise-Fortschritt und Einstellungen und importiere es auf jedem Gerät.
+- Lösche alle Daten und fang neu an, als wäre die App gerade installiert worden.
+- Das Symbol von Zahlenraten ist besser lesbar.
+- Fehlerbehebungen und Stabilitätsverbesserungen

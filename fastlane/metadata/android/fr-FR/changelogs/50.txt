@@ -1,0 +1,6 @@
+Version 1.20.0
+
+- Tes données : enregistre une sauvegarde de tes statistiques, badges, mixes, paramètres et de ta progression du Voyage, puis importe-la sur n'importe quel appareil.
+- Efface toutes les données pour recommencer, comme si l'app venait d'être installée.
+- L'icône de Devine par les Nombres est plus lisible.
+- Corrections de bugs et améliorations de la stabilité

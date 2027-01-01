@@ -1,0 +1,6 @@
+Versio 1.20.0
+
+- Omat tiedot: tallenna varmuuskopio tilastoista, merkeistä, mixeistä, Journey-edistymisestä ja asetuksista, ja tuo se mille tahansa laitteelle.
+- Tyhjennä kaikki tiedot ja aloita alusta, kuin sovellus olisi juuri asennettu.
+- Guess by Numbers -pelin kuvake on helpompi lukea.
+- Virheenkorjauksia ja vakauden parannuksia

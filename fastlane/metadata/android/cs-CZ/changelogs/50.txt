@@ -1,0 +1,6 @@
+Verze 1.20.0
+
+- Vaše data: uložte si zálohu statistik, odznaků, mixů, postupu v Journey a nastavení a importujte ji na jakémkoli zařízení.
+- Vymažte všechna data a začněte znovu, jako po čerstvé instalaci.
+- Ikona hry Guess by Numbers je čitelnější.
+- Opravy chyb a vylepšení stability

@@ -1,0 +1,6 @@
+Version 1.20.0
+
+- Dina data: spara en säkerhetskopia av statistik, märken, mixar, Journey-framsteg och inställningar, och importera den på valfri enhet.
+- Rensa all data och börja om, som om appen just hade installerats.
+- Ikonen för Guess by Numbers är lättare att läsa.
+- Buggfixar och stabilitetsförbättringar

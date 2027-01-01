@@ -1,5 +1,6 @@
 package com.quietgrid.app.ui.yearreview
 
+import androidx.lifecycle.viewModelScope
 import com.quietgrid.app.MainDispatcherRule
 import com.quietgrid.app.core.GameId
 import com.quietgrid.app.data.PlayRecord
@@ -10,8 +11,9 @@ import com.quietgrid.app.testutil.FakeHistoryStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
@@ -34,14 +36,16 @@ class YearReviewViewModelTest {
     @get:Rule
     val folder = TemporaryFolder()
 
+    private val viewModels = mutableListOf<YearReviewViewModel>()
     private val storeScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
     private val settings by lazy {
         SettingsRepository(preferencesDataStoreForTest(storeScope) { folder.root.resolve("settings.preferences_pb") })
     }
 
     @After
-    fun tearDown() {
-        storeScope.cancel()
+    fun tearDown() = runBlocking {
+        viewModels.forEach { it.viewModelScope.coroutineContext.job.cancelAndJoin() }
+        storeScope.coroutineContext.job.cancelAndJoin()
     }
 
     private suspend fun viewModelOn(today: LocalDate): YearReviewViewModel {
@@ -50,7 +54,7 @@ class YearReviewViewModelTest {
             val millis = LocalDateTime(2026, 9, day, 12, 0).toInstant(TimeZone.UTC).toEpochMilliseconds()
             history.appendRecord(PlayRecord(GameId.SUDOKU.key, "easy", solved = true, score = 0, elapsedSeconds = 60, timestampMillis = millis))
         }
-        return YearReviewViewModel(history, FakeBadgeStore(), settings, { emptyList() }, { today }, TimeZone.UTC)
+        return YearReviewViewModel(history, FakeBadgeStore(), settings, { emptyList() }, { today }, TimeZone.UTC).also { viewModels += it }
     }
 
     private suspend fun YearReviewViewModel.loaded(): YearReviewUiState = state.first { !it.loading }

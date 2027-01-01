@@ -1,7 +1,6 @@
-Versión 1.19.0
+Versión 1.20.0
 
-- Nonograma: tras una derrota, repasa la solución paso a paso, con cada «¿y si...?» explicado.
-- Escape de Flechas: el tablero ampliado usa toda la página y cuentan los toques justo fuera del borde.
-- Las vidas están ahora junto al tiempo, con menos cosas alrededor del tablero.
-- Envía comentarios y sugerencias de palabras por correo, sin cuenta de GitHub.
-- Corrección de errores y mejoras de estabilidad
+- Tus datos: guarda una copia de seguridad de tus estadísticas, insignias, mixes, progreso del Viaje y ajustes, e impórtala en cualquier dispositivo.
+- Borra todos los datos y empieza de nuevo, como si acabaras de instalar la app.
+- El icono de Adivina por Números se lee mejor.
+- Correcciones de errores y mejoras de estabilidad

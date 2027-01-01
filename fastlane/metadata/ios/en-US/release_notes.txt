@@ -1,7 +1,6 @@
-Version 1.19.0
+Version 1.20.0
 
-- Nonogram: after a loss, walk through the solve step by step, with every what-if explained.
-- Arrow Escape: a zoomed board now uses the whole page, and taps just past its edge count.
-- Lives now sit next to the timer, so the board has less around it.
-- Send feedback and word suggestions by email, no GitHub account needed.
+- Your data: save a backup of your stats, badges, mixes, Journey progress and settings, and import it on any device.
+- Clear all data to start fresh, as if the app was just installed.
+- The Guess by Numbers icon is easier to read.
 - Bug fixes and stability improvements

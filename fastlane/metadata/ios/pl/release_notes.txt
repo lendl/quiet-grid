@@ -1,7 +1,6 @@
-Wersja 1.19.0
+Wersja 1.20.0
 
-- Nonogram: po przegranej prześledź rozwiązanie krok po kroku, z objaśnieniem każdego „co jeśli”.
-- Ucieczka strzałek: powiększona plansza zajmuje całą stronę, a stuknięcia tuż za krawędzią się liczą.
-- Życia są teraz obok czasu, więc wokół planszy jest spokojniej.
-- Wysyłaj opinie i propozycje słów e-mailem, bez konta GitHub.
+- Twoje dane: zapisz kopię zapasową statystyk, odznak, miksów, postępów w Podróży i ustawień, a potem zaimportuj ją na dowolnym urządzeniu.
+- Wyczyść wszystkie dane i zacznij od nowa, jak tuż po instalacji aplikacji.
+- Ikona gry Zgadnij po liczbach jest czytelniejsza.
 - Poprawki błędów i większa stabilność

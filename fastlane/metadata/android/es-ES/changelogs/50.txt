@@ -1,0 +1,6 @@
+Versión 1.20.0
+
+- Tus datos: guarda una copia de seguridad de tus estadísticas, insignias, mixes, progreso del Viaje y ajustes, e impórtala en cualquier dispositivo.
+- Borra todos los datos y empieza de nuevo, como si acabaras de instalar la app.
+- El icono de Adivina por Números se lee mejor.
+- Correcciones de errores y mejoras de estabilidad

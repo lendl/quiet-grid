@@ -1,7 +1,6 @@
-Version 1.19.0
+Version 1.20.0
 
-- Nonogram: gennemgå løsningen trin for trin efter et nederlag, med hvert "hvad nu hvis" forklaret.
-- Arrow Escape: et zoomet bræt bruger nu hele siden, og tryk lige uden for kanten tæller.
-- Liv vises nu ved siden af tiden, så der er mere ro omkring brættet.
-- Send feedback og ordforslag via e-mail, uden GitHub-konto.
+- Dine data: gem en sikkerhedskopi af statistik, badges, mix, Journey-fremskridt og indstillinger, og importér den på enhver enhed.
+- Ryd alle data og start forfra, som om appen lige var blevet installeret.
+- Ikonet for Guess by Numbers er lettere at læse.
 - Fejlrettelser og stabilitetsforbedringer

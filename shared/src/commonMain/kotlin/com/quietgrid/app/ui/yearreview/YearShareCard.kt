@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Flag
@@ -94,12 +95,15 @@ fun YearShareCard(review: YearReview, modifier: Modifier = Modifier) {
     }
 }
 
+private const val SMALLEST_TEXT_SHARE = 0.65f
+
 @Composable
 private fun CardText(text: String, size: Float, color: Color, modifier: Modifier = Modifier, weight: FontWeight = FontWeight.ExtraBold, lines: Int = 1) {
     Text(
         text,
         modifier = modifier,
         color = color,
+        autoSize = TextAutoSize.StepBased(minFontSize = (size * SMALLEST_TEXT_SHARE).sp, maxFontSize = size.sp, stepSize = 0.25.sp),
         maxLines = lines,
         overflow = TextOverflow.Ellipsis,
         style = TextStyle(fontFamily = rememberPlusJakartaSans(), fontWeight = weight, fontSize = size.sp, lineHeight = (size * 1.25f).sp, letterSpacing = (size * -0.015f).sp),
@@ -121,7 +125,7 @@ private fun CardTop(review: YearReview) {
             val block = minOf(12f, 168f / (digits.length * DIGIT_PITCH - 1)).dp
             BlockNumber(digits, block)
             Column(Modifier.weight(1f)) {
-                CardText(pluralStringResource(Res.plurals.year_review_solved_label, review.solved), if (digits.length > 2) 15f else 19f, Color.White)
+                CardText(pluralStringResource(Res.plurals.year_review_solved_label, review.solved), if (digits.length > 2) 15f else 19f, Color.White, lines = 2)
                 CardText(pluralStringResource(Res.plurals.year_review_on_days, review.daysPlayed, review.daysPlayed), 13f, CARD_LILAC, weight = FontWeight.Bold)
             }
         }

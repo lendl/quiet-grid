@@ -1,7 +1,6 @@
-Version 1.19.0
+Version 1.20.0
 
-- Nonogram: gå igenom lösningen steg för steg efter en förlust, med varje "tänk om" förklarat.
-- Arrow Escape: ett inzoomat bräde använder nu hela sidan, och tryck strax utanför kanten räknas.
-- Liven visas nu bredvid tiden, så att det är lugnare runt brädet.
-- Skicka feedback och ordförslag via e-post, utan GitHub-konto.
+- Dina data: spara en säkerhetskopia av statistik, märken, mixar, Journey-framsteg och inställningar, och importera den på valfri enhet.
+- Rensa all data och börja om, som om appen just hade installerats.
+- Ikonen för Guess by Numbers är lättare att läsa.
 - Buggfixar och stabilitetsförbättringar

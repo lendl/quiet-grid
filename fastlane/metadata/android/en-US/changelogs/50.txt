@@ -1,0 +1,6 @@
+Version 1.20.0
+
+- Your data: save a backup of your stats, badges, mixes, Journey progress and settings, and import it on any device.
+- Clear all data to start fresh, as if the app was just installed.
+- The Guess by Numbers icon is easier to read.
+- Bug fixes and stability improvements

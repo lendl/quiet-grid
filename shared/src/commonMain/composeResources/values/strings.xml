@@ -2595,11 +2595,11 @@
     <string name="year_review_menu_subtitle">See your year in puzzles</string>
     <string name="year_review_not_ready">Play a few more puzzles and your year in puzzles shows up here.</string>
     <string name="year_review_close">Close</string>
-    <string name="year_review_duration_min_sec">%1$d min %2$d s</string>
-    <string name="year_review_duration_hour">%1$s h</string>
-    <string name="year_review_duration_hour_min">%1$d h %2$d min</string>
-    <string name="year_review_duration_min">%1$d min</string>
-    <string name="year_review_duration_sec">%1$d s</string>
+    <string name="year_review_duration_min_sec">%1$d min %2$d s</string>
+    <string name="year_review_duration_hour">%1$s h</string>
+    <string name="year_review_duration_hour_min">%1$d h %2$d min</string>
+    <string name="year_review_duration_min">%1$d min</string>
+    <string name="year_review_duration_sec">%1$d s</string>
     <string name="year_review_card_brand">Quiet Grid</string>
     <string name="year_review_card_footer">Calm puzzles. No ads, no account.</string>
     <string name="year_review_card_find">Search for Quiet Grid in your app store</string>

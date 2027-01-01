@@ -1,0 +1,6 @@
+Versão 1.20.0
+
+- Seus dados: salve um backup de estatísticas, insígnias, combinados, progresso da Jornada e ajustes, e importe-o em qualquer dispositivo.
+- Apague todos os dados e comece de novo, como se o app tivesse acabado de ser instalado.
+- O ícone de Adivinhe por Números está mais fácil de ler.
+- Correções de bugs e melhorias de estabilidade

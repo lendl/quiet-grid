@@ -52,10 +52,16 @@ fun weekdayName(day: DayOfWeek, short: Boolean = false): String {
     }
 }
 
+private fun dayMonthPattern(languageTag: String): String = when (languageTag.substringBefore('-')) {
+    "de" -> "d. MMMM"
+    "es", "pt" -> "d 'de' MMMM"
+    else -> "d MMMM"
+}
+
 @Composable
 fun dayMonthText(date: LocalDate): String {
     val locale = configurationLocaleTag()
-    return remember(date, locale) { formatDatePattern(date, "d MMMM", locale) }
+    return remember(date, locale) { formatDatePattern(date, dayMonthPattern(locale), locale) }
 }
 
 @Composable

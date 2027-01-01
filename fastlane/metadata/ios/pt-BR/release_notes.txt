@@ -1,7 +1,6 @@
-Versão 1.19.0
+Versão 1.20.0
 
-- Nonograma: após uma derrota, veja a solução passo a passo, com cada "e se" explicado.
-- Escape das Setas: o tabuleiro ampliado usa a página inteira, e toques logo além da borda contam.
-- As vidas agora ficam ao lado do tempo, com menos coisas em volta do tabuleiro.
-- Envie comentários e sugestões de palavras por e-mail, sem conta do GitHub.
+- Seus dados: salve um backup de estatísticas, insígnias, combinados, progresso da Jornada e ajustes, e importe-o em qualquer dispositivo.
+- Apague todos os dados e comece de novo, como se o app tivesse acabado de ser instalado.
+- O ícone de Adivinhe por Números está mais fácil de ler.
 - Correções de bugs e melhorias de estabilidade

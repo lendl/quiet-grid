@@ -1,7 +1,6 @@
-Verzió 1.19.0
+Verzió 1.20.0
 
-- Nonogram: vereség után nézd végig a megoldást lépésről lépésre, minden „mi lenne, ha” magyarázattal.
-- Arrow Escape: a nagyított tábla az egész oldalt kitölti, és a széle melletti koppintások is számítanak.
-- Az életek most az idő mellett vannak, így nyugodtabb a tábla környéke.
-- Küldj visszajelzést és szójavaslatokat e-mailben, GitHub-fiók nélkül.
+- Saját adatok: készíts biztonsági mentést a statisztikákról, jelvényekről, mixekről, a Journey-haladásról és a beállításokról, és importáld bármelyik eszközön.
+- Töröld az összes adatot, és kezdd elölről, mintha most telepítetted volna az appot.
+- A Guess by Numbers ikonja könnyebben olvasható.
 - Hibajavítások és stabilitási fejlesztések

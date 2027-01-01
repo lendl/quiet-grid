@@ -1,7 +1,6 @@
-Versie 1.19.0
+Versie 1.20.0
 
-- Nonogram: bekijk na verlies de oplossing stap voor stap, met uitleg bij elke wat-als.
-- Pijlenvlucht: een ingezoomd bord gebruikt nu de hele pagina, en tikken net buiten de rand tellen mee.
-- Levens staan nu naast de tijd, zodat er minder om het bord heen staat.
-- Stuur feedback en woordsuggesties per e-mail, zonder GitHub-account.
+- Je gegevens: sla een back-up op van je statistieken, badges, mixen, Reis-voortgang en instellingen, en importeer die op elk apparaat.
+- Wis alle gegevens en begin opnieuw, alsof de app net is geïnstalleerd.
+- Het icoon van Cijfers Raden is beter leesbaar.
 - Bugfixes en stabiliteitsverbeteringen

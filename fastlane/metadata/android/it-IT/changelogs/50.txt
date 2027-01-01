@@ -1,0 +1,6 @@
+Versione 1.20.0
+
+- I tuoi dati: salva un backup di statistiche, badge, mix, progressi del Viaggio e impostazioni, e importalo su qualsiasi dispositivo.
+- Cancella tutti i dati e ricomincia, come se l'app fosse appena stata installata.
+- L'icona di Indovina con i numeri si legge meglio.
+- Correzioni di bug e miglioramenti della stabilità

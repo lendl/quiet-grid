@@ -1,0 +1,6 @@
+Wersja 1.20.0
+
+- Twoje dane: zapisz kopię zapasową statystyk, odznak, miksów, postępów w Podróży i ustawień, a potem zaimportuj ją na dowolnym urządzeniu.
+- Wyczyść wszystkie dane i zacznij od nowa, jak tuż po instalacji aplikacji.
+- Ikona gry Zgadnij po liczbach jest czytelniejsza.
+- Poprawki błędów i większa stabilność
