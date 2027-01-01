@@ -20,6 +20,7 @@ data class QuietGridBackup(
     val playRecords: List<BackupPlayRecord>,
     val journeyProgress: List<BackupJourneyProgress>,
     val journeyMilestones: List<BackupJourneyMilestone>,
+    val language: String? = null,
 )
 
 @Serializable

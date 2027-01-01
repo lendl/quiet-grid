@@ -139,16 +139,6 @@ class StatsRepository(
             prefs.remove(statsEndlessKeyFor(gameId))
         }
     }
-
-    suspend fun clearAll() {
-        dataStore.edit { prefs ->
-            GameId.entries.forEach {
-                prefs.remove(statsKeyFor(it))
-                prefs.remove(statsChallengerKeyFor(it))
-                prefs.remove(statsEndlessKeyFor(it))
-            }
-        }
-    }
 }
 
 private fun deriveGameStats(records: List<PlayRecord>): GameStats = GameStats(

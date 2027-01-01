@@ -394,9 +394,5 @@ fun PreferencesSection() {
                 onCheckedChange = { scope.launch { graph.settingsRepository.setBetaGamesEnabled(it) } },
             )
         }
-
-        HorizontalDivider(Modifier.padding(vertical = 4.dp))
-
-        BackupSettings()
     }
 }

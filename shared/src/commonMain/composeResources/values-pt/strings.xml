@@ -374,9 +374,6 @@
     <string name="feedback_channel_github">GitHub</string>
     <string name="feedback_channel_github_detail">Preferido · Público, precisa de uma conta gratuita do GitHub</string>
     <string name="support_licenses">Licenças de código aberto</string>
-    <string name="trust_clear_data">Limpar dados</string>
-    <string name="trust_clear_data_title">Limpar dados</string>
-    <string name="trust_clear_data_message">Remover todas as estatísticas salvas, os registros e o quebra-cabeça ativo atual? Isso não pode ser desfeito.</string>
     <string name="support_about_quiet_grid">Sobre o Quiet Grid</string>
     <string name="support_contributors">Colaboradores</string>
     <string name="support_show_your_support">Mostre seu apoio</string>

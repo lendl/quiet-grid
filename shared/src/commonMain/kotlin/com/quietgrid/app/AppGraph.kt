@@ -67,10 +67,10 @@ abstract class AppGraph {
         BadgeRepository(bundledFiles, dataStore, playHistoryRepository, journeyProgressRepository, mixRepository, settingsRepository)
     }
     val backupService: BackupService by lazy {
-        BackupService(dataStore, database, appInfo, playHistoryRepository::migrateLegacyHistory)
+        BackupService(dataStore, database, appInfo, appLanguage, playHistoryRepository::migrateLegacyHistory)
     }
 
-    open suspend fun afterBackupRestored() = Unit
+    open suspend fun afterDataReplaced() = Unit
 }
 
 val LocalAppGraph: ProvidableCompositionLocal<AppGraph> = staticCompositionLocalOf {

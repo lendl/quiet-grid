@@ -336,9 +336,6 @@
     <string name="feedback_channel_github">GitHub</string>
     <string name="feedback_channel_github_detail">Bevorzugt · Öffentlich, kostenloses GitHub-Konto nötig</string>
     <string name="support_licenses">Open-Source-Lizenzen</string>
-    <string name="trust_clear_data">Daten löschen</string>
-    <string name="trust_clear_data_title">Daten löschen</string>
-    <string name="trust_clear_data_message">Alle gespeicherten Statistiken, den Verlauf und das aktuelle aktive Rätsel entfernen? Dies kann nicht rückgängig gemacht werden.</string>
     <string name="support_about_quiet_grid">Über Quiet Grid</string>
     <string name="support_contributors">Mitwirkende</string>
     <string name="support_show_your_support">Zeig deine Unterstützung</string>

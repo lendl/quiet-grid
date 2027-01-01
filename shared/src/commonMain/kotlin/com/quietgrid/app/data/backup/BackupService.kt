@@ -7,6 +7,7 @@ import androidx.room.immediateTransaction
 import androidx.room.useWriterConnection
 import com.quietgrid.app.data.QuietGridDatabase
 import com.quietgrid.app.platform.AppInfo
+import com.quietgrid.app.platform.AppLanguage
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -37,6 +38,7 @@ class BackupService(
     private val dataStore: DataStore<Preferences>,
     private val database: QuietGridDatabase,
     private val appInfo: AppInfo,
+    private val appLanguage: AppLanguage,
     private val migrateLegacyHistory: suspend () -> Unit,
     private val clock: Clock = Clock.System,
     private val workDispatcher: CoroutineDispatcher = Dispatchers.Default,
@@ -65,7 +67,7 @@ class BackupService(
         BackupReadResult.Invalid(BackupProblem.NotABackup)
     }
 
-    suspend fun restore(backup: QuietGridBackup) = withContext(NonCancellable + workDispatcher) {
+    suspend fun restore(backup: QuietGridBackup): Boolean = withContext(NonCancellable + workDispatcher) {
         migrateLegacyHistory()
         val pairs = backup.preferences.filterNot { isDeviceOnlyKey(it.key) }.map { it.toPair() }
         val before = dataStore.data.first().toBackup().map { it.toPair() }
@@ -78,18 +80,38 @@ class BackupService(
             if (!finished) dataStore.edit { it.replaceBackedUp(before) }
         }
         migrateLegacyHistory()
+        backup.language?.let(::changeLanguage) ?: false
+    }
+
+    suspend fun clearAll(): Boolean = withContext(NonCancellable + workDispatcher) {
+        migrateLegacyHistory()
+        changeTables { clearTables() }
+        dataStore.edit { it.clearPlayerData() }
+        changeLanguage("")
+    }
+
+    private fun changeLanguage(tag: String): Boolean {
+        if (tag == appLanguage.currentTag()) return false
+        appLanguage.setLanguage(tag)
+        return true
+    }
+
+    private suspend fun clearTables() {
+        playHistoryDao.clear()
+        journeyProgressDao.clearProgress()
+        journeyProgressDao.clearMilestones()
+    }
+
+    private suspend fun changeTables(change: suspend () -> Unit) {
+        database.useWriterConnection { transactor -> transactor.immediateTransaction { change() } }
     }
 
     private suspend fun replaceTables(backup: QuietGridBackup) {
-        database.useWriterConnection { transactor ->
-            transactor.immediateTransaction {
-                playHistoryDao.clear()
-                journeyProgressDao.clearProgress()
-                journeyProgressDao.clearMilestones()
-                playHistoryDao.insertAll(backup.playRecords.map { it.toEntity() })
-                journeyProgressDao.insertAllProgress(backup.journeyProgress.map { it.toEntity() })
-                journeyProgressDao.insertAllMilestones(backup.journeyMilestones.map { it.toEntity() })
-            }
+        changeTables {
+            clearTables()
+            playHistoryDao.insertAll(backup.playRecords.map { it.toEntity() })
+            journeyProgressDao.insertAllProgress(backup.journeyProgress.map { it.toEntity() })
+            journeyProgressDao.insertAllMilestones(backup.journeyMilestones.map { it.toEntity() })
         }
     }
 
@@ -104,6 +126,7 @@ class BackupService(
             playRecords = playHistoryDao.allRecords().first().map { it.toBackup() },
             journeyProgress = journeyProgressDao.allProgress().map { it.toBackup() },
             journeyMilestones = journeyProgressDao.allMilestones().map { it.toBackup() },
+            language = appLanguage.currentTag(),
         )
     }
 }

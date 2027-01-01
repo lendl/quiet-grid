@@ -27,6 +27,8 @@ import com.quietgrid.app.ui.screens.SettingsPageScreen
 import com.quietgrid.app.ui.screens.SupportInfoScreen
 import com.quietgrid.app.ui.screens.SupportPageScreen
 import com.quietgrid.app.ui.screens.TrustPageScreen
+import com.quietgrid.app.ui.screens.YourDataScreen
+import com.quietgrid.app.ui.components.AppTab
 
 class MixEditorTriggers {
     var rename by mutableIntStateOf(0)
@@ -164,6 +166,9 @@ fun NavGraphBuilder.accountGraph(navigator: AppNavigator) {
     }
     composable<SettingsRoute>(typeMap = ROUTE_NAV_TYPES) { SettingsPageScreen() }
     composable<MilestonesRoute>(typeMap = ROUTE_NAV_TYPES) { MilestonesScreen() }
+    composable<YourDataRoute>(typeMap = ROUTE_NAV_TYPES) {
+        YourDataScreen(onBack = { navigator.back() }, onClear = { navigator.openTab(AppTab.GAMES) })
+    }
     composable<SupportRoute>(typeMap = ROUTE_NAV_TYPES) { SupportPageScreen() }
     composable<TrustRoute>(typeMap = ROUTE_NAV_TYPES) { TrustPageScreen(onOpenInfo = { key -> navigator.navigate(SupportInfoRoute(key)) }) }
     composable<AboutRoute>(typeMap = ROUTE_NAV_TYPES) { AboutPageScreen(onOpenInfo = { key -> navigator.navigate(SupportInfoRoute(key)) }) }

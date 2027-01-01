@@ -22,7 +22,7 @@ import kotlin.test.assertIs
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class)
-class BackupViewModelTest {
+class YourDataViewModelTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
@@ -30,13 +30,13 @@ class BackupViewModelTest {
     val folder = TemporaryFolder()
 
     private lateinit var phone: BackupTestPhone
-    private lateinit var viewModel: BackupViewModel
+    private lateinit var viewModel: YourDataViewModel
     private var restores = 0
 
     @Before
     fun setUp() {
         phone = BackupTestPhone(folder.root)
-        viewModel = BackupViewModel(phone.service, afterRestore = { restores++ })
+        viewModel = YourDataViewModel(phone.service, afterDataReplaced = { restores++ })
     }
 
     @After
@@ -49,8 +49,8 @@ class BackupViewModelTest {
         override suspend fun readText() = text
     }
 
-    private suspend fun settled(): BackupState =
-        viewModel.state.first { it !is BackupState.Working && !(it is BackupState.Confirm && it.replacing) }
+    private suspend fun settled(): YourDataState =
+        viewModel.state.first { it !is YourDataState.Working }
 
     private suspend fun setTheme(name: String) {
         phone.dataStore.edit { it[stringPreferencesKey("theme_mode")] = name }
@@ -60,28 +60,28 @@ class BackupViewModelTest {
     fun `export reports saved after the file was written`() = runBlocking {
         viewModel.export { true }
 
-        assertEquals(BackupState.Done(BackupMessage.SAVED), settled())
+        assertEquals(YourDataState.Done(DataResult.SAVED), settled())
     }
 
     @Test
     fun `cancelled export shows no message`() = runBlocking {
         viewModel.export { false }
 
-        assertEquals(BackupState.Idle, settled())
+        assertEquals(YourDataState.Overview, settled())
     }
 
     @Test
     fun `failed write reports that the export failed`() = runBlocking {
         viewModel.export { throw IOException("disk full") }
 
-        assertEquals(BackupState.Failed(BackupFailure.EXPORT_FAILED), settled())
+        assertEquals(YourDataState.Failed(DataFailure.EXPORT_FAILED), settled())
     }
 
     @Test
     fun `file that is too big is not a backup`() = runBlocking {
         viewModel.open(TextSource(null))
 
-        assertEquals(BackupState.Failed(BackupFailure.NOT_A_BACKUP), settled())
+        assertEquals(YourDataState.Failed(DataFailure.NOT_A_BACKUP), settled())
     }
 
     @Test
@@ -91,19 +91,19 @@ class BackupViewModelTest {
 
         viewModel.open(TextSource(backup))
 
-        val confirm = assertIs<BackupState.Confirm>(settled())
+        val confirm = assertIs<YourDataState.ConfirmImport>(settled())
         assertEquals("backup.json", confirm.fileName)
         assertEquals(mapOf<String, Any>("theme_mode" to "DARK"), phone.preferences())
     }
 
     @Test
-    fun `cancel closes the dialog without restoring`() = runBlocking {
+    fun `cancel returns to the overview without restoring`() = runBlocking {
         viewModel.open(TextSource(phone.service.export()))
         settled()
 
-        viewModel.cancelImport()
+        viewModel.close()
 
-        assertEquals(BackupState.Idle, viewModel.state.value)
+        assertEquals(YourDataState.Overview, viewModel.state.value)
         assertEquals(0, restores)
     }
 
@@ -117,8 +117,43 @@ class BackupViewModelTest {
 
         viewModel.replace()
 
-        assertEquals(BackupState.Done(BackupMessage.IMPORTED), settled())
+        assertEquals(YourDataState.Done(DataResult.IMPORTED), settled())
         assertEquals(mapOf<String, Any>("theme_mode" to "DARK"), phone.preferences())
         assertEquals(1, restores)
+    }
+
+    @Test
+    fun `replace reports a changed language`() = runBlocking {
+        phone.language.setLanguage("nl")
+        val backup = phone.service.export()
+        phone.language.setLanguage("")
+        viewModel.open(TextSource(backup))
+        settled()
+
+        viewModel.replace()
+
+        assertEquals(YourDataState.Done(DataResult.IMPORTED, languageChanged = true), settled())
+    }
+
+    @Test
+    fun `clear empties the phone and reports it`() = runBlocking {
+        setTheme("DARK")
+        viewModel.askToClear()
+
+        viewModel.clear()
+
+        assertEquals(YourDataState.Done(DataResult.CLEARED), settled())
+        assertEquals(emptyMap(), phone.preferences())
+        assertEquals(1, restores)
+    }
+
+    @Test
+    fun `asking to clear changes nothing yet`() = runBlocking {
+        setTheme("DARK")
+
+        viewModel.askToClear()
+
+        assertEquals(YourDataState.ConfirmClear, viewModel.state.value)
+        assertEquals(mapOf<String, Any>("theme_mode" to "DARK"), phone.preferences())
     }
 }

@@ -131,20 +131,6 @@ internal fun SettingsToggleRow(
     }
 }
 
-@Composable
-internal fun SettingsActionRow(label: String, detail: String, enabled: Boolean, onClick: () -> Unit) {
-    val alpha = if (enabled) 1f else DISABLED_ALPHA
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .padding(vertical = 12.dp),
-    ) {
-        Text(label, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface.copy(alpha = alpha))
-        Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = alpha))
-    }
-}
-
 private const val DISABLED_ALPHA = 0.38f
 
 @OptIn(ExperimentalMaterial3Api::class)

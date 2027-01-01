@@ -367,9 +367,6 @@
     <string name="feedback_channel_github">GitHub</string>
     <string name="feedback_channel_github_detail">Zalecane · Publiczne, wymaga darmowego konta GitHub</string>
     <string name="support_licenses">Licencje open-source</string>
-    <string name="trust_clear_data">Wyczyść dane</string>
-    <string name="trust_clear_data_title">Wyczyść dane</string>
-    <string name="trust_clear_data_message">Usunąć wszystkie zapisane statystyki, logi oraz aktualną aktywną łamigłówkę? Tego kroku nie można cofnąć.</string>
     <string name="support_about_quiet_grid">O Quiet Grid</string>
     <string name="support_contributors">Współtwórcy</string>
     <string name="support_show_your_support">Okaż swoje wsparcie</string>

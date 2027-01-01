@@ -153,6 +153,9 @@ data object SettingsRoute
 data object MilestonesRoute
 
 @Serializable
+data object YourDataRoute
+
+@Serializable
 data object SupportRoute
 
 @Serializable

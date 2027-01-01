@@ -170,6 +170,7 @@ fun AppNavHost(launchRequest: LaunchRequest? = null, onLaunchRequestHandled: () 
             ModalDrawerSheet {
                 AccountDrawerContent(
                     onOpenSettings = { openFromDrawer(navigator, accountDrawerState, SettingsRoute) },
+                    onOpenYourData = { openFromDrawer(navigator, accountDrawerState, YourDataRoute) },
                     onOpenSupport = { openFromDrawer(navigator, accountDrawerState, SupportRoute) },
                     onOpenTrust = { openFromDrawer(navigator, accountDrawerState, TrustRoute) },
                     onOpenAbout = { openFromDrawer(navigator, accountDrawerState, AboutRoute) },
@@ -418,4 +419,5 @@ private val FULL_SCREEN_ROUTES: List<KClass<*>> = listOf(
     BlockFillEndlessResultRoute::class,
     MinesweeperEndlessResultRoute::class,
     Game2048EndlessResultRoute::class,
+    YourDataRoute::class,
 )

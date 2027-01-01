@@ -62,6 +62,10 @@ private fun JsonElement.text(): String {
     return primitive.content
 }
 
+internal fun MutablePreferences.clearPlayerData() {
+    asMap().keys.filterNot { it.name == REMINDER_PERMISSION_ASKED_KEY }.forEach { remove(it) }
+}
+
 internal fun MutablePreferences.replaceBackedUp(pairs: List<Preferences.Pair<*>>) {
     asMap().keys.filterNot { isDeviceOnlyKey(it.name) }.forEach { remove(it) }
     putAll(*pairs.toTypedArray())

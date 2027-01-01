@@ -1,6 +1,7 @@
 package com.quietgrid.app.ui.components
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -22,6 +23,7 @@ import org.jetbrains.compose.resources.stringResource
 fun AppTopBar(
     title: String? = null,
     onBack: (() -> Unit)? = null,
+    windowInsets: WindowInsets = TopAppBarDefaults.windowInsets,
     actions: @Composable () -> Unit = {},
 ) {
     CenterAlignedTopAppBar(
@@ -39,6 +41,7 @@ fun AppTopBar(
             }
         },
         actions = { actions() },
+        windowInsets = windowInsets,
         colors = TopAppBarDefaults.topAppBarColors(),
     )
 }

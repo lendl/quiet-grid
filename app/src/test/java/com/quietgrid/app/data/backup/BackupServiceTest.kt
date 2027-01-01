@@ -14,7 +14,6 @@ import com.quietgrid.app.core.mix.Mix
 import com.quietgrid.app.data.MixRepository
 import com.quietgrid.app.data.PlayRecord
 import com.quietgrid.app.data.SettingsRepository
-import com.quietgrid.app.data.ThemeMode
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -106,6 +105,47 @@ class BackupServiceTest {
     }
 
     @Test
+    fun `restore brings back the app language`() = runBlocking {
+        phone.language.setLanguage("nl")
+        val backup = valid(service.export()).backup
+        phone.language.setLanguage("")
+
+        val languageChanged = service.restore(backup)
+
+        assertEquals("nl", phone.language.currentTag())
+        assertEquals(true, languageChanged)
+    }
+
+    @Test
+    fun `backup without a language keeps the current one`() = runBlocking {
+        phone.language.setLanguage("nl")
+        val text = service.export().replace(Regex(""",\s*"language": "nl""""), "")
+        val backup = valid(text).backup
+
+        val languageChanged = service.restore(backup)
+
+        assertEquals(null, backup.language)
+        assertEquals("nl", phone.language.currentTag())
+        assertEquals(false, languageChanged)
+    }
+
+    @Test
+    fun `clearAll removes everything except the asked permission`() = runBlocking {
+        fillTables()
+        DEVICE_ONLY_EXAMPLES.forEach { put(it, "device") }
+        listOf("theme_mode", "favorite_game_ids", "badges_earned", "mixes", "stats_sudoku").forEach { put(it, "player") }
+        phone.language.setLanguage("nl")
+
+        service.clearAll()
+
+        assertEquals(mapOf<String, Any>(REMINDER_PERMISSION_ASKED_KEY to "device"), phone.preferences())
+        assertEquals(emptyList(), phone.playRecords())
+        assertEquals(emptyList(), phone.database.journeyProgressDao().allProgress())
+        assertEquals(emptyList(), phone.database.journeyProgressDao().allMilestones())
+        assertEquals("", phone.language.currentTag())
+    }
+
+    @Test
     fun `restore replaces what was on the phone`() = runBlocking {
         val empty = valid(service.export()).backup
         fillTables()
@@ -187,11 +227,10 @@ class BackupServiceTest {
         val settings = SettingsRepository(phone.dataStore)
         settings.setFavorite(GameId.SUDOKU, true)
         settings.setFavorite(GameId.TAKUZU, true)
-        settings.setThemeMode(ThemeMode.DARK)
         MixRepository(phone.dataStore).saveMix(Mix("m", "Morning", emptyList()))
         put("badges_earned", """{"a":"2026-12-01","b":"2026-12-02","c":"2026-12-03"}""")
 
-        val expected = BackupSummary(gamesPlayed = 2, journeyLevels = 1, badges = 3, favorites = 2, mixes = 1, settings = 1)
+        val expected = BackupSummary(gamesPlayed = 2, journeyLevels = 1, badges = 3, favorites = 2, mixes = 1)
         assertEquals(expected, valid(service.export()).summary)
         assertEquals(expected, service.summaryOfThisPhone())
     }

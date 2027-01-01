@@ -8,6 +8,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.SupportAgent
 import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material3.HorizontalDivider
@@ -18,12 +19,14 @@ import androidx.compose.ui.unit.dp
 import com.quietgrid.app.core.StoreReview
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.account_preferences_section
+import com.quietgrid.shared.resources.backup_section
 import com.quietgrid.shared.resources.support_about_section
 import com.quietgrid.shared.resources.support_support_section
 import com.quietgrid.shared.resources.support_trust_section
 import org.jetbrains.compose.resources.stringResource
 
 private val SETTINGS_ICON_COLOR = Color(0xFFA78BFA)
+private val YOUR_DATA_MENU_ICON_COLOR = Color(0xFF22D3EE)
 private val SUPPORT_MENU_ICON_COLOR = Color(0xFF60A5FA)
 private val TRUST_MENU_ICON_COLOR = Color(0xFF34D399)
 private val ABOUT_MENU_ICON_COLOR = Color(0xFFF472B6)
@@ -31,6 +34,7 @@ private val ABOUT_MENU_ICON_COLOR = Color(0xFFF472B6)
 @Composable
 fun AccountDrawerContent(
     onOpenSettings: () -> Unit,
+    onOpenYourData: () -> Unit,
     onOpenSupport: () -> Unit,
     onOpenTrust: () -> Unit,
     onOpenAbout: () -> Unit,
@@ -44,6 +48,7 @@ fun AccountDrawerContent(
             .padding(top = 8.dp, bottom = 24.dp),
     ) {
         SupportRow(Icons.Filled.Settings, SETTINGS_ICON_COLOR, stringResource(Res.string.account_preferences_section), "") { onOpenSettings() }
+        SupportRow(Icons.Filled.Storage, YOUR_DATA_MENU_ICON_COLOR, stringResource(Res.string.backup_section), "") { onOpenYourData() }
         SupportRow(Icons.Filled.SupportAgent, SUPPORT_MENU_ICON_COLOR, stringResource(Res.string.support_support_section), "") { onOpenSupport() }
         SupportRow(Icons.Filled.VerifiedUser, TRUST_MENU_ICON_COLOR, stringResource(Res.string.support_trust_section), "") { onOpenTrust() }
         SupportRow(Icons.Filled.Info, ABOUT_MENU_ICON_COLOR, stringResource(Res.string.support_about_section), "") { onOpenAbout() }

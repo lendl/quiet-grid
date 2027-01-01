@@ -13,6 +13,7 @@ import com.quietgrid.app.data.QuietGridDatabase
 import com.quietgrid.app.data.buildQuietGrid
 import com.quietgrid.app.data.preferencesDataStoreForTest
 import com.quietgrid.app.platform.AppInfo
+import com.quietgrid.app.platform.AppLanguage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -28,6 +29,7 @@ class BackupTestPhone(folder: File) : AutoCloseable {
     val database: QuietGridDatabase =
         Room.inMemoryDatabaseBuilder<QuietGridDatabase>(ApplicationProvider.getApplicationContext()).buildQuietGrid(AndroidSQLiteDriver())
     private val history = PlayHistoryRepository(dataStore, database.playHistoryDao())
+    val language = FakeAppLanguage()
     val service = BackupService(
         dataStore = dataStore,
         database = database,
@@ -36,6 +38,7 @@ class BackupTestPhone(folder: File) : AutoCloseable {
             override val system = "test"
             override val device = "test"
         },
+        appLanguage = language,
         migrateLegacyHistory = history::migrateLegacyHistory,
         clock = object : Clock {
             override fun now() = CREATED_AT
@@ -53,6 +56,14 @@ class BackupTestPhone(folder: File) : AutoCloseable {
 
     companion object {
         val CREATED_AT = Instant.parse("2026-12-20T18:04:00Z")
+    }
+}
+
+class FakeAppLanguage(private var tag: String = "") : AppLanguage {
+    override fun currentTag() = tag
+    override fun systemLanguageTag() = "en"
+    override fun setLanguage(tag: String) {
+        this.tag = tag
     }
 }
 

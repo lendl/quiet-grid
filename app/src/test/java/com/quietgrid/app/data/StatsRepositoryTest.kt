@@ -163,19 +163,6 @@ class StatsRepositoryTest {
     }
 
     @Test
-    fun `clearAll removes stats for every beta game`() = runTest {
-        val dataStore = newDataStore(backgroundScope, "stats.preferences_pb")
-        val repository = StatsRepository(dataStore, newHistoryStore(backgroundScope))
-        repository.recordResult(GameId.NBACK, Difficulty.EASY, solved = true, score = 10)
-        repository.recordResult(GameId.WHODIDIT, Difficulty.EASY, solved = true, score = 20)
-
-        repository.clearAll()
-
-        assertEquals(GameStats(), repository.statsFor(GameId.NBACK).first())
-        assertEquals(GameStats(), repository.statsFor(GameId.WHODIDIT).first())
-    }
-
-    @Test
     fun `recordChallengerResult tracks best puzzles-solved and best score across runs for a beta game`() = runTest {
         val repository = StatsRepository(newDataStore(backgroundScope, "stats.preferences_pb"), newHistoryStore(backgroundScope))
 

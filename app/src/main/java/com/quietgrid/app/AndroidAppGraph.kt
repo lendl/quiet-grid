@@ -46,7 +46,7 @@ class AndroidAppGraph(val appContext: Context) : AppGraph() {
     }
     val quickPlayWidgetUpdater: QuickPlayWidgetUpdater by lazy { QuickPlayWidgetUpdater(appContext, quickPlaySource) }
 
-    override suspend fun afterBackupRestored() {
+    override suspend fun afterDataReplaced() {
         quickPlayWidgetUpdater.refresh()
         dailyReminderScheduler.sync()
     }

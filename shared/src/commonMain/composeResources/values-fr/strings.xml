@@ -308,9 +308,6 @@
     <string name="stats_clear_data_message">Supprimer toutes les statistiques sauvegardées et le puzzle actif actuel ? Cette action ne peut pas être annulée.</string>
 
     <!-- Trust settings -->
-    <string name="trust_clear_data">Effacer les données</string>
-    <string name="trust_clear_data_title">Effacer les données</string>
-    <string name="trust_clear_data_message">Supprimer toutes les statistiques sauvegardées, l'historique et le puzzle actif actuel ? Cette action ne peut pas être annulée.</string>
 
     <string name="support_title">Aide</string>
     <string name="support_subtitle">Aide pratique pour les questions, les commentaires et les détails de confiance.</string>

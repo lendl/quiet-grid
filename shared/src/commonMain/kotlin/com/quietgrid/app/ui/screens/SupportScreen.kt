@@ -18,7 +18,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.BugReport
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Mail
@@ -28,17 +27,13 @@ import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.Gavel
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Tag
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,7 +53,6 @@ import com.quietgrid.app.core.buildBugReport
 import com.quietgrid.app.core.buildDiscussionLinks
 import com.quietgrid.app.core.buildFeatureRequest
 import com.quietgrid.shared.resources.Res
-import com.quietgrid.shared.resources.common_cancel
 import com.quietgrid.shared.resources.ic_github
 import com.quietgrid.shared.resources.support_about_quiet_grid
 import com.quietgrid.shared.resources.support_contact
@@ -76,10 +70,6 @@ import com.quietgrid.shared.resources.support_show_your_support_subtitle
 import com.quietgrid.shared.resources.support_source_code
 import com.quietgrid.shared.resources.support_star_on_github
 import com.quietgrid.shared.resources.support_version
-import com.quietgrid.shared.resources.trust_clear_data
-import com.quietgrid.shared.resources.trust_clear_data_message
-import com.quietgrid.shared.resources.trust_clear_data_title
-import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -121,9 +111,6 @@ fun SupportPageScreen() {
 @Composable
 fun TrustPageScreen(onOpenInfo: (String) -> Unit) {
     val uriHandler = LocalUriHandler.current
-    val graph = LocalAppGraph.current
-    val scope = rememberCoroutineScope()
-    var showClearDialog by remember { mutableStateOf(false) }
     fun openUrl(url: String): Boolean =
         uriHandler.tryOpen(url)
 
@@ -136,28 +123,6 @@ fun TrustPageScreen(onOpenInfo: (String) -> Unit) {
         SupportRow(Icons.Filled.PrivacyTip, TRUST_ICON_COLOR, stringResource(Res.string.support_privacy), "") { onOpenInfo("privacy") }
         SupportRow(painterRes = Res.drawable.ic_github, iconTint = TRUST_ICON_COLOR, label = stringResource(Res.string.support_source_code), detail = stringResource(Res.string.support_opens_github), external = true) { openUrl(REPO_URL) }
         SupportRow(Icons.Filled.Gavel, TRUST_ICON_COLOR, stringResource(Res.string.support_licenses), "") { onOpenInfo("licenses") }
-        SupportRow(Icons.Filled.Delete, TRUST_ICON_COLOR, stringResource(Res.string.trust_clear_data), "") { showClearDialog = true }
-    }
-
-    if (showClearDialog) {
-        AlertDialog(
-            onDismissRequest = { showClearDialog = false },
-            title = { Text(stringResource(Res.string.trust_clear_data_title)) },
-            text = { Text(stringResource(Res.string.trust_clear_data_message)) },
-            confirmButton = {
-                Button(onClick = {
-                    scope.launch {
-                        graph.statsRepository.clearAll()
-                        graph.sessionRepository.clear()
-                        graph.playHistoryRepository.clear()
-                    }
-                    showClearDialog = false
-                }) { Text(stringResource(Res.string.trust_clear_data)) }
-            },
-            dismissButton = {
-                OutlinedButton(onClick = { showClearDialog = false }) { Text(stringResource(Res.string.common_cancel)) }
-            },
-        )
     }
 }
 
