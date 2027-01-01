@@ -9,4 +9,6 @@ expect fun configurationLocaleTag(): String
 
 expect fun localeCollator(languageTag: String): Comparator<String>
 
+expect fun formatCount(count: Int, languageTag: String): String
+
 expect fun languageDisplayName(languageTag: String, inLanguageTag: String): String

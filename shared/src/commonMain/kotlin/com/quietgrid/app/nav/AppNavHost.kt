@@ -67,6 +67,7 @@ import com.quietgrid.app.ui.components.pressScale
 import com.quietgrid.app.ui.play.LocalOpenGameRules
 import com.quietgrid.app.ui.play.LocalQuietTipSignals
 import com.quietgrid.app.ui.play.QuietTipSignalsViewModel
+import com.quietgrid.app.ui.yearreview.rememberYearReviewEntry
 import com.quietgrid.app.ui.screens.AccountDrawerContent
 import com.quietgrid.app.ui.screens.DailyScreen
 import com.quietgrid.app.ui.screens.GamesScreen
@@ -163,6 +164,8 @@ fun AppNavHost(launchRequest: LaunchRequest? = null, onLaunchRequestHandled: () 
         }
     }
 
+    val yearReviewEntry = rememberYearReviewEntry()
+
     ModalNavigationDrawer(
         drawerState = accountDrawerState,
         gesturesEnabled = isTabsRoute || accountDrawerState.isOpen,
@@ -175,6 +178,8 @@ fun AppNavHost(launchRequest: LaunchRequest? = null, onLaunchRequestHandled: () 
                     onOpenTrust = { openFromDrawer(navigator, accountDrawerState, TrustRoute) },
                     onOpenAbout = { openFromDrawer(navigator, accountDrawerState, AboutRoute) },
                     storeReview = graph.storeReview,
+                    yearReviewYear = yearReviewEntry?.review?.year,
+                    onOpenYearReview = { openFromDrawer(navigator, accountDrawerState, YearReviewRoute) },
                 )
             }
         },
@@ -252,6 +257,8 @@ fun AppNavHost(launchRequest: LaunchRequest? = null, onLaunchRequestHandled: () 
                                             onOpenAccount = openAccount,
                                             onContinueChapter = { gameId, chapter -> navigator.openJourneyChapter(gameId, chapter) },
                                             journeyPuzzleInProgress = navigator.journeyPuzzleInProgress(),
+                                            yearReview = yearReviewEntry,
+                                            onOpenYearReview = { navigator.navigate(YearReviewRoute) },
                                         )
                                         AppTab.MIXES -> MixesScreen(
                                             mixes = mixes,
@@ -419,5 +426,6 @@ private val FULL_SCREEN_ROUTES: List<KClass<*>> = listOf(
     BlockFillEndlessResultRoute::class,
     MinesweeperEndlessResultRoute::class,
     Game2048EndlessResultRoute::class,
+    YearReviewRoute::class,
     YourDataRoute::class,
 )

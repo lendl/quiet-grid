@@ -9,6 +9,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
+import com.quietgrid.app.ui.yearreview.YearReviewScreen
 import androidx.navigation.toRoute
 import com.quietgrid.app.core.journey.JourneySignals
 import com.quietgrid.app.ui.journey.JourneyResultScreen
@@ -172,4 +173,5 @@ fun NavGraphBuilder.accountGraph(navigator: AppNavigator) {
     composable<SupportRoute>(typeMap = ROUTE_NAV_TYPES) { SupportPageScreen() }
     composable<TrustRoute>(typeMap = ROUTE_NAV_TYPES) { TrustPageScreen(onOpenInfo = { key -> navigator.navigate(SupportInfoRoute(key)) }) }
     composable<AboutRoute>(typeMap = ROUTE_NAV_TYPES) { AboutPageScreen(onOpenInfo = { key -> navigator.navigate(SupportInfoRoute(key)) }) }
+    composable<YearReviewRoute>(typeMap = ROUTE_NAV_TYPES) { YearReviewScreen(onClose = { navigator.back() }) }
 }

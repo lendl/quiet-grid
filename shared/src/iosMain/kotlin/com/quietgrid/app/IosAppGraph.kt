@@ -17,8 +17,10 @@ import com.quietgrid.app.platform.IosAppLanguage
 import com.quietgrid.app.platform.IosBundledFiles
 import com.quietgrid.app.platform.IosCrashRecorder
 import com.quietgrid.app.platform.IosMotionSettings
+import com.quietgrid.app.platform.IosPictureShare
 import com.quietgrid.app.platform.IosShareSheet
 import com.quietgrid.app.platform.MotionSettings
+import com.quietgrid.app.platform.PictureShare
 import com.quietgrid.app.platform.ShareSheet
 import com.quietgrid.app.session.AppForeground
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -33,6 +35,7 @@ class IosAppGraph : AppGraph() {
     override val motionSettings: MotionSettings by lazy { IosMotionSettings() }
     override val appInfo: AppInfo by lazy { IosAppInfo() }
     override val shareSheet: ShareSheet by lazy { IosShareSheet() }
+    override val pictureShare: PictureShare by lazy { IosPictureShare() }
     override val betaGamesOffered: Boolean = false
     override val storeReview: StoreReview? = appStoreReview
     override val appForeground: AppForeground = IosAppForeground()

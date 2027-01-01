@@ -32,6 +32,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,6 +54,8 @@ import com.quietgrid.app.ui.components.AccountIconButton
 import com.quietgrid.app.ui.components.GameIcon
 import com.quietgrid.app.ui.journey.ContinueChapterCard
 import com.quietgrid.app.ui.journey.rememberActiveJourney
+import com.quietgrid.app.ui.yearreview.YearReviewEntry
+import com.quietgrid.app.ui.yearreview.YearReviewHomeCard
 import com.quietgrid.shared.resources.Res
 import com.quietgrid.shared.resources.common_all
 import com.quietgrid.shared.resources.games_badge_new
@@ -67,8 +70,11 @@ fun GamesScreen(
     onOpenAccount: () -> Unit,
     onContinueChapter: (GameId, Int) -> Unit = { _, _ -> },
     journeyPuzzleInProgress: Boolean = false,
+    yearReview: YearReviewEntry? = null,
+    onOpenYearReview: () -> Unit = {},
 ) {
     val graph = LocalAppGraph.current
+    var yearReviewHiddenNow by rememberSaveable { mutableStateOf(false) }
     val loadedSettings by graph.settingsRepository.settings.collectAsStateWithLifecycle(initialValue = null)
     val settings = loadedSettings ?: AppSettings()
 
@@ -130,6 +136,16 @@ fun GamesScreen(
                 horizontalArrangement = Arrangement.spacedBy(layout.spacing),
                 verticalArrangement = Arrangement.spacedBy(layout.spacing + 4.dp),
             ) {
+                if (yearReview != null && (!yearReview.cardHidden || yearReviewHiddenNow)) {
+                    item(span = { GridItemSpan(maxLineSpan) }, key = "year_review") {
+                        YearReviewHomeCard(
+                            entry = yearReview,
+                            onOpen = onOpenYearReview,
+                            onHide = { yearReviewHiddenNow = true },
+                            showHiddenNote = yearReviewHiddenNow,
+                        )
+                    }
+                }
                 if (activeJourney != null) {
                     item(span = { GridItemSpan(maxLineSpan) }, key = "continue_chapter") {
                         ContinueChapterCard(activeJourney, onContinue = onContinueChapter)

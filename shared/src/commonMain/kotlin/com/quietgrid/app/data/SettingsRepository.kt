@@ -39,6 +39,7 @@ data class AppSettings(
     val beQuiet: Boolean = false,
     val suggestionsEnabled: Boolean = true,
     val milestonesEnabled: Boolean = true,
+    val yearReviewHiddenYears: Set<String> = emptySet(),
 ) {
     val showMilestones: Boolean get() = milestonesEnabled && !beQuiet
 }
@@ -71,6 +72,7 @@ class SettingsRepository(
         val BE_QUIET = booleanPreferencesKey("be_quiet")
         val SUGGESTIONS_ENABLED = booleanPreferencesKey("suggestions_enabled")
         val MILESTONES_ENABLED = booleanPreferencesKey("milestones_enabled")
+        val YEAR_REVIEW_HIDDEN = stringSetPreferencesKey("year_review_hidden_years")
     }
 
     val settings: Flow<AppSettings> = dataStore.data.map { prefs ->
@@ -93,6 +95,7 @@ class SettingsRepository(
             quickStartSeenGameIds = prefs[Keys.QUICK_START_SEEN] ?: emptySet(),
             favoriteGameIds = prefs[Keys.FAVORITE_GAMES] ?: emptySet(),
             newBadgeSeenGameIds = prefs[Keys.NEW_BADGE_SEEN] ?: emptySet(),
+            yearReviewHiddenYears = prefs[Keys.YEAR_REVIEW_HIDDEN] ?: emptySet(),
             dailyReminderEnabled = prefs[Keys.DAILY_REMINDER_ENABLED] ?: true,
             dailyReminderTime = (prefs[Keys.DAILY_REMINDER_MINUTE_OF_DAY] ?: 540).let { LocalTime(it / 60, it % 60) },
             dailyReminderPermissionAsked = prefs[Keys.DAILY_REMINDER_PERMISSION_ASKED] ?: false,
@@ -163,6 +166,10 @@ class SettingsRepository(
 
     suspend fun markNewBadgeSeen(gameId: GameId) {
         dataStore.edit { it[Keys.NEW_BADGE_SEEN] = (it[Keys.NEW_BADGE_SEEN] ?: emptySet()) + gameId.key }
+    }
+
+    suspend fun hideYearReviewCard(year: Int) {
+        dataStore.edit { it[Keys.YEAR_REVIEW_HIDDEN] = (it[Keys.YEAR_REVIEW_HIDDEN] ?: emptySet()) + year.toString() }
     }
 
     suspend fun setDailyReminderEnabled(enabled: Boolean) {

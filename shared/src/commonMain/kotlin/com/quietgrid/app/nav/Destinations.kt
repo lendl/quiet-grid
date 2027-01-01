@@ -164,6 +164,9 @@ data object TrustRoute
 @Serializable
 data object AboutRoute
 
+@Serializable
+data object YearReviewRoute
+
 fun resumeRoute(summary: ActiveSessionSummary): Any? {
     val gameId = GameId.entries.firstOrNull { it.key == summary.gameId } ?: return null
     if (summary.mode == SESSION_MODE_ENDLESS) return EndlessRoute(gameId, resume = true)

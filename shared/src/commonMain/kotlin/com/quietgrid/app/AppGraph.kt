@@ -31,6 +31,7 @@ import com.quietgrid.app.platform.AppLanguage
 import com.quietgrid.app.platform.BundledFiles
 import com.quietgrid.app.platform.CrashRecorder
 import com.quietgrid.app.platform.MotionSettings
+import com.quietgrid.app.platform.PictureShare
 import com.quietgrid.app.platform.ShareSheet
 import com.quietgrid.app.session.AppForeground
 
@@ -42,6 +43,7 @@ abstract class AppGraph {
     abstract val motionSettings: MotionSettings
     abstract val appInfo: AppInfo
     abstract val shareSheet: ShareSheet
+    abstract val pictureShare: PictureShare
     abstract val appForeground: AppForeground
     abstract val crashRecorder: CrashRecorder
     open val betaGamesOffered: Boolean = true

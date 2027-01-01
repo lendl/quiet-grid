@@ -7,9 +7,13 @@ import platform.Foundation.NSBundle
 import platform.Foundation.NSLocale
 import platform.Foundation.NSLocaleIdentifier
 import platform.Foundation.NSMakeRange
+import platform.Foundation.NSNumber
+import platform.Foundation.NSNumberFormatter
+import platform.Foundation.NSNumberFormatterDecimalStyle
 import platform.Foundation.NSString
 import platform.Foundation.compare
 import platform.Foundation.create
+import platform.Foundation.numberWithInt
 import platform.Foundation.preferredLanguages
 
 private const val FALLBACK_LANGUAGE = "en"
@@ -28,6 +32,13 @@ actual fun localeCollator(languageTag: String): Comparator<String> {
     return Comparator { first, second ->
         NSString.create(string = first).compare(second, 0u, NSMakeRange(0u, first.length.toULong()), locale).toInt()
     }
+}
+
+actual fun formatCount(count: Int, languageTag: String): String {
+    val formatter = NSNumberFormatter()
+    formatter.numberStyle = NSNumberFormatterDecimalStyle
+    formatter.locale = NSLocale(languageTag)
+    return formatter.stringFromNumber(NSNumber.numberWithInt(count)) ?: count.toString()
 }
 
 actual fun languageDisplayName(languageTag: String, inLanguageTag: String): String =

@@ -20,6 +20,8 @@ import com.quietgrid.app.platform.AppLanguage
 import com.quietgrid.app.platform.BundledFiles
 import com.quietgrid.app.platform.MotionSettings
 import com.quietgrid.app.platform.ProcessAppForeground
+import com.quietgrid.app.platform.AndroidPictureShare
+import com.quietgrid.app.platform.PictureShare
 import com.quietgrid.app.platform.ShareSheet
 import com.quietgrid.app.session.AppForeground
 import com.quietgrid.app.widget.QuickPlaySource
@@ -34,6 +36,7 @@ class AndroidAppGraph(val appContext: Context) : AppGraph() {
     override val motionSettings: MotionSettings by lazy { AndroidMotionSettings(appContext) }
     override val appInfo: AppInfo by lazy { AndroidAppInfo(appContext) }
     override val shareSheet: ShareSheet by lazy { AndroidShareSheet(appContext) }
+    override val pictureShare: PictureShare by lazy { AndroidPictureShare(appContext) }
     override val appForeground: AppForeground by lazy { ProcessAppForeground() }
     override val crashRecorder: AndroidCrashRecorder by lazy { AndroidCrashRecorder(appContext, appInfo) }
     override val storeReview: StoreReview? = if (BuildConfig.PLAY_STORE_BUILD) playStoreReview else null
